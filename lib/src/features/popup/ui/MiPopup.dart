@@ -1,0 +1,207 @@
+import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+
+class MiPopup extends MiStatelessWidget {
+  final Map? config;
+
+  const MiPopup({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    super.padding,
+    super.margin,
+    super.alignment,
+    super.color,
+    super.width,
+    super.height,
+    required this.config,
+  });
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    Map resolvedConfig = config ?? {};
+    if (resolvedConfig['cancelButtonAction'] is String) {
+      resolvedConfig['cancelButtonAction'] = [
+        resolvedConfig['cancelButtonAction'],
+        {
+          "actionType": "hidePopup",
+        },
+      ];
+    } else if (resolvedConfig['cancelButtonAction'] == null &&
+        resolvedConfig['required'] != true) {
+      resolvedConfig['cancelButtonAction'] = {
+        "actionType": "hidePopup",
+      };
+    }
+    // TODO remove LayoutBuilder
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return GestureDetector(
+          onTap: () {
+            cubit?.invokeAction(
+              action: resolvedConfig['cancelButtonAction'],
+              widgetArgs: widgetArgs,
+            );
+          },
+          child: Container(
+            height: constraints.maxHeight,
+            width: constraints.maxWidth,
+            color: Colors.black.withOpacity(0.35),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Center(
+              child: GestureDetector(
+                onTap: () {},
+                child: Container(
+                  // height: 178,
+                  // width: 380,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: resolveColor("bgColor"),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                  child: buildPopupBody(resolvedConfig),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget buildPopupBody(Map<dynamic, dynamic> resolvedConfig) {
+    String? title = resolveParam(Param(resolvedConfig['title']));
+    String? bodyText = resolveParam(Param(resolvedConfig['bodyText']));
+    dynamic textField = resolveParam(Param(resolvedConfig['textField']));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (title != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              title,
+              style: TextStyle(
+                color: resolveColor("t1"),
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        if (bodyText != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              bodyText,
+              style: TextStyle(
+                color: resolveColor("t4"),
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+        if (textField is Map)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 8),
+            child: MiTextFormField.internal(
+              cubit: cubit,
+              widgetArgs: widgetArgs,
+              label: textField['label'],
+              labelBehavior: textField['labelBehavior'],
+              fontSize: textField['fontSize'],
+              value: textField['value'],
+              valueType: textField['valueType'],
+              fillColor: textField['fillColor'],
+              roundBorders: textField['roundBorders'],
+              borderRadius: textField['borderRadius'],
+              borderColor: textField['borderColor'],
+              focusBorderColor: textField['focusBorderColor'],
+              isRequired: textField['isRequired'],
+              validationRegex: textField['validationRegex'],
+              validationMessage: textField['validationMessage'],
+              onChangedAction: textField['onChangedAction'],
+            ),
+          ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            if (resolvedConfig['cancelButtonAction'] != null)
+              _buildActionButton(
+                text: resolvedConfig['cancelButtonLabel'] ?? "Cancel",
+                buttonColor: (resolvedConfig['cancelButtonColor'] != null)
+                    ? resolveColor(resolvedConfig['cancelButtonColor'])
+                    : resolveColor("red"),
+                onTap: () {
+                  cubit?.invokeAction(
+                    action: [
+                      resolvedConfig['cancelButtonAction'],
+                      {
+                        "actionType": "hidePopup",
+                      },
+                    ],
+                    widgetArgs: widgetArgs,
+                  );
+                },
+              ),
+            if (resolvedConfig['saveButtonAction'] != null)
+              _buildActionButton(
+                text: resolvedConfig['saveButtonLabel'],
+                buttonColor: (resolvedConfig['saveButtonColor'] != null)
+                    ? resolveColor(resolvedConfig['saveButtonColor'])
+                    : resolveColor("green"),
+                onTap: () {
+                  cubit?.invokeAction(
+                    action: [
+                      resolvedConfig['saveButtonAction'],
+                      {
+                        "actionType": "hidePopup",
+                      },
+                    ],
+                    widgetArgs: widgetArgs,
+                  );
+                },
+              ),
+          ],
+        )
+      ],
+    );
+  }
+
+  Widget _buildActionButton({
+    required String text,
+    required Color? buttonColor,
+    required Function() onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 150,
+        decoration: BoxDecoration(
+          color: buttonColor,
+          // border: Border.all(
+          //   width: 1,
+          //   color: CustomTheme.red,
+          // ),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Center(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: resolveColor("white"),
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

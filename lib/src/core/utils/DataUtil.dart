@@ -1,0 +1,307 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/src/features/gl/repositories/UserRepository.dart';
+
+class DataUtil {
+  const DataUtil();
+
+  static final RegExp _placeholderPattern = RegExp(r'\${(.*?)}');
+
+  static String extractKey({
+    required String key,
+  }) {
+    // Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key ?? '');
+    // if (matches.length == 1 && matches.first.group(0) == key) {
+    //   return matches.first.group(1) ?? '';
+    // }
+    // return key;
+    return key.substring(2, key.length - 1);
+  }
+
+  static dynamic getValue({
+    required String? key,
+    required Map<String, dynamic>? data,
+    required Map<String, dynamic>? extraArgs,
+    required BuildContext context,
+    bool canReturnNull = true,
+  }) {
+    try {
+      if (data != null && key != null) {
+        Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key);
+        if (matches.length == 1 && matches.first.group(0) == key) {
+          String extractedKey = matches.first.group(1) ?? ''; // e.g., 'name'
+          var value = _getValueByKey(
+            key: extractedKey,
+            data: data,
+            extraArgs: extraArgs,
+            context: context,
+          );
+          if (canReturnNull == true) {
+            return value;
+          }
+          return value ?? key;
+        }
+        String parsedString = key;
+        for (RegExpMatch match in matches) {
+          String placeholder = match.group(0) ?? ''; // e.g., '${name}'
+          String extractedKey = match.group(1) ?? ''; // e.g., 'name'
+          var value = _getValueByKey(
+            key: extractedKey,
+            data: data,
+            extraArgs: extraArgs,
+            context: context,
+          );
+          parsedString = parsedString.replaceFirst(
+              placeholder, value == null ? "" : value.toString());
+        }
+        return parsedString;
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  static dynamic _getValueByKey({
+    required String? key,
+    required Map<String, dynamic>? data,
+    required Map<String, dynamic>? extraArgs,
+    required BuildContext context,
+  }) {
+    if (data != null && key != null) {
+      if (key.startsWith("global")) {
+        List<String> separatedKeys = _separateKey(key);
+        if (separatedKeys[1] == 'user') {
+          Map<String, dynamic> user = context.read<UserRepository>().user ?? {};
+          return user[separatedKeys[2]];
+        }
+      }
+      if (key.startsWith("root")) {
+        if (key == 'root') {
+          return data;
+        }
+        key = key.substring(5);
+      } else if ((extraArgs?['keys'] as List? ?? []).isNotEmpty) {
+        List<String> keyList = (extraArgs!['keys'] as List).cast<String>();
+        String combinedKey = '';
+        for (String subKey in keyList) {
+          combinedKey =
+              '$combinedKey${_placeholderPattern.firstMatch(subKey)?.group(1)}.';
+        }
+        key = combinedKey + key;
+      }
+      List<String> separatedKeys = _separateKey(key);
+      return _resolveKey(keys: separatedKeys, data: data);
+    }
+    return null;
+  }
+
+  static dynamic _resolveKey({
+    required List<String> keys,
+    required dynamic data,
+  }) {
+    try {
+      String key = keys.removeAt(0);
+      if (key == 'this') {
+        return data;
+      } else if (key == 'length') {
+        return (data as List? ?? []).length;
+      } else if (data is Map) {
+        data = data[key];
+      } else if (data is List) {
+        data = data[int.tryParse(key)!];
+      }
+      if (keys.isNotEmpty) {
+        return _resolveKey(keys: keys, data: data);
+      }
+      return data;
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  static void updateValue({
+    required String? key,
+    required dynamic value,
+    required Map<String, dynamic>? data,
+    required Map<String, dynamic>? extraArgs,
+  }) {
+    try {
+      if (data != null && key != null) {
+        Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key);
+        if (matches.length == 1 && matches.first.group(0) == key) {
+          String extractedKey = matches.first.group(1) ?? ''; // e.g., 'name'
+          if ((extraArgs?['keys'] as List? ?? []).isNotEmpty) {
+            List<String> keyList = (extraArgs!['keys'] as List).cast<String>();
+            String combinedKey = '';
+            for (String subKey in keyList) {
+              combinedKey =
+                  '$combinedKey${_placeholderPattern.firstMatch(subKey)?.group(1)}.';
+            }
+            extractedKey = combinedKey + extractedKey;
+          }
+          List<String> separatedKeys = _separateKey(extractedKey);
+          _updateKey(keys: separatedKeys, value: value, data: data);
+        }
+      }
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  static dynamic _updateKey({
+    required List<String> keys,
+    required dynamic value,
+    required dynamic data,
+  }) {
+    try {
+      if (keys.length == 1) {
+        if (data is Map) {
+          data[keys.removeAt(0)] = value;
+        } else if (data is List) {
+          data[int.tryParse(keys.removeAt(0))!] = value;
+        }
+      } else {
+        if (data is Map) {
+          data = data[keys.removeAt(0)];
+        } else if (data is List) {
+          data = data[int.tryParse(keys.removeAt(0))!];
+        }
+      }
+      if (keys.isNotEmpty) {
+        return _updateKey(keys: keys, value: value, data: data);
+      }
+      return data;
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  static String combineKeys(
+    String key,
+    Map<String, dynamic>? extraArgs, [
+    bool templateForm = false,
+  ]) {
+    if (extraArgs?['keys'] == null) {
+      return key;
+    }
+    List<String> keys = (extraArgs?['keys'] as List)
+        .map((e) => _placeholderPattern.firstMatch(e)?.group(1))
+        .whereType<String>()
+        .toList();
+    keys.add(key);
+    String combinedKey = keys[0];
+    for (int i = 1; i < keys.length; i++) {
+      if (keys[i].startsWith('[')) {
+        combinedKey += keys[i];
+      } else {
+        combinedKey += '.${keys[i]}';
+      }
+    }
+    if (templateForm) {
+      return '\${$combinedKey}';
+    }
+    return combinedKey;
+  }
+
+  static List<String> _separateKey(String key) {
+    RegExp separatorPattern = RegExp(r'[\.\[]|\]');
+    List<String> separatedKeys = key.split(separatorPattern);
+    separatedKeys.removeWhere((key) => key.isEmpty);
+    return separatedKeys;
+  }
+
+  static Map<String, dynamic> updateWidgetArgs(
+    Map<String, dynamic>? widgetArgs,
+    List<String> keys, {
+    bool resetKeys = false,
+  }) {
+    Map<String, dynamic> newWidgetArgs = Map.from(widgetArgs ?? {});
+    if (newWidgetArgs['keys'] == null || resetKeys) {
+      newWidgetArgs['keys'] = [];
+    }
+    List updatedKeys = (newWidgetArgs['keys'] as List).toList();
+    for (String key in keys) {
+      if (key.startsWith("\$")) {
+        updatedKeys.add(key);
+      } else {
+        updatedKeys.add('\${$key}');
+      }
+    }
+    newWidgetArgs['keys'] = updatedKeys;
+    return newWidgetArgs;
+  }
+
+  static dynamic resolveValue({
+    required dynamic value,
+    required Map<String, dynamic>? data,
+    required Map<String, dynamic>? extraArgs,
+    required BuildContext context,
+    bool canReturnNull = true,
+  }) {
+    try {
+      var resolvedValue = _resolveValue(
+          value: value,
+          data: data,
+          extraArgs: extraArgs,
+          context: context,
+          canReturnNull: canReturnNull);
+      if (canReturnNull == true) {
+        return resolvedValue;
+      }
+      return resolvedValue ?? value;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static dynamic _resolveValue({
+    required dynamic value,
+    required Map<String, dynamic>? data,
+    required Map<String, dynamic>? extraArgs,
+    required BuildContext context,
+    bool canReturnNull = true,
+  }) {
+    try {
+      if (value is String) {
+        return getValue(
+          key: value,
+          data: data,
+          extraArgs: extraArgs,
+          context: context,
+          canReturnNull: canReturnNull,
+        );
+      }
+      if (value is List) {
+        List resolvedValue = [];
+        for (var element in value) {
+          var resolvedElement = _resolveValue(
+            value: element,
+            data: data,
+            extraArgs: extraArgs,
+            context: context,
+            canReturnNull: canReturnNull,
+          );
+          resolvedValue.add(resolvedElement);
+        }
+        return resolvedValue;
+      }
+      if (value is Map) {
+        Map resolvedValue = {};
+        for (var entry in value.entries) {
+          resolvedValue[entry.key] = _resolveValue(
+            value: entry.value,
+            data: data,
+            extraArgs: extraArgs,
+            context: context,
+            canReturnNull: canReturnNull,
+          );
+        }
+        return resolvedValue;
+      }
+      return value;
+    } catch (_) {
+      return null;
+    }
+  }
+}

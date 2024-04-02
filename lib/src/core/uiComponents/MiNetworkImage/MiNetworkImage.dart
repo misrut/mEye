@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/misrut_core.dart';
+import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
+
+class MiNetworkImage extends MiStatelessWidget {
+  final Param<String, String>? imageUrl;
+  final Param<String, String>? assetPath;
+  final Param<double, num>? borderRadius;
+
+  const MiNetworkImage({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    super.padding,
+    super.margin,
+    super.alignment,
+    super.color,
+    super.width,
+    super.height,
+    this.imageUrl,
+    this.assetPath,
+    this.borderRadius,
+  });
+
+  MiNetworkImage.internal({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    String? imageUrl,
+    String? assetPath,
+    num? borderRadius,
+  })  : imageUrl = Param(imageUrl),
+        assetPath = Param(assetPath),
+        borderRadius = Param(borderRadius, DoubleHelper.get),
+        super(
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+        );
+
+  @override
+  Widget? buildWidget(BuildContext context) {
+    var resolvedBorderRadius = resolveParam(borderRadius) ?? 0;
+    var resolvedImageUrl = resolveParam(imageUrl);
+    if (resolvedImageUrl != null) {
+      resolvedImageUrl = ImageUrlUtil.resolve(
+        url: resolvedImageUrl,
+        baseUrl: context.read<APIRepository>().baseUrl,
+      );
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.network(
+          resolvedImageUrl,
+          loadingBuilder: loadingBuilder,
+          errorBuilder: errorBuilder,
+          fit: BoxFit.cover,
+        ),
+      );
+    }
+    var resolvedAssetPath = resolveParam(assetPath);
+    if (resolvedAssetPath != null) {
+      return Image.asset(
+        resolvedAssetPath,
+        errorBuilder: errorBuilder,
+        fit: BoxFit.cover,
+      );
+    }
+    // TODO: apply similar logic in other widgets
+    return null;
+  }
+
+  Widget loadingBuilder(
+      BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+    if (loadingProgress == null) {
+      return child;
+    } else {
+      return FractionallySizedBox(
+        widthFactor: 0.7,
+        heightFactor: 0.7,
+        child: CircularProgressIndicator(
+          color: resolveColor('accent'),
+        ),
+      );
+    }
+  }
+
+  Widget errorBuilder(
+      BuildContext context, Object? error, StackTrace? stackTrace) {
+    return Image.asset("assets/error.png");
+  }
+}

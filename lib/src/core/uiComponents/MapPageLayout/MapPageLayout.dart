@@ -1,0 +1,224 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:misrut_core/misrut_core.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
+import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
+
+class MapPageLayout extends PageLayout {
+  final Param<Widget, Map<String, dynamic>>? bottomSheet;
+  final Param<Widget, Map<String, dynamic>>? headerLeadingButton;
+  final Param<List, List>? onMapCreated;
+
+  const MapPageLayout({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required super.bgColor,
+    required this.bottomSheet,
+    required this.headerLeadingButton,
+    required this.onMapCreated,
+  });
+
+  @override
+  Widget buildPageLayout(BuildContext context) {
+    return BlocBuilder<MapCubit, MiState>(
+      bloc: cubit as MapCubit,
+      builder: (context, state) {
+        return Stack(
+          children: [
+            Stack(
+              children: [
+                GoogleMap(
+                  initialCameraPosition: const CameraPosition(
+                    zoom: 14.4746,
+                    target: LatLng(19.0760, 72.8777),
+                  ),
+                  compassEnabled: false,
+                  onMapCreated: (GoogleMapController controller) {
+                    (cubit as MapCubit).onMapCreated(controller);
+                  },
+                  markers: _getMarkers(state),
+                  polylines: {
+                    Polyline(
+                      polylineId: const PolylineId("nav"),
+                      points: _getRoute(state),
+                      width: 7,
+                      color: CustomTheme.darkAccent,
+                      jointType: JointType.round,
+                      endCap: Cap.roundCap,
+                    ),
+                  },
+                ),
+                _buildNoLocationOverlay(data: state.data['orderData'])
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 24, left: 24),
+              child: resolveParam(headerLeadingButton),
+            ),
+            resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
+                const SizedBox.shrink()
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildNoLocationOverlay({required Map<String, dynamic>? data}) {
+    if ((data?["DELIVERY_BOY_STATUS"] != "Permanent") &&
+        (data?["CUST_ORDER_STATUS"] == "Out For Delivery") &&
+        (data?["CUST_ADDR_LAT"] == null ||
+            (data?["MERCH_ADDR_LAT"] == null ||
+                data?["DELIVERY_BOY_LAT"] == null))) {
+      return _buildOverlayWidget(
+        heading: Text(
+          'Uh Oh!!',
+          style: TextStyle(
+            fontSize: 20,
+            color: CustomTheme.accent,
+            fontWeight: FontWeight.w600,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        subText: (data?["MERCH_ADDR_LAT"] == null)
+            ? Text(
+                "Looks like ${data?["MERCH_NAME"]} is not sharing location therefore directions are unavailable.",
+                style: TextStyle(
+                  fontSize: 16,
+                  color: CustomTheme.t1,
+                  fontWeight: FontWeight.w500,
+                ),
+                textAlign: TextAlign.center,
+              )
+            : (data?["DELIVERY_BOY_LAT"] == null)
+                ? Text(
+                    "Looks like ${data?["DELIVERY_BOY_FIRST_NAME"]} ${data?["DELIVERY_BOY_LAST_NAME"]} is not sharing location therefore directions are unavailable.",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: CustomTheme.t1,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.center,
+                  )
+                : Text(
+                    "Looks like ${data?["USER_FIRST_NAME"]} ${data?["USER_LAST_NAME"]} is not sharing location therefore directions are unavailable.",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: CustomTheme.t1,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+      );
+    } else if (data?["DELIVERY_BOY_STATUS"] == "Permanent") {
+      return _buildOverlayWidget(
+        heading: Text(
+          'This order cannot be tracked by misrut.',
+          style: TextStyle(
+            fontSize: 18,
+            color: CustomTheme.accent,
+            fontWeight: FontWeight.w600,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        subText: Text(
+          data?["DELIVERY_MSG"],
+          style: TextStyle(
+            fontSize: 16,
+            color: CustomTheme.t1,
+            fontWeight: FontWeight.w500,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Widget _buildOverlayWidget({
+    required Widget? heading,
+    required Widget? subText,
+  }) {
+    return IgnorePointer(
+      child: Container(
+        decoration: BoxDecoration(
+          color: CustomTheme.bgColor.withOpacity(0.8),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 24,
+          vertical: 20,
+        ),
+        margin: const EdgeInsets.only(
+          left: 24,
+          right: 24,
+          top: 125,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            heading ?? const SizedBox.shrink(),
+            const SizedBox(height: 8),
+            subText ?? const SizedBox.shrink(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Set<Marker> _getMarkers(MiState state) {
+    Set<Marker> markers = {};
+    List<Map> markersList =
+        (cubit?.getData(key: "\${_MARKERS}", widgetArgs: widgetArgs) as List? ??
+                [])
+            .cast<Map>();
+    if (markersList.isNotEmpty) {
+      for (Map marker in markersList) {
+        double? lat = resolveParam(Param(marker['lat']));
+        double? long = resolveParam(Param(marker['long']));
+        String id = resolveParam(Param(marker['name']));
+        if (lat != null && long != null) {
+          markers.add(
+            Marker(
+              markerId: MarkerId(
+                id,
+              ),
+              infoWindow: InfoWindow(
+                title: marker['info'],
+              ),
+              position: LatLng(lat, long),
+            ),
+          );
+        }
+      }
+    }
+    return markers;
+  }
+
+  List<LatLng> _getRoute(MiState state) {
+    List<LatLng> route = [];
+    dynamic resolvedRoute = resolveParam(Param(state.data['_ROUTE']));
+    if (state.data['_ROUTE'] != null) {
+      route =
+          convertWaypointsToLatLng(resolveParam(Param(resolvedRoute['route'])));
+    }
+    return route;
+  }
+
+  List<LatLng> convertWaypointsToLatLng(List<dynamic> waypoints) {
+    List<LatLng> convertedList = [];
+    List<dynamic> originalList = waypoints;
+    convertedList = originalList.map((coord) {
+      return LatLng(coord[0], coord[1]);
+    }).toList();
+    return convertedList;
+  }
+}

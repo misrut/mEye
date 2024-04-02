@@ -1,0 +1,444 @@
+import 'package:dropdown_search/dropdown_search.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/PageState.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/utils/DataUtil.dart';
+
+class MiDropdown extends MiStatefulWidget {
+  final Param<dynamic, String>? value;
+  final Param<String, String>? label;
+  final Param<String, String>? labelBehavior; // hide, separate, inline
+  final Param<double, num>? fontSize;
+  final Param<Color, String>? fillColor;
+  final Param<double, num>? borderRadius;
+  final Param<Color, String>? borderColor;
+  final Param<Color, String>? focusBorderColor;
+  final Param<bool, bool>? isRequired;
+  final Param<bool, bool>? searchable;
+  final Param<bool, bool>? multiSelect;
+  final Param<List, List>? items;
+  final Param<Map, Map>? apiForItems;
+  final Param<String, String>? itemValueKey;
+  final Param<String, String>? itemDisplayKey;
+  final Param? onChangedAction;
+
+  const MiDropdown({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.value,
+    required this.label,
+    required this.labelBehavior,
+    required this.fontSize,
+    required this.fillColor,
+    required this.borderRadius,
+    required this.borderColor,
+    required this.focusBorderColor,
+    required this.isRequired,
+    required this.searchable,
+    required this.multiSelect,
+    required this.items,
+    required this.apiForItems,
+    required this.itemValueKey,
+    required this.itemDisplayKey,
+    required this.onChangedAction,
+  });
+
+  @override
+  String get componentName => 'dropdown';
+
+  @override
+  String get uniqueKey =>
+      "${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
+
+  static const String valueKey = 'value';
+  static const String displayKey = 'display';
+
+  final StateVariable<PageState> status =
+      const StateVariable('status', PageState.loading);
+  final StateVariable<List<Map>> dropdownItems =
+      const StateVariable('items', []);
+  final StateVariable<Map> selectedItem =
+      const StateVariable('selectedItem', {});
+  final StateVariable<List<Map>> selectedItems =
+      const StateVariable('selectedItems', []);
+
+  @override
+  List<StateVariable> get getStateVariables =>
+      [status, dropdownItems, selectedItem, selectedItems];
+
+  Future<List<Map>?> getItemsFromApi() async {
+    try {
+      var resolvedApiForItems = resolveParam(apiForItems);
+      if (resolvedApiForItems != null) {
+        resolvedApiForItems['stateKey'] = '\${response}';
+        resolvedApiForItems['showLoader'] = false;
+        Map<String, dynamic>? tempData = {};
+        tempData = await cubit?.executeAction(
+          action: resolvedApiForItems.cast<String, dynamic>(),
+          data: tempData,
+          widgetArgs: {},
+        );
+        var response = tempData?['response'];
+        if (response is List) {
+          return response.cast<Map>();
+        }
+      }
+      return [];
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> initState() async {
+    try {
+      List<Map> finalItems = [];
+      List? resolvedItems = resolveParam(items);
+      String? resolvedItemValueKey;
+      String? resolvedItemDisplayKey;
+      if (itemDisplayKey?.value != null && itemValueKey?.value != null) {
+        resolvedItemValueKey =
+            DataUtil.extractKey(key: itemValueKey?.value ?? '');
+        resolvedItemDisplayKey =
+            DataUtil.extractKey(key: itemDisplayKey?.value ?? '');
+      }
+      if (resolvedItems != null) {
+        if (resolvedItems.isNotEmpty) {
+          if (resolvedItems.first is Map) {
+            finalItems = resolvedItems
+                .map((e) => <dynamic, dynamic>{
+                      valueKey: e[resolvedItemValueKey!],
+                      displayKey: e[resolvedItemDisplayKey!],
+                    })
+                .toList();
+          } else {
+            finalItems = resolvedItems
+                .map((e) => <dynamic, dynamic>{
+                      valueKey: e,
+                      displayKey: e,
+                    })
+                .toList();
+          }
+        }
+      } else {
+        List? apiItems = await getItemsFromApi();
+        if (apiItems != null) {
+          if (apiItems.first is Map) {
+            for (Map e in apiItems) {
+              finalItems.add({
+                valueKey: e[resolvedItemValueKey!],
+                displayKey: e[resolvedItemDisplayKey!],
+              });
+            }
+          } else {
+            for (var e in apiItems) {
+              finalItems.add({
+                valueKey: e,
+                displayKey: e,
+              });
+            }
+          }
+        } else {
+          update(status, PageState.error);
+          return;
+        }
+      }
+      if (!(resolveParam(isRequired) ?? false) || finalItems.isEmpty) {
+        // Set null value
+        finalItems.insert(0, {
+          valueKey: null,
+          displayKey: 'No ${resolveParam(label)}',
+        });
+      }
+      update(dropdownItems, finalItems);
+      setSelectedItem();
+      update(status, PageState.success);
+    } catch (_) {
+      update(status, PageState.error);
+    }
+  }
+
+  void setSelectedItem() {
+    List<Map> dropdownItems =
+        get(this.dropdownItems).map((e) => Map.from(e)).toList();
+    var resolvedValue = resolveParam(value);
+    if (resolveParam(multiSelect) == true) {
+      List<Map> selectedItems = [];
+      if ((resolvedValue as List? ?? []).isNotEmpty) {
+        try {
+          selectedItems = dropdownItems
+              .where(
+                (element) => resolvedValue!.contains(element[valueKey]),
+              )
+              .toList();
+        } catch (_) {}
+      }
+      List valueList = selectedItems.map((e) => e[valueKey]).toList();
+      cubit?.updateData(
+        key: value?.value,
+        value: valueList,
+        widgetArgs: widgetArgs,
+      );
+      update(this.selectedItems, selectedItems);
+    } else {
+      Map? selectedItem;
+      if (resolvedValue != null) {
+        try {
+          selectedItem = dropdownItems.firstWhere(
+            (element) => element[valueKey] == resolvedValue,
+          );
+        } catch (_) {}
+      }
+      selectedItem = selectedItem ?? dropdownItems.first;
+      cubit?.updateData(
+        key: value?.value,
+        value: selectedItem[valueKey],
+        widgetArgs: widgetArgs,
+      );
+      update(this.selectedItem, selectedItem);
+    }
+  }
+
+  List<DropdownMenuItem<dynamic>> getDropdownMenuItems() {
+    List<DropdownMenuItem<dynamic>> dropMenuItems = get(dropdownItems)
+        .map((e) => DropdownMenuItem<dynamic>(
+              value: e[valueKey],
+              child: Text(
+                '${e[displayKey]}',
+              ),
+            ))
+        .toList();
+    return dropMenuItems;
+  }
+
+  refreshItems() async {
+    initWidget();
+    await initState();
+    update(initialized, true);
+  }
+
+  @override
+  Widget buildStatefulWidget(BuildContext context) {
+    if (get(status) != PageState.success) {
+      return const SizedBox.shrink();
+    }
+    double resolvedFontSize = resolveParam(fontSize) ?? 15;
+    String resolvedLabelBehaviour = resolveParam(labelBehavior) ?? "inline";
+    double resolvedBorderRadius = resolveParam(borderRadius) ?? 8;
+    Color resolvedBorderColor =
+        resolveParam(borderColor) ?? resolveColor('outline') ?? Colors.black;
+    Color resolvedFocusBorderColor = resolveParam(focusBorderColor) ??
+        resolveColor('accent') ??
+        Colors.black;
+    Color? resolvedFillColor = resolveParam(fillColor);
+    if (items?.value is Map) {
+      refreshItems();
+    }
+    if (resolveParam(multiSelect) == true) {
+      List valueList = get(selectedItems).map((e) => e[valueKey]).toList();
+      var resolvedValue = resolveParam(value);
+      if (!listEquals(valueList, resolvedValue)) {
+        setSelectedItem();
+      }
+    } else {
+      if (get(selectedItem)[valueKey] != resolveParam(value)) {
+        setSelectedItem();
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null && resolvedLabelBehaviour == "top")
+          Padding(
+            padding: const EdgeInsets.only(left: 8, bottom: 8),
+            child: Row(
+              children: [
+                Text(
+                  resolveParam(label)!,
+                  style: TextStyle(
+                    color: resolveColor('t4'),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                !(resolveParam(isRequired) ?? false)
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Text(
+                          '*',
+                          style: TextStyle(
+                            color: resolveColor('red'),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+              ],
+            ),
+          ),
+        if (resolveParam(multiSelect) == true)
+          DropdownSearch<dynamic>.multiSelection(
+            items: get(dropdownItems),
+            selectedItems: get(selectedItems),
+            itemAsString: (item) => '${item[displayKey]}',
+            onChanged: (newValue) {
+              update(selectedItem, newValue);
+              List valueList = newValue.map((e) => e[valueKey]).toList();
+              cubit?.invokeAction(
+                action: [
+                  {
+                    "actionType": "updateData",
+                    "key": value?.value,
+                    "value": valueList,
+                  },
+                  resolveParam(onChangedAction),
+                ],
+                widgetArgs: widgetArgs,
+              );
+            },
+            validator: (value) {
+              if (resolveParam(isRequired) ?? false) {
+                if (value == null) {
+                  return 'This field is required';
+                }
+              }
+              return null;
+            },
+            popupProps: PopupPropsMultiSelection.menu(
+              showSearchBox: resolveParam(searchable) ?? false,
+              fit: FlexFit.loose,
+            ),
+            dropdownDecoratorProps: getDropdownDecoratorProps(
+              resolvedFontSize,
+              resolvedBorderRadius,
+              resolvedBorderColor,
+              resolvedFocusBorderColor,
+              resolvedFillColor,
+            ),
+          )
+        else
+          DropdownSearch<dynamic>(
+            items: get(dropdownItems),
+            selectedItem: get(selectedItem),
+            itemAsString: (item) => '${item[displayKey]}',
+            onChanged: (newValue) {
+              update(selectedItem, newValue);
+              cubit?.invokeAction(
+                action: [
+                  {
+                    "actionType": "updateData",
+                    "key": value?.value,
+                    "value": newValue?[valueKey],
+                  },
+                  resolveParam(onChangedAction),
+                ],
+                widgetArgs: widgetArgs,
+              );
+            },
+            validator: (value) {
+              if (resolveParam(isRequired) ?? false) {
+                if (value == null) {
+                  return 'This field is required';
+                }
+              }
+              return null;
+            },
+            popupProps: PopupProps.menu(
+              showSearchBox: resolveParam(searchable) ?? false,
+              fit: FlexFit.loose,
+            ),
+            dropdownDecoratorProps: getDropdownDecoratorProps(
+              resolvedFontSize,
+              resolvedBorderRadius,
+              resolvedBorderColor,
+              resolvedFocusBorderColor,
+              resolvedFillColor,
+            ),
+          )
+      ],
+    );
+  }
+
+  DropDownDecoratorProps getDropdownDecoratorProps(
+      double resolvedFontSize,
+      double resolvedBorderRadius,
+      Color resolvedBorderColor,
+      Color resolvedFocusBorderColor,
+      Color? resolvedFillColor) {
+    return DropDownDecoratorProps(
+      dropdownSearchDecoration: InputDecoration(
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              resolveParam(label)!,
+              style: TextStyle(
+                color: resolveColor('t4'),
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            !(resolveParam(isRequired) ?? false)
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.only(left: 2),
+                    child: Text(
+                      '*',
+                      style: TextStyle(
+                        color: resolveColor('red'),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+          ],
+        ),
+        labelStyle: TextStyle(
+          fontSize: resolvedFontSize,
+          fontWeight: FontWeight.w400,
+          color: resolveColor('t4'),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(resolvedBorderRadius),
+          borderSide: BorderSide(
+            color: resolvedBorderColor,
+            width: 0.5,
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(resolvedBorderRadius),
+          borderSide: BorderSide(
+            color: resolvedFocusBorderColor,
+          ),
+        ),
+        filled: resolvedFillColor == null ? false : true,
+        fillColor: resolvedFillColor,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(resolvedBorderRadius),
+          // borderSide: BorderSide.none,
+        ),
+        // enabledBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(15),
+        //   borderSide: BorderSide.none,
+        // ),
+        // focusedBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(15),
+        //   borderSide: BorderSide(color: CustomTheme.red, width: 2),
+        // ),
+      ),
+    );
+  }
+}

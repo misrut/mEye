@@ -1,0 +1,124 @@
+import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/exception/SnackbarException.dart';
+import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:misrut_core/src/core/utils/DataUtil.dart';
+
+/// if api's status code is not 200
+///     errorScreen will be shown
+/// if api's status code is 200
+///     if status code in statusCodeKey is successCode
+///         next action will be executed
+///     if status code in statusCodeKey is not successCode
+///         if errorAction is defined in errorHandling
+///             state changes of this action and
+///             all previous actions will be saved,
+///             errorAction will be executed
+///         else
+///             default snackbar will be shown with error message
+
+class ApiCallAction extends MiAction {
+  static const String actionType = 'apiCall';
+
+  const ApiCallAction();
+
+  @override
+  Future<Map<String, dynamic>> execute(
+    MiCubit cubit,
+    Map<String, dynamic>? widgetArgs,
+    Map<String, dynamic> action,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      BuildContext context = cubit.context;
+      Map apiData = resolve(action['data'], cubit, data, widgetArgs,
+              deep: true, canReturnNull: true) ??
+          {};
+      if (cubit.apiRepository.extraApiDataKeyMap.isNotEmpty) {
+        for (var e in cubit.apiRepository.extraApiDataKeyMap.entries) {
+          apiData[e.key] = action[e.value] ?? apiData[e.key];
+        }
+      }
+      late Map<String, dynamic> response;
+      if (action['waitForResponse'] != false) {
+        response = await cubit.apiRepository.post(
+          path: action['path']!,
+          baseUrlName: action['baseUrlName'],
+          baseUrl: action['baseUrl'],
+          data: apiData,
+          customHeaders: action['customHeaders'],
+          includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
+        );
+        String statusCodeKey =
+            cubit.apiRepository.exceptionHandler.statusCodeKey;
+        String successCode = cubit.apiRepository.exceptionHandler.successCode;
+        if (response[statusCodeKey] == successCode) {
+          dynamic finalStateData;
+          String? stateKey = action['stateKey'];
+          if (action['innerKey'] != null && context.mounted) {
+            finalStateData = DataUtil.getValue(
+              key: action['innerKey'],
+              data: response,
+              extraArgs: {},
+              context: context,
+            );
+          } else {
+            finalStateData = response;
+          }
+          if (stateKey != null) {
+            DataUtil.updateValue(
+              key: stateKey,
+              value: finalStateData,
+              data: data,
+              extraArgs: {},
+            );
+          }
+          return data;
+        }
+        await handleError(cubit, widgetArgs, action, data, response);
+        throw MiException(errorCode: response[statusCodeKey]);
+      } else {
+        cubit.apiRepository.post(
+          path: action['path']!,
+          baseUrlName: action['baseUrlName'],
+          baseUrl: action['baseUrl'],
+          data: apiData,
+          customHeaders: action['customHeaders'],
+          includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
+        );
+        return data;
+      }
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  Future<void> handleError(
+    MiCubit cubit,
+    Map<String, dynamic>? widgetArgs,
+    Map<String, dynamic> action,
+    Map<String, dynamic> data,
+    Map<String, dynamic> response,
+  ) async {
+    String statusCodeKey = cubit.apiRepository.exceptionHandler.statusCodeKey;
+    String statusMessageKey =
+        cubit.apiRepository.exceptionHandler.statusMessageKey;
+    if (action['errorHandling'] != null) {
+      Map<String, dynamic> errorHandling = action['errorHandling'];
+      if (errorHandling[response[statusCodeKey]] != null) {
+        dynamic errorAction = errorHandling[response[statusCodeKey]];
+        await cubit.invokeAction(
+          action: errorAction,
+          stateData: data,
+          widgetArgs: widgetArgs,
+        );
+        return;
+      }
+    }
+    // show snackbar
+    throw SnackbarException(
+        errorCode: response[statusCodeKey],
+        message: response[statusMessageKey] ?? 'Something went wrong!');
+  }
+}

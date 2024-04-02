@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_switch/flutter_switch.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+
+class MiToggleSwitch extends MiStatelessWidget {
+  final Param<dynamic, String>? value;
+  final Param<bool, bool>? defaultBoolState;
+  final Param<dynamic, String>? trueValue;
+  final Param<dynamic, String>? falseValue;
+  final Param<String, String>? label;
+  final Param<bool, bool>? tile;
+  final Param<Color, String>? activeColor;
+  final Param<Color, String>? inactiveColor;
+  final Param<dynamic, String>? action;
+
+  const MiToggleSwitch({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.value,
+    required this.defaultBoolState,
+    required this.trueValue,
+    required this.falseValue,
+    required this.label,
+    required this.tile,
+    required this.activeColor,
+    required this.inactiveColor,
+    required this.action,
+  });
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    return StreamBuilder(
+      stream: cubit?.stream,
+      builder: (context, snapshot) {
+        var resolvedValue = resolveParam(value);
+        bool finalValue = resolveParam(defaultBoolState) ?? false;
+        bool customTrueFalse = (resolveParam(trueValue) != null ||
+            resolveParam(falseValue) != null);
+        if (customTrueFalse) {
+          if (resolveParam(trueValue) == resolvedValue) {
+            finalValue = true;
+          } else {
+            finalValue = false;
+          }
+        } else {
+          if (resolvedValue != null) {
+            finalValue = resolvedValue;
+          }
+        }
+        if (resolvedValue == null) {
+          if (customTrueFalse) {
+            cubit?.updateData(
+              key: value?.value,
+              value: finalValue
+                  ? resolveParam(trueValue)
+                  : resolveParam(falseValue),
+              widgetArgs: widgetArgs,
+            );
+          } else {
+            cubit?.updateData(
+              key: value?.value,
+              value: finalValue,
+              widgetArgs: widgetArgs,
+            );
+          }
+        }
+        bool isTile = resolveParam(tile) ?? false;
+        Widget toggleButton = Center(
+          child: FlutterSwitch(
+            value: finalValue,
+            width: 40,
+            height: 20,
+            borderRadius: 30,
+            padding: 3,
+            toggleSize: 14,
+            activeColor: resolveParam(activeColor) ??
+                resolveColor('green') ??
+                Colors.green,
+            inactiveColor: resolveParam(inactiveColor) ??
+                resolveColor('red') ??
+                Colors.red,
+            onToggle: (newValue) {
+              // TODO: figure out if this is okay
+              if (customTrueFalse) {
+                cubit?.updateData(
+                  key: value?.value,
+                  value: newValue
+                      ? resolveParam(trueValue)
+                      : resolveParam(falseValue),
+                  widgetArgs: widgetArgs,
+                );
+              } else {
+                cubit?.updateData(
+                  key: value?.value,
+                  value: newValue,
+                  widgetArgs: widgetArgs,
+                );
+              }
+              cubit?.invokeAction(
+                action: resolveParam(action),
+                widgetArgs: widgetArgs,
+              );
+            },
+          ),
+        );
+        Widget labelWidget = Text(
+          resolveParam(label) ?? '',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: finalValue
+                ? resolveParam(activeColor)
+                : resolveParam(inactiveColor),
+            fontSize: isTile ? 16 : 12,
+            fontWeight: FontWeight.w400,
+          ),
+        );
+        if (isTile) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (resolveParam(label) != null) labelWidget,
+              toggleButton,
+            ],
+          );
+        }
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            toggleButton,
+            if (resolveParam(label) != null)
+              Container(
+                padding: const EdgeInsets.only(top: 4),
+                width: 45,
+                // TODO: migrate to MiText (add TextAlign)
+                child: labelWidget,
+              ),
+          ],
+        );
+      },
+    );
+  }
+}

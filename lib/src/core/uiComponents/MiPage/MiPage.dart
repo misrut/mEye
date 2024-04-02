@@ -1,0 +1,167 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/models/PageState.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
+import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
+import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+
+class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
+  final T cubit;
+  final Map<String, dynamic>? pageArgs;
+
+  const MiPage({
+    super.key,
+    required this.cubit,
+    required this.pageArgs,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget? drawer = (context.read<DrawerRepository?>()?.drawer);
+    return Scaffold(
+      drawer: drawer,
+      body: getChild(),
+    );
+  }
+
+  Widget getChild() {
+    return BlocProvider<T>.value(
+      value: cubit,
+      child: MiPageView(
+        pageArgs: pageArgs,
+        cubit: cubit,
+      ),
+    );
+  }
+}
+
+class MiPageView<T extends MiCubit<E>, E extends MiState>
+    extends StatefulWidget {
+  const MiPageView({
+    super.key,
+    required this.pageArgs,
+    required this.cubit,
+  });
+
+  final Map<String, dynamic>? pageArgs;
+  final T cubit;
+
+  @override
+  State<MiPageView> createState() => _MiPageViewState<T, E>();
+}
+
+class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
+    extends State<MiPageView> {
+  @override
+  void initState() {
+    super.initState();
+    widget.cubit
+      ..updateContext(context: context)
+      ..getPageDataFromAPI(pageArgs: widget.pageArgs);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    widget.cubit.close();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.cubit.popupRepository == null) {
+      return getPage();
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Stack(
+          children: [
+            SizedBox(
+              height: constraints.maxHeight,
+              width: constraints.maxWidth,
+              child: getPage(),
+            ),
+            StreamBuilder(
+              stream: widget.cubit.popupRepository?.popupStream,
+              builder: (context, snapshot) {
+                if (snapshot.data == null || (snapshot.data as Map).isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return SizedBox(
+                  height: constraints.maxHeight,
+                  width: constraints.maxWidth,
+                  child: MiPopup(
+                    cubit: widget.cubit,
+                    widgetArgs: snapshot.data?['widgetArgs'],
+                    config: snapshot.data?['config'],
+                  ),
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget getPage() {
+    return BlocConsumer<T, E>(
+      listener: (context, state) {
+        if (state.pageState == PageState.silentLoading) {
+          MiSnackBar.showLoadingSnackBar(
+            cubit: widget.cubit,
+          );
+        } else if (state.pageState == PageState.silentError) {
+          MiSnackBar.showErrorSnackBar(
+            cubit: widget.cubit,
+            message: state.stateMessage,
+          );
+        } else if (state.pageState == PageState.success) {
+          ScaffoldMessenger.of(context).clearSnackBars();
+        }
+      },
+      builder: (context, state) {
+        if (state.pageState == PageState.loading) {
+          return Loading(cubit: widget.cubit, widgetArgs: null);
+        }
+        if (state.pageState == PageState.error) {
+          return const Text('error');
+        }
+        return state.ui ?? const SizedBox.shrink();
+      },
+    );
+  }
+}
+
+class Loading extends MiStatelessWidget {
+  final double? size;
+
+  const Loading({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    super.padding,
+    super.margin,
+    super.alignment,
+    super.color,
+    super.width,
+    super.height,
+    this.size,
+  });
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    return SizedBox(
+      height: MediaQuery.of(context).size.height,
+      width: MediaQuery.of(context).size.width,
+      child: Center(
+        child: SpinKitCircle(
+          size: size ?? 120,
+          color: resolveColor('accent'),
+        ),
+      ),
+    );
+  }
+}

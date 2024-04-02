@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/theme/theme.dart';
+import 'package:shimmer/shimmer.dart';
+
+class ChatHeader extends MiStatelessWidget {
+  final Param<String, String>? image;
+  final Param<String, String>? name;
+  final Param<String, String>? profileTapAction;
+  final Param<String, String>? backButtonRoute;
+  final Param<List, List>? trailingButtons;
+
+  const ChatHeader({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.image,
+    required this.name,
+    required this.profileTapAction,
+    required this.backButtonRoute,
+    required this.trailingButtons,
+  });
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    return StreamBuilder(
+      stream: cubit?.stream,
+      builder: (context, snapshot) {
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            var resolvedName = resolveParam(name);
+            var resolvedBackButtonRoute = resolveParam(backButtonRoute);
+            var resolvedTrailingButtons = resolveParam(trailingButtons);
+            if (resolvedTrailingButtons is List) {
+              resolvedTrailingButtons = resolvedTrailingButtons.cast<Widget>();
+            } else {
+              resolvedTrailingButtons = [];
+            }
+            return Container(
+              height: 60,
+              width: constraints.maxWidth,
+              decoration: BoxDecoration(
+                color: resolveColor('white'),
+                boxShadow: CustomTheme.customBoxShadow,
+              ),
+              child: Row(
+                children: [
+                  resolvedBackButtonRoute == null
+                      ? const SizedBox(width: 22)
+                      : Container(
+                          height: 40,
+                          padding: const EdgeInsets.only(left: 18),
+                          child: InkWell(
+                            child: Icon(
+                              Icons.arrow_back_ios,
+                              size: 22,
+                              color: CustomTheme.t1,
+                            ),
+                            onTap: () {
+                              GoRouter.of(context).go(resolvedBackButtonRoute);
+                            },
+                          ),
+                        ),
+                  resolveParam(image) == null
+                      ? const SizedBox.shrink()
+                      : Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                          ),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          height: 40,
+                          width: 40,
+                          child: MiNetworkImage(
+                            imageUrl: image,
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                          ),
+                        ),
+                  const SizedBox(width: 12),
+                  resolvedName != null
+                      ? Expanded(
+                          child: FittedBox(
+                            alignment: Alignment.centerLeft,
+                            fit: BoxFit.scaleDown,
+                            child: resolvedName == 'misrut'
+                                ? Text(
+                                    'misrut',
+                                    style: GoogleFonts.josefinSans(
+                                      color: resolveColor('accent'),
+                                      fontSize: 24,
+                                      letterSpacing: -0.7,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  )
+                                : Text(
+                                    resolvedName,
+                                    style: TextStyle(
+                                      color: resolveColor('t1'),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                          ),
+                        )
+                      : Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: SizedBox(
+                              width: 150,
+                              height: 25,
+                              child: Shimmer.fromColors(
+                                baseColor: Colors.grey[100]!,
+                                highlightColor: Colors.white,
+                                child: Container(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                        ),
+                      ),
+                  // const Spacer(),
+                  ...resolvedTrailingButtons,
+                  const SizedBox(width: 12),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
