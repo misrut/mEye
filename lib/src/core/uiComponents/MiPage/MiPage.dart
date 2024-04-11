@@ -20,7 +20,7 @@ class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget? drawer = (context.read<DrawerRepository?>()?.drawer);
+    Widget? drawer = context.read<DrawerRepository?>()?.getDrawer(cubit); 
     return Scaffold(
       drawer: drawer,
       body: getChild(),

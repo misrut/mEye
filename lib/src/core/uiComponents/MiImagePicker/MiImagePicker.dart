@@ -75,7 +75,7 @@ class MiImagePicker extends MiStatefulWidget {
   String get componentName => MiImagePickerBuilder.componentName;
 
   @override
-  String get uniqueKey => resolveParam(folderPath)?.hashCode.toString() ?? '';
+  String get uniqueKey => "${resolveParam(folderPath)?.hashCode.toString()}.";
 
   final StateVariable<List> images = const StateVariable('images', []);
 

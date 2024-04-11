@@ -41,10 +41,15 @@ class IconDataHelper {
       'location_city' => Icons.location_city,
       'copy' => Icons.copy,
       'qr' => Icons.qr_code_2_rounded,
+      'qr_code_scanner_outlined' => Icons.qr_code_scanner_outlined,
       'arrow_drop_up_rounded' => Icons.arrow_drop_up_rounded,
       'arrow_drop_down_rounded' => Icons.arrow_drop_down_rounded,
       'store_outlined' => Icons.store_outlined,
       'list_alt_outlined' => Icons.list_alt_outlined,
+      'home_filled' => Icons.home_filled,
+      'store' => Icons.store,
+      'business_center_outlined' => Icons.business_center_outlined,
+      'delivery_dining_rounded' => Icons.delivery_dining_rounded,
       _ => null,
     };
   }

@@ -66,6 +66,9 @@ abstract class MiStatefulWidget extends MiStatelessWidget {
   Future<void> initState();
 
   void checkInit() async {
+    // if (cubit?.isClosed == true) {
+    //   return;
+    // }
     if (get(initialized) == null) {
       initWidget();
       await initState();
@@ -77,6 +80,9 @@ abstract class MiStatefulWidget extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
+    // if (cubit?.isClosed == true) {
+    //   return const SizedBox.shrink();
+    // }
     checkInit();
     return StreamBuilder(
       stream: cubit?.stream,

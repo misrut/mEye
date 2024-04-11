@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:misrut_core/src/core/constants/Constants.dart';
-import 'package:misrut_core/src/features/gl/repositories/APIRepository.dart';
-import 'package:misrut_core/src/features/gl/repositories/StorageRepository.dart';
+import 'package:misrut_core/src/core/repositories/APIRepository.dart';
+import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 class UserRepository {
   final APIRepository _apiRepository;
@@ -32,6 +32,7 @@ class UserRepository {
         },
       );
       _user = data['DATA'];
+      _user?['baseUrl'] = _apiRepository.baseUrl;
       return _user;
     }
     return null;

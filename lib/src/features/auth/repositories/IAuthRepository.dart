@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
-import 'package:misrut_core/src/features/gl/repositories/StorageRepository.dart';
+import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 abstract class IAuthRepository {
   final StorageRepository storageRepository;

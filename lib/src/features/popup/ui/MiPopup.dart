@@ -35,7 +35,6 @@ class MiPopup extends MiStatelessWidget {
         "actionType": "hidePopup",
       };
     }
-    // TODO remove LayoutBuilder
     return LayoutBuilder(
       builder: (context, constraints) {
         return GestureDetector(
@@ -75,99 +74,106 @@ class MiPopup extends MiStatelessWidget {
     String? title = resolveParam(Param(resolvedConfig['title']));
     String? bodyText = resolveParam(Param(resolvedConfig['bodyText']));
     dynamic textField = resolveParam(Param(resolvedConfig['textField']));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (title != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Text(
-              title,
-              style: TextStyle(
-                color: resolveColor("t1"),
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
+    return Form(
+      key: cubit?.formKeySecondary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (title != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                title,
+                style: TextStyle(
+                  color: resolveColor("t1"),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
-        if (bodyText != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Text(
-              bodyText,
-              style: TextStyle(
-                color: resolveColor("t4"),
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
+          if (bodyText != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                bodyText,
+                style: TextStyle(
+                  color: resolveColor("t4"),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
-          ),
-        if (textField is Map)
-          Padding(
-            padding: const EdgeInsets.only(top: 6, bottom: 8),
-            child: MiTextFormField.internal(
-              cubit: cubit,
-              widgetArgs: widgetArgs,
-              label: textField['label'],
-              labelBehavior: textField['labelBehavior'],
-              fontSize: textField['fontSize'],
-              value: textField['value'],
-              valueType: textField['valueType'],
-              fillColor: textField['fillColor'],
-              roundBorders: textField['roundBorders'],
-              borderRadius: textField['borderRadius'],
-              borderColor: textField['borderColor'],
-              focusBorderColor: textField['focusBorderColor'],
-              isRequired: textField['isRequired'],
-              validationRegex: textField['validationRegex'],
-              validationMessage: textField['validationMessage'],
-              onChangedAction: textField['onChangedAction'],
+          if (textField is Map)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, bottom: 8),
+              child: MiTextFormField.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                label: textField['label'],
+                labelBehavior: textField['labelBehavior'],
+                fontSize: textField['fontSize'],
+                value: textField['value'],
+                valueType: textField['valueType'],
+                fillColor: textField['fillColor'],
+                roundBorders: textField['roundBorders'],
+                borderRadius: textField['borderRadius'],
+                borderColor: textField['borderColor'],
+                focusBorderColor: textField['focusBorderColor'],
+                isRequired: textField['isRequired'],
+                validationRegex: textField['validationRegex'],
+                validationMessage: textField['validationMessage'],
+                onChangedAction: textField['onChangedAction'],
+              ),
             ),
-          ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            if (resolvedConfig['cancelButtonAction'] != null)
-              _buildActionButton(
-                text: resolvedConfig['cancelButtonLabel'] ?? "Cancel",
-                buttonColor: (resolvedConfig['cancelButtonColor'] != null)
-                    ? resolveColor(resolvedConfig['cancelButtonColor'])
-                    : resolveColor("red"),
-                onTap: () {
-                  cubit?.invokeAction(
-                    action: [
-                      resolvedConfig['cancelButtonAction'],
-                      {
-                        "actionType": "hidePopup",
-                      },
-                    ],
-                    widgetArgs: widgetArgs,
-                  );
-                },
-              ),
-            if (resolvedConfig['saveButtonAction'] != null)
-              _buildActionButton(
-                text: resolvedConfig['saveButtonLabel'],
-                buttonColor: (resolvedConfig['saveButtonColor'] != null)
-                    ? resolveColor(resolvedConfig['saveButtonColor'])
-                    : resolveColor("green"),
-                onTap: () {
-                  cubit?.invokeAction(
-                    action: [
-                      resolvedConfig['saveButtonAction'],
-                      {
-                        "actionType": "hidePopup",
-                      },
-                    ],
-                    widgetArgs: widgetArgs,
-                  );
-                },
-              ),
-          ],
-        )
-      ],
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              if (resolvedConfig['cancelButtonAction'] != null)
+                _buildActionButton(
+                  text: resolvedConfig['cancelButtonLabel'] ?? "Cancel",
+                  buttonColor: (resolvedConfig['cancelButtonColor'] != null)
+                      ? resolveColor(resolvedConfig['cancelButtonColor'])
+                      : resolveColor("red"),
+                  onTap: () {
+                    cubit?.invokeAction(
+                      action: [
+                        resolvedConfig['cancelButtonAction'],
+                        {
+                          "actionType": "hidePopup",
+                        },
+                      ],
+                      widgetArgs: widgetArgs,
+                    );
+                  },
+                ),
+              if (resolvedConfig['saveButtonAction'] != null)
+                _buildActionButton(
+                  text: resolvedConfig['saveButtonLabel'],
+                  buttonColor: (resolvedConfig['saveButtonColor'] != null)
+                      ? resolveColor(resolvedConfig['saveButtonColor'])
+                      : resolveColor("green"),
+                  onTap: () {
+                    if (!(cubit?.formKeySecondary.currentState!.validate() ??
+                        true)) {
+                      return;
+                    }
+                    cubit?.invokeAction(
+                      action: [
+                        resolvedConfig['saveButtonAction'],
+                        {
+                          "actionType": "hidePopup",
+                        },
+                      ],
+                      widgetArgs: widgetArgs,
+                    );
+                  },
+                ),
+            ],
+          )
+        ],
+      ),
     );
   }
 

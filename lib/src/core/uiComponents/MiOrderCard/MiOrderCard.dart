@@ -204,7 +204,7 @@ class MiOrderCard extends MiStatefulWidget {
                                   {
                                     "actionType": "navigate",
                                     "navigationType": "push",
-                                    "pageName": "assign-team",
+                                    "pageUrl": "/assign-team",
                                     "refresh": true,
                                     "pageArgs": {
                                       "ORDER_DATA": resolvedOrderData
@@ -227,7 +227,7 @@ class MiOrderCard extends MiStatefulWidget {
                                   {
                                     "actionType": "navigate",
                                     "navigationType": "push",
-                                    "pageName": "request-payment",
+                                    "pageUrl": "/request-payment",
                                     "refresh": true,
                                     "pageArgs": {
                                       "ORDER_DATA": resolvedOrderData
@@ -255,7 +255,7 @@ class MiOrderCard extends MiStatefulWidget {
                                   {
                                     "actionType": "navigate",
                                     "navigationType": "push",
-                                    "pageName": "assign-team",
+                                    "pageUrl": "/assign-team",
                                     "refresh": true,
                                     "pageArgs": {
                                       "ORDER_DATA": resolvedOrderData
@@ -336,7 +336,7 @@ class MiOrderCard extends MiStatefulWidget {
                               {
                                 "actionType": "navigate",
                                 "navigationType": "push",
-                                "pageName": "assign-team",
+                                "pageUrl": "/assign-team",
                                 "refresh": true,
                                 "pageArgs": {"ORDER_DATA": resolvedOrderData}
                               }
@@ -391,7 +391,7 @@ class MiOrderCard extends MiStatefulWidget {
                                       {
                                         "actionType": "navigate",
                                         "navigationType": "push",
-                                        "pageName": "request-payment",
+                                        "pageUrl": "/request-payment",
                                         "refresh": true,
                                         "pageArgs": {
                                           "ORDER_DATA": resolvedOrderData
@@ -519,7 +519,7 @@ class MiOrderCard extends MiStatefulWidget {
                                     {
                                       "actionType": "navigate",
                                       "navigationType": "push",
-                                      "pageName": "request-payment",
+                                      "pageUrl": "/request-payment",
                                       "refresh": true,
                                       "pageArgs": {
                                         "ORDER_DATA": resolvedOrderData
@@ -702,6 +702,20 @@ class MiOrderCard extends MiStatefulWidget {
                   weight: 600,
                   size: 14,
                 ),
+                (resolveParam(isDeliveryCard) == false &&
+                        resolvedOrderData["DELIVERY_BOY_FIRST_NAME"] != null)
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text:
+                              "Delivered By: ${resolvedOrderData["DELIVERY_BOY_FIRST_NAME"]} ${resolvedOrderData["DELIVERY_BOY_LAST_NAME"]}",
+                          weight: 600,
+                          size: 14,
+                        ),
+                      )
+                    : const SizedBox.shrink(),
                 (resolvedOrderData["CUST_ORDER_TYPE"] == "InStore")
                     ? Padding(
                         padding: const EdgeInsets.only(top: 8),
@@ -875,6 +889,7 @@ class MiOrderCard extends MiStatefulWidget {
             "path": "/gl",
             "data": data
           },
+          {"actionType": "markAsDelivered"},
           {"actionType": "refresh"}
         ],
         widgetArgs: widgetArgs,
@@ -930,6 +945,7 @@ class MiOrderCard extends MiStatefulWidget {
           "path": "/gl",
           "data": data
         },
+        {"actionType": "acceptOrder"},
         {"actionType": "refresh"}
       ],
       widgetArgs: widgetArgs,

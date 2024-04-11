@@ -43,6 +43,7 @@ class MiRowBuilder implements IMiWidgetBuilder {
       runAxisAlignment: Param.nullable(
           component['runAxisAlignment'], WrapAlignmentHelper.get),
       wrap: Param.nullable(component['wrap']),
+      flexibleChildren: Param.nullable(component['flexibleChildren']),
     );
   }
 }

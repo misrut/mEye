@@ -6,10 +6,10 @@ class AppRepository {
   final APIRepository _apiRepository;
   final _controller = StreamController<AppStatus>.broadcast();
   final Future<Map?> Function(APIRepository apiRepository) _getAppConfig;
-
   Map? _appConfig;
 
-  Stream<AppStatus> get status => _controller.stream;
+  AppStatus status = AppStatus.uninitialized;
+  Stream<AppStatus> get statusStream => _controller.stream;
 
   AppRepository({
     required APIRepository apiRepository,
@@ -21,17 +21,29 @@ class AppRepository {
   Map? get appConfig => _appConfig;
 
   void init() async {
-    _controller.sink.add(AppStatus.uninitialized);
+    updateStatus(AppStatus.uninitialized);
+  }
+
+  void working() async {
+    updateStatus(AppStatus.working);
+  }
+
+  void error() async {
+    updateStatus(AppStatus.error);
   }
 
   void updateStatus(AppStatus newStatus) {
-    _controller.sink.add(newStatus);
+    status = newStatus;
+    _controller.sink.add(status);
   }
 
   Future<Map?> getAppConfig() async {
     Map? appConfig = await _getAppConfig(_apiRepository);
-    if (appConfig == null) return null;
-    _appConfig = appConfig["data"];
+    _appConfig = appConfig;
     return _appConfig;
+  }
+
+  void clear() async {
+    _appConfig = null;
   }
 }

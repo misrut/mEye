@@ -14,6 +14,7 @@ class MiRow extends MiStatelessWidget {
   final Param<double, num>? spacing;
   final Param<double, num>? runSpacing;
   final Param<bool, bool>? wrap;
+  final Param<bool, bool>? flexibleChildren;
 
   const MiRow({
     super.key,
@@ -32,17 +33,38 @@ class MiRow extends MiStatelessWidget {
     this.spacing,
     this.runSpacing,
     this.wrap,
+    this.flexibleChildren,
   });
 
   List<Widget>? processChildren(List? children, double? spacing) {
-    return children
-        ?.map((e) => (e is Widget)
-            ? Padding(
+    List<Widget> paddedChildren = [];
+    if (children != null) {
+      for (int i = 0; i < children.length - 1; i++) {
+        if (children[i] is Widget) {
+          if (resolveParam(flexibleChildren) == true) {
+            paddedChildren.add(Flexible(
+              child: Padding(
                 padding: EdgeInsets.only(right: spacing ?? 16),
-                child: e,
-              )
-            : const SizedBox.shrink())
-        .toList();
+                child: children[i],
+              ),
+            ));
+          } else {
+            paddedChildren.add(Padding(
+              padding: EdgeInsets.only(right: spacing ?? 16),
+              child: children[i],
+            ));
+          }
+        }
+      }
+      if (resolveParam(flexibleChildren) == true) {
+        paddedChildren.add(Flexible(
+          child: children.last,
+        ));
+      } else {
+        paddedChildren.add(children.last);
+      }
+    }
+    return paddedChildren;
   }
 
   @override
@@ -64,8 +86,12 @@ class MiRow extends MiStatelessWidget {
                   crossAxisAlignment?.defaultValue,
                 )) ??
                 CrossAxisAlignment.center,
-            children:
-                resolveParam(children)?.whereType<Widget>().toList() ?? [],
+            mainAxisSize: resolveParam(flexibleChildren) == true
+                ? MainAxisSize.max
+                : MainAxisSize.min,
+            children: processChildren(
+                    resolveParam(children), resolveParam(spacing)) ??
+                [],
           );
         }
         return Wrap(
@@ -81,8 +107,7 @@ class MiRow extends MiStatelessWidget {
                 crossAxisAlignment?.defaultValue,
               )) ??
               WrapCrossAlignment.center,
-          runAlignment:
-              resolveParam(runAxisAlignment) ?? WrapAlignment.start,
+          runAlignment: resolveParam(runAxisAlignment) ?? WrapAlignment.start,
           spacing: resolveParam(spacing) ?? 0,
           runSpacing: resolveParam(runSpacing) ?? 0,
           children: resolveParam(children)?.whereType<Widget>().toList() ?? [],

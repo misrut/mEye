@@ -3,14 +3,30 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class StorageRepository {
   final _storage = const FlutterSecureStorage();
 
-  const StorageRepository();
+  Map _data = {};
+
+  StorageRepository({Map data = const {}}) : _data = data;
+
+  Future<void> init() async {
+    _data = await _storage.readAll();
+  }
+
+  void clear() {
+    _data = {};
+  }
 
   Future<void> write({required String key, required String value}) async {
     await _storage.write(key: key, value: value);
+    _data = await _storage.readAll();
   }
 
   Future<String?> get({required String key}) async {
     String? value = await _storage.read(key: key);
+    return value;
+  }
+
+  String? readSync({required String key}) {
+    String? value = _data[key];
     return value;
   }
 

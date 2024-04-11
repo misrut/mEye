@@ -1,8 +1,7 @@
 enum LocationStatus {
   uninitialized,
-  serviceEnabled,
-  serviceDisabled,
+  enabled,
+  disabled,
   permissionDenied,
-  permissionDeniedForever,
   error
 }

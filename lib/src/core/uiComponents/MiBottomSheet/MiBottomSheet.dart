@@ -664,6 +664,7 @@ class MiButtomSheet extends MiStatefulWidget {
                 "path": "/gl",
                 "data": body
               },
+              {"actionType": "markAsDelivered"},
               {"actionType": "refresh"}
             ],
             widgetArgs: widgetArgs,

@@ -121,7 +121,7 @@ class OrderCard extends BaseMessageCard {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      data['CUST_ORDER_STATUS'],
+                      "${data['CUST_ORDER_STATUS']}",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,

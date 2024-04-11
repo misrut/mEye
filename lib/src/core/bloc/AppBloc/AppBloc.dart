@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
+import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
-import 'package:misrut_core/src/features/gl/repositories/APIRepository.dart';
-import 'package:misrut_core/src/features/gl/repositories/UserRepository.dart';
+import 'package:misrut_core/src/features/location/model/LocationStatus.dart';
+import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
+import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
 import 'package:misrut_core/src/features/notification/notifications_repository.dart';
 
 export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
@@ -19,34 +23,50 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   final AppRepository _appRepository;
   final APIRepository _apiRepository;
   final UserRepository _userRepository;
+  final StorageRepository _storageRepository;
   final IAuthRepository? _authRepository;
   final NotificationRepository? _notificationRepository;
   final DrawerRepository? _drawerRepository;
+  final ILocationRepository? _locationRepository;
+  final IDeliveryRepository? _deliveryRepository;
 
   late StreamSubscription<AppStatus?> _appStatusSubscription;
   late StreamSubscription<AuthStatus?> _authStatusSubscription;
+  late StreamSubscription<LocationStatus?> _locationStatusSubscription;
 
   AppBloc({
     required AppRepository appRepository,
     required APIRepository apiRepository,
     required UserRepository userRepository,
+    required StorageRepository storageRepository,
     IAuthRepository? authRepository,
     NotificationRepository? notificationRepository,
     DrawerRepository? drawerRepository,
+    ILocationRepository? locationRepository,
+    IDeliveryRepository? deliveryRepository,
   })  : _appRepository = appRepository,
-        _authRepository = authRepository,
         _apiRepository = apiRepository,
         _userRepository = userRepository,
-        _drawerRepository = drawerRepository,
+        _storageRepository = storageRepository,
+        _authRepository = authRepository,
         _notificationRepository = notificationRepository,
+        _drawerRepository = drawerRepository,
+        _locationRepository = locationRepository,
+        _deliveryRepository = deliveryRepository,
         super(const AppState.uninitialized()) {
     on<AppStarted>(_onAppStarted);
     on<SignOut>(_onSignOut);
     on<_AppStatusChanged>(_onAppStatusChanged);
     on<_AuthStatusChanged>(_onAuthStatusChanged);
-    _appStatusSubscription = _appRepository.status.listen(
+    on<_LocationStatusChanged>(_onLocationStatusChanged);
+    _appStatusSubscription = _appRepository.statusStream.listen(
       (status) => add(_AppStatusChanged(appStatus: status)),
     );
+    if (_locationRepository != null) {
+      _locationStatusSubscription = _locationRepository!.statusStream.listen(
+        (status) => add(_LocationStatusChanged(locationStatus: status)),
+      );
+    }
     if (_authRepository != null) {
       _authStatusSubscription = _authRepository!.status.listen(
         (status) => add(_AuthStatusChanged(authStatus: status)),
@@ -58,6 +78,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   Future<void> close() {
     _appStatusSubscription.cancel();
     _authStatusSubscription.cancel();
+    _locationStatusSubscription.cancel();
     return super.close();
   }
 
@@ -69,6 +90,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           emit(state.copyWith(appStatus: AppStatus.uninitialized));
           break;
         case AppStatus.working:
+          _storageRepository.init();
           emit(state.copyWith(appStatus: AppStatus.working));
           break;
         case AppStatus.error:
@@ -91,33 +113,45 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           break;
         case AuthStatus.unauthenticated:
           _apiRepository.clear();
+          _appRepository.clear();
           _userRepository.clear();
+          _storageRepository.clear();
           _notificationRepository?.clear();
-          // _drawerRepository?.clear();
+          _drawerRepository?.clear();
+          _deliveryRepository?.clear();
           emit(state.copyWith(
-            appStatus: AppStatus.working,
             authStatus: AuthStatus.unauthenticated,
           ));
+          _appRepository.working();
           break;
         case AuthStatus.authenticated:
           await _apiRepository.setTokenFromStorage();
           await _appRepository.getAppConfig();
           await _userRepository.getUserFromAPI();
-          _drawerRepository?.getDrawer();
+          _drawerRepository?.init(
+              drawerConfig: _appRepository.appConfig?['drawer']);
           await _notificationRepository?.sendNotificationToken();
           Map globalData = Map.from(state.globalData);
           globalData['user'] = _userRepository.user;
+          // TODO: get from env
+          if (globalData['user'] != null) {
+            globalData['user']['baseUrl'] = _apiRepository.baseUrl;
+          }
           emit(state.copyWith(
-            appStatus: AppStatus.working,
             authStatus: AuthStatus.authenticated,
             globalData: globalData,
+            appConfig: _appRepository.appConfig,
           ));
+          await _locationRepository?.init();
+          await _deliveryRepository?.init();
+          _appRepository.working();
           break;
         case AuthStatus.error:
           emit(state.copyWith(
             appStatus: AppStatus.error,
             authStatus: AuthStatus.error,
           ));
+          _appRepository.error();
           break;
         default:
           break;
@@ -130,12 +164,32 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     }
   }
 
+  FutureOr<void> _onLocationStatusChanged(
+      _LocationStatusChanged event, Emitter<AppState> emit) async {
+    try {
+      if (event.locationStatus == LocationStatus.error) {
+        emit(state.copyWith(
+          appStatus: AppStatus.error,
+          locationStatus: LocationStatus.error,
+        ));
+      } else {
+        emit(state.copyWith(locationStatus: event.locationStatus));
+      }
+    } catch (e) {
+      emit(state.copyWith(
+          appStatus: AppStatus.error, locationStatus: LocationStatus.error));
+    }
+  }
+
   FutureOr<void> _onAppStarted(AppStarted event, Emitter<AppState> emit) async {
     if (_authRepository == null) {
+      await _appRepository.getAppConfig();
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
-        appStatus: AppStatus.working,
+        appConfig: _appRepository.appConfig,
       ));
+      _locationRepository?.init();
+      _appRepository.working();
     } else {
       _authRepository?.init();
     }

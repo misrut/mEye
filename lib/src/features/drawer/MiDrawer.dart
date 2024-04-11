@@ -1,487 +1,318 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:misrut_core/src/core/models/Param.dart';
-// import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-// import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
-// class MyDrawer extends MiStatelessWidget {
-//   const MyDrawer({
-//     super.key,
-//     required super.cubit,
-//     required super.widgetArgs,
-//     super.padding,
-//     super.margin,
-//     super.alignment,
-//     super.color,
-//     super.width,
-//     super.height,
-//   });
+class MiDrawer extends MiStatelessWidget {
+  final Param<String, String>? imageUrl;
+  final Param<String, String>? title;
+  final Param<List, List>? tiles;
+  final Param<List, List>? buttons;
+  final Param<Map, Map>? bottomTile;
+  final Param<Map, Map>? footer;
 
-//   List<Widget> setChildren(BuildContext context, Map<String, dynamic> user) {
-//     if (user['MERCH_ID'] == null) {
-//       return [];
-//     }
-//     if (user['MERCH_ROLE'] == Constants.userRoleOwner) {
-//       return [
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Home',
-//           listTitleIcon: Icons.home_filled,
-//           index: 0,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Menu',
-//           listTitleIcon: Icons.menu_book_outlined,
-//           index: 1,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Team',
-//           listTitleIcon: Icons.group,
-//           index: 2,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Previous Orders',
-//           listTitleIcon: Icons.history,
-//           index: 3,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'My Deliveries',
-//           listTitleIcon: Icons.delivery_dining_rounded,
-//           index: 4,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Customers',
-//           listTitleIcon: Icons.person,
-//           index: 5,
-//         ),
-//       ];
-//     } else if (user['MERCH_ROLE'] == Constants.userRoleManager) {
-//       return [
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Home',
-//           listTitleIcon: Icons.home_filled,
-//           index: 0,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Menu',
-//           listTitleIcon: Icons.menu_book_outlined,
-//           index: 1,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Team',
-//           listTitleIcon: Icons.group,
-//           index: 2,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Previous Orders',
-//           listTitleIcon: Icons.history,
-//           index: 3,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'My Deliveries',
-//           listTitleIcon: Icons.delivery_dining_rounded,
-//           index: 4,
-//         ),
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Manage Customers',
-//           listTitleIcon: Icons.person,
-//           index: 5,
-//         ),
-//       ];
-//     } else if (user['MERCH_ROLE'] == Constants.userRoleDeliveryBoy) {
-//       return [
-//         _buildDrawerListELements(
-//           context: context,
-//           listTitle: 'Home',
-//           listTitleIcon: Icons.home_filled,
-//           index: 1,
-//         ),
-//       ];
-//     }
-//     return [];
-//   }
+  const MiDrawer({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.imageUrl,
+    required this.title,
+    required this.tiles,
+    required this.buttons,
+    required this.bottomTile,
+    required this.footer,
+  });
 
-//   @override
-//   Widget? buildWidget(BuildContext context) {
-//     return null;
-//   }
+  MiDrawer.internal({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    String? imageUrl,
+    String? title,
+    List? tiles,
+    List? buttons,
+    Map? bottomTile,
+    Map? footer,
+  })  : imageUrl = Param(imageUrl),
+        title = Param(title),
+        tiles = Param(tiles),
+        buttons = Param(buttons),
+        bottomTile = Param(bottomTile),
+        footer = Param(footer),
+        super(
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+        );
 
-//   @override
-//   Widget build(BuildContext context) {
-//     Map<String, dynamic> user = context.read<UserRepository>().user!;
-//     return Container(
-//       color: CustomTheme.white,
-//       width: 327,
-//       child: Column(
-//         mainAxisAlignment: MainAxisAlignment.start,
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           Padding(
-//             padding: const EdgeInsets.only(top: 16, right: 16),
-//             child: Row(
-//               mainAxisAlignment: MainAxisAlignment.end,
-//               crossAxisAlignment: CrossAxisAlignment.center,
-//               children: [
-//                 GestureDetector(
-//                   onTap: () {
-//                     Navigator.of(context).pop();
-//                   },
-//                   child: const Icon(Icons.close, size: 30),
-//                 ),
-//               ],
-//             ),
-//           ),
-//           const SizedBox(height: 12),
-//           Padding(
-//             padding: const EdgeInsets.symmetric(horizontal: 20),
-//             child: Column(
-//               mainAxisAlignment: MainAxisAlignment.start,
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 user['MERCH_LOGO_PATH'] == null
-//                     ? const SizedBox.shrink()
-//                     : SizedBox(
-//                         height: 60,
-//                         width: 60,
-//                         child: MiNetworkImage(
-//                           cubit: cubit,
-//                           widgetArgs: widgetArgs,
-//                           imageUrl: Param.nullable(user['MERCH_LOGO_PATH']),
-//                         ),
-//                       ),
-//                 const SizedBox(height: 12),
-//                 Text(
-//                   '${user['USER_FIRST_NAME']} ${user['USER_LAST_NAME']}',
-//                   style: TextStyle(
-//                     color: resolveColor('t1'),
-//                     fontSize: 20,
-//                     fontWeight: FontWeight.w700,
-//                   ),
-//                 ),
-//                 const SizedBox(height: 12),
-//                 LayoutBuilder(builder: (context, constaints) {
-//                   return Row(
-//                     children: [
-//                       user['MERCH_UNIQUE_URL'] == null
-//                           ? const SizedBox.shrink()
-//                           : GestureDetector(
-//                               onTap: () async {
-//                                 // Clipboard.setData(
-//                                 //   ClipboardData(
-//                                 //     text: user['MERCH_UNIQUE_URL'],
-//                                 //   ),
-//                                 // ).then(
-//                                 //   (_) {
-//                                 //     ScaffoldMessenger.of(context)
-//                                 //         .showSnackBar(
-//                                 //       const SnackBar(
-//                                 //         content: Text(
-//                                 //             "Link copied to clipboard!"),
-//                                 //       ),
-//                                 //     );
-//                                 //   },
-//                                 // );
-//                                 await Share.share(
-//                                   "Hey! Have you seen our menu? \nClick the below link to see what we have to offer. \n${user['MERCH_UNIQUE_URL']}",
-//                                 );
-//                               },
-//                               child: Container(
-//                                 width: constaints.maxWidth * 0.45,
-//                                 decoration: BoxDecoration(
-//                                     color: CustomTheme.white,
-//                                     borderRadius: BorderRadius.circular(6),
-//                                     boxShadow: [
-//                                       BoxShadow(
-//                                         color: CustomTheme.cardShadow,
-//                                         blurRadius: 8,
-//                                         offset: const Offset(1, 1),
-//                                       ),
-//                                     ],
-//                                     border: Border.all(
-//                                         color: CustomTheme.accent, width: 1)),
-//                                 padding:
-//                                     const EdgeInsets.symmetric(vertical: 6),
-//                                 child: Row(
-//                                   mainAxisSize: MainAxisSize.min,
-//                                   mainAxisAlignment: MainAxisAlignment.center,
-//                                   children: [
-//                                     Icon(
-//                                       Icons.share,
-//                                       color: CustomTheme.accent,
-//                                       size: 12,
-//                                     ),
-//                                     const SizedBox(width: 2),
-//                                     Text(
-//                                       "Share Menu",
-//                                       style: TextStyle(
-//                                         color: CustomTheme.accent,
-//                                         fontSize: 16,
-//                                         fontWeight: FontWeight.w600,
-//                                       ),
-//                                     ),
-//                                   ],
-//                                 ),
-//                               ),
-//                             ),
-//                       SizedBox(
-//                         width: constaints.maxWidth * 0.05,
-//                       ),
-//                       user['GOOGLE_REVIEW_LINK'] == null
-//                           ? const SizedBox.shrink()
-//                           : GestureDetector(
-//                               onTap: () async {
-//                                 // Clipboard.setData(
-//                                 //   ClipboardData(
-//                                 //     text: user['GOOGLE_REVIEW_LINK'],
-//                                 //   ),
-//                                 // ).then(
-//                                 //   (_) {
-//                                 //     ScaffoldMessenger.of(context)
-//                                 //         .showSnackBar(
-//                                 //       const SnackBar(
-//                                 //         content: Text(
-//                                 //             "Link copied to clipboard!"),
-//                                 //       ),
-//                                 //     );
-//                                 //   },
-//                                 // );
-//                                 await Share.share(
-//                                   "Hey! \nWe hope you are enjoying our services. We would love to hear about your experience to improve our services at \n${user['GOOGLE_REVIEW_LINK']}",
-//                                 );
-//                               },
-//                               child: Container(
-//                                 width: constaints.maxWidth * 0.45,
-//                                 decoration: BoxDecoration(
-//                                     color: CustomTheme.white,
-//                                     borderRadius: BorderRadius.circular(6),
-//                                     boxShadow: [
-//                                       BoxShadow(
-//                                         color: CustomTheme.cardShadow,
-//                                         blurRadius: 8,
-//                                         offset: const Offset(1, 1),
-//                                       ),
-//                                     ],
-//                                     border: Border.all(
-//                                         color: CustomTheme.accent, width: 1)),
-//                                 padding:
-//                                     const EdgeInsets.symmetric(vertical: 6),
-//                                 child: Row(
-//                                   mainAxisSize: MainAxisSize.min,
-//                                   mainAxisAlignment: MainAxisAlignment.center,
-//                                   children: [
-//                                     Icon(
-//                                       Icons.share,
-//                                       color: CustomTheme.accent,
-//                                       size: 12,
-//                                     ),
-//                                     const SizedBox(width: 2),
-//                                     Text(
-//                                       "Get Review",
-//                                       style: TextStyle(
-//                                         color: CustomTheme.accent,
-//                                         fontSize: 16,
-//                                         fontWeight: FontWeight.w600,
-//                                       ),
-//                                     ),
-//                                   ],
-//                                 ),
-//                               ),
-//                             ),
-//                     ],
-//                   );
-//                 }),
-//                 const SizedBox(height: 12),
-//                 user['MERCH_QR_PATH'] == null
-//                     ? const SizedBox.shrink()
-//                     : Center(
-//                         child: GestureDetector(
-//                           onTap: () {
-//                             Navigator.push(
-//                               context,
-//                               MaterialPageRoute(
-//                                 builder: (context) => const ViewQrPage(),
-//                               ),
-//                             );
-//                           },
-//                           child: Container(
-//                             height: 56,
-//                             decoration: BoxDecoration(
-//                               color: CustomTheme.accent,
-//                               borderRadius: BorderRadius.circular(14),
-//                               boxShadow: [
-//                                 BoxShadow(
-//                                   color: CustomTheme.cardShadow,
-//                                   blurRadius: 14,
-//                                   offset: const Offset(2, 2),
-//                                 ),
-//                               ],
-//                             ),
-//                             child: Row(
-//                               mainAxisAlignment: MainAxisAlignment.center,
-//                               crossAxisAlignment: CrossAxisAlignment.center,
-//                               children: [
-//                                 Icon(
-//                                   Icons.qr_code_scanner_outlined,
-//                                   color: CustomTheme.t2,
-//                                   size: 24,
-//                                 ),
-//                                 const SizedBox(
-//                                   width: 10,
-//                                 ),
-//                                 Text(
-//                                   "View Menu QR",
-//                                   style: TextStyle(
-//                                     color: CustomTheme.t2,
-//                                     fontSize: 16,
-//                                     fontWeight: FontWeight.w700,
-//                                   ),
-//                                 ),
-//                                 const SizedBox(
-//                                   width: 11,
-//                                 ),
-//                               ],
-//                             ),
-//                           ),
-//                         ),
-//                       ),
-//                 const SizedBox(height: 24),
-//                 const Divider(),
-//                 const SizedBox(height: 22),
-//                 Column(
-//                     mainAxisAlignment: MainAxisAlignment.start,
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: children)
-//               ],
-//             ),
-//           ),
-//           const Spacer(),
-//           TextButton(
-//             style: TextButton.styleFrom(
-//               padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
-//             ),
-//             onPressed: () {
-//               // context.read<AuthBloc>().add(LoggedOut());
-//               showDialog(
-//                 context: context,
-//                 builder: (context) {
-//                   return const SignOutPrompt();
-//                 },
-//               );
-//               // ZoomDrawer.of(context)!.close();
-//             },
-//             child: Row(
-//               children: [
-//                 const SizedBox(width: 20),
-//                 const SizedBox(width: 10),
-//                 Icon(
-//                   Icons.logout,
-//                   size: 28,
-//                   color: CustomTheme.darkAccent,
-//                 ),
-//                 const SizedBox(width: 22),
-//                 Text(
-//                   'Signout',
-//                   style: TextStyle(
-//                     color: CustomTheme.darkAccent,
-//                     fontSize: 17,
-//                     fontWeight: FontWeight.w600,
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//           const SizedBox(height: 20),
-//           Center(
-//             child: RichText(
-//               textAlign: TextAlign.justify,
-//               text: TextSpan(
-//                 text: 'Powered by',
-//                 style: TextStyle(
-//                   fontSize: 15,
-//                   fontWeight: FontWeight.w500,
-//                   color: CustomTheme.t1,
-//                   fontFamily: "Montserrat",
-//                 ),
-//                 children: <TextSpan>[
-//                   TextSpan(
-//                     text: " misrut",
-//                     style: TextStyle(
-//                         fontSize: 16,
-//                         fontWeight: FontWeight.w700,
-//                         color: CustomTheme.accent,
-//                         fontFamily: "Montserrat"),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ),
-//           const SizedBox(height: 16),
-//         ],
-//       ),
-//     );
-//   }
+  MiDrawer.fromConfig({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    Map? config,
+  })  : imageUrl = Param(config?['imageUrl']),
+        title = Param(config?['title']),
+        tiles = Param(config?['tiles']),
+        buttons = Param(config?['buttons']),
+        bottomTile = Param(config?['bottomTile']),
+        footer = Param(config?['footer']),
+        super(
+          color: Param(config?['color'], cubit?.themeRepository.helper.get),
+          width: Param(config?['width'], DoubleHelper.get),
+          height: Param(config?['height'], DoubleHelper.get),
+          padding: Param(config?['padding'], EdgeInsetsHelper.get),
+          margin: Param(config?['margin'], EdgeInsetsHelper.get),
+          alignment: Param(config?['alignment'], AlignmentHelper.get),
+        );
 
-//   Widget _buildDrawerListELements({
-//     required BuildContext context,
-//     required String listTitle,
-//     required IconData listTitleIcon,
-//     required int index,
-//   }) {
-//     return InkWell(
-//       onTap: () {
-//         context.read<DrawerProvider>().updatePage(index);
-//         Navigator.of(context).pop();
-//       },
-//       child: Padding(
-//         padding: const EdgeInsets.only(bottom: 4),
-//         child: Center(
-//           child: Container(
-//             decoration: BoxDecoration(
-//               color: (index == context.read<DrawerProvider>().index)
-//                   ? CustomTheme.lightAccent
-//                   : Colors.transparent,
-//               borderRadius: BorderRadius.circular(14),
-//             ),
-//             height: 56,
-//             child: Row(
-//               mainAxisAlignment: MainAxisAlignment.start,
-//               crossAxisAlignment: CrossAxisAlignment.center,
-//               children: [
-//                 const SizedBox(
-//                   width: 20,
-//                 ),
-//                 Icon(
-//                   listTitleIcon,
-//                   color: CustomTheme.darkAccent,
-//                   size: 24,
-//                 ),
-//                 const SizedBox(
-//                   width: 16,
-//                 ),
-//                 Text(
-//                   listTitle,
-//                   style: TextStyle(
-//                     color: CustomTheme.darkAccent,
-//                     fontSize: 16,
-//                     fontWeight: FontWeight.w600,
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
+  @override
+  Widget buildWidget(BuildContext context) {
+    var resolvedImageUrl = resolveParam(imageUrl);
+    var resolvedTitle = resolveParam(title);
+    var resolvedTiles = resolveParam(tiles);
+    var resolvedButtons = resolveParam(buttons);
+    var resolvedBottomTile = resolveParam(bottomTile);
+    var resolvedFooter = resolveParam(footer);
+    return SafeArea(
+      child: Container(
+        color: resolveColor('white'),
+        width: 310,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 16, right: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(width: 20),
+                  resolvedImageUrl == null
+                      ? const SizedBox.shrink()
+                      : SizedBox(
+                          height: 52,
+                          width: 52,
+                          child: MiNetworkImage.internal(
+                            imageUrl: resolvedImageUrl,
+                          ),
+                        ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () {
+                      Scaffold.of(context).closeDrawer();
+                    },
+                    child: const Icon(Icons.close, size: 30),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 12),
+                  if (resolvedTitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        resolvedTitle,
+                        style: TextStyle(
+                          color: resolveColor('t1'),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  if (resolvedButtons != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: buildButtons(resolvedButtons),
+                    ),
+                  const Divider(),
+                  const SizedBox(height: 8),
+                  if (resolvedTiles != null)
+                    buildTiles(context: context, tiles: resolvedTiles),
+                ],
+              ),
+            ),
+            const Spacer(),
+            if (resolvedBottomTile != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: buildBottomTile(context: context, tile: resolvedBottomTile),
+              ),
+            if (resolvedFooter != null)
+              buildFooter(footer: resolvedFooter),
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildButtons(List buttons) {
+    List resolvedButtons = [];
+    for (var button in buttons) {
+      if (button is Map) {
+        Widget? resolvedButton = cubit?.miFactory
+            .build(button.cast<String, dynamic>(), cubit!, widgetArgs);
+        if (resolvedButton != null) {
+          resolvedButtons.add(resolvedButton);
+        }
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [...resolvedButtons],
+    );
+  }
+
+  Widget buildTile({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    return InkWell(
+      onTap: () {
+        Scaffold.of(context).closeDrawer();
+        GoRouter.of(context).go(tile['routeUrl']);
+      },
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Center(
+          child: Container(
+            decoration: BoxDecoration(
+              color: (GoRouterState.of(context).matchedLocation ==
+                      tile['routeUrl'])
+                  ? resolveColor('secondaryContainer')
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(50),
+            ),
+            height: 52,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(width: 20),
+                if (tile['icon'] != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 16),
+                    child: MiIcon.internal(
+                      cubit: cubit,
+                      icon: tile['icon'],
+                      color: 'primary',
+                      size: 24,
+                    ),
+                  ),
+                Text(
+                  tile['label'],
+                  style: TextStyle(
+                    color: resolveColor('primary'),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildTiles({
+    required BuildContext context,
+    required List tiles,
+  }) {
+    List<Widget> resolvedTiles = [];
+    for (var tile in tiles) {
+      if (tile is Map) {
+        if (tile['component'] != null) {
+          Widget? resolvedTile = cubit?.miFactory
+              .build(tile.cast<String, dynamic>(), cubit!, widgetArgs);
+          if (resolvedTile != null) {
+            resolvedTiles.add(resolvedTile);
+          }
+        } else {
+          resolvedTiles.add(buildTile(context: context, tile: tile));
+        }
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: resolvedTiles,
+    );
+  }
+
+  Widget buildBottomTile({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
+      ),
+      onPressed: () {
+        Scaffold.of(context).closeDrawer();
+        GoRouter.of(context).go(tile['routeUrl']);
+      },
+      child: Row(
+        children: [
+          const SizedBox(width: 20),
+          const SizedBox(width: 10),
+          if (tile['icon'] != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: MiIcon.internal(
+                cubit: cubit,
+                icon: tile['icon'],
+                color: 'primary',
+                size: 28,
+              ),
+            ),
+          Text(
+            tile['label'],
+            style: TextStyle(
+              color: resolveColor('primary'),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildFooter({
+    required Map footer,
+  }) {
+    Widget? resolvedFooter = cubit?.miFactory
+        .build(footer.cast<String, dynamic>(), cubit!, widgetArgs);
+    if (resolvedFooter != null) {
+      return resolvedFooter;
+    }
+    return const SizedBox.shrink();
+  }
+}

@@ -42,7 +42,16 @@ class CreateCartAction extends MiAction {
         );
         if (captureUniqueIdentifierPopup != null) {
           Map popup = Map.from(captureUniqueIdentifierPopup);
-          popup['saveButtonAction'] = "cartAction_create";
+          dynamic onCaptureUniqueIdentifierAction = getValue(
+            key: "\${cart.onCaptureUniqueIdentifierAction}",
+            cubit: cubit,
+            data: data,
+            widgetArgs: {},
+          );
+          popup['saveButtonAction'] = [
+            "cartAction_create",
+            onCaptureUniqueIdentifierAction
+          ];
           popup['cancelButtonAction'] = [
             {
               "actionType": "updateData",

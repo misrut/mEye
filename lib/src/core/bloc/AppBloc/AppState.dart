@@ -5,12 +5,14 @@ class AppState extends Equatable {
   final Map? appConfig;
   final AppStatus appStatus;
   final AuthStatus? authStatus;
+  final LocationStatus? locationStatus;
 
   const AppState._({
     this.globalData = const {},
     this.appConfig,
     this.appStatus = AppStatus.uninitialized,
     this.authStatus,
+    this.locationStatus,
   }) : super();
 
   Map? get user => globalData['user'];
@@ -30,15 +32,17 @@ class AppState extends Equatable {
     Map? appConfig,
     AppStatus? appStatus,
     AuthStatus? authStatus,
+    LocationStatus? locationStatus,
   }) {
     return AppState._(
       globalData: globalData ?? this.globalData,
       appConfig: appConfig ?? this.appConfig,
       appStatus: appStatus ?? this.appStatus,
       authStatus: authStatus ?? this.authStatus,
+      locationStatus: locationStatus ?? this.locationStatus,
     );
   }
 
   @override
-  List<Object?> get props => [globalData, appConfig, appStatus];
+  List<Object?> get props => [globalData, appConfig, appStatus, authStatus, locationStatus];
 }

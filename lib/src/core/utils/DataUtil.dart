@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/features/gl/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
+import 'package:misrut_core/src/core/repositories/UserRepository.dart';
 
 class DataUtil {
   const DataUtil();
@@ -75,6 +76,11 @@ class DataUtil {
           Map<String, dynamic> user = context.read<UserRepository>().user ?? {};
           return user[separatedKeys[2]];
         }
+      }
+      if (key.startsWith("storage")) {
+        List<String> separatedKeys = _separateKey(key);
+        StorageRepository storageRepository = context.read<StorageRepository>();
+        return storageRepository.readSync(key: separatedKeys[1]);
       }
       if (key.startsWith("root")) {
         if (key == 'root') {

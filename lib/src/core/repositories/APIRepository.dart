@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
 import 'package:misrut_core/src/core/exception/MiExceptionHandler.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/gl/repositories/StorageRepository.dart';
+import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 class APIRepository {
   final StorageRepository _storageRepository;
