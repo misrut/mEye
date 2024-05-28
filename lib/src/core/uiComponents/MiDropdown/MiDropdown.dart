@@ -84,7 +84,7 @@ class MiDropdown extends MiStatefulWidget {
         Map<String, dynamic>? tempData = {};
         tempData = await cubit?.executeAction(
           action: resolvedApiForItems.cast<String, dynamic>(),
-          data: tempData,
+          data: cubit?.state.data.cast<String, dynamic>() ?? {},
           widgetArgs: {},
         );
         var response = tempData?['response'];
