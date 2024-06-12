@@ -56,6 +56,15 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
             widgetArgs,
           ),
         ),
+        sideSheet: Param.nullable<Widget, Map<String, dynamic>>(
+          factory.resolve(
+            component['sideSheet'],
+            widgetArgs,
+          ),
+        ),
+        orderData: Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+          component['orderData'],
+        ),
         headerLeadingButton: Param.nullable<Widget, Map<String, dynamic>>(
           factory.resolve(
             component['headerLeadingButton'],

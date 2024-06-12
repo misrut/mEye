@@ -162,10 +162,10 @@ class MiDrawer extends MiStatelessWidget {
             if (resolvedBottomTile != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 20),
-                child: buildBottomTile(context: context, tile: resolvedBottomTile),
+                child:
+                    buildBottomTile(context: context, tile: resolvedBottomTile),
               ),
-            if (resolvedFooter != null)
-              buildFooter(footer: resolvedFooter),
+            if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
             const SizedBox(height: 16),
           ],
         ),
@@ -276,7 +276,15 @@ class MiDrawer extends MiStatelessWidget {
       ),
       onPressed: () {
         Scaffold.of(context).closeDrawer();
-        GoRouter.of(context).go(tile['routeUrl']);
+        String navigationType = tile['navigationType'] ?? 'go';
+        cubit?.invokeAction(
+          action: {
+            "actionType": "navigate",
+            "navigationType": navigationType,
+            "pageUrl": tile['routeUrl'],
+          },
+          widgetArgs: widgetArgs,
+        );
       },
       child: Row(
         children: [

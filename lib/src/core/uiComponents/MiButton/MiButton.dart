@@ -12,6 +12,7 @@ class MiButton extends MiStatelessWidget {
   final Param<Widget, dynamic>? icon;
   final Param<double, num>? borderRadius;
   final Param<bool, bool>? large;
+  final Param<Color, String>? borderColor;
 
   const MiButton({
     super.key,
@@ -28,6 +29,7 @@ class MiButton extends MiStatelessWidget {
     required this.icon,
     required this.borderRadius,
     required this.large,
+    required this.borderColor,
   });
 
   MiButton.internal({
@@ -45,11 +47,13 @@ class MiButton extends MiStatelessWidget {
     Widget? icon,
     double? borderRadius,
     bool? large,
+    String? borderColor,
   })  : action = Param(action),
         label = Param(label),
         icon = Param(icon),
         borderRadius = Param(borderRadius),
         large = Param(large),
+        borderColor = Param(borderColor),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -101,8 +105,10 @@ class MiButton extends MiStatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: resolveParam(color) ?? resolveColor('accent'),
-          borderRadius:
-              BorderRadius.circular(resolveParam(borderRadius) ?? 80),
+          borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 80),
+          border: Border.all(
+            color: resolveParam(borderColor) ?? Colors.transparent,
+          ),
         ),
         child: MiPadding(
           padding: padding,

@@ -20,6 +20,7 @@ class MiGroupCard extends MiStatelessWidget {
   final Param<List, List>? buttons;
   final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
   final Param<String, String>? emptyDisplayText;
+  final Param<String, String>? layoutConfig;
   // final Map<String, dynamic>? childComponent;
 
   const MiGroupCard({
@@ -41,6 +42,7 @@ class MiGroupCard extends MiStatelessWidget {
     required this.buttons,
     required this.childComponent,
     this.emptyDisplayText,
+    this.layoutConfig,
   });
 
   MiGroupCard.internal({
@@ -63,6 +65,7 @@ class MiGroupCard extends MiStatelessWidget {
     MiFactory? miFactory,
     Map<String, dynamic>? childComponent,
     String? emptyDisplayText,
+    String? layoutConfig,
   })  : listKey = Param(listKey),
         spacing = Param(spacing, DoubleHelper.get),
         searchable = Param(searchable),
@@ -72,6 +75,7 @@ class MiGroupCard extends MiStatelessWidget {
         miFactory = cubit?.miFactory,
         childComponent = Param(childComponent),
         emptyDisplayText = Param(emptyDisplayText),
+        layoutConfig = Param(layoutConfig),
         super(
             color: Param(color, cubit?.themeRepository.helper.get),
             width: Param(width, DoubleHelper.get),
@@ -130,6 +134,7 @@ class MiGroupCard extends MiStatelessWidget {
           childComponent: childComponent,
           searchable: searchable,
           emptyDisplayText: emptyDisplayText,
+          layoutConfig: layoutConfig,
         )
       ],
     );

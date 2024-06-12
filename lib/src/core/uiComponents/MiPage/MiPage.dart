@@ -66,7 +66,7 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
   @override
   void dispose() {
     super.dispose();
-    widget.cubit.close();
+    // widget.cubit.close();
   }
 
   @override

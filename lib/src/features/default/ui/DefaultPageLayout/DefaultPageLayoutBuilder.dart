@@ -66,6 +66,12 @@ class DefaultPageLayoutBuilder implements IMiWidgetBuilder {
       canRefresh: Param.nullable<bool, bool>(
         factory.resolve(component['canRefresh'], widgetArgs),
       ),
+      layoutConfig: Param.nullable<String, String>(
+        component['layoutConfig'],
+      ),
+      buttons: Param.nullable<List<Widget>, List>(
+        factory.resolve(component['buttons'], widgetArgs),
+      ),
     );
   }
 }

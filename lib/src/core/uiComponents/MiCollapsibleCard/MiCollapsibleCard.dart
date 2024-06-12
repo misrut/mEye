@@ -1,8 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 
 class MiCollapsibleCard extends MiStatefulWidget {
   final Param<String, String>? highlightLine1;
@@ -12,6 +17,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
   final Param<double, num>? borderRadius;
   final Param<double, num>? borderWidth;
   final Param<Color, String>? borderColor;
+  final Param<bool, bool>? print;
 
   const MiCollapsibleCard({
     super.key,
@@ -30,6 +36,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
     required this.borderRadius,
     required this.borderWidth,
     required this.borderColor,
+    required this.print,
   });
 
   @override
@@ -55,6 +62,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
     if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
       resolvedBorderColor = resolveColor('primary');
     }
+    bool resolvedPrint = resolveParam(print) ?? false;
     return LayoutBuilder(
       builder: (context, constraints) {
         return GestureDetector(
@@ -115,7 +123,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
                   ),
                 ..._resolvedSections(constraints, resolveParam(sections)),
                 const SizedBox(height: 8),
-                _buildShowHideSummary(),
+                _buildShowHideSummary(resolvedPrint),
               ],
             ),
           ),
@@ -130,13 +138,16 @@ class MiCollapsibleCard extends MiStatefulWidget {
     }
     List<Widget?> finalSections = [];
     for (var section in sections) {
-      Map sectionMap = resolve(section);
-      if (get(collapsed)) {
-        if ((sectionMap['pin'] ?? true) == true) {
-          finalSections.add(_buildSection(constraints, section, widgetArgs));
+      Map? sectionMap = resolve(section);
+      if (sectionMap != null) {
+        if (get(collapsed)) {
+          if ((sectionMap['pin'] ?? true) == true) {
+            finalSections
+                .add(_buildSection(constraints, sectionMap, widgetArgs));
+          }
+        } else {
+          finalSections.add(_buildSection(constraints, sectionMap, widgetArgs));
         }
-      } else {
-        finalSections.add(_buildSection(constraints, section, widgetArgs));
       }
     }
     return finalSections.whereType<Widget>().toList();
@@ -388,11 +399,29 @@ class MiCollapsibleCard extends MiStatefulWidget {
     );
   }
 
-  Widget _buildShowHideSummary() {
+  Widget _buildShowHideSummary(bool toPrint) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        (toPrint)
+            ? GestureDetector(
+                onTap: () async {
+                  await printDoc();
+                },
+                child: const Row(
+                  children: [
+                    Text("Print"),
+                    SizedBox(width: 4),
+                    Icon(
+                      Icons.print_outlined,
+                      size: 14,
+                    ),
+                  ],
+                ),
+              )
+            : const SizedBox.shrink(),
+        const Spacer(),
         GestureDetector(
           onTap: () {
             update(collapsed, !get(collapsed));
@@ -414,6 +443,246 @@ class MiCollapsibleCard extends MiStatefulWidget {
           color: resolveColor('primary'),
           size: 32,
         ),
+      ],
+    );
+  }
+
+  Future<void> printDoc() async {
+    final font = await PdfGoogleFonts.robotoRegular();
+    final doc = pw.Document();
+    doc.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.roll80,
+        theme: pw.ThemeData(
+          defaultTextStyle: pw.TextStyle(
+            font: font,
+            renderingMode: PdfTextRenderingMode.fill,
+          ),
+        ),
+        build: (pw.Context context) {
+          return pw.LayoutBuilder(
+            builder: (context, constraints) {
+              return pw.Container(
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.center,
+                  children: [
+                    if (resolveParam(highlightLine1) != null)
+                      pw.Padding(
+                        padding: const pw.EdgeInsets.only(bottom: 8),
+                        child: pw.Text(
+                          resolveParam(highlightLine1) ?? '',
+                          style: pw.TextStyle(
+                            fontSize: 12,
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    if (resolveParam(highlightLine2) != null)
+                      pw.Padding(
+                        padding: const pw.EdgeInsets.only(bottom: 8),
+                        child: pw.Text(
+                          resolveParam(highlightLine2) ?? '',
+                          style: pw.TextStyle(
+                            fontSize: 12,
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ..._resolvedPwSections(constraints, resolveParam(sections)),
+                  ],
+                ),
+              ); //
+            },
+          );
+        },
+      ),
+    );
+    final Uint8List pdf = await doc.save();
+    Printing.layoutPdf(onLayout: (_) => pdf);
+  }
+
+  List<pw.Widget> _resolvedPwSections(
+      pw.BoxConstraints? constraints, List? sections) {
+    if (sections == null) {
+      return [];
+    }
+    List<pw.Widget?> finalSections = [];
+    for (var section in sections) {
+      Map? sectionMap = resolve(section);
+      if (sectionMap != null) {
+        finalSections.add(_buildPwSection(constraints, sectionMap, widgetArgs));
+      }
+    }
+    return finalSections.whereType<pw.Widget>().toList();
+  }
+
+  pw.Widget? _buildPwSection(pw.BoxConstraints? constraints, Map section,
+      Map<String, dynamic>? widgetArgs) {
+    switch (section['sectionType']) {
+      case 'list':
+        return _buildPwListSection(constraints, section, widgetArgs);
+      case 'textMatrix':
+        return _buildPwTextMatrixSection(constraints, section, widgetArgs);
+      case 'collapsible':
+        return _buildPwCollapsibleSection(constraints, section, widgetArgs);
+    }
+    return null;
+  }
+
+  pw.Widget _buildPwCollapsibleSection(pw.BoxConstraints? constraints,
+      Map section, Map<String, dynamic>? widgetArgs) {
+    if (section['sections'] == null) {
+      return pw.SizedBox.shrink();
+    }
+    List<pw.Widget?> finalSections = [];
+    for (var section in section['sections']) {
+      Map? sectionMap = resolve(section, widgetArgs: widgetArgs);
+      if (sectionMap != null) {
+        finalSections.add(_buildPwSection(constraints, sectionMap, widgetArgs));
+      }
+    }
+    finalSections = finalSections.whereType<pw.Widget>().toList();
+    if (finalSections.isEmpty) {
+      return pw.SizedBox.shrink();
+    } else {
+      return pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          for (var section in finalSections) section ?? pw.SizedBox.shrink(),
+        ],
+      );
+    }
+  }
+
+  pw.Widget _buildPwTextMatrixSection(pw.BoxConstraints? constraints,
+      Map section, Map<String, dynamic>? widgetArgs) {
+    List<pw.Widget> list = [];
+    if ((section['array'] as List? ?? []).isEmpty) {
+      return pw.SizedBox.shrink();
+    }
+    for (var item in resolve(section['array'], widgetArgs: widgetArgs)) {
+      item = resolve(item, widgetArgs: widgetArgs);
+      Map itemMap = {};
+      if (item is String) {
+        itemMap = {
+          "component": "text",
+          "text": item,
+          "size": section['size'] ?? 12,
+          "weight": section['weight'] ?? 400,
+          "color": section['color'] ?? "onSurface",
+        };
+      } else if (item is Map) {
+        itemMap = item;
+        itemMap['size'] = item['size'] ?? section['size'] ?? 16;
+        itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
+        itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
+      }
+      pw.Widget? itemWidget = pw.Text(
+        itemMap['text'],
+        style: pw.TextStyle(
+          fontSize: 12,
+          fontWeight: pw.FontWeight.normal,
+        ),
+      );
+      // pw.Widget? itemWidget = cubit?.miFactory
+      //     .build(itemMap.cast<String, dynamic>(), cubit!, widgetArgs);
+      list.add(itemWidget);
+    }
+    return pw.Row(
+      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      children: [
+        for (var item in list)
+          pw.Flexible(
+            child: item,
+          ),
+      ],
+    );
+  }
+
+  pw.Widget _buildPwListSection(pw.BoxConstraints? constraints, Map section,
+      Map<String, dynamic>? widgetArgs) {
+    List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
+    if (list == null || list.isEmpty) {
+      return pw.SizedBox.shrink();
+    }
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      mainAxisSize: pw.MainAxisSize.min,
+      children: [
+        pw.Padding(
+          padding: pw.EdgeInsets.only(bottom: section['titleSpacing'] ?? 8),
+          child: pw.Text(
+            resolve(section['title'], widgetArgs: widgetArgs) ?? '',
+            style: pw.TextStyle(
+              fontSize: 12,
+              fontWeight: pw.FontWeight.bold,
+            ),
+          ),
+        ),
+        for (int i = 0; i < list.length; i++)
+          pw.Padding(
+            padding: pw.EdgeInsets.only(bottom: section['spacing'] ?? 8),
+            child: pw.Builder(
+              builder: (context) {
+                Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+                    Map.from(widgetArgs ?? {}),
+                    [section['listKey'], '\${[$i]}']);
+                if (section['childComponent'] != null) {
+                  var childComponent = resolve(section['childComponent'],
+                      widgetArgs: newWidgetArgs);
+                  if (childComponent != null) {
+                    return _buildPwSection(
+                            constraints, childComponent, newWidgetArgs) ??
+                        pw.SizedBox.shrink();
+                  }
+                }
+                var resolvedLine1 =
+                    resolve(section['line1'], widgetArgs: newWidgetArgs);
+                var resolvedLine2 =
+                    resolve(section['line2'], widgetArgs: newWidgetArgs);
+                var resolvedRightText =
+                    resolve(section['rightText'], widgetArgs: newWidgetArgs);
+                return pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: pw.CrossAxisAlignment.center,
+                  children: [
+                    pw.Flexible(
+                      child: pw.Column(
+                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                        children: [
+                          if (resolvedLine1 != null)
+                            pw.Padding(
+                              padding: const pw.EdgeInsets.only(bottom: 2),
+                              child: pw.Text(
+                                resolvedLine1,
+                                style: const pw.TextStyle(
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          if (resolvedLine2 != null)
+                            pw.Text(
+                              resolvedLine2,
+                              style: const pw.TextStyle(
+                                fontSize: 12,
+                              ),
+                            )
+                        ],
+                      ),
+                    ),
+                    if (resolvedRightText != null)
+                      pw.Text(
+                        resolvedRightText,
+                        style: const pw.TextStyle(
+                          fontSize: 12,
+                        ),
+                      )
+                  ],
+                );
+              },
+            ),
+          )
       ],
     );
   }

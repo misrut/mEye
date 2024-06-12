@@ -25,6 +25,7 @@ import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
@@ -94,6 +95,7 @@ class MiFactory {
     MiDividerBuilder miDividerBuilder = const MiDividerBuilder(),
     MiCollapsibleCardBuilder miCollapsibleCardBuilder =
         const MiCollapsibleCardBuilder(),
+    MiSideSheetBuilder miSideSheetBuilder = const MiSideSheetBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -136,6 +138,7 @@ class MiFactory {
     _builders[MiOrderCardBuilder.componentName] = miOrderCardTwoBuilder;
     _builders[MiDividerBuilder.componentName] = miDividerBuilder;
     _builders[MiCollapsibleCardBuilder.componentName] = miCollapsibleCardBuilder;
+    _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }

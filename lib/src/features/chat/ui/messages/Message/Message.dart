@@ -68,7 +68,7 @@ class Message extends MiStatelessWidget {
 
   bool get loadWithDelay => true;
 
-  EdgeInsets get messagePadding => const EdgeInsets.fromLTRB(0, 0, 56, 10);
+  EdgeInsets get messagePadding => const EdgeInsets.fromLTRB(0, 0, 40, 10);
 
   EdgeInsets get sentByClientMessagePadding =>
       const EdgeInsets.fromLTRB(56, 8, 0, 18);

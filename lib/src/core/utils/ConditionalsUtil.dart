@@ -13,10 +13,19 @@ class ConditionalsUtil {
       return _handleSwitch(params[0], conditionMap);
     }
     bool result = _getResultOfCondition(operator, params);
+    dynamic returnValue = null;
     if (result == true) {
-      return conditionMap['true'];
+      returnValue = conditionMap['true'];
+    } else {
+      returnValue = conditionMap['false'];
     }
-    return conditionMap['false'];
+    if (returnValue is Map && returnValue['condition'] != null) {
+      returnValue = resolveCondition(
+        conditionMap: returnValue,
+        getValue: getValue,
+      );
+    }
+    return returnValue;
   }
 
   static bool _getResultOfCondition(String operator, List<dynamic> params) {

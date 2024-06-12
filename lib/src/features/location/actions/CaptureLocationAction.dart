@@ -15,7 +15,12 @@ class CaptureLocationAction extends MiAction {
     Map<String, dynamic> data,
   ) async {
     String result = action['result'];
-    LatLong? location = await cubit.locationRepository?.captureLocation();
+    LatLong? location;
+    try {
+      location = await cubit.locationRepository?.captureLocation();
+    } catch (e) {
+      location = null;
+    }
     updateValue(
       key: result,
       value: location?.toMap(),

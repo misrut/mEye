@@ -116,6 +116,7 @@ class APIRepository {
           responseData = jsonDecode(response.data);
         } else {
           responseData = response.data;
+          print(response.headers);
         }
         if (responseData != null &&
             responseData[_exceptionHandler.statusCodeKey] ==

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
@@ -65,6 +65,8 @@ class MiButtonBuilder extends IMiWidgetBuilder {
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
           updatedComponent['color'], factory.cubit.themeRepository.helper.get),
+      borderColor: Param.nullable<Color, String>(
+          updatedComponent['borderColor'], factory.cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(
           updatedComponent['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(

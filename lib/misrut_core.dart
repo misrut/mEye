@@ -42,3 +42,4 @@ export 'src/features/auth/ui/MiAuthWrapper.dart';
 export 'src/core/uiShared/MiLoadingPage.dart';
 export 'src/core/uiShared/MiErrorPage.dart';
 export 'src/features/gl/DefaultPage.dart';
+export 'src/features/location/model/LatLong.dart';

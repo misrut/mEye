@@ -84,7 +84,7 @@ class MiDropdown extends MiStatefulWidget {
         Map<String, dynamic>? tempData = {};
         tempData = await cubit?.executeAction(
           action: resolvedApiForItems.cast<String, dynamic>(),
-          data: tempData,
+          data: cubit?.state.data.cast<String, dynamic>() ?? {},
           widgetArgs: {},
         );
         var response = tempData?['response'];
@@ -152,12 +152,14 @@ class MiDropdown extends MiStatefulWidget {
           return;
         }
       }
-      if (!(resolveParam(isRequired) ?? false) || finalItems.isEmpty) {
-        // Set null value
-        finalItems.insert(0, {
-          valueKey: null,
-          displayKey: 'No ${resolveParam(label)}',
-        });
+      if (resolveParam(multiSelect) != true) {
+        if (!(resolveParam(isRequired) ?? false) || finalItems.isEmpty) {
+          // Set null value
+          finalItems.insert(0, {
+            valueKey: null,
+            displayKey: 'No ${resolveParam(label)}',
+          });
+        }
       }
       update(dropdownItems, finalItems);
       setSelectedItem();

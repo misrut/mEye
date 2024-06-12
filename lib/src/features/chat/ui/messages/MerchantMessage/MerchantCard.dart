@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/theme/theme.dart';
 
 class MerchantCard extends BaseMessageCard {
   final Param? action;
@@ -41,6 +42,13 @@ class MerchantCard extends BaseMessageCard {
         decoration: BoxDecoration(
           color: cardColor,
           borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+              BoxShadow(
+                color: CustomTheme.cardShadow,
+                blurRadius: 15,
+                offset: const Offset(4, 4),
+              ),
+            ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

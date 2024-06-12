@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -183,9 +185,11 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     try {
       XFile file = XFile(path);
-      XFile? compressedFile = await compressAndGetFile(file);
-      if (compressedFile != null) {
-        file = compressedFile;
+      if (!kIsWeb) {
+        XFile? compressedFile = await compressAndGetFile(file);
+        if (compressedFile != null) {
+          file = compressedFile;
+        }
       }
       String extension = file.name.split('.').last;
       String resolvedFolderPath = resolveParam(folderPath) ?? '';
@@ -372,12 +376,17 @@ class MiImagePicker extends MiStatefulWidget {
                                   height: 100,
                                   width: 100,
                                   child: images[i].startsWith('path:')
-                                      ? Image.file(
-                                          File(
-                                            images[i].split('path:').last,
-                                          ),
-                                          fit: BoxFit.cover,
-                                        )
+                                      ? (!kIsWeb)
+                                          ? Image.file(
+                                              File(
+                                                images[i].split('path:').last,
+                                              ),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : Image.network(
+                                              images[i].split('path:').last,
+                                              fit: BoxFit.cover,
+                                            )
                                       : MiNetworkImage.internal(
                                           cubit: cubit,
                                           widgetArgs: widgetArgs,
@@ -497,25 +506,32 @@ class MiImagePicker extends MiStatefulWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading:
-                  Icon(Icons.camera_alt_outlined, color: resolveColor('t1')),
-              title: Text(
-                'Camera',
-                style: TextStyle(fontSize: 17, color: resolveColor('t1')),
-              ),
-              onTap: () async {
-                await pickImage(context: context, source: ImageSource.camera);
-                if (context.mounted) GoRouter.of(context).pop();
-              },
-            ),
-            const Divider(
-              indent: 10,
-              endIndent: 10,
-              height: 8,
-              thickness: 1.5,
-            ),
+            (!kIsWeb)
+                ? ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.camera_alt_outlined,
+                        color: resolveColor('t1')),
+                    title: Text(
+                      'Camera',
+                      style: TextStyle(fontSize: 17, color: resolveColor('t1')),
+                    ),
+                    onTap: () async {
+                      await pickImage(
+                        context: context,
+                        source: ImageSource.camera,
+                      );
+                      if (context.mounted) GoRouter.of(context).pop();
+                    },
+                  )
+                : const SizedBox.shrink(),
+            (!kIsWeb)
+                ? const Divider(
+                    indent: 10,
+                    endIndent: 10,
+                    height: 8,
+                    thickness: 1.5,
+                  )
+                : const SizedBox.shrink(),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.add_photo_alternate_outlined,

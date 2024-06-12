@@ -17,7 +17,7 @@ abstract class IAuthRepository {
   }
 
   void init() async {
-    controller.sink.add(AuthStatus.uninitialized);
+    // controller.sink.add(AuthStatus.authenticated);
     if (await isSignedIn()) {
       controller.sink.add(AuthStatus.authenticated);
     } else {
@@ -29,9 +29,9 @@ abstract class IAuthRepository {
 
   FutureOr<Map> signIn();
 
-  void completeSignIn({required String userId, required String token}) {
-    storageRepository.write(key: 'USER_ID', value: userId);
-    storageRepository.write(key: 'TOKEN', value: token);
+  Future<void> completeSignIn({required String userId, required String token}) async{
+    await storageRepository.write(key: 'USER_ID', value: userId);
+    await storageRepository.write(key: 'TOKEN', value: token);
     controller.sink.add(AuthStatus.authenticated);
   }
 

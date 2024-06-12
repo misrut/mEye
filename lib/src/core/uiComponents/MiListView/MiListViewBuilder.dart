@@ -43,6 +43,7 @@ class MiListViewBuilder implements IMiWidgetBuilder {
       ),
       emptyDisplayText:
           Param.nullable<String, String>(component['emptyDisplayText']),
+      layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
     );
   }
 }

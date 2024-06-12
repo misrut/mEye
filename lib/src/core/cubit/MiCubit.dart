@@ -10,6 +10,7 @@ import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
 import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
+import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
 import 'package:misrut_core/src/core/actions/ReorderListAction.dart';
 import 'package:misrut_core/src/core/actions/ShareAction.dart';
 import 'package:misrut_core/src/core/actions/StringManipulator.dart';
@@ -110,6 +111,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MarkAsDeliveredAction markAsDeliveredAction = const MarkAsDeliveredAction(),
     UpdateDataInStorageAction updateDataInStorageAction =
         const UpdateDataInStorageAction(),
+    OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -131,6 +133,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[MarkAsDeliveredAction.actionType] = markAsDeliveredAction;
     actionProcessors[UpdateDataInStorageAction.actionType] =
         updateDataInStorageAction;
+    actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
@@ -413,35 +416,35 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   //   );
   // }
 
-  // dynamic resolve(
-  //   dynamic value, {
-  //   bool root = false,
-  //   Map<String, dynamic>? widgetArgs,
-  // }) {
-  //   dynamic getValue(String dataKey, ) {
-  //     if (root) {
-  //       return getData(key: dataKey, widgetArgs: {});
-  //     }
-  //     return getData(key: dataKey, widgetArgs: widgetArgs);
-  //   }
-
-  //   if (value != null) {
-  //     if (value is Map<String, dynamic> && value['condition'] != null) {
-  //       value = ConditionalsUtil.resolveCondition(
-  //         conditionMap: value,
-  //         getValue: getValue,
-  //       );
-  //     }
-  //     if (value is String) {
-  //       if (value.isNotEmpty && value[0] == '\$') {
-  //         value = getValue(value);
-  //       } else {
-  //         value = getValue(value) ?? value;
-  //       }
-  //     }
-  //   }
-  //   return null;
-  // }
+  dynamic resolve(
+    dynamic value, {
+    bool root = false,
+    Map<String, dynamic>? widgetArgs,
+  }) {
+    dynamic getValue(String dataKey) {
+      if (root) {
+        return getData(key: dataKey, widgetArgs: {});
+      }
+      return getData(key: dataKey, widgetArgs: widgetArgs);
+    }
+    if (value != null) {
+      if (value is Map<String, dynamic> && value['condition'] != null) {
+        value = ConditionalsUtil.resolveCondition(
+          conditionMap: value,
+          getValue: getValue,
+        );
+      }
+      if (value is String) {
+        if (value.isNotEmpty && value[0] == '\$') {
+          value = getValue(value);
+        } else {
+          value = getValue(value) ?? value;
+        }
+      }
+      return value;
+    }
+    return null;
+  }
 
   void searchInList({
     required String? searchTerm,

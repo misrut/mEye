@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
@@ -14,6 +15,8 @@ class DefaultPageLayout extends PageLayout {
   final Param<double, num>? bodySpacing;
   final Param<Widget, Map<String, dynamic>>? footer;
   final Param<bool, bool>? canRefresh;
+  final Param<String, String>? layoutConfig;
+  final Param<List<Widget>, List>? buttons;
 
   const DefaultPageLayout({
     super.key,
@@ -31,6 +34,8 @@ class DefaultPageLayout extends PageLayout {
     required this.bodySpacing,
     required this.footer,
     required this.canRefresh,
+    required this.layoutConfig,
+    required this.buttons,
   });
 
   DefaultPageLayout.internal({
@@ -49,11 +54,15 @@ class DefaultPageLayout extends PageLayout {
     double? bodySpacing,
     Widget? footer,
     bool? canRefresh,
+    String? layoutConfig,
+    List<Widget>? buttons,
   })  : header = Param(header),
         body = Param(body),
         bodySpacing = Param(bodySpacing),
         footer = Param(footer),
         canRefresh = Param(canRefresh),
+        layoutConfig = Param(layoutConfig),
+        buttons = Param(buttons),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -65,10 +74,19 @@ class DefaultPageLayout extends PageLayout {
         );
 
   @override
+  Widget responsiveWrapper(BuildContext context, Widget page) {
+    if (kIsWeb) {
+      return SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: page,
+      );
+    }
+    return page;
+  }
+
+  @override
   Widget buildPageLayout(BuildContext context) {
-    Widget page = SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
+    Widget page = Column(
         children: [
           resolveParam(header) ?? const SizedBox.shrink(),
           const SizedBox(height: 8),
@@ -78,18 +96,37 @@ class DefaultPageLayout extends PageLayout {
               widgetArgs: widgetArgs,
               padding: padding ?? const Param([20, 0], EdgeInsetsHelper.get),
               child: Param(
-                MiColumn(
-                  cubit: cubit,
-                  children: body,
-                  spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MiColumn(
+                      cubit: cubit,
+                      children: body,
+                      spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
+                      layoutConfig: layoutConfig ?? const Param('3-1'),
+                    ),
+                    SizedBox(height: resolveParam(bodySpacing) ?? 20),
+                    MiColumn(
+                      cubit: cubit,
+                      children: buttons,
+                      spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
+                      layoutConfig: layoutConfig ?? const Param('1'),
+                    ),
+                  ],
                 ),
               ),
             ),
           const SizedBox(height: 16),
         ],
-      ),
-    );
-    if (resolveParam(canRefresh) ?? false) {
+      );
+    if (!kIsWeb) {
+      page = SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: page,
+      );
+    }
+    if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
       return LiquidPullToRefresh(
         onRefresh: () async {
           cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
