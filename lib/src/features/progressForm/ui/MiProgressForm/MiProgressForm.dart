@@ -38,7 +38,27 @@ class MiProgressForm extends MiStatelessWidget {
   int get currentPageIndex =>
       cubit?.getData(key: pageIndexKey, widgetArgs: {}) ?? 0;
 
-  List get resolvedSections => resolveParam(sections) ?? [];
+  List get resolvedSections {
+    List resolvedSections = [];
+    for (int i = 0; i < (sections?.value.length ?? 0); i++) {
+      var resolvedSection = resolve(sections?.value[i]);
+      if (resolvedSection != null) {
+        resolvedSections.add(resolvedSection);
+      }
+    }
+    return resolvedSections;
+  }
+
+  List resolvedPages(Map currentSection) {
+    List resolvedPages = [];
+    for (int i = 0; i < ((currentSection["pages"] as List? ?? []).length); i++) {
+      var resolvedPage = resolve(currentSection["pages"][i]);
+      if (resolvedPage != null) {
+        resolvedPages.add(resolvedPage);
+      }
+    }
+    return resolvedPages;
+  }
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -46,7 +66,7 @@ class MiProgressForm extends MiStatelessWidget {
       stream: cubit?.stream,
       builder: (context, snapshot) {
         Map currentSection = resolvedSections[currentSectionIndex];
-        Map currentPage = currentSection["pages"][currentPageIndex];
+        Map currentPage = resolvedPages(currentSection)[currentPageIndex];
         Map page = currentPage;
         page['mainTitle'] = currentPage['mainTitle'] ??
             currentSection['mainTitle'] ??
