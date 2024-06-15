@@ -1,8 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,7 +16,10 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
+
+import 'MiImagePickerTagPage.dart';
 
 class MiImagePicker extends MiStatefulWidget {
   final Param<dynamic, String>? imagePath;
@@ -26,6 +27,11 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<bool, bool>? public;
   final Param<bool, bool>? allowMultiple;
   final Param<int, int>? maxImages;
+  final Param<Map, Map>? signedUrlApi;
+  final Param<String, String>? label;
+  final Param<String, String>? description;
+  final Param<String, String>? imageTaggingKey;
+  final Param<String, String>? imageTaggingLabel;
 
   const MiImagePicker({
     super.key,
@@ -42,6 +48,11 @@ class MiImagePicker extends MiStatefulWidget {
     required this.public,
     required this.allowMultiple,
     required this.maxImages,
+    required this.signedUrlApi,
+    required this.label,
+    required this.description,
+    required this.imageTaggingKey,
+    required this.imageTaggingLabel,
   });
 
   MiImagePicker.internal({
@@ -59,11 +70,21 @@ class MiImagePicker extends MiStatefulWidget {
     bool? public,
     bool? allowMultiple,
     int? maxImages,
+    Map? signedUrlApi,
+    String? label,
+    String? description,
+    String? imageTaggingKey,
+    String? imageTaggingLabel,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
         allowMultiple = Param(allowMultiple),
         maxImages = Param(maxImages),
+        signedUrlApi = Param(signedUrlApi),
+        label = Param(label),
+        description = Param(description),
+        imageTaggingKey = Param(imageTaggingKey),
+        imageTaggingLabel = Param(imageTaggingLabel),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -110,39 +131,53 @@ class MiImagePicker extends MiStatefulWidget {
     required String filePath,
     required String contentType,
   }) async {
-    // Map<String, dynamic> apiCall = {
-    //   "actionType": "apiCall",
-    //   "path": "/gl",
-    //   "apiWorkflow": "file",
-    //   "apiAction": "getUploadSignedURL",
-    //   "data": {
-    //     "FILE_PATH": filePath,
-    //     "CONTENT_TYPE": contentType,
-    //   }
-    // };
-    // apiCall['stateKey'] = '\${response}';
-    // Map<String, dynamic>? tempData = {};
-    // tempData = await cubit?.executeAction(
-    //   action: apiCall,
-    //   data: tempData,
-    //   widgetArgs: {},
-    // );
-    // var response = tempData?['response'];
-    // if (response == null) {
-    //   throw MiException(errorCode: 'UploadFailed');
-    // }
-    // String signedUrl = response['DATA']!;
-    Map<String, dynamic>? signedUrlResponse = await cubit?.apiRepository.post(
-      path: '/gl',
-      data: {
-        "workflow": "file",
-        "action": "getUploadSignedURL",
-        "FILE_PATH": filePath,
-        "CONTENT_TYPE": contentType,
-      },
-    );
-    String signedUrl = signedUrlResponse!['DATA']!['URL']!;
-    return signedUrl;
+    var resolvedSignedUrlApi = resolveParam(signedUrlApi);
+    if (resolvedSignedUrlApi != null) {
+      var apiData = resolvedSignedUrlApi['data'] ?? {};
+      String filePathKey = DataUtil.extractKey(
+          key: resolvedSignedUrlApi['filePathKey'] ?? 'FILE_PATH');
+      apiData[filePathKey] = filePath;
+      String contentTypeKey = DataUtil.extractKey(
+          key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
+      apiData[contentTypeKey] = contentType;
+      Map<String, dynamic> apiCall = {
+        "actionType": "apiCall",
+        "path": resolvedSignedUrlApi['path'],
+        "data": apiData
+      };
+      apiCall['stateKey'] = '\${response}';
+      Map<String, dynamic>? tempData = {};
+      tempData = await cubit?.executeAction(
+        action: apiCall,
+        data: tempData,
+        widgetArgs: {},
+      );
+      var response = tempData?['response'];
+      if (response == null) {
+        throw MiException(errorCode: 'UploadFailed');
+      }
+      String resultUrlKey =
+          resolvedSignedUrlApi['resultUrlKey'] ?? '\${DATA.URL}';
+      // ignore: use_build_context_synchronously
+      String signedUrl = DataUtil.getValue(
+        key: resultUrlKey,
+        data: response,
+        extraArgs: widgetArgs,
+        context: cubit!.context,
+      );
+      // Map<String, dynamic>? signedUrlResponse = await cubit?.apiRepository.post(
+      //   path: '/gl',
+      //   data: {
+      //     "workflow": "file",
+      //     "action": "getUploadSignedURL",
+      //     "FILE_PATH": filePath,
+      //     "CONTENT_TYPE": contentType,
+      //   },
+      // );
+      // String signedUrl = signedUrlResponse!['DATA']!['URL']!;
+      return signedUrl;
+    }
+    throw MiException(errorCode: 'UploadFailed');
   }
 
   Future<void> uploadFileToS3({
@@ -180,11 +215,11 @@ class MiImagePicker extends MiStatefulWidget {
   }
 
   Future<({String path, String url})> uploadImage({
-    required String path,
+    required XFile image,
     required bool public,
   }) async {
     try {
-      XFile file = XFile(path);
+      XFile file = image;
       if (!kIsWeb) {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
@@ -207,18 +242,17 @@ class MiImagePicker extends MiStatefulWidget {
     }
   }
 
-  Future<List> uploadLocalImages(List urls) async {
+  Future<List> uploadLocalImages(List imagePickerResult) async {
     try {
-      List updatedUrls = urls.toList();
-      for (int i = 0; i < urls.length; i++) {
-        if ((urls[i] as String).startsWith('path:')) {
-          ({String path, String url}) result = await uploadImage(
-              path: (urls[i] as String).split('path:').last,
-              public: resolveParam(public) ?? false);
-          updatedUrls[i] = result.path;
-        }
+      List urls = [];
+      for (int i = 0; i < imagePickerResult.length; i++) {
+        ({String path, String url}) result = await uploadImage(
+          image: imagePickerResult[i],
+          public: resolveParam(public) ?? false,
+        );
+        urls.add(result.path);
       }
-      return updatedUrls;
+      return urls;
     } catch (_) {
       rethrow;
     }
@@ -229,24 +263,24 @@ class MiImagePicker extends MiStatefulWidget {
     required dynamic imagePickerResult,
   }) async {
     try {
+      if (imagePickerResult is XFile) {
+        imagePickerResult = [imagePickerResult];
+      }
       List updatedImages = get(images).toList();
-      if (imagePickerResult is List<XFile>) {
-        for (var xFile in imagePickerResult) {
-          updatedImages.add('path:${xFile.path}');
-        }
-        updatedImages = updatedImages;
-      } else if (imagePickerResult is XFile) {
-        updatedImages = ['path:${imagePickerResult.path}'];
+      for (var xFile in imagePickerResult) {
+        updatedImages.add('path:${xFile.path}');
       }
       update(images, updatedImages);
-      if (updatedImages.isNotEmpty && context.mounted) {
-        List urls = await uploadLocalImages(updatedImages);
-        update(images, urls);
+      if ((imagePickerResult as List).isNotEmpty && context.mounted) {
+        List newUrls = await uploadLocalImages(imagePickerResult);
+        updatedImages.removeWhere((element) => element.startsWith('path:'));
+        updatedImages.addAll(newUrls);
+        update(images, updatedImages);
         dynamic updatedImagePath;
         if (resolvedAllowMultiple) {
-          updatedImagePath = urls;
+          updatedImagePath = updatedImages;
         } else {
-          updatedImagePath = urls.first;
+          updatedImagePath = updatedImages.first;
         }
         cubit?.updateData(
           key: imagePath?.value,
@@ -342,21 +376,27 @@ class MiImagePicker extends MiStatefulWidget {
       bloc: cubit,
       builder: (context, state) {
         List<String> images = get(this.images).cast<String>();
-        return DottedBorder(
-          color: resolveColor('outline') ?? Colors.grey,
-          radius: const Radius.circular(12),
-          borderType: BorderType.RRect,
-          padding: EdgeInsets.zero,
-          dashPattern: const [3, 3],
+        return Container(
+          decoration: BoxDecoration(
+            color: resolveColor('white') ?? Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: resolveColor('primary') ?? Colors.grey,
+              width: 0.5,
+            ),
+          ),
           child: ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(15)),
+            borderRadius: BorderRadius.circular(12),
             child: Center(
               child: SizedBox(
                 // height: 200,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    const SizedBox(height: 12),
                     _buildAddButton(context),
+                    _buildTaggingButton(context),
+                    const SizedBox(height: 12),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       runSpacing: 16,
@@ -439,6 +479,8 @@ class MiImagePicker extends MiStatefulWidget {
   }
 
   Widget _buildAddButton(BuildContext context) {
+    var resolvedLabel = resolveParam(label);
+    var resolvedDescription = resolveParam(description);
     return InkWell(
       onTap: () {
         // pickImageFromGallery();
@@ -452,44 +494,131 @@ class MiImagePicker extends MiStatefulWidget {
         );
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 24),
-        child: Container(
-          // padding: EdgeInsets.symmetric(horizontal: 36, vertical: 14),
-          width: 98,
-          // height: 40,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: resolveColor('accent'),
-            boxShadow: [
-              BoxShadow(
-                color: resolveColor('cardShadow') ??
-                    Colors.black.withOpacity(0.05),
-                blurRadius: 15,
-                offset: const Offset(4, 4),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.only(top: 11, bottom: 11),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.add,
-                size: 20,
-                color: resolveColor('t2'),
-              ),
-              const SizedBox(width: 4),
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.cloud_upload_outlined,
+                  size: 24,
+                  color: resolveColor('primary'),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  "Upload",
+                  style: TextStyle(
+                    color: resolveColor('primary'),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (resolvedLabel != null)
               Text(
-                "Add",
+                resolvedLabel,
                 style: TextStyle(
-                  color: resolveColor('t2'),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  color: resolveColor('t1'),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            ],
+            const SizedBox(height: 4),
+            if (resolvedDescription != null)
+              Text(
+                resolvedDescription,
+                style: TextStyle(
+                  color: resolveColor('t4'),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTaggingButton(BuildContext context) {
+    if (imageTaggingKey?.value == null) {
+      return const SizedBox.shrink();
+    }
+    var resolvedImageTaggingKey = resolveParam(imageTaggingKey);
+    return InkWell(
+      onTap: () async {
+        // Map pageArgs = {
+        //   "reorderListKey": action['reorderListKey'],
+        //   "pageTitle": pageTitle,
+        //   "pageItemsApi": pageItemsApi,
+        //   "pageItemCardLine1": action['pageItemCardLine1'],
+        //   "pageItemCardLine2": action['pageItemCardLine2'],
+        //   "pageSaveApi": action['pageSaveApi'],
+        // };
+        var popData = await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => MiImagePickerTagPage(
+              pageArgs: {
+                "taggingLabel": "Add Tag",
+                "tag": resolvedImageTaggingKey,
+              },
+            ),
           ),
+        );
+        if (popData?['TAG'] != null) {
+          cubit?.updateData(
+            key: imageTaggingKey?.value,
+            value: popData['TAG'],
+            widgetArgs: widgetArgs,
+          );
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (resolvedImageTaggingKey != null) ...[
+                  Text(
+                    resolvedImageTaggingKey,
+                    style: TextStyle(
+                      color: resolveColor('t1'),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.edit,
+                    size: 24,
+                    color: resolveColor('primary'),
+                  ),
+                ] else ...[
+                  Text(
+                    "Add Tag",
+                    style: TextStyle(
+                      color: resolveColor('primary'),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.add,
+                    size: 24,
+                    color: resolveColor('primary'),
+                  ),
+                ]
+              ],
+            ),
+          ],
         ),
       ),
     );

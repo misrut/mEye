@@ -38,6 +38,11 @@ class MiImagePickerBuilder implements IMiWidgetBuilder {
       public: Param.nullable(component['public']),
       allowMultiple: Param.nullable(component['allowMultiple']),
       maxImages: Param.nullable(component['maxImages']),
+      signedUrlApi: Param.nullable(component['signedUrlApi']),
+      label: Param.nullable(component['label']),
+      description: Param.nullable(component['description']),
+      imageTaggingKey: Param.nullable(component['imageTaggingKey']),
+      imageTaggingLabel: Param.nullable(component['imageTaggingLabel']),
     );
   }
 }
