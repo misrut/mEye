@@ -32,6 +32,7 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<String, String>? description;
   final Param<String, String>? imageTaggingKey;
   final Param<String, String>? imageTaggingLabel;
+  final Param<String, String>? imageTaggingTextFieldLabel;
 
   const MiImagePicker({
     super.key,
@@ -53,6 +54,7 @@ class MiImagePicker extends MiStatefulWidget {
     required this.description,
     required this.imageTaggingKey,
     required this.imageTaggingLabel,
+    required this.imageTaggingTextFieldLabel,
   });
 
   MiImagePicker.internal({
@@ -75,6 +77,7 @@ class MiImagePicker extends MiStatefulWidget {
     String? description,
     String? imageTaggingKey,
     String? imageTaggingLabel,
+    String? imageTaggingTextFieldLabel,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
@@ -85,6 +88,7 @@ class MiImagePicker extends MiStatefulWidget {
         description = Param(description),
         imageTaggingKey = Param(imageTaggingKey),
         imageTaggingLabel = Param(imageTaggingLabel),
+        imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -165,16 +169,6 @@ class MiImagePicker extends MiStatefulWidget {
         extraArgs: widgetArgs,
         context: cubit!.context,
       );
-      // Map<String, dynamic>? signedUrlResponse = await cubit?.apiRepository.post(
-      //   path: '/gl',
-      //   data: {
-      //     "workflow": "file",
-      //     "action": "getUploadSignedURL",
-      //     "FILE_PATH": filePath,
-      //     "CONTENT_TYPE": contentType,
-      //   },
-      // );
-      // String signedUrl = signedUrlResponse!['DATA']!['URL']!;
       return signedUrl;
     }
     throw MiException(errorCode: 'UploadFailed');
@@ -548,22 +542,17 @@ class MiImagePicker extends MiStatefulWidget {
       return const SizedBox.shrink();
     }
     var resolvedImageTaggingKey = resolveParam(imageTaggingKey);
+    var resolvedImageTaggingLabel = resolveParam(imageTaggingLabel) ?? "Add Tag";
+    var resolvedImageTaggingTextFieldLabel = resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
     return InkWell(
       onTap: () async {
-        // Map pageArgs = {
-        //   "reorderListKey": action['reorderListKey'],
-        //   "pageTitle": pageTitle,
-        //   "pageItemsApi": pageItemsApi,
-        //   "pageItemCardLine1": action['pageItemCardLine1'],
-        //   "pageItemCardLine2": action['pageItemCardLine2'],
-        //   "pageSaveApi": action['pageSaveApi'],
-        // };
         var popData = await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => MiImagePickerTagPage(
               pageArgs: {
-                "taggingLabel": "Add Tag",
+                "imageTaggingLabel": resolvedImageTaggingLabel,
+                "imageTaggingTextFieldLabel": resolvedImageTaggingTextFieldLabel,
                 "tag": resolvedImageTaggingKey,
               },
             ),
@@ -602,7 +591,7 @@ class MiImagePicker extends MiStatefulWidget {
                   ),
                 ] else ...[
                   Text(
-                    "Add Tag",
+                    resolvedImageTaggingLabel,
                     style: TextStyle(
                       color: resolveColor('primary'),
                       fontSize: 15,

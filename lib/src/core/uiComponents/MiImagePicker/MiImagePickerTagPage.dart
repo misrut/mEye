@@ -20,7 +20,7 @@ class MiImagePickerTagPage extends StatelessWidget {
       "component": "defaultPageLayout",
       "header": {
         "component": "header",
-        "title": pageArgs?['taggingLabel'] ?? "Add Tag",
+        "title": pageArgs?['imageTaggingLabel'] ?? "Add Tag",
         "leading": {"component": "backButton"}
       },
       "actions": {
@@ -44,7 +44,7 @@ class MiImagePickerTagPage extends StatelessWidget {
       "body": [
         {
           "component": "textField",
-          "label": "Tag",
+          "label": pageArgs?['imageTaggingTextFieldLabel'] ?? "Tag",
           "value": "\${TAG}",
           "isRequired": true
         },
