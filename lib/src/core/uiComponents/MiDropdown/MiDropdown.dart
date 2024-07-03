@@ -23,6 +23,7 @@ class MiDropdown extends MiStatefulWidget {
   final Param<String, String>? itemValueKey;
   final Param<String, String>? itemDisplayKey;
   final Param? onChangedAction;
+  final Param<String, String>? uniqueId;
 
   const MiDropdown({
     super.key,
@@ -50,6 +51,7 @@ class MiDropdown extends MiStatefulWidget {
     required this.itemValueKey,
     required this.itemDisplayKey,
     required this.onChangedAction,
+    required this.uniqueId,
   });
 
   @override
@@ -57,7 +59,7 @@ class MiDropdown extends MiStatefulWidget {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
+      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
 
   static const String valueKey = 'value';
   static const String displayKey = 'display';
