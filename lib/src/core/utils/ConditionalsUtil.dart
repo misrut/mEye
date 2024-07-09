@@ -13,7 +13,7 @@ class ConditionalsUtil {
       return _handleSwitch(params[0], conditionMap);
     }
     bool result = _getResultOfCondition(operator, params);
-    dynamic returnValue = null;
+    dynamic returnValue;
     if (result == true) {
       returnValue = conditionMap['true'];
     } else {

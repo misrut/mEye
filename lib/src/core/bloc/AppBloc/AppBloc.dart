@@ -181,10 +181,6 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   FutureOr<void> _onAppStarted(AppStarted event, Emitter<AppState> emit) async {
-    // _storageRepository.write(key: 'USER_ID', value: '28');
-    // _storageRepository.write(
-    //     key: 'TOKEN',
-    //     value: 'VEhJU0lTVEhFRkFTVEVTVHdheXRvYnlwYXNzdGhlU3RyaW5nMTAw');
     if (_authRepository == null) {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
