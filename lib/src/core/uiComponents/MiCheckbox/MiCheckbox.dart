@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiCheckbox extends MiStatelessWidget {
   final Param<bool, String>? value;
   final Param<String, String>? label;
-  final Param<dynamic, String>? action;
+  final Param? action;
 
   @override
   String get componentName => 'checkbox';
@@ -24,6 +27,31 @@ class MiCheckbox extends MiStatelessWidget {
     required this.label,
     required this.action,
   });
+
+  MiCheckbox.internal({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    String? value,
+    String? label,
+    dynamic action,
+  })  : value = Param(value),
+        label = Param(label),
+        action = Param(action),
+        super(
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+        );
 
   @override
   Widget buildWidget(BuildContext context) {
