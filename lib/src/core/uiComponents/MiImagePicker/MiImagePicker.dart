@@ -102,7 +102,7 @@ class MiImagePicker extends MiStatefulWidget {
   String get componentName => MiImagePickerBuilder.componentName;
 
   @override
-  String get uniqueKey => "${resolveParam(folderPath)?.hashCode.toString()}.";
+  String get uniqueKey => "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
 
   final StateVariable<List> images = const StateVariable('images', []);
 
@@ -406,6 +406,18 @@ class MiImagePicker extends MiStatefulWidget {
                             ),
                             child: Stack(
                               children: <Widget>[
+                                Positioned(
+                                  right: 1,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      removeImage(i);
+                                    },
+                                    child: Icon(
+                                      Icons.cancel,
+                                      color: resolveColor('red'),
+                                    ),
+                                  ),
+                                ),
                                 SizedBox(
                                   height: 100,
                                   width: 100,
@@ -426,18 +438,6 @@ class MiImagePicker extends MiStatefulWidget {
                                           widgetArgs: widgetArgs,
                                           imageUrl: images[i],
                                         ),
-                                ),
-                                Positioned(
-                                  right: 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      removeImage(i);
-                                    },
-                                    child: Icon(
-                                      Icons.cancel,
-                                      color: resolveColor('red'),
-                                    ),
-                                  ),
                                 ),
                                 if (images[i].startsWith('path:'))
                                   Positioned.fill(
@@ -488,49 +488,62 @@ class MiImagePicker extends MiStatefulWidget {
         );
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.cloud_upload_outlined,
-                  size: 24,
-                  color: resolveColor('primary'),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (resolvedLabel != null)
+                      Text(
+                        resolvedLabel,
+                        style: TextStyle(
+                          color: resolveColor('t1'),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    if (resolvedDescription != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          resolvedDescription,
+                          style: TextStyle(
+                            color: resolveColor('t4'),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
+                const Spacer(),
                 const SizedBox(width: 8),
-                Text(
-                  "Upload",
-                  style: TextStyle(
-                    color: resolveColor('primary'),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.cloud_upload_outlined,
+                      size: 24,
+                      color: resolveColor('primary'),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      "Upload",
+                      style: TextStyle(
+                        color: resolveColor('primary'),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            if (resolvedLabel != null)
-              Text(
-                resolvedLabel,
-                style: TextStyle(
-                  color: resolveColor('t1'),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            const SizedBox(height: 4),
-            if (resolvedDescription != null)
-              Text(
-                resolvedDescription,
-                style: TextStyle(
-                  color: resolveColor('t4'),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
           ],
         ),
       ),
@@ -542,8 +555,10 @@ class MiImagePicker extends MiStatefulWidget {
       return const SizedBox.shrink();
     }
     var resolvedImageTaggingKey = resolveParam(imageTaggingKey);
-    var resolvedImageTaggingLabel = resolveParam(imageTaggingLabel) ?? "Add Tag";
-    var resolvedImageTaggingTextFieldLabel = resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
+    var resolvedImageTaggingLabel =
+        resolveParam(imageTaggingLabel) ?? "Add Tag";
+    var resolvedImageTaggingTextFieldLabel =
+        resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
     return InkWell(
       onTap: () async {
         var popData = await Navigator.push(
@@ -552,7 +567,8 @@ class MiImagePicker extends MiStatefulWidget {
             builder: (context) => MiImagePickerTagPage(
               pageArgs: {
                 "imageTaggingLabel": resolvedImageTaggingLabel,
-                "imageTaggingTextFieldLabel": resolvedImageTaggingTextFieldLabel,
+                "imageTaggingTextFieldLabel":
+                    resolvedImageTaggingTextFieldLabel,
                 "tag": resolvedImageTaggingKey,
               },
             ),
@@ -567,26 +583,26 @@ class MiImagePicker extends MiStatefulWidget {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 if (resolvedImageTaggingKey != null) ...[
                   Text(
-                    resolvedImageTaggingKey,
+                    "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey",
                     style: TextStyle(
                       color: resolveColor('t1'),
-                      fontSize: 14,
+                      fontSize: 15,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Icon(
                     Icons.edit,
-                    size: 24,
+                    size: 20,
                     color: resolveColor('primary'),
                   ),
                 ] else ...[
@@ -595,13 +611,14 @@ class MiImagePicker extends MiStatefulWidget {
                     style: TextStyle(
                       color: resolveColor('primary'),
                       fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
+                      // decoration: TextDecoration.underline,
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 2),
                   Icon(
                     Icons.add,
-                    size: 24,
+                    size: 22,
                     color: resolveColor('primary'),
                   ),
                 ]
