@@ -50,6 +50,7 @@ class IconDataHelper {
       'store' => Icons.store,
       'business_center_outlined' => Icons.business_center_outlined,
       'delivery_dining_rounded' => Icons.delivery_dining_rounded,
+      'file_download' => Icons.file_download,
       _ => null,
     };
   }
