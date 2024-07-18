@@ -102,7 +102,8 @@ class MiImagePicker extends MiStatefulWidget {
   String get componentName => MiImagePickerBuilder.componentName;
 
   @override
-  String get uniqueKey => "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
+  String get uniqueKey =>
+      "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
 
   final StateVariable<List> images = const StateVariable('images', []);
 
@@ -406,18 +407,6 @@ class MiImagePicker extends MiStatefulWidget {
                             ),
                             child: Stack(
                               children: <Widget>[
-                                Positioned(
-                                  right: 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      removeImage(i);
-                                    },
-                                    child: Icon(
-                                      Icons.cancel,
-                                      color: resolveColor('red'),
-                                    ),
-                                  ),
-                                ),
                                 SizedBox(
                                   height: 100,
                                   width: 100,
@@ -454,6 +443,18 @@ class MiImagePicker extends MiStatefulWidget {
                                       ),
                                     ),
                                   ),
+                                Positioned(
+                                  right: 1,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      removeImage(i);
+                                    },
+                                    child: Icon(
+                                      Icons.cancel,
+                                      color: resolveColor('red'),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -494,33 +495,34 @@ class MiImagePicker extends MiStatefulWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (resolvedLabel != null)
-                      Text(
-                        resolvedLabel,
-                        style: TextStyle(
-                          color: resolveColor('t1'),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    if (resolvedDescription != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          resolvedDescription,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (resolvedLabel != null)
+                        Text(
+                          resolvedLabel,
                           style: TextStyle(
-                            color: resolveColor('t4'),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
+                            color: resolveColor('t1'),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ),
-                  ],
+                      if (resolvedDescription != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            resolvedDescription,
+                            style: TextStyle(
+                              color: resolveColor('t4'),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 const SizedBox(width: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
