@@ -17,6 +17,7 @@ import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dar
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
@@ -98,6 +99,8 @@ class MiFactory {
         const MiCollapsibleCardBuilder(),
     MiSideSheetBuilder miSideSheetBuilder = const MiSideSheetBuilder(),
     MiTableBuilder miTableBuilder = const MiTableBuilder(),
+    MiImageCarouselBuilder miImageCarouselBuilder =
+        const MiImageCarouselBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -142,6 +145,7 @@ class MiFactory {
     _builders[MiCollapsibleCardBuilder.componentName] = miCollapsibleCardBuilder;
     _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     _builders[MiTableBuilder.componentName] = miTableBuilder;
+    _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
