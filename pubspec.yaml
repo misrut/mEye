@@ -49,6 +49,7 @@ dependencies:
   flutter_inappwebview: ^6.0.0  
   carousel_slider: ^4.2.1
 
+  percent_indicator: ^4.2.3
   
 dev_dependencies:
   flutter_test:

@@ -53,6 +53,7 @@ class IconDataHelper {
       "access_time_rounded" => Icons.access_time_rounded,
       "gps_fixed_rounded" => Icons.gps_fixed_rounded,
       "map" => Icons.map,
+      'file_download' => Icons.file_download,
       _ => null,
     };
   }

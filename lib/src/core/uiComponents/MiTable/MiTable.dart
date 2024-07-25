@@ -6,6 +6,7 @@ import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class MiTable extends MiStatefulWidget {
@@ -86,23 +87,33 @@ class MiTable extends MiStatefulWidget {
   Widget buildStatefulWidget(BuildContext context) {
     List resolvedData = resolveParam(data) ?? [];
     List resolvedColumns = resolveParam(columns) ?? [];
-    return Container(
-      clipBehavior: Clip.antiAliasWithSaveLayer,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: CustomTheme.shadow100,
-      ),
-      child: Table(
-        children: getTableChildren(
-          data: resolvedData,
-          columns: resolvedColumns,
-        ),
-        columnWidths: getColumnWidths(columns: resolvedColumns),
-        border: TableBorder.all(
-          borderRadius: BorderRadius.circular(10),
-          color: Colors.transparent,
-        ),
-      ),
+    return ResponsiveBuilder(
+      builder: (context, constraints, layout) {
+        if (layout == LayoutType.compact) {
+          return buildCompactView(
+            data: resolvedData,
+            columns: resolvedColumns,
+          );
+        }
+        return Container(
+          clipBehavior: Clip.antiAliasWithSaveLayer,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: CustomTheme.shadow100,
+          ),
+          child: Table(
+            children: getTableChildren(
+              data: resolvedData,
+              columns: resolvedColumns,
+            ),
+            columnWidths: getColumnWidths(columns: resolvedColumns),
+            border: TableBorder.all(
+              borderRadius: BorderRadius.circular(10),
+              color: Colors.transparent,
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -151,7 +162,7 @@ class MiTable extends MiStatefulWidget {
     List<Widget> extraColumns = getExtraColumns(
       data: data,
       columns: columns,
-      isHeader: true,
+      rowIndex: -1,
     );
     headerChildren.addAll(extraColumns);
     for (int i = 0; i < columns.length; i++) {
@@ -225,7 +236,6 @@ class MiTable extends MiStatefulWidget {
       data: data,
       columns: columns,
       rowIndex: rowIndex,
-      isHeader: false,
     );
     rowChildren.addAll(extraColumns);
     for (int i = 0; i < columns.length; i++) {
@@ -291,44 +301,55 @@ class MiTable extends MiStatefulWidget {
   List<Widget> getExtraColumns({
     required List data,
     required List columns,
-    int rowIndex = -1,
-    required bool isHeader,
+    required int rowIndex,
   }) {
     List<Widget> extraColumns = [];
     if (resolveParam(canSelectRow) == true) {
-      if (isHeader) {
+      if (rowIndex == -1) {
         extraColumns.add(const SizedBox.shrink());
       } else {
         Widget checkbox = TableCell(
           verticalAlignment: TableCellVerticalAlignment.middle,
-          child: SizedBox(
-            height: 28,
-            width: 28,
-            child: FittedBox(
-              child: Checkbox(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                side: const BorderSide(
-                  width: 0.7,
-                ),
-                activeColor: resolveColor('accent'),
-                value: isSelectedRow(rowIndex: rowIndex),
-                onChanged: (newValue) {
-                  selectRow(
-                    data: data,
-                    columns: columns,
-                    rowIndex: rowIndex,
-                  );
-                },
-              ),
-            ),
+          child: getCheckbox(
+            data: data,
+            columns: columns,
+            rowIndex: rowIndex,
           ),
         );
         extraColumns.add(checkbox);
       }
     }
     return extraColumns;
+  }
+
+  Widget getCheckbox({
+    required List data,
+    required List columns,
+    required int rowIndex,
+  }) {
+    return SizedBox(
+      height: 28,
+      width: 28,
+      child: FittedBox(
+        child: Checkbox(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(4),
+          ),
+          side: const BorderSide(
+            width: 0.7,
+          ),
+          activeColor: resolveColor('accent'),
+          value: isSelectedRow(rowIndex: rowIndex),
+          onChanged: (newValue) {
+            selectRow(
+              data: data,
+              columns: columns,
+              rowIndex: rowIndex,
+            );
+          },
+        ),
+      ),
+    );
   }
 
   Map<int, TableColumnWidth> getExtraColumnWidths() {
@@ -341,12 +362,14 @@ class MiTable extends MiStatefulWidget {
     return extraColumnWidths;
   }
 
-  Color? getRowColor({required int rowIndex}) {
+  Color? getRowColor({required int rowIndex, bool alternate = true}) {
     if (isSelectedRow(rowIndex: rowIndex)) {
       return resolveColor('primaryContainer');
     }
-    if (rowIndex % 2 != 0) {
-      return resolveColor('neutral98');
+    if (alternate) {
+      if (rowIndex % 2 != 0) {
+        return resolveColor('neutral98');
+      }
     }
     return resolveColor('neutral100');
   }
@@ -431,6 +454,120 @@ class MiTable extends MiStatefulWidget {
         resolveParam(onSelectRow),
       ],
       widgetArgs: widgetArgs,
+    );
+  }
+
+  Widget buildCompactView({
+    required List data,
+    required List columns,
+  }) {
+    return ListView.builder(
+      itemCount: data.length,
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemBuilder: (context, rowIndex) {
+        return buildRowCompact(
+          columns: columns,
+          data: data,
+          rowIndex: rowIndex,
+        );
+      },
+    );
+  }
+
+  Widget buildRowCompact({
+    required List columns,
+    required List data,
+    required int rowIndex,
+  }) {
+    bool resolvedCanSelectRow = resolveParam(canSelectRow) ?? false;
+    return GestureDetector(
+      onTap: () {
+        if (resolvedCanSelectRow) {
+          selectRow(
+            data: data,
+            columns: columns,
+            rowIndex: rowIndex,
+          );
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: getRowColor(rowIndex: rowIndex, alternate: false),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color:
+                  resolveColor('cardShadow') ?? Colors.black.withOpacity(0.1),
+              blurRadius: 8,
+              offset: const Offset(1, 1),
+            ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (int columnIndex = 0;
+                    columnIndex < columns.length;
+                    columnIndex++)
+                  buildCellCompact(
+                    data: data,
+                    columns: columns,
+                    rowIndex: rowIndex,
+                    columnIndex: columnIndex,
+                  ),
+              ],
+            ),
+            const Spacer(),
+            Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (resolvedCanSelectRow)
+                    getCheckbox(
+                      data: data,
+                      columns: columns,
+                      rowIndex: rowIndex,
+                    )
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildCellCompact({
+    required List data,
+    required List columns,
+    required int rowIndex,
+    required int columnIndex,
+  }) {
+    String dataText =
+        (data[rowIndex][columns[columnIndex]['key']])?.toString() ?? '';
+    String columnName = columns[columnIndex]['title'];
+    return Row(
+      children: [
+        Text(
+          "$columnName: ",
+          style: TextStyle(
+            color: resolveColor('t1'),
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Text(
+          dataText,
+          style: TextStyle(
+            color: resolveColor('t1'),
+            fontSize: 16,
+          ),
+        ),
+      ],
     );
   }
 }

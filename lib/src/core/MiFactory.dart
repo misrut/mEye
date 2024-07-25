@@ -21,6 +21,7 @@ import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousa
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
@@ -101,6 +102,7 @@ class MiFactory {
     MiTableBuilder miTableBuilder = const MiTableBuilder(),
     MiImageCarouselBuilder miImageCarouselBuilder =
         const MiImageCarouselBuilder(),
+    MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -146,6 +148,7 @@ class MiFactory {
     _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     _builders[MiTableBuilder.componentName] = miTableBuilder;
     _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
+    _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
