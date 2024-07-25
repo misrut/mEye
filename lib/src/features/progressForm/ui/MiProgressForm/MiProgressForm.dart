@@ -192,7 +192,7 @@ class MiProgressForm extends MiStatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 8, top: 8),
                     child: Text(
-                      page['mainTitle'] ?? '',
+                      resolve(page['mainTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('onSurface'),
                         fontSize: 20,
@@ -222,7 +222,7 @@ class MiProgressForm extends MiStatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      page['pageTitle'] ?? '',
+                      resolve(page['pageTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('onSurface'),
                         fontSize: 32,
@@ -231,7 +231,7 @@ class MiProgressForm extends MiStatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      page['pageSubTitle'] ?? '',
+                      resolve(page['pageSubTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('outlineVariant'),
                         fontSize: 15,
