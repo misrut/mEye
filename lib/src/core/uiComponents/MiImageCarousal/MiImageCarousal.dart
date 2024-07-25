@@ -6,7 +6,6 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiImageCarousel extends MiStatelessWidget {
   final Param<List, List>? imageUrls;
- 
 
   MiImageCarousel({
     super.key,
@@ -23,55 +22,49 @@ class MiImageCarousel extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return StreamBuilder(
-        stream: cubit?.stream,
-        builder: (context, snapshot) {
-          List resolvedImageUrls=[];
-          if (resolveParam(imageUrls) is List) {
-            resolvedImageUrls = resolveParam(imageUrls) as List;
-          } else if (resolveParam(imageUrls) is String) {
-            resolvedImageUrls = [resolveParam(imageUrls) as String];
-          }
-          return LayoutBuilder(builder: (context, constraints) {
-            return CarouselSlider(
-              options: CarouselOptions(
-                height: 180.0 ,
-                aspectRatio: 16 / 9,
-                viewportFraction: 0.8,
-                initialPage: 0,
-                enableInfiniteScroll: true,
-                reverse: false,
-                autoPlay: true,
-                autoPlayInterval: const Duration(seconds: 3),
-                autoPlayAnimationDuration: const Duration(milliseconds: 800),
-                autoPlayCurve: Curves.fastOutSlowIn,
-                enlargeCenterPage: true,
-                enlargeFactor: 0.3,
-                onPageChanged: (index, reason) {
-                  // handle page change if necessary
-                },
-                scrollDirection: Axis.horizontal,
+    List resolvedImageUrls = [];
+    if (resolveParam(imageUrls) is List) {
+      resolvedImageUrls = resolveParam(imageUrls) as List;
+    } else if (resolveParam(imageUrls) is String) {
+      resolvedImageUrls = [resolveParam(imageUrls) as String];
+    }
+    return CarouselSlider(
+      options: CarouselOptions(
+        height: 180.0,
+        aspectRatio: 16 / 9,
+        viewportFraction: 0.8,
+        initialPage: 0,
+        enableInfiniteScroll: true,
+        reverse: false,
+        autoPlay: true,
+        autoPlayInterval: const Duration(seconds: 3),
+        autoPlayAnimationDuration: const Duration(milliseconds: 800),
+        autoPlayCurve: Curves.fastOutSlowIn,
+        enlargeCenterPage: true,
+        enlargeFactor: 0.3,
+        onPageChanged: (index, reason) {
+          // handle page change if necessary
+        },
+        scrollDirection: Axis.horizontal,
+      ),
+      items: resolvedImageUrls.map((i) {
+        return Builder(
+          builder: (BuildContext context) {
+            return Container(
+              width: 366,
+              margin: const EdgeInsets.symmetric(horizontal: 5.0),
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                color: Colors.white,
               ),
-              items: resolvedImageUrls.map((i) {
-                return Builder(
-                  builder: (BuildContext context) {
-                    return Container(
-                      width: 366,
-                      margin: const EdgeInsets.symmetric(horizontal: 5.0),
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                        color: Colors.white,
-                      ),
-                      child: Image.network(
-                        i,
-                        fit: BoxFit.cover,
-                      ),
-                    );
-                  },
-                );
-              }).toList(),
+              child: Image.network(
+                i,
+                fit: BoxFit.cover,
+              ),
             );
-          });
-        });
+          },
+        );
+      }).toList(),
+    );
   }
 }
