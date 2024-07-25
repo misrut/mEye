@@ -37,6 +37,7 @@ class MiImageCarouselBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       imageUrls: Param.nullable<List, List>(
           component['imageUrls']),
+      autoPlay: Param.nullable(component['autoPlay']),
           
     );
   }

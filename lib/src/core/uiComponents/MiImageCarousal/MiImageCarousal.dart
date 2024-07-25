@@ -1,13 +1,15 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:misrut_core/misrut_core.dart';
 // import 'package:fan_carousel_image_slider/fan_carousel_image_slider.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiImageCarousel extends MiStatelessWidget {
   final Param<List, List>? imageUrls;
+  final Param<bool, bool>? autoPlay;
 
-  MiImageCarousel({
+  const MiImageCarousel({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -18,6 +20,7 @@ class MiImageCarousel extends MiStatelessWidget {
     required super.width,
     required super.height,
     required this.imageUrls,
+    required this.autoPlay
   });
 
   @override
@@ -36,7 +39,7 @@ class MiImageCarousel extends MiStatelessWidget {
         initialPage: 0,
         enableInfiniteScroll: true,
         reverse: false,
-        autoPlay: true,
+        autoPlay: resolveParam(autoPlay)?? false,
         autoPlayInterval: const Duration(seconds: 3),
         autoPlayAnimationDuration: const Duration(milliseconds: 800),
         autoPlayCurve: Curves.fastOutSlowIn,
@@ -57,9 +60,8 @@ class MiImageCarousel extends MiStatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
                 color: Colors.white,
               ),
-              child: Image.network(
-                i,
-                fit: BoxFit.cover,
+              child: MiNetworkImage.internal(
+                imageUrl: i,
               ),
             );
           },
