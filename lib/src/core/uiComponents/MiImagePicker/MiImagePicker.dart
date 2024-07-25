@@ -426,24 +426,7 @@ class MiImagePicker extends MiStatefulWidget {
                                 SizedBox(
                                   height: 100,
                                   width: 100,
-                                  child: (images[i].startsWith('path:') ||
-                                          images[i].startsWith('preview_path:'))
-                                      ? (!kIsWeb)
-                                          ? Image.file(
-                                              File(
-                                                images[i].split('path:').last,
-                                              ),
-                                              fit: BoxFit.cover,
-                                            )
-                                          : Image.network(
-                                              images[i].split('path:').last,
-                                              fit: BoxFit.cover,
-                                            )
-                                      : MiNetworkImage.internal(
-                                          cubit: cubit,
-                                          widgetArgs: widgetArgs,
-                                          imageUrl: images[i],
-                                        ),
+                                  child: buildImage(images[i]),
                                 ),
                                 if (images[i].startsWith('path:'))
                                   Positioned.fill(
@@ -487,6 +470,37 @@ class MiImagePicker extends MiStatefulWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget buildImage(String url) {
+    if (url.startsWith('path:') || url.startsWith('preview_path:')) {
+      late String updatedUrl;
+      if (url.startsWith('path:')) {
+        updatedUrl = url.split('path:').last;
+      } else if (url.startsWith('preview_path:')) {
+        updatedUrl = url.split('preview_path:').last;
+      } else {
+        updatedUrl = url;
+      }
+      if (!kIsWeb) {
+        return Image.file(
+          File(
+            updatedUrl,
+          ),
+          fit: BoxFit.cover,
+        );
+      } else {
+        return Image.network(
+          updatedUrl,
+          fit: BoxFit.cover,
+        );
+      }
+    }
+    return MiNetworkImage.internal(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      imageUrl: url,
     );
   }
 
