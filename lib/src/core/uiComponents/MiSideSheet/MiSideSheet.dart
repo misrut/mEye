@@ -374,34 +374,4 @@ class MiSideSheet extends MiStatefulWidget {
       },
     );
   }
-
-  Widget _buildShowHideSummary() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        GestureDetector(
-          onTap: () {
-            update(collapsed, !get(collapsed));
-          },
-          child: Text(
-            (get(collapsed)) ? "Show Order Summary" : "Hide Order Summary",
-            style: TextStyle(
-              color: resolveColor('primary'),
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        // SizedBox(width: 10),
-        Icon(
-          (get(collapsed))
-              ? Icons.arrow_drop_down_rounded
-              : Icons.arrow_drop_up_rounded,
-          color: resolveColor('primary'),
-          size: 32,
-        ),
-      ],
-    );
-  }
 }

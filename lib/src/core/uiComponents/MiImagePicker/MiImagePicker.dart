@@ -33,6 +33,7 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<String, String>? imageTaggingKey;
   final Param<String, String>? imageTaggingLabel;
   final Param<String, String>? imageTaggingTextFieldLabel;
+  final Param<bool, bool>? localPreview;
 
   const MiImagePicker({
     super.key,
@@ -55,6 +56,7 @@ class MiImagePicker extends MiStatefulWidget {
     required this.imageTaggingKey,
     required this.imageTaggingLabel,
     required this.imageTaggingTextFieldLabel,
+    required this.localPreview,
   });
 
   MiImagePicker.internal({
@@ -78,6 +80,7 @@ class MiImagePicker extends MiStatefulWidget {
     String? imageTaggingKey,
     String? imageTaggingLabel,
     String? imageTaggingTextFieldLabel,
+    bool? localPreview,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
@@ -89,6 +92,7 @@ class MiImagePicker extends MiStatefulWidget {
         imageTaggingKey = Param(imageTaggingKey),
         imageTaggingLabel = Param(imageTaggingLabel),
         imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
+        localPreview = Param(localPreview),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -102,7 +106,8 @@ class MiImagePicker extends MiStatefulWidget {
   String get componentName => MiImagePickerBuilder.componentName;
 
   @override
-  String get uniqueKey => "${resolveParam(folderPath)?.hashCode.toString()}.";
+  String get uniqueKey =>
+      "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
 
   final StateVariable<List> images = const StateVariable('images', []);
 
@@ -135,41 +140,45 @@ class MiImagePicker extends MiStatefulWidget {
     required String filePath,
     required String contentType,
   }) async {
-    var resolvedSignedUrlApi = resolveParam(signedUrlApi);
-    if (resolvedSignedUrlApi != null) {
-      var apiData = resolvedSignedUrlApi['data'] ?? {};
-      String filePathKey = DataUtil.extractKey(
-          key: resolvedSignedUrlApi['filePathKey'] ?? 'FILE_PATH');
-      apiData[filePathKey] = filePath;
-      String contentTypeKey = DataUtil.extractKey(
-          key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
-      apiData[contentTypeKey] = contentType;
-      Map<String, dynamic> apiCall = {
-        "actionType": "apiCall",
-        "path": resolvedSignedUrlApi['path'],
-        "data": apiData
-      };
-      apiCall['stateKey'] = '\${response}';
-      Map<String, dynamic>? tempData = {};
-      tempData = await cubit?.executeAction(
-        action: apiCall,
-        data: tempData,
-        widgetArgs: {},
-      );
-      var response = tempData?['response'];
-      if (response == null) {
-        throw MiException(errorCode: 'UploadFailed');
+    try {
+      var resolvedSignedUrlApi = resolveParam(signedUrlApi);
+      if (resolvedSignedUrlApi != null) {
+        var apiData = resolvedSignedUrlApi['data'] ?? {};
+        String filePathKey = DataUtil.extractKey(
+            key: resolvedSignedUrlApi['filePathKey'] ?? 'FILE_PATH');
+        apiData[filePathKey] = filePath;
+        String contentTypeKey = DataUtil.extractKey(
+            key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
+        apiData[contentTypeKey] = contentType;
+        Map<String, dynamic> apiCall = {
+          "actionType": "apiCall",
+          "path": resolvedSignedUrlApi['path'],
+          "data": apiData
+        };
+        apiCall['stateKey'] = '\${response}';
+        Map<String, dynamic>? tempData = {};
+        tempData = await cubit?.executeAction(
+          action: apiCall,
+          data: tempData,
+          widgetArgs: {},
+        );
+        var response = tempData?['response'];
+        if (response == null) {
+          throw MiException(errorCode: 'UploadFailed');
+        }
+        String resultUrlKey =
+            resolvedSignedUrlApi['resultUrlKey'] ?? '\${DATA.URL}';
+        // ignore: use_build_context_synchronously
+        String signedUrl = DataUtil.getValue(
+          key: resultUrlKey,
+          data: response,
+          extraArgs: widgetArgs,
+          context: cubit!.context,
+        );
+        return signedUrl;
       }
-      String resultUrlKey =
-          resolvedSignedUrlApi['resultUrlKey'] ?? '\${DATA.URL}';
-      // ignore: use_build_context_synchronously
-      String signedUrl = DataUtil.getValue(
-        key: resultUrlKey,
-        data: response,
-        extraArgs: widgetArgs,
-        context: cubit!.context,
-      );
-      return signedUrl;
+    } catch (_) {
+      rethrow;
     }
     throw MiException(errorCode: 'UploadFailed');
   }
@@ -203,7 +212,7 @@ class MiImagePicker extends MiStatefulWidget {
       } else {
         throw MiException(errorCode: 'UploadFailed');
       }
-    } on Exception catch (_) {
+    } catch (_) {
       throw MiException(errorCode: 'UploadFailed');
     }
   }
@@ -267,8 +276,16 @@ class MiImagePicker extends MiStatefulWidget {
       update(images, updatedImages);
       if ((imagePickerResult as List).isNotEmpty && context.mounted) {
         List newUrls = await uploadLocalImages(imagePickerResult);
-        updatedImages.removeWhere((element) => element.startsWith('path:'));
-        updatedImages.addAll(newUrls);
+        if ((resolveParam(localPreview) ?? false) == true) {
+          for (int i = 0; i < updatedImages.length; i++) {
+            if ((updatedImages[i] as String).startsWith('path:')) {
+              updatedImages[i] = "preview_${updatedImages[i]}";
+            }
+          }
+        } else {
+          updatedImages.removeWhere((element) => element.startsWith('path:'));
+          updatedImages.addAll(newUrls);
+        }
         update(images, updatedImages);
         dynamic updatedImagePath;
         if (resolvedAllowMultiple) {
@@ -286,14 +303,14 @@ class MiImagePicker extends MiStatefulWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Upload failed, please try again!')));
-        List updatedImages = get(images).toList();
-        for (int i = 0; i < updatedImages.length; i++) {
-          if ((updatedImages[i] as String).startsWith('path:')) {
-            updatedImages.removeAt(i);
-          }
-        }
-        update(images, updatedImages);
       }
+      List updatedImages = get(images).toList();
+      for (int i = 0; i < updatedImages.length; i++) {
+        if ((updatedImages[i] as String).startsWith('path:')) {
+          updatedImages.removeAt(i);
+        }
+      }
+      update(images, updatedImages);
     }
   }
 
@@ -409,7 +426,8 @@ class MiImagePicker extends MiStatefulWidget {
                                 SizedBox(
                                   height: 100,
                                   width: 100,
-                                  child: images[i].startsWith('path:')
+                                  child: (images[i].startsWith('path:') ||
+                                          images[i].startsWith('preview_path:'))
                                       ? (!kIsWeb)
                                           ? Image.file(
                                               File(
@@ -427,18 +445,6 @@ class MiImagePicker extends MiStatefulWidget {
                                           imageUrl: images[i],
                                         ),
                                 ),
-                                Positioned(
-                                  right: 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      removeImage(i);
-                                    },
-                                    child: Icon(
-                                      Icons.cancel,
-                                      color: resolveColor('red'),
-                                    ),
-                                  ),
-                                ),
                                 if (images[i].startsWith('path:'))
                                   Positioned.fill(
                                     child: Container(
@@ -454,6 +460,18 @@ class MiImagePicker extends MiStatefulWidget {
                                       ),
                                     ),
                                   ),
+                                Positioned(
+                                  right: 1,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      removeImage(i);
+                                    },
+                                    child: Icon(
+                                      Icons.cancel,
+                                      color: resolveColor('red'),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -482,55 +500,69 @@ class MiImagePicker extends MiStatefulWidget {
           context: context,
           barrierColor: Colors.black.withOpacity(0.25),
           backgroundColor: Colors.transparent,
-          builder: (context) {
+          builder: (popupContext) {
             return _buildBottomPopUp(context);
           },
         );
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.cloud_upload_outlined,
-                  size: 24,
-                  color: resolveColor('primary'),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (resolvedLabel != null)
+                        Text(
+                          resolvedLabel,
+                          style: TextStyle(
+                            color: resolveColor('t1'),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      if (resolvedDescription != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            resolvedDescription,
+                            style: TextStyle(
+                              color: resolveColor('t4'),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  "Upload",
-                  style: TextStyle(
-                    color: resolveColor('primary'),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.cloud_upload_outlined,
+                      size: 24,
+                      color: resolveColor('primary'),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      "Upload",
+                      style: TextStyle(
+                        color: resolveColor('primary'),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            if (resolvedLabel != null)
-              Text(
-                resolvedLabel,
-                style: TextStyle(
-                  color: resolveColor('t1'),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            const SizedBox(height: 4),
-            if (resolvedDescription != null)
-              Text(
-                resolvedDescription,
-                style: TextStyle(
-                  color: resolveColor('t4'),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
           ],
         ),
       ),
@@ -542,8 +574,10 @@ class MiImagePicker extends MiStatefulWidget {
       return const SizedBox.shrink();
     }
     var resolvedImageTaggingKey = resolveParam(imageTaggingKey);
-    var resolvedImageTaggingLabel = resolveParam(imageTaggingLabel) ?? "Add Tag";
-    var resolvedImageTaggingTextFieldLabel = resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
+    var resolvedImageTaggingLabel =
+        resolveParam(imageTaggingLabel) ?? "Add Tag";
+    var resolvedImageTaggingTextFieldLabel =
+        resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
     return InkWell(
       onTap: () async {
         var popData = await Navigator.push(
@@ -552,7 +586,8 @@ class MiImagePicker extends MiStatefulWidget {
             builder: (context) => MiImagePickerTagPage(
               pageArgs: {
                 "imageTaggingLabel": resolvedImageTaggingLabel,
-                "imageTaggingTextFieldLabel": resolvedImageTaggingTextFieldLabel,
+                "imageTaggingTextFieldLabel":
+                    resolvedImageTaggingTextFieldLabel,
                 "tag": resolvedImageTaggingKey,
               },
             ),
@@ -567,26 +602,26 @@ class MiImagePicker extends MiStatefulWidget {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 if (resolvedImageTaggingKey != null) ...[
                   Text(
-                    resolvedImageTaggingKey,
+                    "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey",
                     style: TextStyle(
                       color: resolveColor('t1'),
-                      fontSize: 14,
+                      fontSize: 15,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Icon(
                     Icons.edit,
-                    size: 24,
+                    size: 20,
                     color: resolveColor('primary'),
                   ),
                 ] else ...[
@@ -595,13 +630,14 @@ class MiImagePicker extends MiStatefulWidget {
                     style: TextStyle(
                       color: resolveColor('primary'),
                       fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
+                      // decoration: TextDecoration.underline,
                     ),
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 2),
                   Icon(
                     Icons.add,
-                    size: 24,
+                    size: 22,
                     color: resolveColor('primary'),
                   ),
                 ]

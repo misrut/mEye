@@ -45,6 +45,7 @@ class MiImagePickerBuilder implements IMiWidgetBuilder {
       imageTaggingLabel: Param.nullable(component['imageTaggingLabel']),
       imageTaggingTextFieldLabel:
           Param.nullable(component['imageTaggingTextFieldLabel']),
+      localPreview: Param.nullable(component['localPreview']),
     );
   }
 }

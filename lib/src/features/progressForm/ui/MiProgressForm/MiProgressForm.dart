@@ -51,7 +51,9 @@ class MiProgressForm extends MiStatelessWidget {
 
   List resolvedPages(Map currentSection) {
     List resolvedPages = [];
-    for (int i = 0; i < ((currentSection["pages"] as List? ?? []).length); i++) {
+    for (int i = 0;
+        i < ((currentSection["pages"] as List? ?? []).length);
+        i++) {
       var resolvedPage = resolve(currentSection["pages"][i]);
       if (resolvedPage != null) {
         resolvedPages.add(resolvedPage);
@@ -388,7 +390,7 @@ class MiProgressForm extends MiStatelessWidget {
     int currentPageIndex = this.currentPageIndex;
     var onNextAction = page["nextButton"]?["onNext"];
     var resolvedPages =
-        (resolvedSections[currentSectionIndex]["pages"] as List);
+        this.resolvedPages(resolvedSections[currentSectionIndex]);
     if (resolvedPages.length > currentPageIndex + 1) {
       cubit?.invokeAction(
         action: [
@@ -512,8 +514,7 @@ class MiProgressForm extends MiStatelessWidget {
       if (currentSectionIndex > 0) {
         int previousSectionIndex = currentSectionIndex - 1;
         int previousSectionLastPageIndex =
-            (resolvedSections[previousSectionIndex]["pages"] as List).length -
-                1;
+            resolvedPages(resolvedSections[currentSectionIndex]).length - 1;
         cubit?.invokeAction(action: [
           onPreviousAction,
           {
@@ -540,8 +541,8 @@ class MiProgressForm extends MiStatelessWidget {
       var enabledValue = page['previousButton']['enabled'];
       dynamic newEnabled;
       if (enabledValue is String) {
-        newEnabled =
-            cubit?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
+          newEnabled = cubit
+            ?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
       } else {
         newEnabled = resolveParam(Param(enabledValue));
       }
