@@ -541,7 +541,7 @@ class MiProgressForm extends MiStatelessWidget {
       var enabledValue = page['previousButton']['enabled'];
       dynamic newEnabled;
       if (enabledValue is String) {
-        newEnabled = cubit
+          newEnabled = cubit
             ?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
       } else {
         newEnabled = resolveParam(Param(enabledValue));
