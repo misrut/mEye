@@ -41,10 +41,10 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
           component['progressColor'], factory.cubit.themeRepository.helper.get),
       backgroundColor: Param.nullable<Color, String>(
           component['backgroundColor'], factory.cubit.themeRepository.helper.get),
-      trailing: Param.nullable<String, String>(component['trailing']),
-      leading: Param.nullable<String, String>(component['leading']),
-      trailingHeading: Param.nullable<String, String>(component['trailingHeading']),
-      leadingHeading: Param.nullable<String, String>(component['leadingHeading']),
+      trailingValue: Param.nullable<String, String>(component['trailingValue']),
+      leadingValue: Param.nullable<String, String>(component['leadingValue']),
+      trailingLabel: Param.nullable<String, String>(component['trailingLabel']),
+      leadingLabel: Param.nullable<String, String>(component['leadingLabel']),
       center: Param.nullable<String, String>(component['center']),
       lineWidth: Param.nullable<double, num>(component['lineWidth'], DoubleHelper.get)
 
