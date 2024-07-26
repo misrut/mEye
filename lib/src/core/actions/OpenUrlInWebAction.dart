@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:universal_html/html.dart' as html;
 
 class OpenUrlInWebAction extends MiAction {
   static const String actionType = 'openUrl';
@@ -21,6 +23,11 @@ class OpenUrlInWebAction extends MiAction {
       extraArgs: widgetArgs,
       context: cubit.context,
     );
+    if (kIsWeb) {
+      if (action['webOpeningBehaviour'] == "sameTab") {
+        html.window.open(url, "_self");
+      }
+    }
     await launchUrlString(
       url,
       mode: LaunchMode.externalApplication,
