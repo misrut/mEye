@@ -24,7 +24,7 @@ class OpenUrlInWebAction extends MiAction {
       context: cubit.context,
     );
     if (kIsWeb) {
-      if (action['webOpeningBehaviour'] == "sameTab") {
+      if (action['webOpeningBehaviour'] == "currentTab") {
         html.window.open(url, "_self");
         return data;
       }
