@@ -26,6 +26,7 @@ class OpenUrlInWebAction extends MiAction {
     if (kIsWeb) {
       if (action['webOpeningBehaviour'] == "sameTab") {
         html.window.open(url, "_self");
+        return data;
       }
     }
     await launchUrlString(
