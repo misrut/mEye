@@ -514,7 +514,7 @@ class MiProgressForm extends MiStatelessWidget {
       if (currentSectionIndex > 0) {
         int previousSectionIndex = currentSectionIndex - 1;
         int previousSectionLastPageIndex =
-            resolvedPages(resolvedSections[currentSectionIndex]).length - 1;
+            resolvedPages(resolvedSections[previousSectionIndex]).length - 1;
         cubit?.invokeAction(action: [
           onPreviousAction,
           {
