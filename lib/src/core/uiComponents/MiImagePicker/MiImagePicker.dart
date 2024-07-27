@@ -107,7 +107,7 @@ class MiImagePicker extends MiStatefulWidget {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
+      "${resolveParam(label)?.hashCode.toString()}|${resolveParamToString(folderPath)?.hashCode.toString()}.";
 
   final StateVariable<List> images = const StateVariable('images', []);
 
@@ -230,7 +230,7 @@ class MiImagePicker extends MiStatefulWidget {
         }
       }
       String extension = file.name.split('.').last;
-      String resolvedFolderPath = resolveParam(folderPath) ?? '';
+      String resolvedFolderPath = resolveParamToString(folderPath) ?? '';
       String fileName = "${DateTime.now().millisecondsSinceEpoch}.$extension";
       String filePath = "$resolvedFolderPath/$fileName";
       String contentType = MimeUtil.fromExtension(extension);
