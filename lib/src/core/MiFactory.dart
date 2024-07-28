@@ -27,6 +27,7 @@ import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheetBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiSlider/MiSliderBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
@@ -100,6 +101,7 @@ class MiFactory {
     MiSideSheetBuilder miSideSheetBuilder = const MiSideSheetBuilder(),
     MiTableBuilder miTableBuilder = const MiTableBuilder(),
     MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
+    MiSliderBuilder miSliderBuilder = const MiSliderBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -145,6 +147,7 @@ class MiFactory {
     _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     _builders[MiTableBuilder.componentName] = miTableBuilder;
     _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
+    _builders[MiSliderBuilder.componentName] = miSliderBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
