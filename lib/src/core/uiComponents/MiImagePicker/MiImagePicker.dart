@@ -286,12 +286,15 @@ class MiImagePicker extends MiStatefulWidget {
           updatedImages.removeWhere((element) => element.startsWith('path:'));
           updatedImages.addAll(newUrls);
         }
+        if (!resolvedAllowMultiple) {
+          updatedImages = [updatedImages.last];
+        }
         update(images, updatedImages);
-        dynamic updatedImagePath;
+        dynamic updatedImagePath = resolveParam(imagePath);
         if (resolvedAllowMultiple) {
-          updatedImagePath = updatedImages;
+          updatedImagePath.addAll(newUrls);
         } else {
-          updatedImagePath = updatedImages.first;
+          updatedImagePath = newUrls.last;
         }
         cubit?.updateData(
           key: imagePath?.value,
