@@ -18,6 +18,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
   final Param<double, num>? borderWidth;
   final Param<Color, String>? borderColor;
   final Param<bool, bool>? print;
+  final Param? uniqueId;
 
   const MiCollapsibleCard({
     super.key,
@@ -37,6 +38,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
     required this.borderWidth,
     required this.borderColor,
     required this.print,
+    required this.uniqueId,
   });
 
   @override
@@ -44,7 +46,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
 
   @override
   String get uniqueKey =>
-      '${resolveParam(highlightLine1)?.hashCode}${widgetArgs?.toString().hashCode}';
+      '${resolveParam(uniqueId)?.hashCode}${resolveParam(highlightLine1)?.hashCode}${widgetArgs?.toString().hashCode}';
 
   final StateVariable<bool> collapsed = const StateVariable('collapsed', true);
 
@@ -175,7 +177,12 @@ class MiCollapsibleCard extends MiStatefulWidget {
   Widget _buildButtonSection(BoxConstraints constraints, Map section,
       Map<String, dynamic>? widgetArgs) {
     var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
-    var resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
+    dynamic resolvedLine2;
+    if (section['line2'] is String) {
+      resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
+    } else if (section['line2'] is Map) {
+      resolvedLine2 = _buildSection(constraints, section['line2'], widgetArgs);
+    }
     return SizedBox(
       width: constraints.maxWidth,
       child: Row(
@@ -196,14 +203,16 @@ class MiCollapsibleCard extends MiStatefulWidget {
                       weight: 400,
                     ),
                   ),
-                if (resolvedLine2 != null)
+                if (resolvedLine2 != null && resolvedLine2 is String)
                   MiText.internal(
                     cubit: cubit,
                     widgetArgs: widgetArgs,
                     text: resolvedLine2,
                     maxLines: 6,
                     weight: 400,
-                  ),
+                  )
+                else if (resolvedLine2 is Widget)
+                  resolvedLine2,
               ],
             ),
           ),
@@ -254,8 +263,14 @@ class MiCollapsibleCard extends MiStatefulWidget {
                 }
                 var resolvedLine1 =
                     resolve(section['line1'], widgetArgs: newWidgetArgs);
-                var resolvedLine2 =
-                    resolve(section['line2'], widgetArgs: newWidgetArgs);
+                dynamic resolvedLine2;
+                if (section['line2'] is String) {
+                  resolvedLine2 =
+                      resolve(section['line2'], widgetArgs: widgetArgs);
+                } else if (section['line2'] is Map) {
+                  resolvedLine2 =
+                      _buildSection(constraints, section['line2'], newWidgetArgs);
+                }
                 var resolvedRightText =
                     resolve(section['rightText'], widgetArgs: newWidgetArgs);
                 return Row(
@@ -277,14 +292,16 @@ class MiCollapsibleCard extends MiStatefulWidget {
                                 weight: 400,
                               ),
                             ),
-                          if (resolvedLine2 != null)
+                          if (resolvedLine2 != null && resolvedLine2 is String)
                             MiText.internal(
                               cubit: cubit,
                               widgetArgs: widgetArgs,
                               text: resolvedLine2,
                               size: 15,
                               weight: 400,
-                            ),
+                            )
+                          else if (resolvedLine2 is Widget)
+                            resolvedLine2,
                         ],
                       ),
                     ),
