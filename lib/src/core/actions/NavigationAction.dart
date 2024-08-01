@@ -16,7 +16,7 @@ class NavigationAction extends MiAction {
     Map<String, dynamic> data,
   ) async {
     Map? pageArgs =
-        resolve(action['pageArgs'], cubit, data, widgetArgs, deep: true);
+        resolve(action['pageArgs'], cubit, data, widgetArgs, deep: true, canReturnNull: true);
     Map? popArgs =
         resolve(action['popArgs'], cubit, data, widgetArgs, deep: true);
     String? pageUrl = resolve(action['pageUrl'], cubit, data, widgetArgs);
