@@ -18,6 +18,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
+import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -34,6 +35,7 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<String, String>? imageTaggingLabel;
   final Param<String, String>? imageTaggingTextFieldLabel;
   final Param<bool, bool>? localPreview;
+  final Param<double, num>? maxUploadSize; // In KBs
 
   const MiImagePicker({
     super.key,
@@ -57,6 +59,7 @@ class MiImagePicker extends MiStatefulWidget {
     required this.imageTaggingLabel,
     required this.imageTaggingTextFieldLabel,
     required this.localPreview,
+    required this.maxUploadSize,
   });
 
   MiImagePicker.internal({
@@ -81,6 +84,7 @@ class MiImagePicker extends MiStatefulWidget {
     String? imageTaggingLabel,
     String? imageTaggingTextFieldLabel,
     bool? localPreview,
+    num? maxUploadSize,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
@@ -93,6 +97,7 @@ class MiImagePicker extends MiStatefulWidget {
         imageTaggingLabel = Param(imageTaggingLabel),
         imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
         localPreview = Param(localPreview),
+        maxUploadSize = Param(maxUploadSize, DoubleHelper.get),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -266,15 +271,31 @@ class MiImagePicker extends MiStatefulWidget {
     required dynamic imagePickerResult,
   }) async {
     try {
+      List imagesToUpload = [];
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
       List updatedImages = get(images).toList();
+      var resolvedMaxUploadSize = resolveParam(maxUploadSize);
       for (var xFile in imagePickerResult) {
+        if (resolvedMaxUploadSize != null) {
+          double sizeInKb = await (xFile as XFile).length() / 1024;
+          if (sizeInKb > resolvedMaxUploadSize) {
+            String errorMessage = 'File exceeds max upload size!';
+            Future.delayed(const Duration(milliseconds: 200)).then((value) {
+              MiSnackBar.showErrorSnackBar(
+                cubit: cubit!,
+                message: errorMessage,
+              );
+            });
+            continue;
+          }
+        }
+        imagesToUpload.add(xFile);
         updatedImages.add('path:${xFile.path}');
       }
-      update(images, updatedImages);
-      if ((imagePickerResult as List).isNotEmpty && context.mounted) {
+      if (imagesToUpload.isNotEmpty && context.mounted) {
+        update(images, updatedImages);
         List newUrls = await uploadLocalImages(imagePickerResult);
         if ((resolveParam(localPreview) ?? false) == true) {
           for (int i = 0; i < updatedImages.length; i++) {
@@ -303,9 +324,14 @@ class MiImagePicker extends MiStatefulWidget {
         );
       }
     } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Upload failed, please try again!')));
+      if (cubit?.context.mounted ?? false) {
+        String errorMessage = 'Upload failed, please try again!';
+        Future.delayed(const Duration(milliseconds: 200)).then((value) {
+          MiSnackBar.showErrorSnackBar(
+            cubit: cubit!,
+            message: errorMessage,
+          );
+        });
       }
       List updatedImages = get(images).toList();
       for (int i = 0; i < updatedImages.length; i++) {
@@ -323,9 +349,14 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     final ImagePicker picker = ImagePicker();
     dynamic imagePickerResult;
-    int imageQuality = 100;
-    double maxHeight = 1000;
-    double maxWidth = 1000;
+    int? imageQuality;
+    double? maxHeight;
+    double? maxWidth;
+    if (resolveParam(maxUploadSize) == null) {
+      imageQuality = 100;
+      maxHeight = 1000;
+      maxWidth = 1000;
+    }
     if (source == ImageSource.camera) {
       imagePickerResult = await picker.pickImage(
         source: ImageSource.camera,
@@ -410,6 +441,7 @@ class MiImagePicker extends MiStatefulWidget {
                     const SizedBox(height: 12),
                     _buildAddButton(context),
                     _buildTaggingButton(context),
+                    _buildMaxSizeLabel(context),
                     const SizedBox(height: 12),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
@@ -664,6 +696,37 @@ class MiImagePicker extends MiStatefulWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildMaxSizeLabel(BuildContext context) {
+    var resolvedMaxUploadSize = resolveParam(maxUploadSize);
+    if (resolvedMaxUploadSize != null) {
+      String label = 'Maximum upload size: ';
+      RegExp regex = RegExp(r'([.]*0)(?!.*\d)');
+      if (resolvedMaxUploadSize >= 1024) {
+        String sizeStr = (resolvedMaxUploadSize / 1024)
+            .toStringAsFixed(1)
+            .replaceAll(regex, '');
+        label += '$sizeStr MB';
+      } else {
+        String sizeStr =
+            resolvedMaxUploadSize.toStringAsFixed(1).replaceAll(regex, '');
+        label += '$sizeStr KB';
+      }
+      return Container(
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+        alignment: Alignment.centerLeft,
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            color: resolveColor('t3'),
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      );
+    }
+    return const SizedBox.shrink();
   }
 
   Widget _buildBottomPopUp(BuildContext context) {
