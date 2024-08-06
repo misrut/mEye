@@ -15,10 +15,10 @@ class NavigationAction extends MiAction {
     Map<String, dynamic> action,
     Map<String, dynamic> data,
   ) async {
-    Map? pageArgs =
-        resolve(action['pageArgs'], cubit, data, widgetArgs, deep: true, canReturnNull: true);
-    Map? popArgs =
-        resolve(action['popArgs'], cubit, data, widgetArgs, deep: true);
+    Map? pageArgs = resolve(action['pageArgs'], cubit, data, widgetArgs,
+        deep: true, canReturnNull: true);
+    Map? popArgs = resolve(action['popArgs'], cubit, data, widgetArgs,
+        deep: true, canReturnNull: true);
     String? pageUrl = resolve(action['pageUrl'], cubit, data, widgetArgs);
     String? pageName = resolve(action['pageName'], cubit, data, widgetArgs);
     BuildContext? context = cubit.context;
