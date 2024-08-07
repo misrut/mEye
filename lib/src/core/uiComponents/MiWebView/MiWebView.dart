@@ -43,14 +43,14 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
   final urlController = TextEditingController();
 
   void closeWebView() async {
+    if (context.mounted) {
+      Navigator.pop(context);
+    }
     if (widget.onCloseAction != null) {
       widget.cubit.invokeAction(
         action: widget.onCloseAction,
         widgetArgs: null,
       );
-    }
-    if (context.mounted) {
-      Navigator.pop(context);
     }
   }
 
