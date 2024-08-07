@@ -37,7 +37,7 @@ class MiSliderBuilder implements IMiWidgetBuilder {
       divisions:
           Param.nullable<int, int>(component['divisions']),    
       max: Param.nullable<double, num>(component['max'], DoubleHelper.get),
-      value: Param.nullable<double, num>(component['value'], DoubleHelper.get),
+      value: Param.nullable<double, String>(component['value'],),
       label: Param.nullable<String, String>(component['label']),
 
     );
