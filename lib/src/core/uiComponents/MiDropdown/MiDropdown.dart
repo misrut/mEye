@@ -68,8 +68,8 @@ class MiDropdown extends MiStatefulWidget {
       const StateVariable('status', PageState.loading);
   final StateVariable<List<Map>> dropdownItems =
       const StateVariable('items', []);
-  final StateVariable<Map> selectedItem =
-      const StateVariable('selectedItem', {});
+  final StateVariable<Map?> selectedItem =
+      const StateVariable('selectedItem', null);
   final StateVariable<List<Map>> selectedItems =
       const StateVariable('selectedItems', []);
 
@@ -202,13 +202,14 @@ class MiDropdown extends MiStatefulWidget {
           );
         } catch (_) {}
       }
-      selectedItem = selectedItem ?? dropdownItems.first;
-      cubit?.updateData(
-        key: value?.value,
-        value: selectedItem[valueKey],
-        widgetArgs: widgetArgs,
-      );
-      update(this.selectedItem, selectedItem);
+      if (selectedItem != null) {
+        cubit?.updateData(
+          key: value?.value,
+          value: selectedItem[valueKey],
+          widgetArgs: widgetArgs,
+        );
+        update(this.selectedItem, selectedItem);
+      }
     }
   }
 
@@ -254,7 +255,7 @@ class MiDropdown extends MiStatefulWidget {
         setSelectedItem();
       }
     } else {
-      if (get(selectedItem)[valueKey] != resolveParam(value)) {
+      if (get(selectedItem)?[valueKey] != resolveParam(value)) {
         setSelectedItem();
       }
     }
@@ -335,6 +336,7 @@ class MiDropdown extends MiStatefulWidget {
             items: get(dropdownItems),
             selectedItem: get(selectedItem),
             itemAsString: (item) => '${item[displayKey]}',
+            autoValidateMode: AutovalidateMode.onUserInteraction,
             onChanged: (newValue) {
               update(selectedItem, newValue);
               cubit?.invokeAction(
@@ -351,7 +353,7 @@ class MiDropdown extends MiStatefulWidget {
             },
             validator: (value) {
               if (resolveParam(isRequired) ?? false) {
-                if (value == null) {
+                if (value?[valueKey] == null) {
                   return 'This field is required';
                 }
               }
