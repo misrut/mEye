@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
@@ -185,11 +186,16 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
-        appConfig: _appRepository.appConfig,  
+        appConfig: _appRepository.appConfig,
       ));
       _locationRepository?.init();
       _appRepository.working();
     } else {
+      await _appRepository.getAppConfig();
+      emit(state.copyWith(
+        appConfig: _appRepository.appConfig,
+      ));
+
       _authRepository?.init();
     }
   }
