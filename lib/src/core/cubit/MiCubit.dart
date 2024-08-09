@@ -28,6 +28,7 @@ import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:misrut_core/src/features/auth/actions/SignInAction.dart';
 import 'package:misrut_core/src/features/auth/actions/SignoutAction.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
@@ -112,6 +113,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     UpdateDataInStorageAction updateDataInStorageAction =
         const UpdateDataInStorageAction(),
     OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
+    SignInAction signInAction = const SignInAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -134,6 +136,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[UpdateDataInStorageAction.actionType] =
         updateDataInStorageAction;
     actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
+    actionProcessors[SignInAction.actionType] = signInAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
