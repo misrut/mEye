@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 
 class ConditionalsUtil {
@@ -41,8 +44,34 @@ class ConditionalsUtil {
       'isNotEmpty' => (params[0] as List?)?.isNotEmpty ?? false,
       'isNull' => params[0] == null,
       'isNotNull' => params[0] != null,
+      'platform' => _handlePlatformCondition(params[0]),
       _ => throw MiException(errorCode: ''),
     };
+  }
+
+  static dynamic _handlePlatformCondition(dynamic param) {
+    String currentPlatform = _getCurrentPlatform();
+    if (param == 'mobile') {
+      return (currentPlatform == 'ios' || currentPlatform == 'android');
+    } else if (param == currentPlatform) {
+      return true;
+    }
+    return false;
+  }
+
+  static String _getCurrentPlatform() {
+    if (kIsWeb) {
+      return 'web';
+    } else if (Platform.isAndroid) {
+      return 'android';
+    } else if (Platform.isIOS) {
+      return 'ios';
+    } else if (Platform.isMacOS) {
+      return 'macos';
+    } else if (Platform.isWindows) {
+      return 'windows';
+    }
+    return "Unidentified Platform";
   }
 
   static dynamic _handleSwitch(dynamic param, Map cases) {
