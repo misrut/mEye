@@ -345,14 +345,13 @@ class MiImagePicker extends MiStatefulWidget {
         }
         update(imageMaps, updatedImageMaps);
         // Upload images
-        await Future.delayed(const Duration(seconds: 20));
         List uploadedImageMaps = await uploadLocalImages(imagePickerResult);
         for (int i = 0; i < uploadedImageMaps.length; i++) {
           uploadedImageMaps[i]['state'] = 'uploaded';
           updatedImageMaps.add(uploadedImageMaps[i]);
         }
         update(imageMaps, updatedImageMaps);
-        //
+        // Update imagePath
         dynamic updatedImagePath = resolveParam(imagePath);
         for (var imageMap in updatedImageMaps) {
           if (imageMap['state'] == 'uploaded') {
@@ -460,7 +459,6 @@ class MiImagePicker extends MiStatefulWidget {
       bloc: cubit,
       builder: (context, state) {
         List imageMaps = get(this.imageMaps);
-        // List<String> images = imageMaps.map((e) => e['s3Path']).toList();
         return Container(
           decoration: BoxDecoration(
             color: resolveColor('white') ?? Colors.white,
