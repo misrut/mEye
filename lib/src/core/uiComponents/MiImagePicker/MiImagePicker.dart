@@ -119,19 +119,52 @@ class MiImagePicker extends MiStatefulWidget {
   String get uniqueKey =>
       "${resolveParam(label)?.hashCode.toString()}|${resolveParamToString(folderPath)?.hashCode.toString()}.";
 
-  final StateVariable<List> images = const StateVariable('images', []);
+  final StateVariable<List> imageMaps = const StateVariable('imageMaps', []);
 
   @override
-  List<StateVariable> get getStateVariables => [images];
+  List<StateVariable> get getStateVariables => [imageMaps];
 
   @override
   Future<void> initState() async {
+    List updatedImageMaps = [];
     var resolvedImagePath = resolveParam(imagePath);
     if (resolvedImagePath is List) {
-      update(images, resolvedImagePath);
+      for (var imagePath in resolvedImagePath) {
+        updatedImageMaps.add(getFilePropsFromPath(imagePath));
+      }
     } else if (resolvedImagePath is String) {
-      update(images, [resolvedImagePath]);
+      updatedImageMaps.add(getFilePropsFromPath(resolvedImagePath));
     }
+    update(imageMaps, updatedImageMaps);
+  }
+
+  Map getFilePropsFromPath(String path, [bool local = false]) {
+    String fileName = path.split('/').last;
+    return {
+      "name": fileName,
+      "extension": fileName.split('.').last,
+      "nameWithoutExtension": fileName.split('.').first,
+      "localPath": local ? path : null,
+      "s3Path": local ? null : path,
+      "s3FileName": null,
+      "s3SignedUrl": null,
+      "state": local ? "uploading" : "uploaded",
+    };
+  }
+
+  Map getImageMapFromXFile(XFile file) {
+    String path = file.path;
+    String fileName = file.name;
+    return {
+      "name": fileName,
+      "extension": fileName.split('.').last,
+      "nameWithoutExtension": fileName.split('.').first,
+      "localPath": path,
+      "s3Path": null,
+      "s3FileName": null,
+      "s3SignedUrl": null,
+      "state": "uploading",
+    };
   }
 
   Future<XFile?> compressAndGetFile(XFile file) async {
@@ -227,7 +260,7 @@ class MiImagePicker extends MiStatefulWidget {
     }
   }
 
-  Future<({String path, String url})> uploadImage({
+  Future<Map> uploadImage({
     required XFile image,
     required bool public,
   }) async {
@@ -239,17 +272,21 @@ class MiImagePicker extends MiStatefulWidget {
           file = compressedFile;
         }
       }
-      String extension = file.name.split('.').last;
+      Map imageMap = getImageMapFromXFile(file);
       String resolvedFolderPath = resolveParamToString(folderPath) ?? '';
-      String fileName = "${DateTime.now().millisecondsSinceEpoch}.$extension";
-      String filePath = "$resolvedFolderPath/$fileName";
-      String contentType = MimeUtil.fromExtension(extension);
+      String s3FileName =
+          "${DateTime.now().millisecondsSinceEpoch}.${imageMap['extension']}";
+      String s3Path = "$resolvedFolderPath/$s3FileName";
+      String contentType = MimeUtil.fromExtension(imageMap['extension']);
       String signedUrl = await getSignedUrl(
-        filePath: filePath,
+        filePath: s3Path,
         contentType: contentType,
       );
+      imageMap['s3FileName'] = s3FileName;
+      imageMap['s3Path'] = s3Path;
+      imageMap['s3SignedUrl'] = signedUrl;
       await uploadFileToS3(signedUrl: signedUrl, file: file, public: public);
-      return (path: filePath, url: signedUrl);
+      return imageMap;
     } catch (_) {
       rethrow;
     }
@@ -257,15 +294,15 @@ class MiImagePicker extends MiStatefulWidget {
 
   Future<List> uploadLocalImages(List imagePickerResult) async {
     try {
-      List urls = [];
+      List uploadedImages = [];
       for (int i = 0; i < imagePickerResult.length; i++) {
-        ({String path, String url}) result = await uploadImage(
+        Map result = await uploadImage(
           image: imagePickerResult[i],
           public: resolveParam(public) ?? false,
         );
-        urls.add(result.path);
+        uploadedImages.add(result);
       }
-      return urls;
+      return uploadedImages;
     } catch (_) {
       rethrow;
     }
@@ -277,13 +314,13 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     try {
       List imagesToUpload = [];
-      if (imagePickerResult == null || imagePickerResult is !List) {
+      if (imagePickerResult == null || imagePickerResult is! List) {
         return;
       }
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
-      List updatedImages = get(images).toList();
+      List updatedImageMaps = get(imageMaps).toList();
       var resolvedMaxUploadSize = resolveParam(maxUploadSize);
       for (var xFile in imagePickerResult) {
         if (resolvedMaxUploadSize != null) {
@@ -300,30 +337,31 @@ class MiImagePicker extends MiStatefulWidget {
           }
         }
         imagesToUpload.add(xFile);
-        updatedImages.add('path:${xFile.path}');
+        updatedImageMaps.add(getImageMapFromXFile(xFile));
       }
       if (imagesToUpload.isNotEmpty && context.mounted) {
-        update(images, updatedImages);
-        List newUrls = await uploadLocalImages(imagePickerResult);
-        if ((resolveParam(localPreview) ?? false) == true) {
-          for (int i = 0; i < updatedImages.length; i++) {
-            if ((updatedImages[i] as String).startsWith('path:')) {
-              updatedImages[i] = "preview_${updatedImages[i]}";
+        if (!resolvedAllowMultiple) {
+          updatedImageMaps = [updatedImageMaps.last];
+        }
+        update(imageMaps, updatedImageMaps);
+        // Upload images
+        await Future.delayed(const Duration(seconds: 20));
+        List uploadedImageMaps = await uploadLocalImages(imagePickerResult);
+        for (int i = 0; i < uploadedImageMaps.length; i++) {
+          uploadedImageMaps[i]['state'] = 'uploaded';
+          updatedImageMaps.add(uploadedImageMaps[i]);
+        }
+        update(imageMaps, updatedImageMaps);
+        //
+        dynamic updatedImagePath = resolveParam(imagePath);
+        for (var imageMap in updatedImageMaps) {
+          if (imageMap['state'] == 'uploaded') {
+            if (resolvedAllowMultiple) {
+              updatedImagePath.add(imageMap['s3Path']);
+            } else {
+              updatedImagePath = imageMap['s3Path'];
             }
           }
-        } else {
-          updatedImages.removeWhere((element) => element.startsWith('path:'));
-          updatedImages.addAll(newUrls);
-        }
-        if (!resolvedAllowMultiple) {
-          updatedImages = [updatedImages.last];
-        }
-        update(images, updatedImages);
-        dynamic updatedImagePath = resolveParam(imagePath);
-        if (resolvedAllowMultiple) {
-          updatedImagePath.addAll(newUrls);
-        } else {
-          updatedImagePath = newUrls.last;
         }
         cubit?.updateData(
           key: imagePath?.value,
@@ -341,13 +379,13 @@ class MiImagePicker extends MiStatefulWidget {
           );
         });
       }
-      List updatedImages = get(images).toList();
-      for (int i = 0; i < updatedImages.length; i++) {
-        if ((updatedImages[i] as String).startsWith('path:')) {
-          updatedImages.removeAt(i);
+      List updatedImageMaps = get(imageMaps).toList();
+      for (int i = 0; i < updatedImageMaps.length; i++) {
+        if (updatedImageMaps[i]['state'] != 'uploaded') {
+          updatedImageMaps.removeAt(i);
         }
       }
-      update(images, updatedImages);
+      update(imageMaps, updatedImageMaps);
     }
   }
 
@@ -392,7 +430,7 @@ class MiImagePicker extends MiStatefulWidget {
   void removeImage(int index) {
     dynamic updatedImagePath;
     if (resolvedAllowMultiple) {
-      List updatedUrls = get(images);
+      List updatedUrls = get(imageMaps);
       updatedUrls.removeAt(index);
       if (updatedUrls.isNotEmpty) {
         updatedImagePath = updatedUrls;
@@ -402,7 +440,7 @@ class MiImagePicker extends MiStatefulWidget {
     } else {
       updatedImagePath = null;
     }
-    update(images, updatedImagePath ?? []);
+    update(imageMaps, updatedImagePath ?? []);
     cubit?.updateData(
       key: imagePath?.value,
       value: updatedImagePath,
@@ -421,7 +459,8 @@ class MiImagePicker extends MiStatefulWidget {
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
-        List<String> images = get(this.images).cast<String>();
+        List imageMaps = get(this.imageMaps);
+        // List<String> images = imageMaps.map((e) => e['s3Path']).toList();
         return Container(
           decoration: BoxDecoration(
             color: resolveColor('white') ?? Colors.white,
@@ -449,7 +488,7 @@ class MiImagePicker extends MiStatefulWidget {
                       runSpacing: 16,
                       spacing: 16,
                       children: [
-                        for (int i = 0; i < images.length; i++)
+                        for (int i = 0; i < imageMaps.length; i++)
                           Container(
                             height: 100,
                             width: 100,
@@ -462,9 +501,9 @@ class MiImagePicker extends MiStatefulWidget {
                                 SizedBox(
                                   height: 100,
                                   width: 100,
-                                  child: buildImage(images[i]),
+                                  child: buildImage(imageMaps[i]),
                                 ),
-                                if (images[i].startsWith('path:'))
+                                if (imageMaps[i]['state'] == 'uploading')
                                   Positioned.fill(
                                     child: Container(
                                       color: Colors.black.withOpacity(0.4),
@@ -496,7 +535,7 @@ class MiImagePicker extends MiStatefulWidget {
                           ),
                       ],
                     ),
-                    (images.isNotEmpty)
+                    (imageMaps.isNotEmpty)
                         ? const SizedBox(height: 24)
                         : const SizedBox.shrink(),
                   ],
@@ -509,26 +548,61 @@ class MiImagePicker extends MiStatefulWidget {
     );
   }
 
-  Widget buildImage(String url) {
-    if (url.startsWith('path:') || url.startsWith('preview_path:')) {
-      late String updatedUrl;
-      if (url.startsWith('path:')) {
-        updatedUrl = url.split('path:').last;
-      } else if (url.startsWith('preview_path:')) {
-        updatedUrl = url.split('preview_path:').last;
-      } else {
-        updatedUrl = url;
-      }
+  Widget buildImage(Map imageMap) {
+    if (imageMap['extension'] == 'pdf') {
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: Colors.grey,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: resolveColor('red'),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                'PDF',
+                style: TextStyle(
+                  color: resolveColor('t2'),
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Text(
+                imageMap['name'],
+                style: TextStyle(
+                  color: resolveColor('t1'),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    if (imageMap['localPath'] != null) {
       if (!kIsWeb) {
         return Image.file(
           File(
-            updatedUrl,
+            imageMap['localPath'],
           ),
           fit: BoxFit.cover,
         );
       } else {
         return Image.network(
-          updatedUrl,
+          imageMap['localPath'],
           fit: BoxFit.cover,
         );
       }
@@ -536,7 +610,7 @@ class MiImagePicker extends MiStatefulWidget {
     return MiNetworkImage.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      imageUrl: url,
+      imageUrl: imageMap['s3Path'],
     );
   }
 

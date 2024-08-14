@@ -4,7 +4,6 @@ class MimeUtil {
     'jpg': 'image/jpeg',
     'jpeg': 'image/jpeg',
     'pdf': 'application/pdf',
-    // 'pdf': 'application/pdf',
   };
 
   static String fromExtension(String extension) {
