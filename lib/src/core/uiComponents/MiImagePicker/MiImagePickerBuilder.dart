@@ -48,6 +48,7 @@ class MiImagePickerBuilder implements IMiWidgetBuilder {
       localPreview: Param.nullable(component['localPreview']),
       maxUploadSize:
           Param.nullable(component['maxUploadSize'], DoubleHelper.get),
+      allowedExtensions: Param.nullable(component['allowedExtensions']),
     );
   }
 }

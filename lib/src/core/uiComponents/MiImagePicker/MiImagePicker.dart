@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,6 +37,7 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<String, String>? imageTaggingTextFieldLabel;
   final Param<bool, bool>? localPreview;
   final Param<double, num>? maxUploadSize; // In KBs
+  final Param<List, List>? allowedExtensions;
 
   const MiImagePicker({
     super.key,
@@ -60,6 +62,7 @@ class MiImagePicker extends MiStatefulWidget {
     required this.imageTaggingTextFieldLabel,
     required this.localPreview,
     required this.maxUploadSize,
+    required this.allowedExtensions,
   });
 
   MiImagePicker.internal({
@@ -85,6 +88,7 @@ class MiImagePicker extends MiStatefulWidget {
     String? imageTaggingTextFieldLabel,
     bool? localPreview,
     num? maxUploadSize,
+    List? allowedExtensions,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
@@ -98,6 +102,7 @@ class MiImagePicker extends MiStatefulWidget {
         imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
         localPreview = Param(localPreview),
         maxUploadSize = Param(maxUploadSize, DoubleHelper.get),
+        allowedExtensions = Param(allowedExtensions),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -272,6 +277,9 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     try {
       List imagesToUpload = [];
+      if (imagePickerResult == null || imagePickerResult is !List) {
+        return;
+      }
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
@@ -365,20 +373,13 @@ class MiImagePicker extends MiStatefulWidget {
         maxWidth: maxWidth,
       );
     } else {
-      if (resolvedAllowMultiple) {
-        imagePickerResult = await picker.pickMultiImage(
-          imageQuality: imageQuality,
-          maxHeight: maxHeight,
-          maxWidth: maxWidth,
-        );
-      } else {
-        imagePickerResult = await picker.pickImage(
-          source: ImageSource.gallery,
-          imageQuality: imageQuality,
-          maxHeight: maxHeight,
-          maxWidth: maxWidth,
-        );
-      }
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: resolveParam(allowedExtensions)?.cast<String>() ??
+            ['jpg', 'png', 'jpeg'],
+        allowMultiple: resolvedAllowMultiple,
+      );
+      imagePickerResult = result?.xFiles ?? [];
     }
     if (context.mounted) {
       processImagePickerResult(
