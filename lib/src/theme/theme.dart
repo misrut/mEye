@@ -83,6 +83,30 @@ class CustomTheme {
           offset: const Offset(3, 3),
         ),
       ];
+  
+  static List<BoxShadow> get shadow100 => [
+        BoxShadow(
+          color: CustomTheme.cardShadow,
+          blurRadius: 8,
+          offset: const Offset(0, 0),
+        ),
+      ];
+  
+  static List<BoxShadow> get shadow200 => [
+        BoxShadow(
+          color: CustomTheme.cardShadow,
+          blurRadius: 10,
+          offset: const Offset(2, 2),
+        ),
+      ];
+  
+  static List<BoxShadow> get shadow300 => [
+        BoxShadow(
+          color: CustomTheme.cardShadowGrey,
+          blurRadius: 12,
+          offset: const Offset(3, 3),
+        ),
+      ];
 }
 
 var themeJson = {

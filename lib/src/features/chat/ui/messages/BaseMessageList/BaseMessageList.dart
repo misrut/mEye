@@ -31,8 +31,8 @@ class BaseMessageList extends Message {
 
   int get defaultInitialCount => 4;
   int get defaultIncrementCount => 4;
-  double get spacing => 10;
-  double get runSpacing => 10;
+  double get spacing => 4;
+  double get runSpacing => 4;
 
   dynamic getData() {
     var resolvedData = resolveParam(data);
@@ -47,8 +47,10 @@ class BaseMessageList extends Message {
     }
   }
 
+  int get crossAxisCount => 1;
+
   @override
-  Widget? buildMessageBody({
+  Widget? buildCards({
     required BuildContext context,
     required BoxConstraints constraints,
     required bool active,
@@ -58,66 +60,31 @@ class BaseMessageList extends Message {
     if (resolvedData is List) {
       list = resolvedData;
     }
-    int resolvedInitialCount =
-        resolveParam(initialCount) ?? defaultInitialCount;
-    int resolvedIncrementCount =
-        resolveParam(incrementCount) ?? defaultIncrementCount;
     if (list.isNotEmpty) {
-      int showCount = getMessageData('showCount') ?? resolvedInitialCount;
       return Wrap(
         spacing: spacing,
         runSpacing: runSpacing,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          for (int i = 0;
-              i < (list.length > showCount ? showCount : list.length);
-              i++)
-            Builder(builder: (context) {
-              Map<String, dynamic> newWidgetArgs = {};
-              if (resolveParam(data) == list) {
-                newWidgetArgs =
-                    DataUtil.updateWidgetArgs(widgetArgs, ['\${[$i]}']);
-              } else {
-                newWidgetArgs = Map.from(widgetArgs ?? {});
-              }
-              return buildCard(
-                    data: list[i],
-                    widgetArgs: newWidgetArgs,
-                    constraints: constraints,
-                    active: active,
-                  ) ??
-                  const SizedBox.shrink();
-            }),
-          if (list.length > showCount)
-            GestureDetector(
-              onTap: () {
-                updateMessageData(
-                    'showCount', showCount + resolvedIncrementCount);
-                // setState(() {
-                //   showCount += resolvedIncrementCount;
-                // });
+          for (int index = 0; index < list.length; index++)
+            Builder(
+              builder: (context) {
+                Map<String, dynamic> newWidgetArgs = {};
+                if (resolveParam(data) == list) {
+                  newWidgetArgs =
+                      DataUtil.updateWidgetArgs(widgetArgs, ['\${[$index]}']);
+                } else {
+                  newWidgetArgs = Map.from(widgetArgs ?? {});
+                }
+                return buildCard(
+                      data: list[index],
+                      widgetArgs: newWidgetArgs,
+                      constraints: constraints,
+                      active: active,
+                    ) ??
+                    const SizedBox.shrink();
               },
-              child: Container(
-                width: constraints.maxWidth,
-                padding: const EdgeInsets.fromLTRB(25, 14, 9, 4),
-                decoration: BoxDecoration(
-                  color: cardColor(active),
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 10, bottom: 10),
-                  child: Text(
-                    'Show more',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: resolveColor('darkAccent'),
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-            )
+            ),
         ],
       );
     }

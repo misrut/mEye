@@ -58,6 +58,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
             conditionMap: value,
             getValue: getValue,
           );
+          value = resolve(value);
         }
         if (value is String) {
           if (value.isNotEmpty && value[0] == '\$') {

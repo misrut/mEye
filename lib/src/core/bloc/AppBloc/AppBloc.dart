@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
+import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
@@ -11,6 +13,7 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
 import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:path_provider/path_provider.dart';
 
 export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
 
@@ -129,7 +132,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           await _userRepository.getUserFromAPI();
           _drawerRepository?.init(
               drawerConfig: _appRepository.appConfig?['drawer']);
-          // await _notificationRepository?.sendNotificationToken();
+          if(!kIsWeb) {
+            await _notificationRepository?.sendNotificationToken();
+          }
           Map globalData = Map.from(state.globalData);
           globalData['user'] = _userRepository.user;
           // TODO: get from env
@@ -185,11 +190,16 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     // _storageRepository.write(
     //     key: 'TOKEN',
     //     value: 'VEhJU0lTVEhFRkFTVEVTVHdheXRvYnlwYXNzdGhlU3RyaW5nMTAw');
+    if (!kIsWeb) {
+      String storageLocation = (await getApplicationDocumentsDirectory()).path;
+      await FastCachedImageConfig.init(
+          subDir: storageLocation, clearCacheAfter: const Duration(days: 7));
+    }
     if (_authRepository == null) {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
-        appConfig: _appRepository.appConfig,  
+        appConfig: _appRepository.appConfig,
       ));
       _locationRepository?.init();
       _appRepository.working();

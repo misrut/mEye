@@ -35,16 +35,7 @@ class ActionMessage extends BaseMessageList {
   });
 
   @override
-  int get defaultInitialCount => 4;
-
-  @override
-  int get defaultIncrementCount => 4;
-
-  @override
-  double get spacing => 10;
-
-  @override
-  double get runSpacing => 10;
+  int get crossAxisCount => 2;
 
   @override
   dynamic getData() {

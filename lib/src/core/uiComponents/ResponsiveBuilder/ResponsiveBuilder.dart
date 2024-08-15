@@ -20,12 +20,7 @@ class ResponsiveBuilder extends StatelessWidget {
     if (layoutConfig.isEmpty) {
       return {};
     }
-    var config = [];
-    if (layoutConfig == 'max') {
-      config = [1];
-    } else {
-      config = layoutConfig.split('-').map((e) => int.parse(e)).toList(); // [1]
-    }
+    var config = layoutConfig.split('-').map((e) => int.parse(e)).toList(); // [1]
     if (config.length == 5) {
       return {
         LayoutType.extraLarge: config[0],

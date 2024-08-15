@@ -42,7 +42,7 @@ class ImageMessage extends BaseMessageList {
   double get runSpacing => 10;
 
   @override
-  Widget? buildMessageBody({
+  Widget? buildCards({
     required BuildContext context,
     required BoxConstraints constraints,
     required bool active,
@@ -60,6 +60,7 @@ class ImageMessage extends BaseMessageList {
       constraints: constraints,
       active: active,
       imageUrl: imageUrl,
+      action: null,
     );
   }
 }

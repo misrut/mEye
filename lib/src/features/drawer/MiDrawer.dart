@@ -94,81 +94,90 @@ class MiDrawer extends MiStatelessWidget {
     var resolvedBottomTile = resolveParam(bottomTile);
     var resolvedFooter = resolveParam(footer);
     return SafeArea(
-      child: Container(
-        color: resolveColor('white'),
-        width: 310,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 16, right: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(width: 20),
-                  resolvedImageUrl == null
-                      ? const SizedBox.shrink()
-                      : SizedBox(
-                          height: 52,
-                          width: 52,
-                          child: MiNetworkImage.internal(
-                            imageUrl: resolvedImageUrl,
-                          ),
-                        ),
-                  const Spacer(),
-                  GestureDetector(
-                    onTap: () {
-                      Scaffold.of(context).closeDrawer();
-                    },
-                    child: const Icon(Icons.close, size: 30),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Container(
+            color: resolveColor('white'),
+            width: 310,
+            height: constraints.maxHeight,
+            child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 12),
-                  if (resolvedTitle != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        resolvedTitle,
-                        style: TextStyle(
-                          color: resolveColor('t1'),
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16, right: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 20),
+                        resolvedImageUrl == null
+                            ? const SizedBox.shrink()
+                            : SizedBox(
+                                height: 52,
+                                width: 52,
+                                child: MiNetworkImage.internal(
+                                  imageUrl: resolvedImageUrl,
+                                ),
+                              ),
+                        const Spacer(),
+                        GestureDetector(
+                          onTap: () {
+                            Scaffold.of(context).closeDrawer();
+                          },
+                          child: const Icon(Icons.close, size: 30),
                         ),
-                      ),
+                      ],
                     ),
-                  if (resolvedButtons != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: buildButtons(resolvedButtons),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 12),
+                        if (resolvedTitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Text(
+                              resolvedTitle,
+                              style: TextStyle(
+                                color: resolveColor('t1'),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        if (resolvedButtons != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: buildButtons(resolvedButtons),
+                          ),
+                        const Divider(),
+                        const SizedBox(height: 8),
+                        if (resolvedTiles != null)
+                          buildTiles(context: context, tiles: resolvedTiles),
+                      ],
                     ),
-                  const Divider(),
+                  ),
                   const SizedBox(height: 8),
-                  if (resolvedTiles != null)
-                    buildTiles(context: context, tiles: resolvedTiles),
+                  const Divider(),
+                  const SizedBox(height: 4),
+                  if (resolvedBottomTile != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: buildBottomTile(
+                          context: context, tile: resolvedBottomTile),
+                    ),
+                  if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
-            const Spacer(),
-            if (resolvedBottomTile != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20),
-                child:
-                    buildBottomTile(context: context, tile: resolvedBottomTile),
-              ),
-            if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
-            const SizedBox(height: 16),
-          ],
-        ),
+          );
+        }
       ),
     );
   }

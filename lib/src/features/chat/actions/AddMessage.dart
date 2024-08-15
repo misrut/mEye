@@ -30,6 +30,9 @@ class AddMessageAction extends MiAction {
           if (errorHandling?[e.errorCode] != null) {
             dynamic errorAction = errorHandling![e.errorCode];
             action['errorAction'] = errorAction;
+            if (e.data is Map) {
+              action['errorData'] = e.data;
+            }
             return data;
           }
         }

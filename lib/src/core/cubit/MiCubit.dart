@@ -7,10 +7,11 @@ import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
+import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
 import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
-import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
+import 'package:misrut_core/src/core/actions/PrintAction.dart';
 import 'package:misrut_core/src/core/actions/ReorderListAction.dart';
 import 'package:misrut_core/src/core/actions/ShareAction.dart';
 import 'package:misrut_core/src/core/actions/StringManipulator.dart';
@@ -44,6 +45,7 @@ import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart
 import 'package:misrut_core/src/core/repositories/UserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
+import 'package:misrut_core/src/core/actions/ScannerAction.dart';
 
 part 'MiState.dart';
 
@@ -111,7 +113,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MarkAsDeliveredAction markAsDeliveredAction = const MarkAsDeliveredAction(),
     UpdateDataInStorageAction updateDataInStorageAction =
         const UpdateDataInStorageAction(),
-    OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
+    ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
+    ScannerAction scannerAction = const ScannerAction(),
+    PrintAction printAction = const PrintAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -127,13 +131,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ShowPopup.actionType] = showPopup;
     actionProcessors[HidePopup.actionType] = hidePopup;
     actionProcessors[ShareAction.actionType] = shareAction;
+    actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[CopyAction.actionType] = copyAction;
     actionProcessors[TimerAction.actionType] = timerAction;
     actionProcessors[AcceptOrderAction.actionType] = acceptOrderAction;
     actionProcessors[MarkAsDeliveredAction.actionType] = markAsDeliveredAction;
     actionProcessors[UpdateDataInStorageAction.actionType] =
         updateDataInStorageAction;
-    actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
+    actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
+    actionProcessors[PrintAction.actionType] = printAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
@@ -416,35 +422,35 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   //   );
   // }
 
-  dynamic resolve(
-    dynamic value, {
-    bool root = false,
-    Map<String, dynamic>? widgetArgs,
-  }) {
-    dynamic getValue(String dataKey) {
-      if (root) {
-        return getData(key: dataKey, widgetArgs: {});
-      }
-      return getData(key: dataKey, widgetArgs: widgetArgs);
-    }
-    if (value != null) {
-      if (value is Map<String, dynamic> && value['condition'] != null) {
-        value = ConditionalsUtil.resolveCondition(
-          conditionMap: value,
-          getValue: getValue,
-        );
-      }
-      if (value is String) {
-        if (value.isNotEmpty && value[0] == '\$') {
-          value = getValue(value);
-        } else {
-          value = getValue(value) ?? value;
-        }
-      }
-      return value;
-    }
-    return null;
-  }
+  // dynamic resolve(
+  //   dynamic value, {
+  //   bool root = false,
+  //   Map<String, dynamic>? widgetArgs,
+  // }) {
+  //   dynamic getValue(String dataKey, ) {
+  //     if (root) {
+  //       return getData(key: dataKey, widgetArgs: {});
+  //     }
+  //     return getData(key: dataKey, widgetArgs: widgetArgs);
+  //   }
+
+  //   if (value != null) {
+  //     if (value is Map<String, dynamic> && value['condition'] != null) {
+  //       value = ConditionalsUtil.resolveCondition(
+  //         conditionMap: value,
+  //         getValue: getValue,
+  //       );
+  //     }
+  //     if (value is String) {
+  //       if (value.isNotEmpty && value[0] == '\$') {
+  //         value = getValue(value);
+  //       } else {
+  //         value = getValue(value) ?? value;
+  //       }
+  //     }
+  //   }
+  //   return null;
+  // }
 
   void searchInList({
     required String? searchTerm,
