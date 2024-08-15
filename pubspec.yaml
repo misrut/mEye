@@ -50,7 +50,6 @@ dependencies:
   fast_cached_network_image: ^1.2.0
   flutter_inappwebview: ^6.0.0  
   carousel_slider: ^4.2.1
-
   percent_indicator: ^4.2.3
   universal_html: ^2.2.4
   file_picker: ^8.0.0+1
