@@ -4,8 +4,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheet.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 

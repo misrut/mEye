@@ -29,6 +29,7 @@ import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:misrut_core/src/features/auth/actions/SignInAction.dart';
 import 'package:misrut_core/src/features/auth/actions/SignoutAction.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
@@ -113,6 +114,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MarkAsDeliveredAction markAsDeliveredAction = const MarkAsDeliveredAction(),
     UpdateDataInStorageAction updateDataInStorageAction =
         const UpdateDataInStorageAction(),
+    OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
+    SignInAction signInAction = const SignInAction(),
     ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
     ScannerAction scannerAction = const ScannerAction(),
     PrintAction printAction = const PrintAction(),
@@ -131,14 +134,16 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ShowPopup.actionType] = showPopup;
     actionProcessors[HidePopup.actionType] = hidePopup;
     actionProcessors[ShareAction.actionType] = shareAction;
-    actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[CopyAction.actionType] = copyAction;
     actionProcessors[TimerAction.actionType] = timerAction;
     actionProcessors[AcceptOrderAction.actionType] = acceptOrderAction;
     actionProcessors[MarkAsDeliveredAction.actionType] = markAsDeliveredAction;
     actionProcessors[UpdateDataInStorageAction.actionType] =
         updateDataInStorageAction;
+    actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
+    actionProcessors[SignInAction.actionType] = signInAction;
     actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
+    actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[PrintAction.actionType] = printAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();

@@ -180,7 +180,7 @@ class CardWithBgPageLayout extends PageLayout {
                   mainAxisAlignment: mainAxisAlignment,
                   cubit: cubit,
                   children: body,
-                  spacing: const Param(0),
+                  spacing: const Param(0, DoubleHelper.get),
                 ),
             ],
           ),

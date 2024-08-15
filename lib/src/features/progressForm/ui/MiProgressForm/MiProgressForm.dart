@@ -38,7 +38,29 @@ class MiProgressForm extends MiStatelessWidget {
   int get currentPageIndex =>
       cubit?.getData(key: pageIndexKey, widgetArgs: {}) ?? 0;
 
-  List get resolvedSections => resolveParam(sections) ?? [];
+  List get resolvedSections {
+    List resolvedSections = [];
+    for (int i = 0; i < (sections?.value.length ?? 0); i++) {
+      var resolvedSection = resolve(sections?.value[i]);
+      if (resolvedSection != null) {
+        resolvedSections.add(resolvedSection);
+      }
+    }
+    return resolvedSections;
+  }
+
+  List resolvedPages(Map currentSection) {
+    List resolvedPages = [];
+    for (int i = 0;
+        i < ((currentSection["pages"] as List? ?? []).length);
+        i++) {
+      var resolvedPage = resolve(currentSection["pages"][i]);
+      if (resolvedPage != null) {
+        resolvedPages.add(resolvedPage);
+      }
+    }
+    return resolvedPages;
+  }
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -46,7 +68,7 @@ class MiProgressForm extends MiStatelessWidget {
       stream: cubit?.stream,
       builder: (context, snapshot) {
         Map currentSection = resolvedSections[currentSectionIndex];
-        Map currentPage = currentSection["pages"][currentPageIndex];
+        Map currentPage = resolvedPages(currentSection)[currentPageIndex];
         Map page = currentPage;
         page['mainTitle'] = currentPage['mainTitle'] ??
             currentSection['mainTitle'] ??
@@ -67,82 +89,107 @@ class MiProgressForm extends MiStatelessWidget {
         page['runSpacing'] =
             currentPage['runSpacing'] ?? currentSection['runSpacing'] ?? 24;
         bool hideSidebar = page['hideSidebar'];
-        return ResponsiveBuilder(
-          builder: (context, constraints, layoutType) {
-            double sidebarWidth = 0;
-            double bodyWidth = 0;
-            switch (layoutType) {
-              case LayoutType.compact:
-                sidebarWidth = 0;
-                bodyWidth = constraints.maxWidth;
-                break;
-              case LayoutType.medium:
-                if (!hideSidebar) {
-                  sidebarWidth = 320;
-                  bodyWidth = constraints.maxWidth - sidebarWidth;
-                } else {
-                  bodyWidth = constraints.maxWidth;
-                }
-                break;
-              case LayoutType.expanded ||
-                    LayoutType.large ||
-                    LayoutType.extraLarge:
-                if (!hideSidebar) {
-                  sidebarWidth = constraints.maxWidth * 0.34;
-                  bodyWidth = constraints.maxWidth * 0.66;
-                } else {
-                  bodyWidth = constraints.maxWidth;
-                }
-                break;
+        return WillPopScope(
+          onWillPop: () async {
+            if (currentSectionIndex == 0 && currentPageIndex == 0) {
+              return true;
             }
-            return Stack(
-              children: [
-                Positioned.fill(
-                  child: Row(
+            bool enabled = true;
+            if (page['previousButton']?['enabled'] != null) {
+              var enabledValue = page['previousButton']['enabled'];
+              dynamic newEnabled;
+              if (enabledValue is String) {
+                newEnabled = cubit?.getData(
+                    key: page['previousButton']?['enabled'], widgetArgs: {});
+              } else {
+                newEnabled = resolveParam(Param(enabledValue));
+              }
+              if (newEnabled is bool) {
+                enabled = newEnabled;
+              }
+            }
+            if (enabled) {
+              previousStep(page: page);
+            }
+            return false;
+          },
+          child: ResponsiveBuilder(
+            builder: (context, constraints, layoutType) {
+              double sidebarWidth = 0;
+              double bodyWidth = 0;
+              switch (layoutType) {
+                case LayoutType.compact:
+                  sidebarWidth = 0;
+                  bodyWidth = constraints.maxWidth;
+                  break;
+                case LayoutType.medium:
+                  if (!hideSidebar) {
+                    sidebarWidth = 320;
+                    bodyWidth = constraints.maxWidth - sidebarWidth;
+                  } else {
+                    bodyWidth = constraints.maxWidth;
+                  }
+                  break;
+                case LayoutType.expanded ||
+                      LayoutType.large ||
+                      LayoutType.extraLarge:
+                  if (!hideSidebar) {
+                    sidebarWidth = constraints.maxWidth * 0.34;
+                    bodyWidth = constraints.maxWidth * 0.66;
+                  } else {
+                    bodyWidth = constraints.maxWidth;
+                  }
+                  break;
+              }
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (sidebarWidth > 0)
+                          Container(
+                            width: sidebarWidth,
+                            color: resolveColor('surface'),
+                          ),
+                        Container(
+                          width: bodyWidth,
+                          color: resolveColor('white'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (sidebarWidth > 0)
-                        Container(
+                        SizedBox(
                           width: sidebarWidth,
-                          color: resolveColor('surface'),
+                          child: buildSideBar(page: currentPage),
                         ),
-                      Container(
+                      SizedBox(
                         width: bodyWidth,
-                        color: resolveColor('white'),
+                        child: buildBody(
+                          page: currentPage,
+                          layoutType: layoutType,
+                        ),
                       ),
                     ],
                   ),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (sidebarWidth > 0)
-                      SizedBox(
-                        width: sidebarWidth,
-                        child: buildSideBar(page: currentPage),
+                  Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding:
+                            EdgeInsets.fromLTRB(sidebarWidth + 28, 0, 28, 28),
+                        child: buildNavigationButtons(page: page),
                       ),
-                    SizedBox(
-                      width: bodyWidth,
-                      child: buildBody(
-                        page: currentPage,
-                        layoutType: layoutType,
-                      ),
-                    ),
-                  ],
-                ),
-                Positioned.fill(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding:
-                          EdgeInsets.fromLTRB(sidebarWidth + 28, 0, 28, 28),
-                      child: buildNavigationButtons(page: page),
                     ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         );
       },
     );
@@ -170,7 +217,7 @@ class MiProgressForm extends MiStatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 8, top: 8),
                     child: Text(
-                      page['mainTitle'] ?? '',
+                      resolve(page['mainTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('onSurface'),
                         fontSize: 20,
@@ -200,7 +247,7 @@ class MiProgressForm extends MiStatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      page['pageTitle'] ?? '',
+                      resolve(page['pageTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('onSurface'),
                         fontSize: 32,
@@ -209,7 +256,7 @@ class MiProgressForm extends MiStatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      page['pageSubTitle'] ?? '',
+                      resolve(page['pageSubTitle']) ?? '',
                       style: TextStyle(
                         color: resolveColor('outlineVariant'),
                         fontSize: 15,
@@ -368,7 +415,7 @@ class MiProgressForm extends MiStatelessWidget {
     int currentPageIndex = this.currentPageIndex;
     var onNextAction = page["nextButton"]?["onNext"];
     var resolvedPages =
-        (resolvedSections[currentSectionIndex]["pages"] as List);
+        this.resolvedPages(resolvedSections[currentSectionIndex]);
     if (resolvedPages.length > currentPageIndex + 1) {
       cubit?.invokeAction(
         action: [
@@ -492,8 +539,7 @@ class MiProgressForm extends MiStatelessWidget {
       if (currentSectionIndex > 0) {
         int previousSectionIndex = currentSectionIndex - 1;
         int previousSectionLastPageIndex =
-            (resolvedSections[previousSectionIndex]["pages"] as List).length -
-                1;
+            resolvedPages(resolvedSections[previousSectionIndex]).length - 1;
         cubit?.invokeAction(action: [
           onPreviousAction,
           {
@@ -517,8 +563,14 @@ class MiProgressForm extends MiStatelessWidget {
     }
     bool enabled = true;
     if (page['previousButton']?['enabled'] != null) {
-      var newEnabled = cubit
-          ?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
+      var enabledValue = page['previousButton']['enabled'];
+      dynamic newEnabled;
+      if (enabledValue is String) {
+        newEnabled = cubit
+            ?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
+      } else {
+        newEnabled = resolveParam(Param(enabledValue));
+      }
       if (newEnabled is bool) {
         enabled = newEnabled;
       }

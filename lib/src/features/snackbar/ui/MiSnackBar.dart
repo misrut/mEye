@@ -75,14 +75,16 @@ class MiSnackBar {
               color: resolveColor('error'),
             ),
             const SizedBox(width: 8),
-            Text(
-              message,
-              style: TextStyle(
-                fontSize: 16,
-                color: resolveColor('error'),
-                fontWeight: FontWeight.w400,
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: resolveColor('error'),
+                  fontWeight: FontWeight.w400,
+                ),
               ),
-            ),
+            )
           ],
         ),
         action: SnackBarAction(

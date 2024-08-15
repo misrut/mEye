@@ -16,7 +16,10 @@ class DataUtil {
     //   return matches.first.group(1) ?? '';
     // }
     // return key;
-    return key.substring(2, key.length - 1);
+    if (key.startsWith(r"$")) {
+      return key.substring(2, key.length - 1);
+    }
+    return key;
   }
 
   static dynamic getValue({
