@@ -94,91 +94,89 @@ class MiDrawer extends MiStatelessWidget {
     var resolvedBottomTile = resolveParam(bottomTile);
     var resolvedFooter = resolveParam(footer);
     return SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return Container(
-            color: resolveColor('white'),
-            width: 310,
-            height: constraints.maxHeight,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16, right: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(width: 20),
-                        resolvedImageUrl == null
-                            ? const SizedBox.shrink()
-                            : SizedBox(
-                                height: 52,
-                                width: 52,
-                                child: MiNetworkImage.internal(
-                                  imageUrl: resolvedImageUrl,
-                                ),
-                              ),
-                        const Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            Scaffold.of(context).closeDrawer();
-                          },
-                          child: const Icon(Icons.close, size: 30),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 12),
-                        if (resolvedTitle != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Text(
-                              resolvedTitle,
-                              style: TextStyle(
-                                color: resolveColor('t1'),
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
+      child: LayoutBuilder(builder: (context, constraints) {
+        return Container(
+          color: resolveColor('white'),
+          width: 310,
+          height: constraints.maxHeight,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 16, right: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(width: 20),
+                      resolvedImageUrl == null
+                          ? const SizedBox.shrink()
+                          : SizedBox(
+                              height: 52,
+                              width: 52,
+                              child: MiNetworkImage.internal(
+                                imageUrl: resolvedImageUrl,
                               ),
                             ),
-                          ),
-                        if (resolvedButtons != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: buildButtons(resolvedButtons),
-                          ),
-                        const Divider(),
-                        const SizedBox(height: 8),
-                        if (resolvedTiles != null)
-                          buildTiles(context: context, tiles: resolvedTiles),
-                      ],
-                    ),
+                      const Spacer(),
+                      GestureDetector(
+                        onTap: () {
+                          Scaffold.of(context).closeDrawer();
+                        },
+                        child: const Icon(Icons.close, size: 30),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  const Divider(),
-                  const SizedBox(height: 4),
-                  if (resolvedBottomTile != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: buildBottomTile(
-                          context: context, tile: resolvedBottomTile),
-                    ),
-                  if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
-                  const SizedBox(height: 16),
-                ],
-              ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 12),
+                      if (resolvedTitle != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            resolvedTitle,
+                            style: TextStyle(
+                              color: resolveColor('t1'),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      if (resolvedButtons != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: buildButtons(resolvedButtons),
+                        ),
+                      const Divider(),
+                      const SizedBox(height: 8),
+                      if (resolvedTiles != null)
+                        buildTiles(context: context, tiles: resolvedTiles),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Divider(),
+                const SizedBox(height: 4),
+                if (resolvedBottomTile != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: buildBottomTile(
+                        context: context, tile: resolvedBottomTile),
+                  ),
+                if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
+                const SizedBox(height: 16),
+              ],
             ),
-          );
-        }
-      ),
+          ),
+        );
+      }),
     );
   }
 
@@ -203,52 +201,55 @@ class MiDrawer extends MiStatelessWidget {
     required BuildContext context,
     required Map tile,
   }) {
-    return InkWell(
-      onTap: () {
-        Scaffold.of(context).closeDrawer();
-        GoRouter.of(context).go(tile['routeUrl']);
-      },
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Center(
-          child: Container(
-            decoration: BoxDecoration(
-              color: (GoRouterState.of(context).matchedLocation ==
-                      tile['routeUrl'])
-                  ? resolveColor('secondaryContainer')
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(50),
-            ),
-            height: 52,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(width: 20),
-                if (tile['icon'] != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 16),
-                    child: MiIcon.internal(
-                      cubit: cubit,
-                      icon: tile['icon'],
-                      color: 'primary',
-                      size: 24,
-                    ),
+    Map resolvedTile = resolve(tile) ?? {};
+    return resolvedTile.isNotEmpty
+        ? InkWell(
+            onTap: () {
+              Scaffold.of(context).closeDrawer();
+              GoRouter.of(context).go(resolvedTile['routeUrl']);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Center(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: (GoRouterState.of(context).matchedLocation ==
+                            resolvedTile['routeUrl'])
+                        ? resolveColor('secondaryContainer')
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(50),
                   ),
-                Text(
-                  tile['label'],
-                  style: TextStyle(
-                    color: resolveColor('primary'),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                  height: 52,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(width: 20),
+                      if (resolvedTile['icon'] != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 16),
+                          child: MiIcon.internal(
+                            cubit: cubit,
+                            icon: resolvedTile['icon'],
+                            color: 'primary',
+                            size: 24,
+                          ),
+                        ),
+                      Text(
+                        resolvedTile['label'],
+                        style: TextStyle(
+                          color: resolveColor('primary'),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ),
-    );
+          )
+        : const SizedBox.shrink();
   }
 
   Widget buildTiles({
