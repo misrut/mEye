@@ -346,6 +346,7 @@ class MiImagePicker extends MiStatefulWidget {
         update(imageMaps, updatedImageMaps);
         // Upload images
         List uploadedImageMaps = await uploadLocalImages(imagePickerResult);
+        updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
         for (int i = 0; i < uploadedImageMaps.length; i++) {
           uploadedImageMaps[i]['state'] = 'uploaded';
           updatedImageMaps.add(uploadedImageMaps[i]);
