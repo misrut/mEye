@@ -5,11 +5,14 @@ import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MapPageLayout extends PageLayout {
   final Param<Widget, Map<String, dynamic>>? bottomSheet;
+  final Param<Widget, Map<String, dynamic>>? sideSheet;
   final Param<Widget, Map<String, dynamic>>? headerLeadingButton;
   final Param<List, List>? onMapCreated;
+  final Param<Map<String, dynamic>, Map<String, dynamic>>? orderData;
 
   const MapPageLayout({
     super.key,
@@ -23,51 +26,129 @@ class MapPageLayout extends PageLayout {
     required super.height,
     required super.bgColor,
     required this.bottomSheet,
+    required this.sideSheet,
     required this.headerLeadingButton,
     required this.onMapCreated,
+    this.orderData,
   });
 
   @override
+  Widget responsiveSizedBox({required Widget child}) {
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        double width = constraints.maxWidth;
+        return SizedBox(
+          width: width,
+          child: child,
+        );
+      },
+    );
+  }
+
+  @override
   Widget buildPageLayout(BuildContext context) {
+    Map<String, dynamic>? resolveOrderData = resolveParam(orderData);
     return BlocBuilder<MapCubit, MiState>(
       bloc: cubit as MapCubit,
       builder: (context, state) {
-        return Stack(
-          children: [
-            Stack(
-              children: [
-                GoogleMap(
-                  initialCameraPosition: const CameraPosition(
-                    zoom: 14.4746,
-                    target: LatLng(19.0760, 72.8777),
-                  ),
-                  compassEnabled: false,
-                  onMapCreated: (GoogleMapController controller) {
-                    (cubit as MapCubit).onMapCreated(controller);
-                  },
-                  markers: _getMarkers(state),
-                  polylines: {
-                    Polyline(
-                      polylineId: const PolylineId("nav"),
-                      points: _getRoute(state),
-                      width: 7,
-                      color: CustomTheme.darkAccent,
-                      jointType: JointType.round,
-                      endCap: Cap.roundCap,
-                    ),
-                  },
-                ),
-                _buildNoLocationOverlay(data: state.data['orderData'])
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 24, left: 24),
-              child: resolveParam(headerLeadingButton),
-            ),
-            resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
-                const SizedBox.shrink()
-          ],
+        return ResponsiveBuilder(
+          builder: (context, constraints, layoutType) {
+            double sideBar = 0;
+            double mapSection = 0;
+            switch (layoutType) {
+              case LayoutType.extraLarge ||
+                    LayoutType.large ||
+                    LayoutType.expanded:
+                sideBar = constraints.maxWidth * 0.25;
+                mapSection = constraints.maxWidth - sideBar;
+                return _buildMediumView(
+                  state,
+                  sideBar,
+                  mapSection,
+                  resolveOrderData,
+                );
+              case LayoutType.medium:
+                sideBar = constraints.maxWidth * 0.30;
+                mapSection = constraints.maxWidth - sideBar;
+                return _buildMediumView(
+                    state, sideBar, mapSection, resolveOrderData);
+              case LayoutType.compact:
+                return _buildCompactView(state);
+            }
+          },
         );
+      },
+    );
+  }
+
+  Widget _buildMediumView(MiState state, double sideBar, double mapSection,
+      Map<String, dynamic>? resolveOrderData) {
+    return Stack(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: mapSection,
+              child: _buildMap(state),
+            ),
+            SizedBox(
+              width: sideBar,
+              child: _buildSideBar(state),
+            )
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 24, left: 24),
+          child: resolveParam(headerLeadingButton),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSideBar(MiState state) {
+    return resolveParam(sideSheet) ?? const SizedBox.shrink();
+  }
+
+  Widget _buildCompactView(MiState state) {
+    return Stack(
+      children: [
+        Stack(
+          children: [
+            _buildMap(state),
+            _buildNoLocationOverlay(data: state.data['orderData'])
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 24, left: 24),
+          child: resolveParam(headerLeadingButton),
+        ),
+        resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
+            const SizedBox.shrink()
+      ],
+    );
+  }
+
+  GoogleMap _buildMap(MiState state) {
+    return GoogleMap(
+      initialCameraPosition: const CameraPosition(
+        zoom: 14.4746,
+        target: LatLng(19.0760, 72.8777),
+      ),
+      compassEnabled: false,
+      onMapCreated: (GoogleMapController controller) {
+        (cubit as MapCubit).onMapCreated(controller);
+      },
+      markers: _getMarkers(state),
+      polylines: {
+        Polyline(
+          polylineId: const PolylineId("nav"),
+          points: _getRoute(state),
+          width: 7,
+          color: CustomTheme.darkAccent,
+          jointType: JointType.round,
+          endCap: Cap.roundCap,
+        ),
       },
     );
   }

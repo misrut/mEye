@@ -30,12 +30,14 @@ class MiSnackBar {
         duration: const Duration(seconds: 30),
         content: Row(
           children: [
-            Text(
-              message,
-              style: TextStyle(
-                fontSize: 16,
-                color: resolveColor('onPrimaryContainer'),
-                fontWeight: FontWeight.w400,
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: resolveColor('onPrimaryContainer'),
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
             const Spacer(),

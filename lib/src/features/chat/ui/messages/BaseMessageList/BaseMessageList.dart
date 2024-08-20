@@ -41,7 +41,7 @@ class BaseMessageList extends Message {
 
   Color? cardColor(bool active) {
     if (active) {
-      return resolveColor('lightAccent2');
+      return resolveColor('lightAccent');
     } else {
       return resolveColor('disabled');
     }
@@ -99,7 +99,7 @@ class BaseMessageList extends Message {
               },
               child: Container(
                 width: constraints.maxWidth,
-                padding: const EdgeInsets.fromLTRB(17, 14, 9, 4),
+                padding: const EdgeInsets.fromLTRB(25, 14, 9, 4),
                 decoration: BoxDecoration(
                   color: cardColor(active),
                   borderRadius: BorderRadius.circular(15),

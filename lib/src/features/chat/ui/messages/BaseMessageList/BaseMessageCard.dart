@@ -23,7 +23,7 @@ class BaseMessageCard extends MiStatelessWidget {
 
   Color? get cardColor {
     if (active) {
-      return resolveColor('lightAccent2');
+      return resolveColor('white');
     } else {
       return resolveColor('disabled');
     }

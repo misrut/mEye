@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -54,7 +55,7 @@ class MiPopup extends MiStatelessWidget {
                 onTap: () {},
                 child: Container(
                   // height: 178,
-                  // width: 380,
+                  width: (kIsWeb) ? 414 : null,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     color: resolveColor("bgColor"),
@@ -153,7 +154,7 @@ class MiPopup extends MiStatelessWidget {
                   text: resolvedConfig['saveButtonLabel'],
                   buttonColor: (resolvedConfig['saveButtonColor'] != null)
                       ? resolveColor(resolvedConfig['saveButtonColor'])
-                      : resolveColor("green"),
+                      : resolveColor("accent"),
                   onTap: () {
                     if (!(cubit?.formKeySecondary.currentState!.validate() ??
                         true)) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/theme/theme.dart';
 
 class AddressMessageCard extends BaseMessageCard {
   final Param? action;
@@ -56,6 +57,13 @@ class AddressMessageCard extends BaseMessageCard {
         decoration: BoxDecoration(
           color: cardColor,
           borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+                  BoxShadow(
+                    color: CustomTheme.cardShadow,
+                    blurRadius: 14,
+                    offset: const Offset(2, 2),
+                  ),
+                ]
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

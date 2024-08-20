@@ -1,0 +1,22 @@
+import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+
+class SignInAction extends MiAction {
+  static const String actionType = 'signIn';
+
+  const SignInAction();
+
+  @override
+  Future<Map<String, dynamic>> execute(
+    MiCubit cubit,
+    Map<String, dynamic>? widgetArgs,
+    Map<String, dynamic> action,
+    Map<String, dynamic> data,
+  ) async {
+    await cubit.authRepository?.completeSignIn(
+      userId: action["userId"],
+      token: action["token"],
+    );
+    return data;
+  }
+}

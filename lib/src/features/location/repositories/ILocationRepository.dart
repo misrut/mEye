@@ -81,7 +81,7 @@ abstract class ILocationRepository {
   Future<LatLong?> getCurrentPosition() async {
     try {
       Position position = await Geolocator.getCurrentPosition(
-          timeLimit: const Duration(seconds: 10));
+          timeLimit: const Duration(seconds: 5));
       return LatLong(lat: position.latitude, long: position.longitude);
     } catch (_) {
       return null;
@@ -89,16 +89,20 @@ abstract class ILocationRepository {
   }
 
   Future<LatLong?> captureLocation() async {
-    LocationPermissionStatus permission = await checkPermission();
-    if (permission != LocationPermissionStatus.whileInUse &&
-        permission != LocationPermissionStatus.always) {
-      permission = await requestPermission();
-    }
-    if (permission == LocationPermissionStatus.whileInUse ||
-        permission == LocationPermissionStatus.always) {
-      LatLong? latLong = await getCurrentPosition();
-      return latLong;
-    } else {
+    try {
+      LocationPermissionStatus permission = await checkPermission();
+      if (permission != LocationPermissionStatus.whileInUse &&
+          permission != LocationPermissionStatus.always) {
+        permission = await requestPermission();
+      }
+      if (permission == LocationPermissionStatus.whileInUse ||
+          permission == LocationPermissionStatus.always) {
+        LatLong? latLong = await getCurrentPosition();
+        return latLong;
+      } else {
+        return null;
+      }
+    } catch (_) {
       return null;
     }
   }

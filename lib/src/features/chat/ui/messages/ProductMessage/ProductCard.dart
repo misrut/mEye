@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/theme/theme.dart';
 
 class ProductCard extends BaseMessageCard {
   final Param? action;
@@ -43,6 +44,13 @@ class ProductCard extends BaseMessageCard {
         decoration: BoxDecoration(
           color: cardColor,
           borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+              BoxShadow(
+                color: CustomTheme.cardShadow,
+                blurRadius: 15,
+                offset: const Offset(4, 4),
+              ),
+            ],
         ),
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
         child: Column(
@@ -270,12 +278,56 @@ class ProductCard extends BaseMessageCard {
     if (!active && quantity == 0) {
       return const SizedBox.shrink();
     }
+    if (product['ITEM_REDIRECT'] == "Active") {
+      return Container(
+        height: 32,
+        width: 80,
+        decoration: BoxDecoration(
+          color: resolveColor('white'),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: InkWell(
+          onTap: () {
+            Map<String, dynamic> action = {
+              "actionType": "openUrl",
+              "url": product['ITEM_URL_LINK'],
+            };
+            cubit?.invokeAction(action: action, widgetArgs: widgetArgs);
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Icon(
+                Icons.arrow_outward_rounded,
+                size: 18,
+                color: resolveColor('green'),
+              ),
+              const SizedBox(width: 2),
+              Text(
+                'Open',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: resolveColor('t1'),
+                ),
+              ),
+              const SizedBox(width: 4),
+              const Spacer(),
+            ],
+          ),
+        ),
+      );
+    }
     return Container(
       height: 32,
       width: 80,
       decoration: BoxDecoration(
         color: resolveColor('white'),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: resolveColor("accent")?? CustomTheme.accent,
+        )
       ),
       child: quantity <= 0
           ? InkWell(

@@ -49,7 +49,7 @@ class ChatPageLayoutBuilder implements IMiWidgetBuilder {
       bgColor: Param.nullable<Color, String>(
         component['bgColor'],
         factory.cubit.themeRepository.helper.get,
-        'bgColor2'
+        'white'
       ),
       header: Param.nullable<Widget, Map<String, dynamic>>(
         factory.resolve(component['header'], widgetArgs),

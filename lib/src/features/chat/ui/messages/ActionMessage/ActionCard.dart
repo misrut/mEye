@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
 
@@ -57,6 +58,13 @@ class ActionCard extends BaseMessageCard {
           //   color: resolveColor('secondaryContainer') ?? Colors.black,
           //   width: 1.3,
           // )
+          boxShadow: [
+              BoxShadow(
+                color: CustomTheme.cardShadow,
+                blurRadius: 15,
+                offset: const Offset(4, 4),
+              ),
+            ],
         ),
         child: Text(
           resolveParamToString(label) ?? '',

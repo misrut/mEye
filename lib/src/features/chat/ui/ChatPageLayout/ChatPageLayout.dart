@@ -100,11 +100,14 @@ class ChatPageLayout extends PageLayout {
                     // width: 181,
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                     decoration: BoxDecoration(
-                      color: resolveColor('white'),
+                      color: (resolvedSuggestion['priority'] == true)
+                          ? resolveColor('accent')
+                          : resolveColor('white'),
                       borderRadius: BorderRadius.circular(40),
                       border: Border.all(
-                          color: resolveColor('accent') ?? Colors.black,
-                          width: 1.5),
+                        color: resolveColor('accent') ?? Colors.black,
+                        width: 1.5,
+                      ),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 0),
@@ -114,7 +117,9 @@ class ChatPageLayout extends PageLayout {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 15,
-                          color: resolveColor('darkAccent'),
+                          color: (resolvedSuggestion['priority'] == true)
+                              ? resolveColor('white')
+                              : resolveColor('darkAccent'),
                           fontWeight: FontWeight.w700,
                         ),
                       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderCard extends BaseMessageCard {
@@ -42,6 +43,13 @@ class OrderCard extends BaseMessageCard {
         decoration: BoxDecoration(
           color: cardColor,
           borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+                  BoxShadow(
+                    color: CustomTheme.cardShadow,
+                    blurRadius: 14,
+                    offset: const Offset(2, 2),
+                  ),
+                ]
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -351,6 +359,74 @@ class OrderCard extends BaseMessageCard {
               }
             },
           },
+                                  {
+                            "actionType": "apiCall",
+                            "stateKey": "\${paymentCheckoutResponse}",
+                            "innerKey": "\${DATA}",
+                            "path": "/gl",
+                            "apiWorkflow": "order",
+                            "apiAction": "payNow",
+                            "data": {
+                                "ORDER_ID":"\${cart.baseData.CUST_ORDER_ID}",
+                                "NIMBL_USER_EMAIL":"\${global.user.USER_EMAIL}",
+                                "ADDR_TYPE":"HOME",
+                                "PINCODE":"32323"
+                            }
+                        },
+                        {
+                            "actionType": "addMessage",
+                            "message": {
+                                "component": "message",
+                                "text": "You can also click here to pay by other payment options",
+                                "messageType": "action",
+                                "actions": [
+                                    {
+                                        "label": "Click",
+                                        "action": [
+                                            {
+                                                "actionType": "openWebView",
+                                                "url": "https://alpha.misrut.com/paymentAssets/newcheckout.html",
+                                                "onCloseAction": [
+                                                        {
+                                                            "actionType": "apiCall",
+                                                            "stateKey": "\${transactionResponse}",
+                                                            "innerKey": "\${DATA}",
+                                                            "path": "/gl",
+                                                            "apiWorkflow": "order",
+                                                            "apiAction": "storeTransactiondetails",
+                                                            "data": {
+                                                                "invoice_id":"\${cart.baseData.CUST_ORDER_ID}"
+                                                            }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "condition": [
+                                "equalsTo",
+                                "\${transactionResponse.order.status}",
+                                "completed"
+                            ],
+                            "true": {
+                                "actionType": "addMessage",
+                                "message":{
+                                    "component":"message",
+                                    "text":"Thank you for shopping your payment was succcessful"
+                                }
+                            },
+                            "false":{
+                                
+                                    "actionType":"addMessage",
+                                    "message":{
+                                        "component":"message",
+                                        "text":"there was an issue with your payment"
+                                    }
+                            }
+                        },
           {
             "actionType": "addMessage",
             "message": {

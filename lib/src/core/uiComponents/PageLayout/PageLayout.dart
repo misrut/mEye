@@ -25,12 +25,19 @@ abstract class PageLayout extends MiStatelessWidget {
       child: SafeArea(
         child: Form(
           key: cubit?.formKey,
-          child: responsiveSizedBox(
-            child: buildPageLayout(context),
+          child: responsiveWrapper(
+            context,
+            responsiveSizedBox(
+              child: buildPageLayout(context),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Widget responsiveWrapper(BuildContext context, Widget page) {
+    return page;
   }
 
   List<double> get visualBreakpoints =>

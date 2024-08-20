@@ -39,6 +39,8 @@ class MiRowBuilder implements IMiWidgetBuilder {
       spacing:
           Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
       mainAxisAlignment: Param.nullable(component['mainAxisAlignment']),
+      runSpacing: Param.nullable<double, num>(
+          component['runSpacing'], DoubleHelper.get),
       crossAxisAlignment: Param.nullable(component['crossAxisAlignment']),
       runAxisAlignment: Param.nullable(
           component['runAxisAlignment'], WrapAlignmentHelper.get),

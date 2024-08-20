@@ -35,6 +35,7 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
         "title": widget.pageArgs?["pageTitle"],
         "leading": {"component": "backButton"}
       },
+      "layoutConfig": "1",
       "body": [
         {
           "component": "searchField",

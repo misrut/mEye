@@ -1,12 +1,16 @@
+import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiCondition/MiCondition.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MiColumn extends MiStatelessWidget {
   final Param<List, List>? children;
   final Param<double, num>? spacing;
   final Param<MainAxisAlignment, String>? mainAxisAlignment;
   final Param<CrossAxisAlignment, String>? crossAxisAlignment;
+  final Param<String, String>? layoutConfig;
 
   const MiColumn({
     super.key,
@@ -22,13 +26,27 @@ class MiColumn extends MiStatelessWidget {
     this.spacing,
     this.mainAxisAlignment,
     this.crossAxisAlignment,
+    this.layoutConfig,
   });
 
-  List<Widget>? processChildren(List? children, double? spacing) {
+  List<Widget> resolveChildren() {
+    List<Widget> finalChildren = [];
+    for (var child in resolveParam((children)) ?? []) {
+      if (child != null && child is Widget) {
+        if (child is MiCondition && child.isNull) {
+          continue;
+        }
+        finalChildren.add(child);
+      }
+    }
+    return finalChildren;
+  }
+
+  List<Widget>? applyPadding(List? children, double? spacing) {
     return children
         ?.map((e) => (e is Widget)
             ? Padding(
-                padding: EdgeInsets.only(bottom: spacing ?? 16),
+                padding: EdgeInsets.only(bottom: spacing ?? 20),
                 child: e,
               )
             : const SizedBox.shrink())
@@ -37,16 +55,59 @@ class MiColumn extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return Column(
-      mainAxisAlignment:
-          resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
-      crossAxisAlignment:
-          resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
-      children: processChildren(
-            resolveParam(children),
-            resolveParam(spacing),
-          ) ??
-          [],
+    return ResponsiveBuilder(
+      builder: (context, constraints, layout) {
+        var resolvedLayoutConfig = resolveParam(layoutConfig) ?? 'max';
+        int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
+            resolvedLayoutConfig, layout)[layout]!;
+        if (crossAxisCount == 1) {
+          return SizedBox(
+            width: constraints.maxWidth,
+            child: Column(
+              mainAxisAlignment:
+                  resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
+              crossAxisAlignment:
+                  resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
+              children: applyPadding(
+                    resolveChildren(),
+                    resolveParam(spacing),
+                  ) ??
+                  [],
+            ),
+          );
+        }
+        var resolvedList = resolveChildren();
+        return DynamicHeightGridView(
+          shrinkWrap: true,
+          physics: const ClampingScrollPhysics(),
+          itemCount: resolvedList.length,
+          crossAxisCount: crossAxisCount,
+          mainAxisSpacing: resolveParam(spacing) ?? 20,
+          crossAxisSpacing: resolveParam(spacing) ?? 20,
+          rowCrossAxisAlignment:
+              resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
+          builder: (context, index) {
+            return resolvedList[index];
+          },
+        );
+      },
     );
+  }
+
+  List<Widget> applyConstraint({
+    required List<Widget> children,
+    required double maxWidth,
+    required int crossAxisCount,
+    double? spacing,
+  }) {
+    if ((spacing ?? 0) > 0) {
+      maxWidth = maxWidth - (spacing! * (crossAxisCount));
+    }
+    return children
+        .map((e) => SizedBox(
+              width: maxWidth / crossAxisCount,
+              child: e,
+            ))
+        .toList();
   }
 }

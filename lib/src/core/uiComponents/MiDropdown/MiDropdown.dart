@@ -23,6 +23,7 @@ class MiDropdown extends MiStatefulWidget {
   final Param<String, String>? itemValueKey;
   final Param<String, String>? itemDisplayKey;
   final Param? onChangedAction;
+  final Param<String, String>? uniqueId;
 
   const MiDropdown({
     super.key,
@@ -50,6 +51,7 @@ class MiDropdown extends MiStatefulWidget {
     required this.itemValueKey,
     required this.itemDisplayKey,
     required this.onChangedAction,
+    required this.uniqueId,
   });
 
   @override
@@ -57,7 +59,7 @@ class MiDropdown extends MiStatefulWidget {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
+      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
 
   static const String valueKey = 'value';
   static const String displayKey = 'display';
@@ -66,8 +68,8 @@ class MiDropdown extends MiStatefulWidget {
       const StateVariable('status', PageState.loading);
   final StateVariable<List<Map>> dropdownItems =
       const StateVariable('items', []);
-  final StateVariable<Map> selectedItem =
-      const StateVariable('selectedItem', {});
+  final StateVariable<Map?> selectedItem =
+      const StateVariable('selectedItem', null);
   final StateVariable<List<Map>> selectedItems =
       const StateVariable('selectedItems', []);
 
@@ -152,12 +154,14 @@ class MiDropdown extends MiStatefulWidget {
           return;
         }
       }
-      if (!(resolveParam(isRequired) ?? false) || finalItems.isEmpty) {
-        // Set null value
-        finalItems.insert(0, {
-          valueKey: null,
-          displayKey: 'No ${resolveParam(label)}',
-        });
+      if (resolveParam(multiSelect) != true) {
+        if (!(resolveParam(isRequired) ?? false) || finalItems.isEmpty) {
+          // Set null value
+          finalItems.insert(0, {
+            valueKey: null,
+            displayKey: 'No ${resolveParam(label)}',
+          });
+        }
       }
       update(dropdownItems, finalItems);
       setSelectedItem();
@@ -198,13 +202,14 @@ class MiDropdown extends MiStatefulWidget {
           );
         } catch (_) {}
       }
-      selectedItem = selectedItem ?? dropdownItems.first;
-      cubit?.updateData(
-        key: value?.value,
-        value: selectedItem[valueKey],
-        widgetArgs: widgetArgs,
-      );
-      update(this.selectedItem, selectedItem);
+      if (selectedItem != null) {
+        cubit?.updateData(
+          key: value?.value,
+          value: selectedItem[valueKey],
+          widgetArgs: widgetArgs,
+        );
+        update(this.selectedItem, selectedItem);
+      }
     }
   }
 
@@ -250,7 +255,7 @@ class MiDropdown extends MiStatefulWidget {
         setSelectedItem();
       }
     } else {
-      if (get(selectedItem)[valueKey] != resolveParam(value)) {
+      if (get(selectedItem)?[valueKey] != resolveParam(value)) {
         setSelectedItem();
       }
     }
@@ -331,6 +336,7 @@ class MiDropdown extends MiStatefulWidget {
             items: get(dropdownItems),
             selectedItem: get(selectedItem),
             itemAsString: (item) => '${item[displayKey]}',
+            autoValidateMode: AutovalidateMode.onUserInteraction,
             onChanged: (newValue) {
               update(selectedItem, newValue);
               cubit?.invokeAction(
@@ -347,7 +353,7 @@ class MiDropdown extends MiStatefulWidget {
             },
             validator: (value) {
               if (resolveParam(isRequired) ?? false) {
-                if (value == null) {
+                if (value?[valueKey] == null) {
                   return 'This field is required';
                 }
               }

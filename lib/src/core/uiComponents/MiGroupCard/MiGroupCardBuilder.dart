@@ -48,6 +48,7 @@ class MiGroupCardBuilder implements IMiWidgetBuilder {
           factory.resolve(component['buttons'], widgetArgs)),
       emptyDisplayText:
           Param.nullable<String, String>(component['emptyDisplayText']),
+      layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
     );
   }
 }

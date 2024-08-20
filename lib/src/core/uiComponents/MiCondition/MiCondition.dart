@@ -18,6 +18,14 @@ class MiCondition extends MiStatelessWidget {
     required this.condition,
   });
 
+  bool get isNull {
+    var resolveCondition = resolveParam(condition);
+    if (resolveCondition is MiCondition) {
+      return resolveCondition.isNull;
+    }
+    return resolveCondition == null;
+  }
+
   @override
   Widget buildWidget(BuildContext context) {
     return StreamBuilder(

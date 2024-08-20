@@ -90,7 +90,7 @@ class MiOrderCard extends MiStatefulWidget {
                   ),
                   const Spacer(),
                   _buildSmallButton(
-                    boxColor: CustomTheme.green,
+                    boxColor: CustomTheme.accent,
                     icon: Icons.check,
                     text: "Accept",
                     constraints: constraints,
@@ -294,6 +294,7 @@ class MiOrderCard extends MiStatefulWidget {
                                           cubit: cubit,
                                           widgetArgs: widgetArgs,
                                           text: "Mark Payment as Received",
+                                          
                                           size: 14,
                                           weight: 600,
                                           color: "green",
@@ -660,213 +661,222 @@ class MiOrderCard extends MiStatefulWidget {
     if (get(status) != PageState.success) {
       return const SizedBox.shrink();
     }
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return GestureDetector(
-          onTap: () {
-            bool? resolvedShowOrderSummary = get(showOrderSummary) ?? false;
-            update(showOrderSummary, !resolvedShowOrderSummary);
-            resolvedShowOrderSummary = get(showOrderSummary);
-          },
-          child: Container(
-            padding: const EdgeInsets.all(18),
-            margin: const EdgeInsets.only(bottom: 16),
-            width: constraints.maxWidth,
-            decoration: BoxDecoration(
-              color: CustomTheme.white,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: CustomTheme.cardShadow,
-                  blurRadius: 14,
-                  offset: const Offset(2, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                MiText.internal(
-                  cubit: cubit,
-                  widgetArgs: widgetArgs,
-                  text: "Order ID: ${resolvedOrderData['CUST_ORDER_ID']}",
-                  weight: 700,
-                  size: 16,
-                ),
-                const SizedBox(height: 8),
-                MiText.internal(
-                  cubit: cubit,
-                  widgetArgs: widgetArgs,
-                  text:
-                      "Payment Status: ${resolvedOrderData["ORDER_PAYMENT_STATUS"]}",
-                  weight: 600,
-                  size: 14,
-                ),
-                (resolveParam(isDeliveryCard) == false &&
-                        resolvedOrderData["DELIVERY_BOY_FIRST_NAME"] != null)
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: 8),
+    // final ExportDelegate exportDelegate = ExportDelegate();
+    return  LayoutBuilder(
+        builder: (context, constraints) {
+          return GestureDetector(
+            onTap: () {
+              bool? resolvedShowOrderSummary = get(showOrderSummary) ?? false;
+              update(showOrderSummary, !resolvedShowOrderSummary);
+              resolvedShowOrderSummary = get(showOrderSummary);
+            },
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              margin: const EdgeInsets.only(bottom: 16),
+              width: constraints.maxWidth,
+              decoration: BoxDecoration(
+                color: CustomTheme.white,
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: CustomTheme.cardShadow,
+                    blurRadius: 14,
+                    offset: const Offset(2, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    onTap: () async {
+                      await printDoc();
+                    },
+                    child: const Icon(
+                      Icons.print_rounded,
+                    ),
+                  ),
+                  MiText.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    text: "Order ID: ${resolvedOrderData['CUST_ORDER_ID']}",
+                    weight: 700,
+                    size: 16,
+                  ),
+                  const SizedBox(height: 8),
+                  MiText.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    text:
+                        "Payment Status: ${resolvedOrderData["ORDER_PAYMENT_STATUS"]}",
+                    weight: 600,
+                    size: 14,
+                  ),
+                  (resolveParam(isDeliveryCard) == false &&
+                          resolvedOrderData["DELIVERY_BOY_FIRST_NAME"] != null)
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: MiText.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            text:
+                                "Delivered By: ${resolvedOrderData["DELIVERY_BOY_FIRST_NAME"]} ${resolvedOrderData["DELIVERY_BOY_LAST_NAME"]}",
+                            weight: 600,
+                            size: 14,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  (resolvedOrderData["CUST_ORDER_TYPE"] == "InStore")
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: MiText.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            text:
+                                "Order Type: ${resolvedOrderData["CUST_ORDER_TYPE"]}",
+                            weight: 600,
+                            size: 14,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: constraints.maxWidth * 0.7,
                         child: MiText.internal(
                           cubit: cubit,
                           widgetArgs: widgetArgs,
+                          weight: 400,
                           text:
-                              "Delivered By: ${resolvedOrderData["DELIVERY_BOY_FIRST_NAME"]} ${resolvedOrderData["DELIVERY_BOY_LAST_NAME"]}",
-                          weight: 600,
-                          size: 14,
+                              "${resolvedOrderData['USER_FIRST_NAME']} ${resolvedOrderData['USER_LAST_NAME']}",
                         ),
-                      )
-                    : const SizedBox.shrink(),
-                (resolvedOrderData["CUST_ORDER_TYPE"] == "InStore")
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: 8),
+                      ),
+                      const Spacer(),
+                      InkWell(
+                        onTap: () {
+                          Uri phoneno = Uri.parse(
+                              'tel:${resolvedOrderData["CUST_ORDER_PHONE"]}');
+                          launchUrl(phoneno);
+                        },
+                        child: Icon(
+                          Icons.phone,
+                          size: 24,
+                          color: CustomTheme.accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: constraints.maxWidth * 0.75,
                         child: MiText.internal(
                           cubit: cubit,
+                          maxLines: 5,
                           widgetArgs: widgetArgs,
-                          text:
-                              "Order Type: ${resolvedOrderData["CUST_ORDER_TYPE"]}",
-                          weight: 600,
-                          size: 14,
+                          weight: 400,
+                          text: resolvedOrderData["CUST_ORDER_ADDRESS"],
                         ),
-                      )
-                    : const SizedBox.shrink(),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: constraints.maxWidth * 0.7,
-                      child: MiText.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        weight: 400,
-                        text:
-                            "${resolvedOrderData['USER_FIRST_NAME']} ${resolvedOrderData['USER_LAST_NAME']}",
                       ),
-                    ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () {
-                        Uri phoneno = Uri.parse(
-                            'tel:${resolvedOrderData["CUST_ORDER_PHONE"]}');
-                        launchUrl(phoneno);
-                      },
-                      child: Icon(
-                        Icons.phone,
-                        size: 24,
-                        color: CustomTheme.accent,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: constraints.maxWidth * 0.75,
-                      child: MiText.internal(
-                        cubit: cubit,
-                        maxLines: 5,
-                        widgetArgs: widgetArgs,
-                        weight: 400,
-                        text: resolvedOrderData["CUST_ORDER_ADDRESS"],
-                      ),
-                    ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () {
-                        cubit?.invokeAction(
-                          action: [
-                            {
-                              "actionType": "navigate",
-                              "navigationType": "push",
-                              "pageUrl": "/order-details",
-                              "refresh": true,
-                              "pageArgs": {
-                                "ORDER_ID": resolvedOrderData["CUST_ORDER_ID"]
-                                    .toString()
+                      const Spacer(),
+                      InkWell(
+                        onTap: () {
+                          cubit?.invokeAction(
+                            action: [
+                              {
+                                "actionType": "navigate",
+                                "navigationType": "push",
+                                "pageUrl": "/order-details",
+                                "refresh": true,
+                                "pageArgs": {
+                                  "ORDER_ID": resolvedOrderData["CUST_ORDER_ID"]
+                                      .toString()
+                                }
                               }
-                            }
-                          ],
-                          widgetArgs: widgetArgs,
-                        );
-                      },
-                      child: Icon(
-                        Icons.location_on_rounded,
-                        size: 24,
-                        color: CustomTheme.accent,
+                            ],
+                            widgetArgs: widgetArgs,
+                          );
+                        },
+                        child: Icon(
+                          Icons.location_on_rounded,
+                          size: 24,
+                          color: CustomTheme.accent,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                (get(showOrderSummary))
-                    ? _buildOrderSummary(resolvedOrderData, constraints)
-                    : const SizedBox.shrink(),
-                DottedLine(
-                  direction: Axis.horizontal,
-                  dashColor: CustomTheme.t1,
-                  dashGapLength: 6,
-                  dashLength: 10,
-                ),
-                (resolveParam(isDeliveryCard) == false)
-                    ? _buildOrderDetails(
-                        resolvedOrderData,
-                        get(showOrderDetails),
-                        cubit,
-                      )
-                    : const SizedBox.shrink(),
-                const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    MiText.internal(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      text: "Total",
-                      weight: 700,
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.currency_rupee,
-                          color: CustomTheme.t1,
-                          size: 16,
-                        ),
-                        MiText.internal(
-                          cubit: cubit,
-                          widgetArgs: widgetArgs,
-                          text: resolvedOrderData["CUST_ORDER_TOTAL_PRICE"]
-                              .toString(),
-                          size: 22,
-                          weight: 700,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Divider(
-                  thickness: 1,
-                  endIndent: 0,
-                  height: 0,
-                  color: CustomTheme.t1,
-                ),
-                const SizedBox(height: 8),
-                ...buttons,
-                const SizedBox(height: 8),
-                _buildShowHideSummary()
-              ],
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  (get(showOrderSummary))
+                      ? _buildOrderSummary(resolvedOrderData, constraints)
+                      : const SizedBox.shrink(),
+                  DottedLine(
+                    direction: Axis.horizontal,
+                    dashColor: CustomTheme.t1,
+                    dashGapLength: 6,
+                    dashLength: 10,
+                  ),
+                  (resolveParam(isDeliveryCard) == false)
+                      ? _buildOrderDetails(
+                          resolvedOrderData,
+                          get(showOrderDetails),
+                          cubit,
+                        )
+                      : const SizedBox.shrink(),
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      MiText.internal(
+                        cubit: cubit,
+                        widgetArgs: widgetArgs,
+                        text: "Total",
+                        weight: 700,
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.currency_rupee,
+                            color: CustomTheme.t1,
+                            size: 16,
+                          ),
+                          MiText.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            text: resolvedOrderData["CUST_ORDER_TOTAL_PRICE"]
+                                .toString(),
+                            size: 22,
+                            weight: 700,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Divider(
+                    thickness: 1,
+                    endIndent: 0,
+                    height: 0,
+                    color: CustomTheme.t1,
+                  ),
+                  const SizedBox(height: 8),
+                  ...buttons,
+                  const SizedBox(height: 8),
+                  _buildShowHideSummary()
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
     );
   }
 
@@ -1049,365 +1059,6 @@ class MiOrderCard extends MiStatefulWidget {
       ),
     );
   }
-
-  // List<Widget> setButtonList(Map<String, dynamic> resolvedOrderData,
-  //     bool resolvedIsDeliveryCard, List<Widget> buttons) {
-  //   if (resolvedIsDeliveryCard == false) {
-  //     Map<String, dynamic> body = {
-  //       "ORDER_ID": resolvedOrderData["CUST_ORDER_ID"],
-  //       "USER_ID": resolvedOrderData["CUST_USER_ID"],
-  //       "MERCH_ID": resolvedOrderData["MERCH_ID"],
-  //       "DELIVERY_BOY_ID": resolvedOrderData["DELIVERY_BOY_ID"],
-  //       "DELIVERY_BOY_LAT": resolvedOrderData["DELIVERY_BOY_LAT"],
-  //       "DELIVERY_BOY_LONG": resolvedOrderData["DELIVERY_BOY_LONG"],
-  //       "DELIVERY_STATUS": resolvedOrderData["DELIVERY_STATUS"],
-  //       "CUST_ORDER_STATUS": resolvedOrderData["CUST_ORDER_STATUS"],
-  //       "CUST_ORDER_ID": resolvedOrderData["CUST_ORDER_ID"],
-  //     };
-  //     switch (resolvedOrderData['DELIVERY_STATUS']) {
-  //       case Constants.deliveryStatusAssigned:
-  //         buttons = [
-  //           LayoutBuilder(builder: (context, constraints) {
-  //             return Row(
-  //               children: [
-  //                 _buildSmallButton(
-  //                   boxColor: CustomTheme.red,
-  //                   icon: Icons.close,
-  //                   text: "Reject",
-  //                   constraints: constraints,
-  //                   onTap: () {
-  //                     body["DELIVERY_STATUS"] =
-  //                         Constants.deliveryStatusCancelled;
-  //                     body["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusInProgress;
-  //                     hitDeliveryCardApi(data: body);
-  //                   },
-  //                 ),
-  //                 const Spacer(),
-  //                 _buildSmallButton(
-  //                   boxColor: CustomTheme.green,
-  //                   icon: Icons.check,
-  //                   text: "Accept",
-  //                   constraints: constraints,
-  //                   onTap: () {
-  //                     body["DELIVERY_STATUS"] =
-  //                         Constants.deliveryStatusInProgress;
-  //                     body["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusOutForDelivery;
-  //                     hitDeliveryCardApi(data: body);
-  //                   },
-  //                 ),
-  //               ],
-  //             );
-  //           }),
-  //         ];
-  //         break;
-  //       case Constants.orderStatusInProgress:
-  //         {
-  //           buttons = [
-  //             _buildBigButton(
-  //               icon: Icons.map,
-  //               label: "Show Directions",
-  //               onTap: () async {
-  //                 cubit?.invokeAction(
-  //                   action: [
-  //                     {
-  //                       "actionType": "navigate",
-  //                       "navigationType": "push",
-  //                       "pageName": "order-details",
-  //                       "pageArgs": {
-  //                         "ORDER_ID": body["CUST_ORDER_ID"].toString()
-  //                       }
-  //                     },
-  //                     {"actionType": "refresh"}
-  //                   ],
-  //                   widgetArgs: widgetArgs,
-  //                 );
-  //               },
-  //               boxColor: CustomTheme.accent,
-  //             )
-  //           ];
-  //           break;
-  //         }
-  //       default:
-  //         {
-  //           break;
-  //         }
-  //     }
-  //   } else {
-  //     Map<String, dynamic> updatedData = {
-  //       "CUST_ORDER_STATUS": resolvedOrderData['CUST_ORDER_STATUS'],
-  //       "CUST_ORDER_ID": resolvedOrderData['CUST_ORDER_ID'],
-  //       "MERCH_ID": resolvedOrderData[Constants.merchId],
-  //     };
-  //     switch (resolvedOrderData['CUST_ORDER_STATUS']) {
-  //       case Constants.orderStatusPending:
-  //         buttons = [
-  //           LayoutBuilder(builder: (context, constraints) {
-  //             return Row(
-  //               mainAxisAlignment: MainAxisAlignment.center,
-  //               children: [
-  //                 _buildSmallButton(
-  //                   boxColor: CustomTheme.red,
-  //                   icon: Icons.close,
-  //                   text: "Reject",
-  //                   constraints: constraints,
-  //                   onTap: () {
-  //                     updatedData["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusRejected;
-  //                     hitOrderCardApi(data: updatedData);
-  //                   },
-  //                 ),
-  //                 SizedBox(width: constraints.maxWidth * 0.05),
-  //                 _buildSmallButton(
-  //                   boxColor: CustomTheme.green,
-  //                   icon: Icons.check,
-  //                   text: "Accept",
-  //                   constraints: constraints,
-  //                   onTap: () {
-  //                     updatedData["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusInProgress;
-  //                     hitOrderCardApi(data: updatedData);
-  //                   },
-  //                 ),
-  //               ],
-  //             );
-  //           })
-  //         ];
-  //         break;
-  //       case Constants.orderStatusInProgress:
-  //         {
-  //           buttons = [
-  //             _buildBigButton(
-  //               icon: Icons.check,
-  //               label: "Deliver Now",
-  //               onTap: () async {
-  //                 cubit?.invokeAction(
-  //                   action: [
-  //                     {
-  //                       "actionType": "navigate",
-  //                       "navigationType": "push",
-  //                       "pageName": "assign-team",
-  //                       "pageArgs": resolvedOrderData
-  //                     },
-  //                     {"actionType": "refresh"}
-  //                   ],
-  //                   widgetArgs: widgetArgs,
-  //                 );
-  //               },
-  //               boxColor: CustomTheme.accent,
-  //             ),
-  //           ];
-  //           break;
-  //         }
-  //       case Constants.orderStatusAwaitingDelivery:
-  //         {
-  //           buttons = [
-  //             Column(
-  //               children: [
-  //                 _buildBigButton(
-  //                   icon: Icons.access_time_rounded,
-  //                   label: Constants.orderStatusAwaitingDelivery,
-  //                   onTap: () {}, // no ontap
-  //                   boxColor: CustomTheme.t3,
-  //                 ),
-  //                 const SizedBox(
-  //                   height: 16,
-  //                 ),
-  //                 _buildBigButton(
-  //                   icon: Icons.edit,
-  //                   label: "Edit Delivery Person",
-  //                   onTap: () async {
-  //                     cubit?.invokeAction(
-  //                       action: [
-  //                         {
-  //                           "actionType": "navigate",
-  //                           "navigationType": "push",
-  //                           "pageName": "assign-team",
-  //                           "pageArgs": resolvedOrderData
-  //                         },
-  //                         {"actionType": "refresh"}
-  //                       ],
-  //                       widgetArgs: widgetArgs,
-  //                     );
-  //                   },
-  //                   boxColor: CustomTheme.accent,
-  //                 ),
-  //                 const SizedBox(height: 16),
-  //                 _buildBigButton(
-  //                   icon: Icons.check,
-  //                   label: "Mark as Delivered",
-  //                   boxColor: CustomTheme.accent,
-  //                   onTap: () async {
-  //                     Map<String, dynamic>? body = {
-  //                       "USER_ID": resolvedOrderData["CUST_USER_ID"],
-  //                       "MERCH_ID": resolvedOrderData["MERCH_ID"],
-  //                       "DELIVERY_BOY_ID": resolvedOrderData["DELIVERY_BOY_ID"],
-  //                       "DELIVERY_BOY_LAT":
-  //                           resolvedOrderData["DELIVERY_BOY_LAT"],
-  //                       "DELIVERY_BOY_LONG":
-  //                           resolvedOrderData["DELIVERY_BOY_LONG"],
-  //                       "DELIVERY_STATUS": resolvedOrderData["DELIVERY_STATUS"],
-  //                       "CUST_ORDER_STATUS":
-  //                           resolvedOrderData["CUST_ORDER_STATUS"],
-  //                       "ORDER_ID": resolvedOrderData["CUST_ORDER_ID"],
-  //                     };
-  //                     body["DELIVERY_STATUS"] =
-  //                         Constants.deliveryStatusDelivered;
-  //                     body["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusDelivered;
-  //                     hitOrderCardApi(data: body);
-  //                     // context.read<ManageOrdersCubit>().update(body);
-  //                   },
-  //                 ),
-  //               ],
-  //             )
-  //           ];
-  //           break;
-  //         }
-  //       case Constants.orderStatusOutForDelivery:
-  //         {
-  //           buttons = [
-  //             Column(
-  //               children: [
-  //                 _buildBigButton(
-  //                   icon: Icons.gps_fixed_rounded,
-  //                   label: "Track Order",
-  //                   onTap: () async {
-  //                     cubit?.invokeAction(
-  //                       action: [
-  //                         {
-  //                           "actionType": "navigate",
-  //                           "navigationType": "push",
-  //                           "pageName": "order-details",
-  //                           "pageArgs": {
-  //                             "ORDER_ID":
-  //                                 resolvedOrderData["CUST_ORDER_ID"].toString()
-  //                           }
-  //                         },
-  //                         {"actionType": "refresh"}
-  //                       ],
-  //                       widgetArgs: widgetArgs,
-  //                     );
-  //                   }, //opens map
-  //                   boxColor: CustomTheme.accent,
-  //                 ),
-  //                 const SizedBox(height: 16),
-  //                 _buildBigButton(
-  //                   icon: Icons.check,
-  //                   label: "Mark as Delivered",
-  //                   boxColor: CustomTheme.accent,
-  //                   onTap: () async {
-  //                     Map<String, dynamic>? body = {
-  //                       "USER_ID": resolvedOrderData["CUST_USER_ID"],
-  //                       "MERCH_ID": resolvedOrderData["MERCH_ID"],
-  //                       "DELIVERY_BOY_ID": resolvedOrderData["DELIVERY_BOY_ID"],
-  //                       "DELIVERY_BOY_LAT":
-  //                           resolvedOrderData["DELIVERY_BOY_LAT"],
-  //                       "DELIVERY_BOY_LONG":
-  //                           resolvedOrderData["DELIVERY_BOY_LONG"],
-  //                       "DELIVERY_STATUS": resolvedOrderData["DELIVERY_STATUS"],
-  //                       "CUST_ORDER_STATUS":
-  //                           resolvedOrderData["CUST_ORDER_STATUS"],
-  //                       "ORDER_ID": resolvedOrderData["CUST_ORDER_ID"],
-  //                     };
-  //                     body["DELIVERY_STATUS"] =
-  //                         Constants.deliveryStatusDelivered;
-  //                     body["CUST_ORDER_STATUS"] =
-  //                         Constants.orderStatusDelivered;
-  //                     hitOrderCardApi(data: body);
-  //                     // context.read<ManageOrdersCubit>().update(body);
-  //                   },
-  //                 ),
-  //               ],
-  //             ),
-  //           ];
-  //           break;
-  //         }
-  //       case Constants.orderStatusRejected:
-  //         buttons = [
-  //           Column(
-  //             children: [
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: "Order Recieved at",
-  //                 size: 14,
-  //                 weight: 500,
-  //               ),
-  //               const SizedBox(height: 8),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: DateFormat('d MMM, h:mm a').format(DateTime.parse(
-  //                     resolvedOrderData['CUST_ORDER_CREATED_DATE'])),
-  //                 weight: 500,
-  //               ),
-  //               const SizedBox(height: 12),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: "Order Rejected at",
-  //                 size: 14,
-  //               ),
-  //               const SizedBox(height: 8),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: DateFormat('d MMM, h:mm a').format(DateTime.parse(
-  //                     resolvedOrderData['CUST_ORDER_MODIFIED_DATE'])),
-  //                 weight: 500,
-  //               ),
-  //             ],
-  //           )
-  //         ];
-  //         break;
-  //       case Constants.orderStatusDelivered:
-  //         buttons = [
-  //           Column(
-  //             children: [
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: "Order Recieved at",
-  //                 size: 14,
-  //                 weight: 500,
-  //               ),
-  //               const SizedBox(height: 8),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: DateFormat('d MMM, h:mm a').format(DateTime.parse(
-  //                     resolvedOrderData['CUST_ORDER_CREATED_DATE'])),
-  //                 weight: 500,
-  //               ),
-  //               const SizedBox(height: 12),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: "Order Rejected at",
-  //                 size: 14,
-  //               ),
-  //               const SizedBox(height: 8),
-  //               MiText.internal(
-  //                 cubit: cubit,
-  //                 widgetArgs: widgetArgs,
-  //                 text: DateFormat('d MMM, h:mm a').format(DateTime.parse(
-  //                     resolvedOrderData['CUST_ORDER_MODIFIED_DATE'])),
-  //                 weight: 500,
-  //               ),
-  //             ],
-  //           )
-  //         ];
-  //         break;
-  //       default:
-  //         {
-  //           break;
-  //         }
-  //     }
-  //   }
-  //   return buttons;
-  // }
 
   Widget _buildShowHideSummary() {
     return Row(
@@ -1905,5 +1556,17 @@ class MiOrderCard extends MiStatefulWidget {
         ),
       ],
     );
+  }
+
+  Future<void> printDoc() async {
+    // final doc = pw.Document();
+    // final widget = await exportDelegate.exportToPdfWidget(componentName);
+    // doc.addPage(pw.Page(
+    //     pageFormat: PdfPageFormat.a4,
+    //     build: (pw.Context context) {
+    //       return widget; // Any Flutter widget
+    //     }));
+    // final Uint8List pdf = await doc.save();
+    // Printing.layoutPdf(onLayout: (_) => pdf);
   }
 }

@@ -10,6 +10,7 @@ class MiHeader extends MiStatelessWidget {
   final Param<Widget, Map>? leading;
   final Param<String, String>? title;
   final Param<List, List>? actions;
+  final Param<Widget, Map>? searchBar;
 
   const MiHeader({
     super.key,
@@ -24,6 +25,7 @@ class MiHeader extends MiStatelessWidget {
     required this.leading,
     required this.title,
     required this.actions,
+    required this.searchBar,
   });
 
   @override

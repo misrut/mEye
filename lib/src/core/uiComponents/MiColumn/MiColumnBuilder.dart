@@ -43,6 +43,7 @@ class MiColumnBuilder implements IMiWidgetBuilder {
           component['mainAxisAlignment'], MainAxisAlignmentHelper.get),
       crossAxisAlignment: Param.nullable(
           component['crossAxisAlignment'], CrossAxisAlignmentHelper.get),
+      layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
     );
   }
 }

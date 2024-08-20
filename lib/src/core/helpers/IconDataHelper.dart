@@ -50,6 +50,9 @@ class IconDataHelper {
       'store' => Icons.store,
       'business_center_outlined' => Icons.business_center_outlined,
       'delivery_dining_rounded' => Icons.delivery_dining_rounded,
+      "access_time_rounded" => Icons.access_time_rounded,
+      "gps_fixed_rounded" => Icons.gps_fixed_rounded,
+      "map" => Icons.map,
       'file_download' => Icons.file_download,
       _ => null,
     };

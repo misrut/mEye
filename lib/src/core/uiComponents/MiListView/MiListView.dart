@@ -1,3 +1,4 @@
+import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
@@ -5,6 +6,7 @@ import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiListView extends MiStatelessWidget {
@@ -14,6 +16,7 @@ class MiListView extends MiStatelessWidget {
   final MiFactory? miFactory;
   final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
   final Param<String, String>? emptyDisplayText;
+  final Param<String, String>? layoutConfig;
 
   const MiListView({
     super.key,
@@ -31,6 +34,7 @@ class MiListView extends MiStatelessWidget {
     required this.miFactory,
     required this.childComponent,
     required this.emptyDisplayText,
+    required this.layoutConfig,
   });
 
   MiListView.internal({
@@ -49,12 +53,14 @@ class MiListView extends MiStatelessWidget {
     MiFactory? miFactory,
     Map<String, dynamic>? childComponent,
     String? emptyDisplayText,
+    String? layoutConfig,
   })  : listKey = Param(listKey),
         searchable = Param(searchable),
         spacing = Param(spacing, DoubleHelper.get),
         miFactory = cubit?.miFactory,
         childComponent = Param(childComponent),
         emptyDisplayText = Param(emptyDisplayText),
+        layoutConfig = Param(layoutConfig),
         super(
             color: Param(color, cubit?.themeRepository.helper.get),
             width: Param(width, DoubleHelper.get),
@@ -68,7 +74,6 @@ class MiListView extends MiStatelessWidget {
     if (listKey == null || miFactory == null) {
       return const SizedBox.shrink();
     }
-    var resolvedSpacing = resolveParam(spacing) ?? 16;
     return StreamBuilder(
       stream: cubit?.stream,
       builder: (context, snapshot) {
@@ -84,28 +89,54 @@ class MiListView extends MiStatelessWidget {
             ),
           );
         }
-        return ListView.builder(
-          shrinkWrap: true,
-          physics: const ClampingScrollPhysics(),
-          itemCount: resolvedList.length,
-          itemBuilder: (context, index) {
-            if (resolveParam(searchable) == true &&
-                resolvedList[index]?['match'] == false) {
-              return const SizedBox.shrink();
+        return ResponsiveBuilder(
+          builder: (context, constraints, layout) {
+            var resolvedLayoutConfig = resolveParam(layoutConfig) ?? '3-1';
+            int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
+                    resolvedLayoutConfig, layout)[layout] ??
+                1;
+            if (crossAxisCount == 1) {
+              return ListView.builder(
+                shrinkWrap: true,
+                physics: const ClampingScrollPhysics(),
+                itemCount: resolvedList.length,
+                itemBuilder: (context, index) {
+                  return itemBuilder(context, index, resolvedList);
+                },
+              );
             }
-            Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
-                widgetArgs, [listKey?.value, '\${[$index]}']);
-            Widget resolvedChildComponent = miFactory?.resolve(
-                    resolveParam(childComponent, widgetArgs: newWidgetArgs),
-                    newWidgetArgs) ??
-                const SizedBox.shrink();
-            return Padding(
-              padding: EdgeInsets.only(bottom: resolvedSpacing),
-              child: resolvedChildComponent,
+            return DynamicHeightGridView(
+              shrinkWrap: true,
+              physics: const ClampingScrollPhysics(),
+              itemCount: resolvedList.length,
+              crossAxisCount: crossAxisCount,
+              // mainAxisSpacing: resolveParam(spacing) ?? 16,
+              crossAxisSpacing: resolveParam(spacing) ?? 20,
+              builder: (context, index) {
+                return itemBuilder(context, index, resolvedList);
+              },
             );
           },
         );
       },
+    );
+  }
+
+  Widget itemBuilder(BuildContext context, int index, List resolvedList) {
+    if (resolveParam(searchable) == true &&
+        resolvedList[index]?['match'] == false) {
+      return const SizedBox.shrink();
+    }
+    var resolvedSpacing = resolveParam(spacing) ?? 20;
+    Map<String, dynamic> newWidgetArgs =
+        DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
+    Widget resolvedChildComponent = miFactory?.resolve(
+            resolveParam(childComponent, widgetArgs: newWidgetArgs),
+            newWidgetArgs) ??
+        const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(bottom: resolvedSpacing),
+      child: resolvedChildComponent,
     );
   }
 }

@@ -38,6 +38,8 @@ class MiHeaderBuilder implements IMiWidgetBuilder {
           factory.resolve(component['leading'], widgetArgs)),
       actions: Param.nullable<List, List>(
           factory.resolve(component['actions'], widgetArgs)),
+      searchBar: Param.nullable<Widget, Map>(
+          factory.resolve(component['searchBar'], widgetArgs)),
     );
   }
 }
