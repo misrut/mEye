@@ -77,7 +77,7 @@ class ApiCallAction extends MiAction {
           return data;
         }
         await handleError(cubit, widgetArgs, action, data, response);
-        throw MiException(errorCode: response[statusCodeKey]);
+        throw MiException(errorCode: response[statusCodeKey], data: response);
       } else {
         cubit.apiRepository.post(
           path: action['path']!,
@@ -119,6 +119,7 @@ class ApiCallAction extends MiAction {
     // show snackbar
     throw SnackbarException(
         errorCode: response[statusCodeKey],
-        message: response[statusMessageKey] ?? 'Something went wrong!');
+        message: response[statusMessageKey] ?? 'Something went wrong!',
+        data: response);
   }
 }

@@ -54,6 +54,7 @@ class IconDataHelper {
       "gps_fixed_rounded" => Icons.gps_fixed_rounded,
       "map" => Icons.map,
       'file_download' => Icons.file_download,
+      "admin_panel_settings" => Icons.admin_panel_settings,
       _ => null,
     };
   }

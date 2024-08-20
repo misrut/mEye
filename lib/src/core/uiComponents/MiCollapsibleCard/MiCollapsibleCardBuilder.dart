@@ -46,6 +46,7 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
       borderWidth: Param.nullable<double, num>(
           component['borderWidth'], DoubleHelper.get),
       print: Param.nullable<bool, bool>(component['print']),
+      printAction: Param.nullable(component['printAction']),
       uniqueId: Param.nullable(component['uniqueId']),
     );
   }

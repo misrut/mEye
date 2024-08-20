@@ -7,10 +7,12 @@ import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
+import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
 import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
 import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
+import 'package:misrut_core/src/core/actions/PrintAction.dart';
 import 'package:misrut_core/src/core/actions/ReorderListAction.dart';
 import 'package:misrut_core/src/core/actions/ShareAction.dart';
 import 'package:misrut_core/src/core/actions/StringManipulator.dart';
@@ -45,6 +47,7 @@ import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart
 import 'package:misrut_core/src/core/repositories/UserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
+import 'package:misrut_core/src/core/actions/ScannerAction.dart';
 
 part 'MiState.dart';
 
@@ -114,6 +117,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         const UpdateDataInStorageAction(),
     OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
     SignInAction signInAction = const SignInAction(),
+    ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
+    ScannerAction scannerAction = const ScannerAction(),
+    PrintAction printAction = const PrintAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -137,6 +143,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         updateDataInStorageAction;
     actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
     actionProcessors[SignInAction.actionType] = signInAction;
+    actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
+    actionProcessors[ScannerAction.actionType] = scannerAction;
+    actionProcessors[PrintAction.actionType] = printAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {

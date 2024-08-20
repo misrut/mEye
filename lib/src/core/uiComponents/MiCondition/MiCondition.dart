@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiCondition extends MiStatelessWidget {
-  final Param<Widget?, Map>? condition;
+  final Param? condition;
 
   const MiCondition({
     super.key,
@@ -32,7 +32,11 @@ class MiCondition extends MiStatelessWidget {
       stream: cubit?.stream,
       builder: (context, _) {
         var resolvedValue = resolveParam(condition);
-        return resolvedValue ?? const SizedBox.shrink();
+        if (resolvedValue is Widget) {
+          return resolvedValue;
+        }
+        return cubit?.miFactory.resolve(resolvedValue, widgetArgs ?? {}) ??
+            const SizedBox.shrink();
       },
     );
   }

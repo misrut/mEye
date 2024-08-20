@@ -18,6 +18,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
   final Param<double, num>? borderWidth;
   final Param<Color, String>? borderColor;
   final Param<bool, bool>? print;
+  final Param? printAction;
   final Param? uniqueId;
 
   const MiCollapsibleCard({
@@ -38,6 +39,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
     required this.borderWidth,
     required this.borderColor,
     required this.print,
+    required this.printAction,
     required this.uniqueId,
   });
 
@@ -424,15 +426,26 @@ class MiCollapsibleCard extends MiStatefulWidget {
         (toPrint)
             ? GestureDetector(
                 onTap: () async {
-                  await printDoc();
+                  cubit?.invokeAction(
+                    action: resolveParam(printAction),
+                    widgetArgs: widgetArgs,
+                  );
                 },
-                child: const Row(
+                child: Row(
                   children: [
-                    Text("Print"),
-                    SizedBox(width: 4),
+                    Text(
+                      "Print",
+                      style: TextStyle(
+                        color: resolveColor('primary'),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
                     Icon(
                       Icons.print_outlined,
-                      size: 14,
+                      color: resolveColor('primary'),
+                      size: 18,
                     ),
                   ],
                 ),

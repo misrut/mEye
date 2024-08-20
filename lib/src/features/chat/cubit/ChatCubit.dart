@@ -213,7 +213,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
           extraArgs: {},
         );
         List<Widget> messages = state.messages.toList();
-        messages.add(const Message.empty());
+        messages.add(Message.empty(cubit: this));
         emit(state.copyWith(
             messages: messages, data: data, updates: state.updates + 1) as T);
       }
@@ -227,8 +227,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     required Map<String, dynamic>? widgetArgs,
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
+      scrollToBottom();
       if (action['messageUI'] != null) {
-        scrollToBottom();
         Map<String, dynamic> message = action.remove('resolvedMessage');
         List<Widget> messages = state.messages.toList();
         if (message['sentByClient'] != true) {
@@ -249,9 +249,10 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
               messages: messages, data: data, updates: state.updates + 1) as T);
           Future.delayed(const Duration(milliseconds: 300)).then((value) async {
             smartScrollToBottom();
-            scrollToBottom();
           });
         } else {
+          // scrollToBottom();
+          await slowScrollToBottom();
           messages.add(action.remove('messageUI'));
           emit(state.copyWith(
               messages: messages, data: data, updates: state.updates + 1) as T);
@@ -289,9 +290,11 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         var errorAction = action['errorAction'];
         if (errorAction != null) {
           action.remove('errorAction');
+          var errorData = action['errorData'] ?? {};
+          Map<String, dynamic> dataWithErrorData = {...data, ...errorData};
           await resolveAction(
             action: errorAction,
-            data: data,
+            data: dataWithErrorData,
             widgetArgs: widgetArgs,
           );
         } else {
@@ -347,6 +350,32 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     // scrollController.jumpTo(scrollController.position.maxScrollExtent);
   }
 
+  Future<void> slowScrollToBottom() async {
+    if (scrollController.hasClients == true) {
+      double offset = scrollController.offset;
+      double maxOffset = scrollController.position.maxScrollExtent;
+      if ((maxOffset - offset) > 300) {
+        await scrollController.animateTo(maxOffset,
+            duration:
+                Duration(milliseconds: (((maxOffset - offset) / 4)).round()),
+            curve: Curves.easeIn);
+      } else {
+        await scrollController.animateTo(maxOffset,
+            duration: const Duration(milliseconds: 100),
+            curve: Curves.decelerate);
+      }
+    }
+    // scrollController.jumpTo(scrollController.position.maxScrollExtent);
+  }
+
+  void scrollToOffset(double offset) {
+    if (scrollController.hasClients == true) {
+      scrollController.animateTo(offset,
+          duration: const Duration(milliseconds: 100), curve: Curves.easeIn);
+    }
+    // scrollController.jumpTo(scrollController.position.maxScrollExtent);
+  }
+
   void updateSeenOffset() {
     double? maxOffset;
     if (scrollController.hasClients == true) {
@@ -358,12 +387,22 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   void smartScrollToBottom() {
-    // double offset = scrollController.offset;
-    // double maxOffset = scrollController.position.maxScrollExtent;
+    double offset = scrollController.offset;
+    double maxOffset = scrollController.position.maxScrollExtent;
     // double newOffset = 0;
     // double seenOffset = getData(key: seenOffsetKey, widgetArgs: {});
     // int inactiveIndex = getInactiveIndex();
-    // if (seenOffset != 0) {}
+    // if (seenOffset <= offset) {
+    if (maxOffset != 0) {
+      if ((maxOffset - offset) > 300) {
+        scrollToOffset(offset + 300);
+      } else {
+        scrollToBottom();
+      }
+    }
+    // } else {
+    //   scrollToBottom();
+    // }
   }
 
   void scrollToPosition(String scrollPosition) async {

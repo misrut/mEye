@@ -42,12 +42,9 @@ class MiButtomSheet extends MiStatefulWidget {
   @override
   Widget buildStatefulWidget(BuildContext context) {
     Map<String, dynamic>? resolveOrderData = resolveParam(orderData);
-    String? currentUserRole =
-        context.read<AppBloc>().state.user?['MERCH_ROLE'];
-    String? currentUserId =
-        context.read<AppBloc>().state.user?['USER_ID'];
-    String? currentUserType =
-        context.read<AppBloc>().state.user?['USER_TYPE'];
+    String? currentUserRole = context.read<AppBloc>().state.user?['MERCH_ROLE'];
+    String? currentUserId = context.read<AppBloc>().state.user?['USER_ID'];
+    String? currentUserType = context.read<AppBloc>().state.user?['USER_TYPE'];
     return DraggableScrollableSheet(
       controller: _scrollController,
       minChildSize: 0.2,
@@ -664,8 +661,13 @@ class MiButtomSheet extends MiStatefulWidget {
                 "path": "/gl",
                 "data": body
               },
-              {"actionType": "markAsDelivered"},
-              {"actionType": "refresh"}
+              {
+                "actionType": "markAsDelivered",
+              },
+              {
+                "actionType": "navigation",
+                "navigationType": "pop",
+              },
             ],
             widgetArgs: widgetArgs,
           );

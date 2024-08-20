@@ -15,6 +15,7 @@ import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder
 import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
@@ -103,6 +104,7 @@ class MiFactory {
     MiImageCarouselBuilder miImageCarouselBuilder =
         const MiImageCarouselBuilder(),
     MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
+    MiFlexibleBuilder miFlexibleBuilder = const MiFlexibleBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -149,6 +151,7 @@ class MiFactory {
     _builders[MiTableBuilder.componentName] = miTableBuilder;
     _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
     _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
+    _builders[MiFlexibleBuilder.componentName] = miFlexibleBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
@@ -175,8 +178,8 @@ class MiFactory {
           ?.build(component, this, widgetArgs);
     }
     if (component is Map<String, dynamic> && component['condition'] != null) {
-      component['true'] = resolve(component['true'], widgetArgs);
-      component['false'] = resolve(component['false'], widgetArgs);
+      // component['true'] = resolve(component['true'], widgetArgs);
+      // component['false'] = resolve(component['false'], widgetArgs);
       Map<String, dynamic> newComponent = {
         "component": MiConditionBuilder.componentName,
         "widgetCondition": component,
