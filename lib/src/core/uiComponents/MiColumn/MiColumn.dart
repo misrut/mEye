@@ -57,26 +57,25 @@ class MiColumn extends MiStatelessWidget {
   Widget buildWidget(BuildContext context) {
     return ResponsiveBuilder(
       builder: (context, constraints, layout) {
-        var resolvedLayoutConfig = resolveParam(layoutConfig) ?? '3-1';
+        var resolvedLayoutConfig = resolveParam(layoutConfig) ?? 'max';
         int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
-                resolvedLayoutConfig, layout)[layout] ??
-            1;
-        // if (crossAxisCount == 1) {
-        //   return SizedBox(
-        //     width: constraints.maxWidth,
-        //     child: Column(
-        //       mainAxisAlignment:
-        //           resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
-        //       crossAxisAlignment:
-        //           resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
-        //       children: applyPadding(
-        //             resolveChildren(),
-        //             resolveParam(spacing),
-        //           ) ??
-        //           [],
-        //     ),
-        //   );
-        // }
+            resolvedLayoutConfig, layout)[layout]!;
+        if (crossAxisCount == 1) {
+          return SizedBox(
+            width: constraints.maxWidth,
+            child: Column(
+              mainAxisAlignment:
+                  resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
+              crossAxisAlignment:
+                  resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
+              children: applyPadding(
+                    resolveChildren(),
+                    resolveParam(spacing),
+                  ) ??
+                  [],
+            ),
+          );
+        }
         var resolvedList = resolveChildren();
         return DynamicHeightGridView(
           shrinkWrap: true,
@@ -85,6 +84,8 @@ class MiColumn extends MiStatelessWidget {
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: resolveParam(spacing) ?? 20,
           crossAxisSpacing: resolveParam(spacing) ?? 20,
+          rowCrossAxisAlignment:
+              resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
           builder: (context, index) {
             return resolvedList[index];
           },
