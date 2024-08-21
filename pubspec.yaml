@@ -56,6 +56,12 @@ dependencies:
 
 dependency_overrides:
   archive: ^3.6.1
+  web: ^1.0.0
+  permission_handler_html:
+    git:
+      url: https://github.com/hpoul/flutter-permission-handler.git
+      path: permission_handler_html
+      ref: permissiondescriptor
 
 dev_dependencies:
   flutter_test:
