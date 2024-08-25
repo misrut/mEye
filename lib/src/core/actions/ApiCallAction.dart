@@ -35,6 +35,13 @@ class ApiCallAction extends MiAction {
       Map apiData = resolve(action['data'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) ??
           {};
+      Map<String, dynamic>? customHeaders = (resolve(
+              action['customHeaders'], cubit, data, widgetArgs,
+              deep: true, canReturnNull: true) as Map<dynamic, dynamic>?)
+          ?.map<String, dynamic>((key, value) => MapEntry(
+                key.toString(),
+                value,
+              ));
       if (cubit.apiRepository.extraApiDataKeyMap.isNotEmpty) {
         for (var e in cubit.apiRepository.extraApiDataKeyMap.entries) {
           apiData[e.key] = action[e.value] ?? apiData[e.key];
@@ -47,7 +54,7 @@ class ApiCallAction extends MiAction {
           baseUrlName: action['baseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
-          customHeaders: action['customHeaders'],
+          customHeaders: customHeaders,
           includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
         );
         String statusCodeKey =

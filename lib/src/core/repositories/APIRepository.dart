@@ -92,7 +92,7 @@ class APIRepository {
     required String path,
     String? baseUrlName,
     Map? data,
-    Map<String, String>? customHeaders,
+    Map<String, dynamic>? customHeaders,
     bool includeHeadersInResponse = false,
   }) async {
     try {
