@@ -351,23 +351,9 @@ class MiImagePicker extends MiStatefulWidget {
           uploadedImageMaps[i]['state'] = 'uploaded';
           updatedImageMaps.add(uploadedImageMaps[i]);
         }
-        update(imageMaps, updatedImageMaps);
         // Update imagePath
-        dynamic updatedImagePath = resolveParam(imagePath);
-        for (var imageMap in updatedImageMaps) {
-          if (imageMap['state'] == 'uploaded') {
-            if (resolvedAllowMultiple) {
-              updatedImagePath.add(imageMap['s3Path']);
-            } else {
-              updatedImagePath = imageMap['s3Path'];
-            }
-          }
-        }
-        cubit?.updateData(
-          key: imagePath?.value,
-          value: updatedImagePath,
-          widgetArgs: widgetArgs,
-        );
+        updateImagePath(updatedImageMaps);
+        update(imageMaps, updatedImageMaps);
       }
     } catch (e) {
       if (cubit?.context.mounted ?? false) {
@@ -387,6 +373,25 @@ class MiImagePicker extends MiStatefulWidget {
       }
       update(imageMaps, updatedImageMaps);
     }
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    dynamic updatedImagePath;
+    for (var imageMap in imageMaps) {
+      if (includeNotUploaded || (imageMap['state'] == 'uploaded')) {
+        if (resolvedAllowMultiple) {
+          updatedImagePath ??= [];
+          updatedImagePath.add(imageMap['s3Path']);
+        } else {
+          updatedImagePath = imageMap['s3Path'];
+        }
+      }
+    }
+    cubit?.updateData(
+      key: imagePath?.value,
+      value: updatedImagePath,
+      widgetArgs: widgetArgs,
+    );
   }
 
   Future<void> pickImage({
@@ -428,24 +433,10 @@ class MiImagePicker extends MiStatefulWidget {
   }
 
   void removeImage(int index) {
-    dynamic updatedImagePath;
-    if (resolvedAllowMultiple) {
-      List updatedUrls = get(imageMaps);
-      updatedUrls.removeAt(index);
-      if (updatedUrls.isNotEmpty) {
-        updatedImagePath = updatedUrls;
-      } else {
-        updatedImagePath = null;
-      }
-    } else {
-      updatedImagePath = null;
-    }
-    update(imageMaps, updatedImagePath ?? []);
-    cubit?.updateData(
-      key: imagePath?.value,
-      value: updatedImagePath,
-      widgetArgs: widgetArgs,
-    );
+    List updatedImageMaps = get(imageMaps);
+    updatedImageMaps.removeAt(index);
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+    update(imageMaps, updatedImageMaps);
   }
 
   bool get resolvedAllowMultiple => resolveParam(allowMultiple) ?? true;
