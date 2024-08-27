@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiShared/MiLoadingPopup.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
@@ -20,7 +21,7 @@ class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget? drawer = context.read<DrawerRepository?>()?.getDrawer(cubit); 
+    Widget? drawer = context.read<DrawerRepository?>()?.getDrawer(cubit);
     return Scaffold(
       drawer: drawer,
       body: getChild(),
@@ -71,67 +72,69 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
 
   @override
   Widget build(BuildContext context) {
-    if (widget.cubit.popupRepository == null) {
-      return getPage();
-    }
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Stack(
-          children: [
-            SizedBox(
-              height: constraints.maxHeight,
-              width: constraints.maxWidth,
-              child: getPage(),
-            ),
-            StreamBuilder(
-              stream: widget.cubit.popupRepository?.popupStream,
-              builder: (context, snapshot) {
-                if (snapshot.data == null || (snapshot.data as Map).isEmpty) {
-                  return const SizedBox.shrink();
-                }
-                return SizedBox(
+        return BlocConsumer<T, E>(
+          listener: stateListener,
+          builder: (context, state) {
+            return Stack(
+              children: [
+                SizedBox(
                   height: constraints.maxHeight,
                   width: constraints.maxWidth,
-                  child: MiPopup(
-                    cubit: widget.cubit,
-                    widgetArgs: snapshot.data?['widgetArgs'],
-                    config: snapshot.data?['config'],
+                  child: pageBuilder(context, state),
+                ),
+                if (widget.cubit.popupRepository == null)
+                  StreamBuilder(
+                    stream: widget.cubit.popupRepository?.popupStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.data == null ||
+                          (snapshot.data as Map).isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+                      return SizedBox(
+                        height: constraints.maxHeight,
+                        width: constraints.maxWidth,
+                        child: MiPopup(
+                          cubit: widget.cubit,
+                          widgetArgs: snapshot.data?['widgetArgs'],
+                          config: snapshot.data?['config'],
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
-          ],
+                if (state.pageState == PageState.silentLoading)
+                  MiLoadingPopup(
+                    cubit: widget.cubit,
+                    widgetArgs: null,
+                  ),
+              ],
+            );
+          },
         );
       },
     );
   }
 
-  Widget getPage() {
-    return BlocConsumer<T, E>(
-      listener: (context, state) {
-        if (state.pageState == PageState.silentLoading) {
-          MiSnackBar.showLoadingSnackBar(
-            cubit: widget.cubit,
-          );
-        } else if (state.pageState == PageState.silentError) {
-          MiSnackBar.showErrorSnackBar(
-            cubit: widget.cubit,
-            message: state.stateMessage,
-          );
-        } else if (state.pageState == PageState.success) {
-          ScaffoldMessenger.of(context).clearSnackBars();
-        }
-      },
-      builder: (context, state) {
-        if (state.pageState == PageState.loading) {
-          return Loading(cubit: widget.cubit, widgetArgs: null);
-        }
-        if (state.pageState == PageState.error) {
-          return const Text('error');
-        }
-        return state.ui ?? const SizedBox.shrink();
-      },
-    );
+  void stateListener(BuildContext context, E state) {
+    if (state.pageState == PageState.silentError) {
+      MiSnackBar.showErrorSnackBar(
+        cubit: widget.cubit,
+        message: state.stateMessage,
+      );
+    } else if (state.pageState == PageState.success) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+    }
+  }
+
+  Widget pageBuilder(BuildContext context, E state) {
+    if (state.pageState == PageState.loading) {
+      return Loading(cubit: widget.cubit, widgetArgs: null);
+    }
+    if (state.pageState == PageState.error) {
+      return const Text('error');
+    }
+    return state.ui ?? const SizedBox.shrink();
   }
 }
 

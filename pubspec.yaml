@@ -53,6 +53,7 @@ dependencies:
   percent_indicator: ^4.2.3 #old
   universal_html: ^2.2.4 #old
   file_picker: ^8.1.1
+  loading_animation_widget: ^1.2.1
 
 dependency_overrides:
   archive: ^3.6.1
