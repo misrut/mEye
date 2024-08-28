@@ -40,7 +40,7 @@ class ChatPageLayout extends PageLayout {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       resolveParam(header) ?? const SizedBox.shrink(),
-                      const SizedBox(height: 10),
+                      // const SizedBox(height: 10),
                       Flexible(
                         child: Stack(
                           alignment: Alignment.bottomCenter,
@@ -50,10 +50,15 @@ class ChatPageLayout extends PageLayout {
                               reverse: false,
                               physics: const BouncingScrollPhysics(),
                               itemCount: state.messages.length,
+                              padding: const EdgeInsets.only(top: 10),
                               itemBuilder: (context, index) {
                                 return state.messages[index];
                               },
                             ),
+                            Align(
+                              alignment: Alignment.bottomRight,
+                              child: _buildScrollButton(state),
+                            )
                           ],
                         ),
                       ),
@@ -192,6 +197,44 @@ class ChatPageLayout extends PageLayout {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildScrollButton(ChatState state) {
+    return ListenableBuilder(
+      listenable: (cubit as ChatCubit).scrollController,
+      builder: (context, snapshot) {
+        if ((cubit as ChatCubit).scrollController.position.hasViewportDimension) {
+          if ((cubit as ChatCubit).scrollController.offset ==
+              (cubit as ChatCubit).scrollController.position.maxScrollExtent) {
+            return const SizedBox.shrink();
+          }
+        }
+        return Container(
+          alignment: Alignment.bottomRight,
+          padding: const EdgeInsets.all(8),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(30),
+            onTap: () {
+              (cubit as ChatCubit).slowScrollToBottom();
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                color: resolveColor('accent'),
+                shape: BoxShape.circle,
+                // boxShadow: customBoxShadow,
+              ),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              height: 32,
+              width: 32,
+              child: Icon(
+                Icons.keyboard_double_arrow_down_rounded,
+                color: resolveColor('t2'),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

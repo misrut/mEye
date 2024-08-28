@@ -83,8 +83,8 @@ class CustomTheme {
           offset: const Offset(3, 3),
         ),
       ];
-
-    static List<BoxShadow> get shadow100 => [
+  
+  static List<BoxShadow> get shadow100 => [
         BoxShadow(
           color: CustomTheme.cardShadow,
           blurRadius: 8,

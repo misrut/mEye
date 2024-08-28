@@ -52,6 +52,7 @@ class MiSelectFromListButtonBuilder implements IMiWidgetBuilder {
       button: Param.nullable<Widget, Map>(
           factory.resolve(component['button'], widgetArgs)),
       isRequired: Param.nullable<bool, bool>(component['isRequired']),
+      pagePopAction: Param.nullable<Map, Map>(component['pagePopAction']),
     );
   }
 }

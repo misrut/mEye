@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:hexcolor/hexcolor.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
@@ -8,8 +7,6 @@ import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMe
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ProductCard extends BaseMessageCard {
-  final Param? action;
-
   const ProductCard({
     super.key,
     required super.cubit,
@@ -23,153 +20,149 @@ class ProductCard extends BaseMessageCard {
     required super.data,
     required super.constraints,
     required super.active,
-    required this.action,
+    required super.action,
   });
 
   @override
-  Widget? buildWidget(BuildContext context) {
+  EdgeInsets? get cardPadding {
+    return const EdgeInsets.all(6);
+  }
+
+  @override
+  Widget? buildCardBody(BuildContext context) {
     var product = data;
-    return GestureDetector(
-      onTap: !active
-          ? null
-          : () {
-              if (resolveParam(action) != null) {
-                cubit?.invokeAction(
-                  action: resolveParam(action),
-                  widgetArgs: widgetArgs,
-                );
-              }
-            },
-      child: Container(
-        decoration: BoxDecoration(
-          color: cardColor,
-          borderRadius: BorderRadius.circular(15),
-          boxShadow: [
-              BoxShadow(
-                color: CustomTheme.cardShadow,
-                blurRadius: 15,
-                offset: const Offset(4, 4),
+    return Column(
+      children: [
+        product['MERCH_NAME'] == null
+            ? const SizedBox.shrink()
+            : Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  children: [
+                    data['MERCH_LOGO_PATH'] == null
+                        ? const SizedBox.shrink()
+                        : Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: resolveColor('white'),
+                            ),
+                            clipBehavior: Clip.antiAliasWithSaveLayer,
+                            height: 28,
+                            width: 28,
+                            margin: const EdgeInsets.only(right: 8),
+                            child: MiNetworkImage.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              imageUrl: data['MERCH_LOGO_PATH'],
+                            ),
+                          ),
+                    Text(
+                      product['MERCH_NAME'] ?? '',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: resolveColor('t1'),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ],
-        ),
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-        child: Column(
+        Row(
+          crossAxisAlignment:
+              (product['ITEM_PHOTO_PATH'] as List? ?? []).isEmpty
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            product['MERCH_NAME'] == null
-                ? const SizedBox.shrink()
-                : Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Row(
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 6, 0, 8),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${product['ITEM_NAME']}',
+                      softWrap: true,
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: resolveColor('t1'),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    // MiText.internal(
+                    //   cubit: cubit,
+                    //   widgetArgs: widgetArgs,
+                    //   text: '${resolvedData['ITEM_NAME']}',
+                    //   size: 18,
+                    //   color: 't1',
+                    //   weight: 700,
+                    // ),
+                    const SizedBox(height: 3),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 10,
                       children: [
-                        data['MERCH_LOGO_PATH'] == null
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1),
+                              child: Text(
+                                '₹',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: resolveColor('t1'),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            MiText.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              text: '${product['ITEM_PRICE']}',
+                              size: 16,
+                              color: 't1',
+                              weight: 400,
+                            ),
+                          ],
+                        ),
+                        product["TAG_NAME"] == null
                             ? const SizedBox.shrink()
                             : Container(
                                 decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: resolveColor('white'),
+                                  color: HexColor(product["TAG_COLOUR"]),
+                                  borderRadius: BorderRadius.circular(25),
                                 ),
-                                clipBehavior: Clip.antiAliasWithSaveLayer,
-                                height: 28,
-                                width: 28,
-                                margin: const EdgeInsets.only(right: 8),
-                                child: MiNetworkImage.internal(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                child: MiText.internal(
                                   cubit: cubit,
                                   widgetArgs: widgetArgs,
-                                  imageUrl: data['MERCH_LOGO_PATH'],
+                                  text: product['TAG_NAME'],
+                                  color: 't2',
+                                  size: 12,
+                                  weight: 600,
                                 ),
                               ),
-                        Text(
-                          product['MERCH_NAME'] ?? '',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: resolveColor('t1'),
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
                       ],
                     ),
-                  ),
-            Row(
-              crossAxisAlignment:
-                  (product['ITEM_PHOTO_PATH'] as List? ?? []).isEmpty
-                      ? CrossAxisAlignment.end
-                      : CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 6, 0, 8),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${product['ITEM_NAME']}',
-                          softWrap: true,
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: resolveColor('t1'),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        // MiText.internal(
-                        //   cubit: cubit,
-                        //   widgetArgs: widgetArgs,
-                        //   text: '${resolvedData['ITEM_NAME']}',
-                        //   size: 18,
-                        //   color: 't1',
-                        //   weight: 700,
-                        // ),
-                        const SizedBox(height: 3),
-                        Wrap(
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 10,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 1),
-                                  child: Text(
-                                    '₹',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: resolveColor('t1'),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 3),
-                                MiText.internal(
-                                  cubit: cubit,
-                                  widgetArgs: widgetArgs,
-                                  text: '${product['ITEM_PRICE']}',
-                                  size: 16,
-                                  color: 't1',
-                                  weight: 400,
-                                ),
-                              ],
+                    Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: SizedBox(
+                              child: MiText.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                text: (product['COMBO_ITEMS'] as List? ?? [])
+                                .map((item) => "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
+                                    .join('\n'),
+                                color: 't4',
+                                size: 14,
+                                collapsible: false,
+                              ),
                             ),
-                            product["TAG_NAME"] == null
-                                ? const SizedBox.shrink()
-                                : Container(
-                                    decoration: BoxDecoration(
-                                      color: HexColor(product["TAG_COLOUR"]),
-                                      borderRadius: BorderRadius.circular(25),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 3),
-                                    child: MiText.internal(
-                                      cubit: cubit,
-                                      widgetArgs: widgetArgs,
-                                      text: product['TAG_NAME'],
-                                      color: 't2',
-                                      size: 12,
-                                      weight: 600,
-                                    ),
-                                  ),
-                          ],
-                        ),
-                        (product['ITEM_DESC'] == null)
+                          ),
+                    (product['ITEM_DESC'] == null)
                             ? const SizedBox.shrink()
                             : Padding(
                                 padding: const EdgeInsets.only(top: 4),
@@ -184,25 +177,23 @@ class ProductCard extends BaseMessageCard {
                                   ),
                                 ),
                               ),
-                      ],
-                    ),
-                  ),
+                  ],
                 ),
-                SizedBox(
-                  width: 86,
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      buildImage(context, product),
-                      buildButtons(context, product),
-                    ],
-                  ),
-                ),
-              ],
+              ),
+            ),
+            SizedBox(
+              width: 86,
+              child: Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  buildImage(context, product),
+                  buildButtons(context, product),
+                ],
+              ),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 
@@ -226,8 +217,8 @@ class ProductCard extends BaseMessageCard {
         color: resolveColor('t3'),
       ),
       clipBehavior: Clip.antiAliasWithSaveLayer,
-      height: 86,
-      width: 86,
+      height: 88,
+      width: 88,
       child: MiNetworkImageWithDialog.internal(
         cubit: cubit,
         widgetArgs: widgetArgs,
@@ -323,12 +314,11 @@ class ProductCard extends BaseMessageCard {
       height: 32,
       width: 80,
       decoration: BoxDecoration(
-        color: resolveColor('white'),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: resolveColor("accent")?? CustomTheme.accent,
-        )
-      ),
+          color: resolveColor('white'),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: resolveColor("accent") ?? CustomTheme.accent,
+          )),
       child: quantity <= 0
           ? InkWell(
               onTap: () {

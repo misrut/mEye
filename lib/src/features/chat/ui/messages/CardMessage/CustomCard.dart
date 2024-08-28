@@ -6,7 +6,6 @@ class CustomCard extends BaseMessageCard {
   final Param<String, String>? line1;
   final Param<String, String>? line2;
   final Param<String, String>? line3;
-  final Param? action;
 
   const CustomCard({
     super.key,
@@ -24,7 +23,7 @@ class CustomCard extends BaseMessageCard {
     required this.line1,
     required this.line2,
     required this.line3,
-    required this.action,
+    required super.action,
   });
 
   @override

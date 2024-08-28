@@ -15,8 +15,10 @@ import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder
 import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
@@ -100,7 +102,10 @@ class MiFactory {
         const MiCollapsibleCardBuilder(),
     MiSideSheetBuilder miSideSheetBuilder = const MiSideSheetBuilder(),
     MiTableBuilder miTableBuilder = const MiTableBuilder(),
+    MiImageCarouselBuilder miImageCarouselBuilder =
+        const MiImageCarouselBuilder(),
     MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
+    MiFlexibleBuilder miFlexibleBuilder = const MiFlexibleBuilder(),
     MiSliderBuilder miSliderBuilder = const MiSliderBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
@@ -146,7 +151,9 @@ class MiFactory {
     _builders[MiCollapsibleCardBuilder.componentName] = miCollapsibleCardBuilder;
     _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     _builders[MiTableBuilder.componentName] = miTableBuilder;
+    _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
     _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
+    _builders[MiFlexibleBuilder.componentName] = miFlexibleBuilder;
     _builders[MiSliderBuilder.componentName] = miSliderBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
@@ -174,8 +181,8 @@ class MiFactory {
           ?.build(component, this, widgetArgs);
     }
     if (component is Map<String, dynamic> && component['condition'] != null) {
-      component['true'] = resolve(component['true'], widgetArgs);
-      component['false'] = resolve(component['false'], widgetArgs);
+      // component['true'] = resolve(component['true'], widgetArgs);
+      // component['false'] = resolve(component['false'], widgetArgs);
       Map<String, dynamic> newComponent = {
         "component": MiConditionBuilder.componentName,
         "widgetCondition": component,

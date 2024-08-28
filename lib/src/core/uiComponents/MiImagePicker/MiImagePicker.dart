@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,6 +19,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
+import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -34,6 +36,8 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<String, String>? imageTaggingLabel;
   final Param<String, String>? imageTaggingTextFieldLabel;
   final Param<bool, bool>? localPreview;
+  final Param<double, num>? maxUploadSize; // In KBs
+  final Param<List, List>? allowedExtensions;
 
   const MiImagePicker({
     super.key,
@@ -57,6 +61,8 @@ class MiImagePicker extends MiStatefulWidget {
     required this.imageTaggingLabel,
     required this.imageTaggingTextFieldLabel,
     required this.localPreview,
+    required this.maxUploadSize,
+    required this.allowedExtensions,
   });
 
   MiImagePicker.internal({
@@ -81,6 +87,8 @@ class MiImagePicker extends MiStatefulWidget {
     String? imageTaggingLabel,
     String? imageTaggingTextFieldLabel,
     bool? localPreview,
+    num? maxUploadSize,
+    List? allowedExtensions,
   })  : imagePath = Param(imagePath),
         folderPath = Param(folderPath),
         public = Param(public),
@@ -93,6 +101,8 @@ class MiImagePicker extends MiStatefulWidget {
         imageTaggingLabel = Param(imageTaggingLabel),
         imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
         localPreview = Param(localPreview),
+        maxUploadSize = Param(maxUploadSize, DoubleHelper.get),
+        allowedExtensions = Param(allowedExtensions),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -107,21 +117,54 @@ class MiImagePicker extends MiStatefulWidget {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(label)?.hashCode.toString()}|${resolveParam(folderPath)?.hashCode.toString()}.";
+      "${resolveParam(label)?.hashCode.toString()}|${resolveParamToString(folderPath)?.hashCode.toString()}.";
 
-  final StateVariable<List> images = const StateVariable('images', []);
+  final StateVariable<List> imageMaps = const StateVariable('imageMaps', []);
 
   @override
-  List<StateVariable> get getStateVariables => [images];
+  List<StateVariable> get getStateVariables => [imageMaps];
 
   @override
   Future<void> initState() async {
+    List updatedImageMaps = [];
     var resolvedImagePath = resolveParam(imagePath);
     if (resolvedImagePath is List) {
-      update(images, resolvedImagePath);
+      for (var imagePath in resolvedImagePath) {
+        updatedImageMaps.add(getFilePropsFromPath(imagePath));
+      }
     } else if (resolvedImagePath is String) {
-      update(images, [resolvedImagePath]);
+      updatedImageMaps.add(getFilePropsFromPath(resolvedImagePath));
     }
+    update(imageMaps, updatedImageMaps);
+  }
+
+  Map getFilePropsFromPath(String path, [bool local = false]) {
+    String fileName = path.split('/').last;
+    return {
+      "name": fileName,
+      "extension": fileName.split('.').last,
+      "nameWithoutExtension": fileName.split('.').first,
+      "localPath": local ? path : null,
+      "s3Path": local ? null : path,
+      "s3FileName": null,
+      "s3SignedUrl": null,
+      "state": local ? "uploading" : "uploaded",
+    };
+  }
+
+  Map getImageMapFromXFile(XFile file) {
+    String path = file.path;
+    String fileName = file.name;
+    return {
+      "name": fileName,
+      "extension": fileName.split('.').last,
+      "nameWithoutExtension": fileName.split('.').first,
+      "localPath": path,
+      "s3Path": null,
+      "s3FileName": null,
+      "s3SignedUrl": null,
+      "state": "uploading",
+    };
   }
 
   Future<XFile?> compressAndGetFile(XFile file) async {
@@ -217,7 +260,7 @@ class MiImagePicker extends MiStatefulWidget {
     }
   }
 
-  Future<({String path, String url})> uploadImage({
+  Future<Map> uploadImage({
     required XFile image,
     required bool public,
   }) async {
@@ -229,17 +272,21 @@ class MiImagePicker extends MiStatefulWidget {
           file = compressedFile;
         }
       }
-      String extension = file.name.split('.').last;
-      String resolvedFolderPath = resolveParam(folderPath) ?? '';
-      String fileName = "${DateTime.now().millisecondsSinceEpoch}.$extension";
-      String filePath = "$resolvedFolderPath/$fileName";
-      String contentType = MimeUtil.fromExtension(extension);
+      Map imageMap = getImageMapFromXFile(file);
+      String resolvedFolderPath = resolveParamToString(folderPath) ?? '';
+      String s3FileName =
+          "${DateTime.now().millisecondsSinceEpoch}.${imageMap['extension']}";
+      String s3Path = "$resolvedFolderPath/$s3FileName";
+      String contentType = MimeUtil.fromExtension(imageMap['extension']);
       String signedUrl = await getSignedUrl(
-        filePath: filePath,
+        filePath: s3Path,
         contentType: contentType,
       );
+      imageMap['s3FileName'] = s3FileName;
+      imageMap['s3Path'] = s3Path;
+      imageMap['s3SignedUrl'] = signedUrl;
       await uploadFileToS3(signedUrl: signedUrl, file: file, public: public);
-      return (path: filePath, url: signedUrl);
+      return imageMap;
     } catch (_) {
       rethrow;
     }
@@ -247,15 +294,15 @@ class MiImagePicker extends MiStatefulWidget {
 
   Future<List> uploadLocalImages(List imagePickerResult) async {
     try {
-      List urls = [];
+      List uploadedImages = [];
       for (int i = 0; i < imagePickerResult.length; i++) {
-        ({String path, String url}) result = await uploadImage(
+        Map result = await uploadImage(
           image: imagePickerResult[i],
           public: resolveParam(public) ?? false,
         );
-        urls.add(result.path);
+        uploadedImages.add(result);
       }
-      return urls;
+      return uploadedImages;
     } catch (_) {
       rethrow;
     }
@@ -266,52 +313,85 @@ class MiImagePicker extends MiStatefulWidget {
     required dynamic imagePickerResult,
   }) async {
     try {
+      List imagesToUpload = [];
+      if (imagePickerResult == null || imagePickerResult is! List) {
+        return;
+      }
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
-      List updatedImages = get(images).toList();
+      List updatedImageMaps = get(imageMaps).toList();
+      var resolvedMaxUploadSize = resolveParam(maxUploadSize);
       for (var xFile in imagePickerResult) {
-        updatedImages.add('path:${xFile.path}');
-      }
-      update(images, updatedImages);
-      if ((imagePickerResult as List).isNotEmpty && context.mounted) {
-        List newUrls = await uploadLocalImages(imagePickerResult);
-        if ((resolveParam(localPreview) ?? false) == true) {
-          for (int i = 0; i < updatedImages.length; i++) {
-            if ((updatedImages[i] as String).startsWith('path:')) {
-              updatedImages[i] = "preview_${updatedImages[i]}";
-            }
+        if (resolvedMaxUploadSize != null) {
+          double sizeInKb = await (xFile as XFile).length() / 1024;
+          if (sizeInKb > resolvedMaxUploadSize) {
+            String errorMessage = 'File exceeds max upload size!';
+            Future.delayed(const Duration(milliseconds: 200)).then((value) {
+              MiSnackBar.showErrorSnackBar(
+                cubit: cubit!,
+                message: errorMessage,
+              );
+            });
+            continue;
           }
-        } else {
-          updatedImages.removeWhere((element) => element.startsWith('path:'));
-          updatedImages.addAll(newUrls);
         }
-        update(images, updatedImages);
-        dynamic updatedImagePath;
-        if (resolvedAllowMultiple) {
-          updatedImagePath = updatedImages;
-        } else {
-          updatedImagePath = updatedImages.first;
+        imagesToUpload.add(xFile);
+        updatedImageMaps.add(getImageMapFromXFile(xFile));
+      }
+      if (imagesToUpload.isNotEmpty && context.mounted) {
+        if (!resolvedAllowMultiple) {
+          updatedImageMaps = [updatedImageMaps.last];
         }
-        cubit?.updateData(
-          key: imagePath?.value,
-          value: updatedImagePath,
-          widgetArgs: widgetArgs,
-        );
+        update(imageMaps, updatedImageMaps);
+        // Upload images
+        List uploadedImageMaps = await uploadLocalImages(imagePickerResult);
+        updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
+        for (int i = 0; i < uploadedImageMaps.length; i++) {
+          uploadedImageMaps[i]['state'] = 'uploaded';
+          updatedImageMaps.add(uploadedImageMaps[i]);
+        }
+        // Update imagePath
+        updateImagePath(updatedImageMaps);
+        update(imageMaps, updatedImageMaps);
       }
     } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Upload failed, please try again!')));
+      if (cubit?.context.mounted ?? false) {
+        String errorMessage = 'Upload failed, please try again!';
+        Future.delayed(const Duration(milliseconds: 200)).then((value) {
+          MiSnackBar.showErrorSnackBar(
+            cubit: cubit!,
+            message: errorMessage,
+          );
+        });
       }
-      List updatedImages = get(images).toList();
-      for (int i = 0; i < updatedImages.length; i++) {
-        if ((updatedImages[i] as String).startsWith('path:')) {
-          updatedImages.removeAt(i);
+      List updatedImageMaps = get(imageMaps).toList();
+      for (int i = 0; i < updatedImageMaps.length; i++) {
+        if (updatedImageMaps[i]['state'] != 'uploaded') {
+          updatedImageMaps.removeAt(i);
         }
       }
-      update(images, updatedImages);
+      update(imageMaps, updatedImageMaps);
     }
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    dynamic updatedImagePath;
+    for (var imageMap in imageMaps) {
+      if (includeNotUploaded || (imageMap['state'] == 'uploaded')) {
+        if (resolvedAllowMultiple) {
+          updatedImagePath ??= [];
+          updatedImagePath.add(imageMap['s3Path']);
+        } else {
+          updatedImagePath = imageMap['s3Path'];
+        }
+      }
+    }
+    cubit?.updateData(
+      key: imagePath?.value,
+      value: updatedImagePath,
+      widgetArgs: widgetArgs,
+    );
   }
 
   Future<void> pickImage({
@@ -320,9 +400,14 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     final ImagePicker picker = ImagePicker();
     dynamic imagePickerResult;
-    int imageQuality = 100;
-    double maxHeight = 1000;
-    double maxWidth = 1000;
+    int? imageQuality;
+    double? maxHeight;
+    double? maxWidth;
+    if (resolveParam(maxUploadSize) == null) {
+      imageQuality = 100;
+      maxHeight = 1000;
+      maxWidth = 1000;
+    }
     if (source == ImageSource.camera) {
       imagePickerResult = await picker.pickImage(
         source: ImageSource.camera,
@@ -331,20 +416,13 @@ class MiImagePicker extends MiStatefulWidget {
         maxWidth: maxWidth,
       );
     } else {
-      if (resolvedAllowMultiple) {
-        imagePickerResult = await picker.pickMultiImage(
-          imageQuality: imageQuality,
-          maxHeight: maxHeight,
-          maxWidth: maxWidth,
-        );
-      } else {
-        imagePickerResult = await picker.pickImage(
-          source: ImageSource.gallery,
-          imageQuality: imageQuality,
-          maxHeight: maxHeight,
-          maxWidth: maxWidth,
-        );
-      }
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: resolveParam(allowedExtensions)?.cast<String>() ??
+            ['jpg', 'png', 'jpeg'],
+        allowMultiple: resolvedAllowMultiple,
+      );
+      imagePickerResult = result?.xFiles ?? [];
     }
     if (context.mounted) {
       processImagePickerResult(
@@ -355,24 +433,10 @@ class MiImagePicker extends MiStatefulWidget {
   }
 
   void removeImage(int index) {
-    dynamic updatedImagePath;
-    if (resolvedAllowMultiple) {
-      List updatedUrls = get(images);
-      updatedUrls.removeAt(index);
-      if (updatedUrls.isNotEmpty) {
-        updatedImagePath = updatedUrls;
-      } else {
-        updatedImagePath = null;
-      }
-    } else {
-      updatedImagePath = null;
-    }
-    update(images, updatedImagePath ?? []);
-    cubit?.updateData(
-      key: imagePath?.value,
-      value: updatedImagePath,
-      widgetArgs: widgetArgs,
-    );
+    List updatedImageMaps = get(imageMaps);
+    updatedImageMaps.removeAt(index);
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+    update(imageMaps, updatedImageMaps);
   }
 
   bool get resolvedAllowMultiple => resolveParam(allowMultiple) ?? true;
@@ -386,7 +450,7 @@ class MiImagePicker extends MiStatefulWidget {
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
-        List<String> images = get(this.images).cast<String>();
+        List imageMaps = get(this.imageMaps);
         return Container(
           decoration: BoxDecoration(
             color: resolveColor('white') ?? Colors.white,
@@ -407,13 +471,14 @@ class MiImagePicker extends MiStatefulWidget {
                     const SizedBox(height: 12),
                     _buildAddButton(context),
                     _buildTaggingButton(context),
+                    _buildMaxSizeLabel(context),
                     const SizedBox(height: 12),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       runSpacing: 16,
                       spacing: 16,
                       children: [
-                        for (int i = 0; i < images.length; i++)
+                        for (int i = 0; i < imageMaps.length; i++)
                           Container(
                             height: 100,
                             width: 100,
@@ -426,26 +491,9 @@ class MiImagePicker extends MiStatefulWidget {
                                 SizedBox(
                                   height: 100,
                                   width: 100,
-                                  child: (images[i].startsWith('path:') ||
-                                          images[i].startsWith('preview_path:'))
-                                      ? (!kIsWeb)
-                                          ? Image.file(
-                                              File(
-                                                images[i].split('path:').last,
-                                              ),
-                                              fit: BoxFit.cover,
-                                            )
-                                          : Image.network(
-                                              images[i].split('path:').last,
-                                              fit: BoxFit.cover,
-                                            )
-                                      : MiNetworkImage.internal(
-                                          cubit: cubit,
-                                          widgetArgs: widgetArgs,
-                                          imageUrl: images[i],
-                                        ),
+                                  child: buildImage(imageMaps[i]),
                                 ),
-                                if (images[i].startsWith('path:'))
+                                if (imageMaps[i]['state'] == 'uploading')
                                   Positioned.fill(
                                     child: Container(
                                       color: Colors.black.withOpacity(0.4),
@@ -477,7 +525,7 @@ class MiImagePicker extends MiStatefulWidget {
                           ),
                       ],
                     ),
-                    (images.isNotEmpty)
+                    (imageMaps.isNotEmpty)
                         ? const SizedBox(height: 24)
                         : const SizedBox.shrink(),
                   ],
@@ -487,6 +535,72 @@ class MiImagePicker extends MiStatefulWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget buildImage(Map imageMap) {
+    if (imageMap['extension'] == 'pdf') {
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: Colors.grey,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: resolveColor('red'),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                'PDF',
+                style: TextStyle(
+                  color: resolveColor('t2'),
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Text(
+                imageMap['name'],
+                style: TextStyle(
+                  color: resolveColor('t1'),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    if (imageMap['localPath'] != null) {
+      if (!kIsWeb) {
+        return Image.file(
+          File(
+            imageMap['localPath'],
+          ),
+          fit: BoxFit.cover,
+        );
+      } else {
+        return Image.network(
+          imageMap['localPath'],
+          fit: BoxFit.cover,
+        );
+      }
+    }
+    return MiNetworkImage.internal(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      imageUrl: imageMap['s3Path'],
     );
   }
 
@@ -647,6 +761,37 @@ class MiImagePicker extends MiStatefulWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildMaxSizeLabel(BuildContext context) {
+    var resolvedMaxUploadSize = resolveParam(maxUploadSize);
+    if (resolvedMaxUploadSize != null) {
+      String label = 'Maximum upload size: ';
+      RegExp regex = RegExp(r'([.]*0)(?!.*\d)');
+      if (resolvedMaxUploadSize >= 1024) {
+        String sizeStr = (resolvedMaxUploadSize / 1024)
+            .toStringAsFixed(1)
+            .replaceAll(regex, '');
+        label += '$sizeStr MB';
+      } else {
+        String sizeStr =
+            resolvedMaxUploadSize.toStringAsFixed(1).replaceAll(regex, '');
+        label += '$sizeStr KB';
+      }
+      return Container(
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+        alignment: Alignment.centerLeft,
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            color: resolveColor('t3'),
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      );
+    }
+    return const SizedBox.shrink();
   }
 
   Widget _buildBottomPopUp(BuildContext context) {

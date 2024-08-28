@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 
 class MiLoadingPage extends StatelessWidget {
@@ -47,6 +48,28 @@ class MiLoadingSmall extends StatelessWidget {
       child: SpinKitCircle(
         size: size,
         color: theme.get('primary'),
+      ),
+    );
+  }
+}
+
+class MiLoadingSmallNew extends StatelessWidget {
+  final double size;
+
+  const MiLoadingSmallNew({
+    double? size,
+    Key? key,
+  })  : size = size ?? 75,
+        super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    ThemeRepository theme = context.read<ThemeRepository>();
+    return Container(
+      padding: const EdgeInsets.all(5),
+      child: LoadingAnimationWidget.fourRotatingDots(
+        size: size,
+        color: theme.get('primary') ?? Colors.white,
       ),
     );
   }

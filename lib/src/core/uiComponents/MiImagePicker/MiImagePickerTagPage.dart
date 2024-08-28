@@ -33,6 +33,9 @@ class MiImagePickerTagPage extends StatelessWidget {
         ],
         "save": [
           {
+            "actionType": "validateForm"
+          },
+          {
             "actionType": "navigate",
             "navigationType": "pop",
             "popArgs": {

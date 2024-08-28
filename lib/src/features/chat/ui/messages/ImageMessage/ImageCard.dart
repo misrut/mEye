@@ -19,6 +19,7 @@ class ImageCard extends BaseMessageCard {
     required super.data,
     required super.constraints,
     required super.active,
+    required super.action,
     required this.imageUrl,
   });
 
