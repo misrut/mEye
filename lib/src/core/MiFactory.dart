@@ -3,6 +3,7 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiBottomCard/MiBottomCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
@@ -64,6 +65,7 @@ class MiFactory {
     MiRowBuilder miRowBuilder = const MiRowBuilder(),
     MiHeaderBuilder miHeaderBuilder = const MiHeaderBuilder(),
     MiListViewBuilder miListViewBuilder = const MiListViewBuilder(),
+    MiBottomCardBuilder miBottomCardBuilder = const MiBottomCardBuilder(),
     MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
     MiGroupCardListBuilder miGroupCardListBuilder =
         const MiGroupCardListBuilder(),
@@ -117,6 +119,7 @@ class MiFactory {
     _builders[MiRowBuilder.componentName] = miRowBuilder;
     _builders[MiHeaderBuilder.componentName] = miHeaderBuilder;
     _builders[MiListViewBuilder.componentName] = miListViewBuilder;
+    _builders[MiBottomCardBuilder.componentName] = miBottomCardBuilder;
     _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
     _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
     _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;
