@@ -314,11 +314,11 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     try {
       List imagesToUpload = [];
-      if (imagePickerResult == null || imagePickerResult is! List) {
-        return;
-      }
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
+      }
+      if (imagePickerResult == null || imagePickerResult is! List) {
+        return;
       }
       List updatedImageMaps = get(imageMaps).toList();
       var resolvedMaxUploadSize = resolveParam(maxUploadSize);
