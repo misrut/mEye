@@ -8,7 +8,6 @@ class MiSlider extends MiStatelessWidget {
   final Param<double, num>? max;
   final Param<double, String>? value;
   final Param<int, int>? divisions;
-  final Param<String, String>? label;
 
   const MiSlider({
     super.key,
@@ -24,9 +23,8 @@ class MiSlider extends MiStatelessWidget {
     required this.min,
     required this.max,
     required this.divisions,
-    required this.label,
   });
-  final double stateValue = 10;
+
   @override
   Widget? buildWidget(BuildContext context) {
     return Column(
@@ -37,7 +35,6 @@ class MiSlider extends MiStatelessWidget {
           value: resolveParam(value) ?? 0,
           valueKey: value?.value ?? '',
           divisions: resolveParam(divisions) ?? 10,
-          label: resolveParam(label) ?? '',
           key: key,
           cubit: cubit,
           widgetArgs: widgetArgs,
@@ -53,20 +50,19 @@ class MiSliderState extends StatefulWidget {
   final double value;
   final String valueKey;
   final int divisions;
-  final String label;
   final MiCubit? cubit;
   final Map<String, dynamic>? widgetArgs;
 
-  const MiSliderState(
-      {super.key,
-      required this.min,
-      required this.max,
-      required this.value,
-      required this.valueKey,
-      required this.divisions,
-      required this.label,
-      this.cubit,
-      this.widgetArgs});
+  const MiSliderState({
+    super.key,
+    required this.min,
+    required this.max,
+    required this.value,
+    required this.valueKey,
+    required this.divisions,
+    this.cubit,
+    this.widgetArgs,
+  });
 
   @override
   State<MiSliderState> createState() => _MiSliderStateState();
@@ -74,6 +70,7 @@ class MiSliderState extends StatefulWidget {
 
 class _MiSliderStateState extends State<MiSliderState> {
   double stateValue = 0;
+
   @override
   void initState() {
     super.initState();
@@ -87,7 +84,7 @@ class _MiSliderStateState extends State<MiSliderState> {
       min: widget.min,
       max: widget.max,
       divisions: widget.divisions,
-      label: widget.label,
+      label: stateValue.toString(),
       onChanged: (newValue) async {
         setState(() {
           stateValue = newValue;
