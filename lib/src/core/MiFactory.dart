@@ -20,6 +20,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
@@ -106,6 +107,7 @@ class MiFactory {
         const MiImageCarouselBuilder(),
     MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
     MiFlexibleBuilder miFlexibleBuilder = const MiFlexibleBuilder(),
+    MiLargeCardBuilder miLargeCard = const MiLargeCardBuilder(),
     MiSliderBuilder miSliderBuilder = const MiSliderBuilder(),
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
@@ -148,12 +150,14 @@ class MiFactory {
     _builders[MiOrderCardBuilder.componentName] = miOrderCardBuilder;
     _builders[MiOrderCardBuilder.componentName] = miOrderCardTwoBuilder;
     _builders[MiDividerBuilder.componentName] = miDividerBuilder;
-    _builders[MiCollapsibleCardBuilder.componentName] = miCollapsibleCardBuilder;
+    _builders[MiCollapsibleCardBuilder.componentName] =
+        miCollapsibleCardBuilder;
     _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
     _builders[MiTableBuilder.componentName] = miTableBuilder;
     _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
     _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
     _builders[MiFlexibleBuilder.componentName] = miFlexibleBuilder;
+    _builders[MiLargeCardBuilder.componentName] = miLargeCard;
     _builders[MiSliderBuilder.componentName] = miSliderBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
