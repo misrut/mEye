@@ -77,69 +77,91 @@ class MiBottomCard extends MiStatelessWidget {
       return const SizedBox.shrink();
     }
     return DraggableScrollableSheet(
-        controller: _scrollController,
-        minChildSize: 0.2,
-        initialChildSize: 0.3,
-        maxChildSize: 0.45,
-        snap: false,
-        builder: (BuildContext context, ScrollController scrollController) {
-          return Container(
-              decoration: BoxDecoration(
-                color: CustomTheme.bgColor,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(27),
+      controller: _scrollController,
+      minChildSize: 0.2,
+      initialChildSize: 0.3,
+      maxChildSize: 0.45,
+      snap: false,
+      builder: (BuildContext context, ScrollController scrollController) {
+        return SingleChildScrollView(
+          controller: scrollController,
+          child: Column(
+            children: [
+              _buildBottomCard(
+                data: resolveParam(listKey),
+                searchable: resolveParam(searchable),
+                miFactory: miFactory,
+                childComponent: resolveParam(childComponent),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBottomCard({
+    List? data,
+    bool? searchable,
+    MiFactory? miFactory,
+    Map<String, dynamic>? childComponent,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: CustomTheme.bgColor,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(27),
+        ),
+      ),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: StreamBuilder(
+        stream: cubit?.stream,
+        builder: (context, snapshot) {
+          var resolvedList = resolveParam(listKey) ?? [];
+          if (resolvedList.isEmpty) {
+            return Center(
+              child: Text(
+                resolveParam(emptyDisplayText) ?? 'No items',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              margin: const EdgeInsets.only(top: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: StreamBuilder(
-                stream: cubit?.stream,
-                builder: (context, snapshot) {
-                  var resolvedList = resolveParam(listKey) ?? [];
-                  if (resolvedList.isEmpty) {
-                    return Center(
-                      child: Text(
-                        resolveParam(emptyDisplayText) ?? 'No items',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    );
-                  }
-                  return ResponsiveBuilder(
-                    builder: (context, constraints, layout) {
-                      var resolvedLayoutConfig =
-                          resolveParam(layoutConfig) ?? '3-1';
-                      int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
-                              resolvedLayoutConfig, layout)[layout] ??
-                          1;
-                      if (crossAxisCount == 1) {
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: const ClampingScrollPhysics(),
-                          itemCount: resolvedList.length,
-                          itemBuilder: (context, index) {
-                            return itemBuilder(context, index, resolvedList);
-                          },
-                        );
-                      }
-                      return DynamicHeightGridView(
-                        shrinkWrap: true,
-                        physics: const ClampingScrollPhysics(),
-                        itemCount: resolvedList.length,
-                        crossAxisCount: crossAxisCount,
-                        // mainAxisSpacing: resolveParam(spacing) ?? 16,
-                        crossAxisSpacing: resolveParam(spacing) ?? 20,
-                        builder: (context, index) {
-                          return itemBuilder(context, index, resolvedList);
-                        },
-                      );
-                    },
-                  );
+            );
+          }
+          return ResponsiveBuilder(
+            builder: (context, constraints, layout) {
+              var resolvedLayoutConfig = resolveParam(layoutConfig) ?? '3-1';
+              int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
+                      resolvedLayoutConfig, layout)[layout] ??
+                  1;
+              if (crossAxisCount == 1) {
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemCount: resolvedList.length,
+                  itemBuilder: (context, index) {
+                    return itemBuilder(context, index, resolvedList);
+                  },
+                );
+              }
+              return DynamicHeightGridView(
+                shrinkWrap: true,
+                physics: const ClampingScrollPhysics(),
+                itemCount: resolvedList.length,
+                crossAxisCount: crossAxisCount,
+                // mainAxisSpacing: resolveParam(spacing) ?? 16,
+                crossAxisSpacing: resolveParam(spacing) ?? 20,
+                builder: (context, index) {
+                  return itemBuilder(context, index, resolvedList);
                 },
-              ));
-        });
+              );
+            },
+          );
+        },
+      ),
+    );
   }
 
   Widget itemBuilder(BuildContext context, int index, List resolvedList) {

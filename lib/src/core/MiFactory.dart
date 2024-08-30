@@ -3,7 +3,6 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiBottomCard/MiBottomCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
@@ -41,6 +40,9 @@ import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFiel
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButtonBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeaderBuilder.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
@@ -65,7 +67,9 @@ class MiFactory {
     MiRowBuilder miRowBuilder = const MiRowBuilder(),
     MiHeaderBuilder miHeaderBuilder = const MiHeaderBuilder(),
     MiListViewBuilder miListViewBuilder = const MiListViewBuilder(),
-    MiBottomCardBuilder miBottomCardBuilder = const MiBottomCardBuilder(),
+    IMiBottomSheetBuilder iMiBottomSheetBuilder = const IMiBottomSheetBuilder(),
+    MiListBottomSheetBuilder miListBottomSheetBuilder = const MiListBottomSheetBuilder(),
+    MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder = const MiDefaultBottomSheetBuilder(),
     MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
     MiGroupCardListBuilder miGroupCardListBuilder =
         const MiGroupCardListBuilder(),
@@ -119,7 +123,9 @@ class MiFactory {
     _builders[MiRowBuilder.componentName] = miRowBuilder;
     _builders[MiHeaderBuilder.componentName] = miHeaderBuilder;
     _builders[MiListViewBuilder.componentName] = miListViewBuilder;
-    _builders[MiBottomCardBuilder.componentName] = miBottomCardBuilder;
+    _builders[IMiBottomSheetBuilder.componentName] = iMiBottomSheetBuilder;
+    _builders[MiListBottomSheetBuilder.componentName] = miListBottomSheetBuilder;
+    _builders[MiDefaultBottomSheetBuilder.componentName] = miDefaultBottomSheetBuilder;
     _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
     _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
     _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;

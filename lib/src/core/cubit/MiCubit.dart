@@ -48,6 +48,7 @@ import 'package:misrut_core/src/core/repositories/UserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
+import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 
 part 'MiState.dart';
 
@@ -120,6 +121,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
     ScannerAction scannerAction = const ScannerAction(),
     PrintAction printAction = const PrintAction(),
+    ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -146,6 +148,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
     actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[PrintAction.actionType] = printAction;
+    actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {

@@ -8,10 +8,10 @@ import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiBottomCard.dart';
 
-class MiBottomCardBuilder implements IMiWidgetBuilder {
+class MiListBottomSheetBuilder implements IMiWidgetBuilder {
   static const componentName = 'bottomCard';
 
-  const MiBottomCardBuilder();
+  const MiListBottomSheetBuilder();
   @override
   Widget? build(Map<String, dynamic> component, MiFactory factory,
       Map<String, dynamic> widgetArgs) {
