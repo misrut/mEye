@@ -77,10 +77,11 @@ class MiListBottomSheet extends IMiBottomSheet {
     return Container(
       height: resolveParam(height) ?? 300,
       width: resolveParam(width) ?? double.infinity,
+      padding: resolveParam(padding) ?? const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
         color: resolveParam(color) ?? resolveColor('bgColor'),
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(27),
+          top: Radius.circular(22),
         ),
       ),
       clipBehavior: Clip.antiAliasWithSaveLayer,
