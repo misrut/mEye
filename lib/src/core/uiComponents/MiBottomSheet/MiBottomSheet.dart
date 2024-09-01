@@ -106,11 +106,10 @@ class MiButtomSheet extends MiStatefulWidget {
               ),
             ),
             Center(
-              child: _buildMarkAsDeliveredButton(
+              child: _handleUserRoleToShowButton(
                 data: data,
                 currentUserRole: currentUserRole,
                 currentUserId: currentUserId,
-                currentUserType: currentUserType,
               ),
             ),
             Text(
@@ -619,100 +618,110 @@ class MiButtomSheet extends MiStatefulWidget {
     );
   }
 
-  Widget _buildMarkAsDeliveredButton({
+  Widget _handleUserRoleToShowButton({
     required Map<String, dynamic> data,
     required String? currentUserRole,
-    required String? currentUserType,
     required String? currentUserId,
   }) {
-    if (currentUserType == Constants.userTypeCustomer) {
-      return const SizedBox.shrink();
+    switch (currentUserRole) {
+      case Constants.userRoleOwner:
+        return _buildMarkAsDeliveredButton(data: data);
+      case Constants.userRoleDeliveryBoy:
+        if (data["CUST_ORDER_STATUS"] == Constants.orderStatusOutForDelivery &&
+            data["DELIVERY_BOY_ID"].toString() == currentUserId) {
+          print(data["CUST_ORDER_STATUS"]);
+          print(data["DELIVERY_BOY_ID"]);
+          print(currentUserId);
+          return _buildMarkAsDeliveredButton(data: data);
+        }
+        return const SizedBox.shrink();
+      default:
+        return const SizedBox.shrink();
     }
-    if (data['CUST_ORDER_STATUS'] == Constants.orderStatusAwaitingDelivery ||
-        data['CUST_ORDER_STATUS'] == Constants.orderStatusOutForDelivery) {
-      return InkWell(
-        onTap: () {
-          Map<String, dynamic>? body = {
-            "USER_ID": data["CUST_USER_ID"],
-            "MERCH_ID": data["MERCH_ID"],
-            "DELIVERY_BOY_ID": data["DELIVERY_BOY_ID"],
-            "DELIVERY_BOY_LAT": data["DELIVERY_BOY_LAT"],
-            "DELIVERY_BOY_LONG": data["DELIVERY_BOY_LONG"],
-            "DELIVERY_STATUS": data["DELIVERY_STATUS"],
-            "CUST_ORDER_STATUS": data["CUST_ORDER_STATUS"],
-            "CUST_ORDER_ID": data["CUST_ORDER_ID"],
-            "ORDER_ID": data["CUST_ORDER_ID"],
-          };
-          body["DELIVERY_STATUS"] = Constants.deliveryStatusDelivered;
-          body["CUST_ORDER_STATUS"] = Constants.orderStatusDelivered;
-          cubit?.invokeAction(
-            action: [
-              {
-                "actionType": "apiCall",
-                "apiWorkflow": "order",
-                "apiAction": "updateStatusByOrderId",
-                "path": "/gl",
-                "data": body
-              },
-              {
-                "actionType": "apiCall",
-                "apiWorkflow": "delivery",
-                "apiAction": "updateStatus",
-                "path": "/gl",
-                "data": body
-              },
-              {
-                "actionType": "markAsDelivered",
-              },
-              {
-                "actionType": "navigation",
-                "navigationType": "pop",
-              },
-            ],
-            widgetArgs: widgetArgs,
-          );
-        },
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 16),
-          width: 330,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
-            color: CustomTheme.accent,
-            boxShadow: [
-              BoxShadow(
-                color: CustomTheme.cardShadow,
-                blurRadius: 15,
-                offset: const Offset(4, 4),
+  }
+
+  Widget _buildMarkAsDeliveredButton({required Map<String, dynamic> data}) {
+    return InkWell(
+      onTap: () {
+        Map<String, dynamic>? body = {
+          "USER_ID": data["CUST_USER_ID"],
+          "MERCH_ID": data["MERCH_ID"],
+          "DELIVERY_BOY_ID": data["DELIVERY_BOY_ID"],
+          "DELIVERY_BOY_LAT": data["DELIVERY_BOY_LAT"],
+          "DELIVERY_BOY_LONG": data["DELIVERY_BOY_LONG"],
+          "DELIVERY_STATUS": data["DELIVERY_STATUS"],
+          "CUST_ORDER_STATUS": data["CUST_ORDER_STATUS"],
+          "CUST_ORDER_ID": data["CUST_ORDER_ID"],
+          "ORDER_ID": data["CUST_ORDER_ID"],
+        };
+        body["DELIVERY_STATUS"] = Constants.deliveryStatusDelivered;
+        body["CUST_ORDER_STATUS"] = Constants.orderStatusDelivered;
+        cubit?.invokeAction(
+          action: [
+            {
+              "actionType": "apiCall",
+              "apiWorkflow": "order",
+              "apiAction": "updateStatusByOrderId",
+              "path": "/gl",
+              "data": body
+            },
+            {
+              "actionType": "apiCall",
+              "apiWorkflow": "delivery",
+              "apiAction": "updateStatus",
+              "path": "/gl",
+              "data": body
+            },
+            {
+              "actionType": "markAsDelivered",
+            },
+            {
+              "actionType": "navigate",
+              "navigationType": "pop",
+            },
+          ],
+          widgetArgs: widgetArgs,
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 16),
+        width: 330,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          color: CustomTheme.accent,
+          boxShadow: [
+            BoxShadow(
+              color: CustomTheme.cardShadow,
+              blurRadius: 15,
+              offset: const Offset(4, 4),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.only(top: 14, bottom: 14),
+        child: Center(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.check,
+                size: 22,
+                color: CustomTheme.t2,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                'Mark as Delivered',
+                style: TextStyle(
+                  color: CustomTheme.t2,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
-          padding: const EdgeInsets.only(top: 14, bottom: 14),
-          child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.check,
-                  size: 22,
-                  color: CustomTheme.t2,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  'Mark as Delivered',
-                  style: TextStyle(
-                    color: CustomTheme.t2,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
-      );
-    }
-    return const SizedBox.shrink();
+      ),
+    );
   }
 
   Widget _buildTextIconText(
