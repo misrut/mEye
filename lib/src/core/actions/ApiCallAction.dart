@@ -91,7 +91,7 @@ class ApiCallAction extends MiAction {
           baseUrlName: action['baseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
-          customHeaders: action['customHeaders'],
+          customHeaders: customHeaders,
           includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
         );
         return data;
