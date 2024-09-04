@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
@@ -17,6 +18,9 @@ class SignInAction extends MiAction {
       userId: action["userId"],
       token: action["token"],
     );
+    if (cubit.context.mounted) {
+      GoRouter.of(cubit.context).replace("/home");
+    }
     return data;
   }
 }
