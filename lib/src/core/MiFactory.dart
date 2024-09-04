@@ -43,6 +43,7 @@ import 'package:misrut_core/src/core/uiComponents/MiButton/MiButtonBuilder.dart'
 import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeaderBuilder.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
@@ -70,6 +71,7 @@ class MiFactory {
     IMiBottomSheetBuilder iMiBottomSheetBuilder = const IMiBottomSheetBuilder(),
     MiListBottomSheetBuilder miListBottomSheetBuilder = const MiListBottomSheetBuilder(),
     MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder = const MiDefaultBottomSheetBuilder(),
+    MiSelectFromListBottomSheetBuilder miSelectFromListBottomSheetBuilder = const MiSelectFromListBottomSheetBuilder(),
     MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
     MiGroupCardListBuilder miGroupCardListBuilder =
         const MiGroupCardListBuilder(),
@@ -126,6 +128,7 @@ class MiFactory {
     _builders[IMiBottomSheetBuilder.componentName] = iMiBottomSheetBuilder;
     _builders[MiListBottomSheetBuilder.componentName] = miListBottomSheetBuilder;
     _builders[MiDefaultBottomSheetBuilder.componentName] = miDefaultBottomSheetBuilder;
+    _builders[MiSelectFromListBottomSheetBuilder.componentName] = miSelectFromListBottomSheetBuilder;
     _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
     _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
     _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;

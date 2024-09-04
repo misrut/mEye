@@ -148,35 +148,36 @@ class ProductCard extends BaseMessageCard {
                       ],
                     ),
                     Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: SizedBox(
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text: (product['COMBO_ITEMS'] as List? ?? [])
+                              .map((item) =>
+                                  "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
+                              .join('\n'),
+                          color: 't4',
+                          size: 14,
+                          collapsible: false,
+                        ),
+                      ),
+                    ),
+                    (product['ITEM_DESC'] == null)
+                        ? const SizedBox.shrink()
+                        : Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: SizedBox(
                               child: MiText.internal(
                                 cubit: cubit,
                                 widgetArgs: widgetArgs,
-                                text: (product['COMBO_ITEMS'] as List? ?? [])
-                                .map((item) => "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
-                                    .join('\n'),
+                                text: product['ITEM_DESC'],
                                 color: 't4',
                                 size: 14,
-                                collapsible: false,
+                                collapsible: true,
                               ),
                             ),
                           ),
-                    (product['ITEM_DESC'] == null)
-                            ? const SizedBox.shrink()
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: SizedBox(
-                                  child: MiText.internal(
-                                    cubit: cubit,
-                                    widgetArgs: widgetArgs,
-                                    text: product['ITEM_DESC'],
-                                    color: 't4',
-                                    size: 14,
-                                    collapsible: true,
-                                  ),
-                                ),
-                              ),
                   ],
                 ),
               ),
@@ -268,6 +269,155 @@ class ProductCard extends BaseMessageCard {
     int quantity = getQuantity(product);
     if (!active && quantity == 0) {
       return const SizedBox.shrink();
+    }
+    if (product['HAS_VARIANTS'] == 1) {
+      return Container(
+        height: 32,
+        width: 80,
+        decoration: BoxDecoration(
+            color: resolveColor('white'),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: resolveColor("accent") ?? CustomTheme.accent,
+            )),
+        child: quantity <= 0
+            ? InkWell(
+                onTap: () {
+                  Map<String, dynamic> action = {
+                    "actionType": "showBottomSheet",
+                    "bottomSheet": {
+                      "component": "selectFromListBottomSheet",
+                      "selectedItems": product['VARIANT_OPTIONS'],
+                      "pageTitle": null,
+                      "removeHeader": true,
+                      "pageItemName": "Variants",
+                      "height": 700,
+                      "pageItemsApi": {
+                        "actionType": "apiCall",
+                        "path": "/gl",
+                        "apiWorkflow": "item",
+                        "apiAction": "getVariantByItemId",
+                        "data": {
+                          "ITEM_ID": product['ITEM_ID'],
+                          "limit": 1.79e+308,
+                          "offset": 1
+                        }
+                      },
+                      "pageItemsId": "OPTION_ID",
+                      "pageItemsQuantity": false,
+                      "pageItemSearchProps": ["OPTION_NAME"],
+                      "pageItemCardLine1": "\${OPTION_NAME}",
+                      "pageItemCardLine2": "\${VARIANT_NAME}"
+                    }
+                  };
+                  cubit?.invokeAction(action: action, widgetArgs: widgetArgs);
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Spacer(),
+                    Icon(
+                      Icons.add,
+                      size: 22,
+                      color: resolveColor('green'),
+                    ),
+                    const SizedBox(width: 2),
+                    Text(
+                      'Add',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: resolveColor('t1'),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Spacer(),
+                  ],
+                ),
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  quantity <= 0
+                      ? const SizedBox.shrink()
+                      : !active
+                          ? const SizedBox.shrink()
+                          : InkWell(
+                              onTap: () {
+                                Map<String, dynamic> decrementAction = {
+                                  "actionType": "cartAction",
+                                  "actionName": "decrement",
+                                  "product": product,
+                                };
+                                cubit?.invokeAction(
+                                    action: decrementAction,
+                                    widgetArgs: widgetArgs);
+                              },
+                              child: Container(
+                                alignment: Alignment.center,
+                                child: Icon(
+                                  Icons.remove,
+                                  size: 22,
+                                  color: resolveColor('red'),
+                                ),
+                              ),
+                            ),
+                  active
+                      ? Container(
+                          // height: 30,
+                          // color: Colors.red,
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Text(
+                            '${quantity > 0 ? quantity : ''}',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              color: resolveColor('t1'),
+                            ),
+                          ),
+                        )
+                      : Container(
+                          // height: 34,
+                          // color: Colors.red,
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(
+                            quantity > 0 ? 'x$quantity' : '',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                              color: resolveColor('t1'),
+                            ),
+                          ),
+                        ),
+                  !active
+                      ? const SizedBox.shrink()
+                      : InkWell(
+                          onTap: () {
+                            Map<String, dynamic> incrementAction = {
+                              "actionType": "cartAction",
+                              "actionName": "increment",
+                              "product": product,
+                            };
+                            cubit?.invokeAction(
+                                action: incrementAction,
+                                widgetArgs: widgetArgs);
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            child: Icon(
+                              Icons.add,
+                              size: 22,
+                              color: resolveColor('green'),
+                            ),
+                          ),
+                        )
+                ],
+              ),
+      );
     }
     if (product['ITEM_REDIRECT'] == "Active") {
       return Container(

@@ -3,6 +3,7 @@ import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
 
 class IMiBottomSheetBuilder implements IMiWidgetBuilder {
   static const componentName = 'MiBottomSheet';
@@ -23,6 +24,9 @@ class IMiBottomSheetBuilder implements IMiWidgetBuilder {
         return factory.resolve(component, widgetArgs);
       case MiDefaultBottomSheetBuilder.typeValue:
         component['component'] = MiDefaultBottomSheetBuilder.componentName;
+        return factory.resolve(component, widgetArgs);
+      case MiSelectFromListBottomSheetBuilder.typeValue:
+        component['component'] = MiSelectFromListBottomSheetBuilder.componentName;
         return factory.resolve(component, widgetArgs);
       default:
         return const SizedBox.shrink();
