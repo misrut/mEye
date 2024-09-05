@@ -9,12 +9,9 @@ class MiProgressBar extends MiStatelessWidget {
   final Param<double, num>? lineHeight;
   final Param<Color, String>? backgroundColor;
   final Param<Color, String>? progressColor;
-  final Param<String, String>? leadingValue;
-  final Param<String, String>? trailingValue;
-  final Param<String, String>? leadingLabel;
-  final Param<String, String>? trailingLabel;
+  final Param<double, num>? leadingValue;
+  final Param<double, num>? trailingValue;
   final Param<String, String>? center;
-  final Param<double, num>? lineWidth;
 
   const MiProgressBar(
       {super.key,
@@ -31,85 +28,37 @@ class MiProgressBar extends MiStatelessWidget {
       required this.lineHeight,
       required this.backgroundColor,
       required this.progressColor,
-      required this.trailingLabel,
-      required this.leadingLabel,
       required this.trailingValue,
       required this.leadingValue,
-      required this.center,
-      required this.lineWidth});
+      required this.center});
+
+  double calculateFilledPercentage(double? leadingValue, double? trailingValue) {
+    if (leadingValue == null || trailingValue == null || trailingValue == 0 || leadingValue == 0) {
+      return 0.0; // Set filled percentage to 0 if leadingValue is 0 or trailingValue is invalid
+    }
+    double filledPercentage = leadingValue / trailingValue;
+    return filledPercentage.clamp(0.0, 1.0);
+  }
 
   @override
   Widget buildWidget(BuildContext context) {
+    // Resolve leading and trailing values
+    final double? leading = resolveParam(leadingValue);
+    final double? trailing = resolveParam(trailingValue) ?? 1.0; // Default to 1.0 to avoid division by zero
+
+    // Calculate the filled percentage
+    final double filledPercentage = calculateFilledPercentage(leading, trailing);
+
+    // Get the width of the screen or parent widget
+    final double screenWidth = MediaQuery.of(context).size.width;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Wrap(
-                  children: [
-                    Text(
-                      resolveParam(leadingLabel) ?? '',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Wrap(
-                  children: [
-                    Text(
-                      resolveParam(trailingLabel) ?? '',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Wrap(
-                  children: [
-                    Text(
-                      resolveParam(leadingValue) ?? '',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Wrap(
-                  children: [
-                    Text(
-                      resolveParam(trailingValue) ?? '',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ],
-        ),
-        const SizedBox(
-          height: 10,
-        ),
         LinearPercentIndicator(
-          width: resolveParam(lineWidth) ?? 350.0,
+          width: screenWidth * 0.8, // Dynamic width based on 80% of screen width
           lineHeight: resolveParam(lineHeight) ?? 24.0,
-          percent: resolveParam(filledPercent) ?? 0.0,
+          percent: filledPercentage,
           backgroundColor: resolveParam(backgroundColor) ?? Colors.grey,
           progressColor: resolveParam(progressColor) ?? Colors.green,
           animation: true,

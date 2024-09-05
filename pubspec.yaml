@@ -63,6 +63,7 @@ dependency_overrides:
       url: https://github.com/hpoul/flutter-permission-handler.git
       path: permission_handler_html
       ref: permissiondescriptor
+  syncfusion_flutter_sliders: ^26.2.4
 
 dev_dependencies:
   flutter_test:
