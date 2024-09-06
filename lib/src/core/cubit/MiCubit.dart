@@ -26,6 +26,7 @@ import 'package:misrut_core/src/core/exception/ValidationException.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepositoty.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
@@ -65,6 +66,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
+  IMiReportingRepository? crashRepository;
 
   DataUtil dataUtil = const DataUtil();
 
@@ -85,6 +87,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
+        crashRepository = context.read<IMiReportingRepository?>(),
         super(initialState);
 
   late MiFactory miFactory;
@@ -223,6 +226,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     try {
       if (action != null) {
         Map<String, dynamic> data = Map.from(stateData ?? state.data);
+        crashRepository?.log(
+            "Executing action: ${action.toString()}, with data: ${data.toString()}");
         data = await resolveAction(
             action: action, data: data, widgetArgs: widgetArgs);
         if (!isClosed) {
@@ -232,7 +237,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
               pageState: PageState.success) as T);
         }
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      crashRepository?.reportError(e, stackTrace);
       handleError(exception: e);
     }
   }
@@ -439,6 +445,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
       }
       return getData(key: dataKey, widgetArgs: widgetArgs);
     }
+
     if (value != null) {
       if (value is Map<String, dynamic> && value['condition'] != null) {
         value = ConditionalsUtil.resolveCondition(
