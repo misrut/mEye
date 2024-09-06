@@ -33,6 +33,7 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      cornerLabel: Param.nullable<String, String>(component['cornerLabel']),
       highlightLine1:
           Param.nullable<String, String>(component['highlightLine1']),
       highlightLine2:

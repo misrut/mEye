@@ -10,6 +10,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 class MiCollapsibleCard extends MiStatefulWidget {
+  final Param<String, String>? cornerLabel;
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;
   final Param<List, List>? sections;
@@ -31,6 +32,7 @@ class MiCollapsibleCard extends MiStatefulWidget {
     required super.color,
     required super.width,
     required super.height,
+    required this.cornerLabel,
     required this.highlightLine1,
     required this.highlightLine2,
     required this.sections,
@@ -103,17 +105,32 @@ class MiCollapsibleCard extends MiStatefulWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (resolveParam(highlightLine1) != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.internal(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      text: resolveParam(highlightLine1),
-                      weight: 700,
-                      size: 16,
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (resolveParam(highlightLine1) != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: MiText.internal(
+                        cubit: cubit,
+                        widgetArgs: widgetArgs,
+                        text: resolveParam(highlightLine1),
+                        weight: 700,
+                        size: 16,
+                      ),
                     ),
-                  ),
+                  const Spacer(),
+                  if (resolveParam(cornerLabel) != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: MiText.internal(
+                        cubit: cubit,
+                        widgetArgs: widgetArgs,
+                        text: resolveParam(cornerLabel),
+                        weight: 600,
+                        size: 14,
+                        color: 'primary',
+                      ),
+                    )
+                ]),
                 if (resolveParam(highlightLine2) != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -270,8 +287,8 @@ class MiCollapsibleCard extends MiStatefulWidget {
                   resolvedLine2 =
                       resolve(section['line2'], widgetArgs: widgetArgs);
                 } else if (section['line2'] is Map) {
-                  resolvedLine2 =
-                      _buildSection(constraints, section['line2'], newWidgetArgs);
+                  resolvedLine2 = _buildSection(
+                      constraints, section['line2'], newWidgetArgs);
                 }
                 var resolvedRightText =
                     resolve(section['rightText'], widgetArgs: newWidgetArgs);
