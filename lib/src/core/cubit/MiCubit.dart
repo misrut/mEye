@@ -66,7 +66,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
-  IMiReportingRepository? crashRepository;
+  IMiReportingRepository? reportingRepository;
 
   DataUtil dataUtil = const DataUtil();
 
@@ -87,7 +87,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
-        crashRepository = context.read<IMiReportingRepository?>(),
+        reportingRepository = context.read<IMiReportingRepository?>(),
         super(initialState);
 
   late MiFactory miFactory;
@@ -226,8 +226,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     try {
       if (action != null) {
         Map<String, dynamic> data = Map.from(stateData ?? state.data);
-        crashRepository?.log(
-            "Executing action: ${action.toString()}, with data: ${data.toString()}");
+        await reportingRepository?.log(
+            "Executing action: ${action.toString()}, data: ${data.toString()}");
         data = await resolveAction(
             action: action, data: data, widgetArgs: widgetArgs);
         if (!isClosed) {
@@ -238,12 +238,12 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         }
       }
     } catch (e, stackTrace) {
-      crashRepository?.reportError(e, stackTrace);
+      await reportingRepository?.reportError(e, stackTrace: stackTrace);
       handleError(exception: e);
     }
   }
 
-  void handleError({required Object exception}) {
+  void handleError({required Object exception, StackTrace? stackTrace}) {
     if (exception is MiException) {
       if (exception is ValidationException || exception is DoNothingException) {
       } else if (exception is SnackbarException) {

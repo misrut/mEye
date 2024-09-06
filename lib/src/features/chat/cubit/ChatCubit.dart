@@ -129,7 +129,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   @override
-  void handleError({required Object exception}) async {
+  void handleError({required Object exception, StackTrace? stackTrace}) async {
     if (exception is MiException) {
       if (exception is DoNothingException || exception is ValidationException) {
         return;

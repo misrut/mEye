@@ -134,7 +134,7 @@ class APIRepository {
       throw MiException(errorCode: '???');
     } catch (e, stackTrace) {
       await _crashRepository?.log("API Call Failed: ${e.toString()}");
-      await _crashRepository?.reportError(e, stackTrace);
+      await _crashRepository?.reportError(e, stackTrace: stackTrace);
       if (e is MiException) {
         rethrow;
       }
