@@ -54,7 +54,8 @@ dependencies:
   universal_html: ^2.2.4 #old
   file_picker: ^8.1.1
   loading_animation_widget: ^1.2.1
-
+  flutter_dotenv: ^5.1.0
+  
 dependency_overrides:
   archive: ^3.6.1
   web: ^1.0.0
