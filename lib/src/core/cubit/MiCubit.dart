@@ -44,7 +44,7 @@ import 'package:misrut_core/src/features/notification/notifications_repository.d
 import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
 import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
@@ -55,7 +55,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   BuildContext context;
   APIRepository apiRepository;
   IAuthRepository? authRepository;
-  UserRepository userRepository;
+  IUserRepository userRepository;
   ThemeRepository themeRepository;
   DrawerRepository? drawerRepository;
   PopupRepository? popupRepository;
@@ -76,7 +76,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required this.context,
   })  : apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
-        userRepository = context.read<UserRepository>(),
+        userRepository = context.read<IUserRepository>(),
         themeRepository = context.read<ThemeRepository>(),
         drawerRepository = context.read<DrawerRepository?>(),
         popupRepository = context.read<PopupRepository?>(),
@@ -439,6 +439,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
       }
       return getData(key: dataKey, widgetArgs: widgetArgs);
     }
+
     if (value != null) {
       if (value is Map<String, dynamic> && value['condition'] != null) {
         value = ConditionalsUtil.resolveCondition(

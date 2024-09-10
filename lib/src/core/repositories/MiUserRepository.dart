@@ -1,24 +1,27 @@
-import 'dart:async';
-
 import 'package:misrut_core/src/core/constants/Constants.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
-class UserRepository {
+class MiUserRepository implements IUserRepository {
   final APIRepository _apiRepository;
   final StorageRepository _storageRepository;
-
   Map<String, dynamic>? _user;
 
-  UserRepository({
+  MiUserRepository({
     required APIRepository apiRepository,
     required StorageRepository storageRepository,
   })  : _user = null,
         _apiRepository = apiRepository,
         _storageRepository = storageRepository;
 
-  Map<String, dynamic>? get user => _user;
+  @override
+  void clear() {
+    _storageRepository.delete(key: 'USER_ID');
+    _user = null;
+  }
 
+  @override
   Future<Map<String, dynamic>?> getUserFromAPI() async {
     if (_user != null) return _user;
     String? userId = await _storageRepository.get(key: 'USER_ID');
@@ -38,13 +41,12 @@ class UserRepository {
     return null;
   }
 
-  Future<void> setUser(Map<String, dynamic> user) async {
+  @override
+  Future<void> setUser(Map<String, dynamic> user) async{
     _user = user;
     await _storageRepository.write(key: 'USER_ID', value: user['USER_ID']);
   }
 
-  void clear() {
-    _storageRepository.delete(key: 'USER_ID');
-    _user = null;
-  }
+  @override
+  Map<String, dynamic>? get user => _user;
 }

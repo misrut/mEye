@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 
 class DataUtil {
   const DataUtil();
@@ -76,7 +76,8 @@ class DataUtil {
       if (key.startsWith("global")) {
         List<String> separatedKeys = _separateKey(key);
         if (separatedKeys[1] == 'user') {
-          Map<String, dynamic> user = context.read<UserRepository>().user ?? {};
+          Map<String, dynamic> user =
+              context.read<IUserRepository>().user ?? {};
           return user[separatedKeys[2]];
         }
       }

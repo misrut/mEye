@@ -13,12 +13,12 @@ Future<void> handleBackgroundMessage(RemoteMessage? message) async {}
 class NotificationRepository {
   final APIRepository _apiRepository;
   final StorageRepository _storageRepository;
-  final UserRepository _userRepository;
+  final IUserRepository _userRepository;
   final bool _isMerchantApp;
   NotificationRepository({
     required StorageRepository storageRepository,
     required APIRepository apiRepository,
-    required UserRepository userRepository,
+    required IUserRepository userRepository,
     required bool isMerchantApp,
   })  : _storageRepository = storageRepository,
         _apiRepository = apiRepository,

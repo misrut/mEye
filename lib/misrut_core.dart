@@ -14,7 +14,8 @@ export 'src/features/gl/cubit/GLCubit.dart';
 export 'src/features/gl/GLPage.dart';
 export 'src/core/repositories/APIRepository.dart';
 export 'src/core/repositories/StorageRepository.dart';
-export 'src/core/repositories/UserRepository.dart';
+export 'src/core/repositories/IUserRepository.dart';
+export 'src/core/repositories/MiUserRepository.dart';
 export 'src/features/drawer/DrawerRepository.dart';
 export 'src/features/auth/repositories/IAuthRepository.dart';
 export 'src/features/auth/repositories/GAuthRepository.dart';
@@ -43,3 +44,4 @@ export 'src/core/uiShared/MiLoadingPage.dart';
 export 'src/core/uiShared/MiErrorPage.dart';
 export 'src/features/gl/DefaultPage.dart';
 export 'src/features/location/model/LatLong.dart';
+
