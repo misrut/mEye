@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:equatable/equatable.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class MiNotification extends Equatable {
   final String? messageId;
@@ -26,6 +30,26 @@ class MiNotification extends Equatable {
       body: body ?? this.body,
       data: payload ?? data,
     );
+  }
+
+  factory MiNotification.fromRemoteMessage(
+    RemoteMessage remoteMessage,
+  ) {
+    return MiNotification(
+      messageId: remoteMessage.messageId,
+      title: remoteMessage.notification?.title,
+      message: remoteMessage.notification?.body,
+      data: remoteMessage.data,
+    );
+  }
+
+  factory MiNotification.fromNotificationResponse(
+    NotificationResponse notificationResponse,
+  ) {
+    final message = RemoteMessage.fromMap(
+      jsonDecode(notificationResponse.payload ?? "{}"),
+    );
+    return MiNotification.fromRemoteMessage(message);
   }
 
   @override
