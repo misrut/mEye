@@ -40,7 +40,7 @@ import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.
 import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
 import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
