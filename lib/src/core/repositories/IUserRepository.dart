@@ -3,21 +3,29 @@ import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 abstract class IUserRepository {
+  final APIRepository apiRepository;
+  final StorageRepository storageRepository;
 
-  final Map<String, dynamic>? _user;
+  Map<String, dynamic>? user;
 
   IUserRepository({
-    required APIRepository apiRepository,
-    required StorageRepository storageRepository,
-  })  : _user = null;
+    required this.apiRepository,
+    required this.storageRepository,
+  }) : user = null;
 
-  Map<String, dynamic>? get user => _user;
+  Map<String, dynamic>? get userDetails => user;
 
   Future<Map<String, dynamic>?> getUserFromAPI() async {
     return null;
   }
 
-  Future<void> setUser(Map<String, dynamic> user) async {}
+  Future<void> setUser(Map<String, dynamic> user) async {
+    user = user;
+    await storageRepository.write(key: 'USER_ID', value: user['USER_ID']);
+  }
 
-  void clear() {}
+  void clear() {
+    storageRepository.delete(key: 'USER_ID');
+    user = null;
+  }
 }
