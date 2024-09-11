@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -62,6 +63,15 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
     widget.cubit
       ..updateContext(context: context)
       ..getPageDataFromAPI(pageArgs: widget.pageArgs);
+    if (widget.cubit.notificationRepository != null) {
+      widget.cubit.notificationRepository?.stream.listen((event) {
+        if (event.data?['route'] != null) {
+          if (context.mounted) {
+            GoRouter.of(context).push(event.data?['route']);
+          }
+        }
+      });
+    }
   }
 
   @override
