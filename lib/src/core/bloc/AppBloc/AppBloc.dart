@@ -5,7 +5,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
-import 'package:misrut_core/src/core/repositories/IMiReportingRepositoty.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
 import 'package:misrut_core/src/core/repositories/UserRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
