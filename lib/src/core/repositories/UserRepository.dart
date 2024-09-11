@@ -20,22 +20,22 @@ class UserRepository {
   Map<String, dynamic>? get user => _user;
 
   Future<Map<String, dynamic>?> getUserFromAPI() async {
-    if (_user != null) return _user;
-    String? userId = await _storageRepository.get(key: 'USER_ID');
-    if (userId != null) {
-      Map<String, dynamic> data = await _apiRepository.post(
-        path: '/gl',
-        data: {
-          Constants.workflow: "user",
-          Constants.action: "getUserDetails",
-          'USER_ID': userId,
-        },
-      );
-      _user = data['DATA'];
-      _user?['baseUrl'] = _apiRepository.baseUrl;
-      return _user;
-    }
-    return null;
+    // if (_user != null) return _user;
+    // String? userId = await _storageRepository.get(key: 'USER_ID');
+    // if (userId != null) {
+    //   Map<String, dynamic> data = await _apiRepository.post(
+    //     path: '/gl',
+    //     data: {
+    //       Constants.workflow: "user",
+    //       Constants.action: "getUserDetails",
+    //       'USER_ID': userId,
+    //     },
+    //   );
+    //   _user = data['DATA'];
+    //   _user?['baseUrl'] = _apiRepository.baseUrl;
+    //   return _user;
+    // }
+    // return null;
   }
 
   Future<void> setUser(Map<String, dynamic> user) async {
