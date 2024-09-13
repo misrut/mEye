@@ -153,7 +153,6 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
     'weight': 300,
     'color': 't4',
     'maxLines': 1,
-    'collapsible': true
   };
 
   final Map<String, dynamic> _line4TextDefault = const {
