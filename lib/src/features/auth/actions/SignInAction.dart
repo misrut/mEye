@@ -22,9 +22,6 @@ class SignInAction extends MiAction {
         token: resolvedToken,
       );
     }
-    if (cubit.context.mounted) {
-      GoRouter.of(cubit.context).replace("/home");
-    }
     return data;
   }
 }
