@@ -14,10 +14,14 @@ class SignInAction extends MiAction {
     Map<String, dynamic> action,
     Map<String, dynamic> data,
   ) async {
-    await cubit.authRepository?.completeSignIn(
-      userId: action["userId"],
-      token: action["token"],
-    );
+    if (action["token"] != null) {
+      String resolvedToken =
+          await resolve(action["token"], cubit, data, widgetArgs);
+      await cubit.authRepository?.completeSignIn(
+        userId: action["userId"],
+        token: resolvedToken,
+      );
+    }
     if (cubit.context.mounted) {
       GoRouter.of(cubit.context).replace("/home");
     }

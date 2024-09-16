@@ -49,6 +49,8 @@ class MiGroupCardListBuilder implements IMiWidgetBuilder {
           Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
         component['childComponent'],
       ),
+      titleColor: Param.nullable<String, String>(
+          component['titleColor'],),
     );
   }
 }

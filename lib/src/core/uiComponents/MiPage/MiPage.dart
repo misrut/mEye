@@ -84,7 +84,7 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
                   width: constraints.maxWidth,
                   child: pageBuilder(context, state),
                 ),
-                if (widget.cubit.popupRepository == null)
+                if (widget.cubit.popupRepository != null)
                   StreamBuilder(
                     stream: widget.cubit.popupRepository?.popupStream,
                     builder: (context, snapshot) {
