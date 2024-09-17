@@ -8,7 +8,7 @@ class MiNotification extends Equatable {
   final String? messageId;
   final String? title;
   final String? body;
-  final Map<String, dynamic>? data;
+  final Map? data;
 
   const MiNotification({
     this.messageId = '',
@@ -22,7 +22,7 @@ class MiNotification extends Equatable {
     String? messageId,
     String? title,
     String? body,
-    Map<String, dynamic>? payload,
+    Map? payload,
   }) {
     return MiNotification(
       messageId: messageId ?? this.messageId,
@@ -35,12 +35,30 @@ class MiNotification extends Equatable {
   factory MiNotification.fromRemoteMessage(
     RemoteMessage remoteMessage,
   ) {
+    Map data = remoteMessage.data;
+    if (data['data'] is String) {
+      data['data'] = jsonDecode(data['data'] ?? "{}");
+    }
+    if (data['metaData'] is String) {
+      data['metaData'] = jsonDecode(data['metaData'] ?? "{}");
+    }
     return MiNotification(
       messageId: remoteMessage.messageId,
       title: remoteMessage.notification?.title,
       message: remoteMessage.notification?.body,
-      data: remoteMessage.data,
+      data: data,
     );
+  }
+
+  static Map getDataFromRemoteMessage(RemoteMessage remoteMessage) {
+    Map data = remoteMessage.data;
+    if (data['data'] is String) {
+      data['data'] = jsonDecode(data['data'] ?? "{}");
+    }
+    if (data['metaData'] is String) {
+      data['metaData'] = jsonDecode(data['metaData'] ?? "{}");
+    }
+    return data;
   }
 
   factory MiNotification.fromNotificationResponse(
