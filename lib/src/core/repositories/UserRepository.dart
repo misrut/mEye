@@ -20,7 +20,6 @@ class UserRepository {
   Map<String, dynamic>? get user => _user;
 
   Future<Map<String, dynamic>?> getUserFromAPI() async {
-    if (_user != null) return _user;
     String? userId = await _storageRepository.get(key: 'USER_ID');
     if (userId != null) {
       Map<String, dynamic> data = await _apiRepository.post(
