@@ -56,6 +56,7 @@ class IconDataHelper {
       'file_download' => Icons.file_download,
       "admin_panel_settings" => Icons.admin_panel_settings,
       "calculate_outlined" => Icons.calculate_outlined,
+      "arrow_outward_rounded" => Icons.arrow_outward_rounded,
       _ => null,
     };
   }
