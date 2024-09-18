@@ -203,6 +203,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
         appConfig: _appRepository.appConfig,
+        appStatus: AppStatus.working,
       ));
       _authRepository?.init();
     }
