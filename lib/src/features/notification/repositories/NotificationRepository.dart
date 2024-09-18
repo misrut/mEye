@@ -35,7 +35,13 @@ class NotificationRepository {
 
   String get logoName => 'default_icon';
 
-  FutureOr<void> init() async {}
+  FutureOr<void> init() async {
+    final platform = notificationPlugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if ((await platform?.areNotificationsEnabled()) == false) {
+      platform?.requestNotificationsPermission();
+    }
+  }
 
   // Call in main.dart
   Future<void> initPlugin(
@@ -82,7 +88,6 @@ class NotificationRepository {
 
   void userInteractionCallback(
       NotificationResponse notificationResponse) async {
-    print('inside NotificationRepository userInteractionCallback');
     switch (notificationResponse.notificationResponseType) {
       case NotificationResponseType.selectedNotification:
         MiNotification notification =
@@ -106,7 +111,6 @@ class NotificationRepository {
   @pragma('vm:entry-point')
   static void userInteractionBackgroundCallback(
       NotificationResponse notificationResponse) {
-    print('inside NotificationRepository userInteractionBackgroundCallback');
     NotificationRepository notificationRepository = NotificationRepository();
     switch (notificationResponse.notificationResponseType) {
       case NotificationResponseType.selectedNotification:
@@ -118,13 +122,11 @@ class NotificationRepository {
   }
 
   Future<void> handleForegroundMessage(RemoteMessage message) async {
-    print('inside NotificationRepository handleForegroundMessage');
     sendNotification(message);
   }
 
   static Future<void> firebaseMessagingBackgroundHandler(
       RemoteMessage message) async {
-    print("Handling a background message: ${message.messageId}");
   }
 
   void handleMessageUI(BuildContext context, RemoteMessage? message) {
@@ -139,6 +141,9 @@ class NotificationRepository {
   }
 
   Future<void> sendNotification(RemoteMessage message) async {
+    if (message.notification == null) {
+      return;
+    }
     if (await sendCustomNotification(message)) {
       return;
     }
@@ -148,9 +153,10 @@ class NotificationRepository {
       return;
     }
     Priority? priority;
-    if (message.data['PRIORITY'] is int) {
-      priority = Priority.values
-          .firstWhere((e) => e.value == message.data['PRIORITY']);
+    if (MiNotification.getDataFromRemoteMessage(message)['PRIORITY'] is int) {
+      priority = Priority.values.firstWhere((e) =>
+          e.value ==
+          MiNotification.getDataFromRemoteMessage(message)['PRIORITY']);
     }
     notificationPlugin.show(
       message.notification.hashCode,
