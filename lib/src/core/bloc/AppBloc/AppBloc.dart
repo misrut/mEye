@@ -12,7 +12,7 @@ import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart'
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:path_provider/path_provider.dart';
 
 export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
@@ -133,7 +133,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           _drawerRepository?.init(
               drawerConfig: _appRepository.appConfig?['drawer']);
           if (!kIsWeb) {
-            await _notificationRepository?.sendNotificationToken();
+            await _notificationRepository?.init();
           }
           Map globalData = Map.from(state.globalData);
           globalData['user'] = _userRepository.user;
@@ -203,6 +203,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
         appConfig: _appRepository.appConfig,
+        appStatus: AppStatus.working,
       ));
       _authRepository?.init();
     }

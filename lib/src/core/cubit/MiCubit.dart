@@ -37,10 +37,11 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/features/location/actions/AcceptOrderAction.dart';
 import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
+import 'package:misrut_core/src/features/location/actions/CheckLocationStatusAction.dart';
 import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
 import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
@@ -120,6 +121,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
     ScannerAction scannerAction = const ScannerAction(),
     PrintAction printAction = const PrintAction(),
+    CheckLocationStatusAction checkLocationStatusAction =
+        const CheckLocationStatusAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -146,6 +149,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
     actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[PrintAction.actionType] = printAction;
+    actionProcessors[CheckLocationStatusAction.actionType] =
+        checkLocationStatusAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
@@ -439,6 +444,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
       }
       return getData(key: dataKey, widgetArgs: widgetArgs);
     }
+
     if (value != null) {
       if (value is Map<String, dynamic> && value['condition'] != null) {
         value = ConditionalsUtil.resolveCondition(
