@@ -37,6 +37,7 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/features/location/actions/AcceptOrderAction.dart';
 import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
+import 'package:misrut_core/src/features/location/actions/CheckLocationStatusAction.dart';
 import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
@@ -120,6 +121,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
     ScannerAction scannerAction = const ScannerAction(),
     PrintAction printAction = const PrintAction(),
+    CheckLocationStatusAction checkLocationStatusAction =
+        const CheckLocationStatusAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -146,6 +149,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
     actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[PrintAction.actionType] = printAction;
+    actionProcessors[CheckLocationStatusAction.actionType] =
+        checkLocationStatusAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
