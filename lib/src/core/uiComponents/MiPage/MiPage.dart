@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiShared/MiLoadingPopup.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
+import 'package:misrut_core/src/features/notification/MiNotification.dart';
 import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
@@ -56,18 +60,29 @@ class MiPageView<T extends MiCubit<E>, E extends MiState>
 
 class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
     extends State<MiPageView> {
+  StreamSubscription<MiNotification>? notificationSubscription;
+
   @override
   void initState() {
     super.initState();
     widget.cubit
       ..updateContext(context: context)
       ..getPageDataFromAPI(pageArgs: widget.pageArgs);
+    if (widget.cubit.notificationRepository != null) {
+      notificationSubscription = widget.cubit.notificationRepository?.stream.listen((event) {
+        if (event.data?['data']?['ROUTE'] != null) {
+          if (mounted) {
+            GoRouter.of(context).push(event.data?['data']?['ROUTE']);
+          }
+        }
+      });
+    }
   }
 
   @override
   void dispose() {
     super.dispose();
-    // widget.cubit.close();
+    notificationSubscription?.cancel();
   }
 
   @override

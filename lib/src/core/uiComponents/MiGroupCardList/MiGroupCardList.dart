@@ -15,6 +15,7 @@ class MiGroupCardList extends MiStatelessWidget {
   final Param<double, num>? innerSpacing;
   final Param<bool, bool>? searchable;
   final Param<String, String>? title;
+  final Param<String, String>? titleColor;
   final Param<double, num>? titleSize;
   final Param<List, List>? buttons;
   final MiFactory? miFactory;
@@ -36,6 +37,7 @@ class MiGroupCardList extends MiStatelessWidget {
     required this.innerSpacing,
     required this.searchable,
     required this.title,
+    required this.titleColor,
     required this.titleSize,
     required this.buttons,
     required this.miFactory,
@@ -58,6 +60,7 @@ class MiGroupCardList extends MiStatelessWidget {
     double? innerSpacing,
     bool? searchable,
     String? title,
+    String? titleColor,
     num? titleSize,
     List? buttons,
     MiFactory? miFactory,
@@ -68,6 +71,7 @@ class MiGroupCardList extends MiStatelessWidget {
         innerSpacing = Param(innerSpacing, DoubleHelper.get),
         searchable = Param(searchable),
         title = Param(title),
+        titleColor = Param(titleColor),
         titleSize = Param(titleSize, DoubleHelper.get),
         buttons = Param(buttons),
         miFactory = cubit?.miFactory,
@@ -114,6 +118,7 @@ class MiGroupCardList extends MiStatelessWidget {
                       spacing: innerSpacing,
                       searchable: searchable,
                       title: title,
+                      titleColor: titleColor,
                       titleSize: titleSize,
                       buttons: buttons,
                       miFactory: miFactory,
