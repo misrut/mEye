@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
 import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
@@ -25,7 +25,7 @@ part 'AppStatus.dart';
 class AppBloc extends Bloc<AppEvent, AppState> {
   final AppRepository _appRepository;
   final APIRepository _apiRepository;
-  final UserRepository _userRepository;
+  final IUserRepository _userRepository;
   final StorageRepository _storageRepository;
   final IAuthRepository? _authRepository;
   final NotificationRepository? _notificationRepository;
@@ -41,7 +41,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc({
     required AppRepository appRepository,
     required APIRepository apiRepository,
-    required UserRepository userRepository,
+    required IUserRepository userRepository,
     required StorageRepository storageRepository,
     IAuthRepository? authRepository,
     NotificationRepository? notificationRepository,
