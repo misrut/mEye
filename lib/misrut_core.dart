@@ -45,3 +45,4 @@ export 'src/features/gl/DefaultPage.dart';
 export 'src/features/location/model/LatLong.dart';
 export 'src/features/navigation/router/MiRouter.dart';
 export 'src/features/notification/repositories/NotificationRepository.dart';
+export 'src/core/repositories/IMiReportingRepository.dart';
