@@ -22,7 +22,6 @@ export 'src/features/auth/repositories/GAuthRepository.dart';
 export 'src/features/theme/ThemeRepository.dart';
 export 'src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
 export 'src/features/chat/ui/ChatPage.dart';
-export 'src/features/notification/notifications_repository.dart';
 export 'src/features/notification/MiNotification.dart';
 export 'src/features/popup/repositories/PopupRepository.dart';
 export 'src/features/cart/ui/CartPage.dart';
@@ -46,4 +45,5 @@ export 'src/core/uiShared/MiErrorPage.dart';
 export 'src/features/gl/DefaultPage.dart';
 export 'src/features/location/model/LatLong.dart';
 export 'src/features/navigation/router/MiRouter.dart';
+export 'src/features/notification/repositories/NotificationRepository.dart';
 
