@@ -26,6 +26,7 @@ import 'package:misrut_core/src/core/exception/ValidationException.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
@@ -66,6 +67,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
+  IMiReportingRepository? reportingRepository;
 
   DataUtil dataUtil = const DataUtil();
 
@@ -86,6 +88,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
+        reportingRepository = context.read<IMiReportingRepository?>(),
         super(initialState);
 
   late MiFactory miFactory;
@@ -228,6 +231,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     try {
       if (action != null) {
         Map<String, dynamic> data = Map.from(stateData ?? state.data);
+        await reportingRepository?.log(
+            "Executing action: ${action.toString()}, data: ${data.toString()}");
         data = await resolveAction(
             action: action, data: data, widgetArgs: widgetArgs);
         if (!isClosed) {
@@ -237,12 +242,13 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
               pageState: PageState.success) as T);
         }
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      await reportingRepository?.reportError(e, stackTrace: stackTrace);
       handleError(exception: e);
     }
   }
 
-  void handleError({required Object exception}) {
+  void handleError({required Object exception, StackTrace? stackTrace}) {
     if (exception is MiException) {
       if (exception is ValidationException || exception is DoNothingException) {
       } else if (exception is SnackbarException) {
