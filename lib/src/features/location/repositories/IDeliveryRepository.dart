@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
 
 abstract class IDeliveryRepository {
   final ILocationRepository locationRepository;
   final APIRepository apiRepository;
-  final UserRepository userRepository;
+  final IUserRepository userRepository;
 
   int orderCount;
 

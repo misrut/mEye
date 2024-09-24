@@ -122,29 +122,25 @@ class NotificationRepository {
   }
 
   Future<void> handleForegroundMessage(RemoteMessage message) async {
-    sendNotification(message);
+    sendNotification(MiNotification.fromRemoteMessage(message));
   }
 
   static Future<void> firebaseMessagingBackgroundHandler(
-      RemoteMessage message) async {
-  }
+      RemoteMessage message) async {}
 
-  void handleMessageUI(BuildContext context, RemoteMessage? message) {
-    if (message == null) return;
-    if (message.data['route'] != null) {
-      GoRouter.of(context).push('${message.data['route']}');
+  void handleMessageUI(BuildContext context, MiNotification? notification) {
+    if (notification == null) return;
+    if (notification.metaData?['ROUTE'] != null) {
+      GoRouter.of(context).push('${notification.metaData!['ROUTE']}');
     }
   }
 
-  Future<bool> sendCustomNotification(RemoteMessage message) async {
+  Future<bool> sendCustomNotification(MiNotification notification) async {
     return false;
   }
 
-  Future<void> sendNotification(RemoteMessage message) async {
-    if (message.notification == null) {
-      return;
-    }
-    if (await sendCustomNotification(message)) {
+  Future<void> sendNotification(MiNotification notification) async {
+    if (await sendCustomNotification(notification)) {
       return;
     }
     AndroidNotificationChannel? androidNotificationChannel =
@@ -153,15 +149,14 @@ class NotificationRepository {
       return;
     }
     Priority? priority;
-    if (MiNotification.getDataFromRemoteMessage(message)['PRIORITY'] is int) {
-      priority = Priority.values.firstWhere((e) =>
-          e.value ==
-          MiNotification.getDataFromRemoteMessage(message)['PRIORITY']);
+    if (notification.metaData?['PRIORITY'] is int) {
+      priority = Priority.values
+          .firstWhere((e) => e.value == notification.metaData!['PRIORITY']);
     }
     notificationPlugin.show(
-      message.notification.hashCode,
-      message.notification!.title,
-      message.notification!.body,
+      notification.hashCode,
+      notification.title,
+      notification.body,
       NotificationDetails(
         android: AndroidNotificationDetails(
           androidNotificationChannel.id,
@@ -173,10 +168,10 @@ class NotificationRepository {
         ),
       ),
       payload: jsonEncode(
-        message.toMap(),
+        notification.toMap(),
       ),
     );
-    addToStream(MiNotification.fromRemoteMessage(message));
+    addToStream(notification);
   }
 
   void clear() {}

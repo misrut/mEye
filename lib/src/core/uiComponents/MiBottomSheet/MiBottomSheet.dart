@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,7 +8,6 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -110,7 +107,6 @@ class MiButtomSheet extends MiStatefulWidget {
             ),
             Center(
               child: _handleUserRoleToShowButton(
-                context: context,
                 data: data,
                 currentUserRole: currentUserRole,
                 currentUserId: currentUserId,
@@ -623,41 +619,13 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget _handleUserRoleToShowButton({
-    required BuildContext context,
     required Map<String, dynamic> data,
     required String? currentUserRole,
     required String? currentUserId,
   }) {
     switch (currentUserRole) {
       case Constants.userRoleOwner:
-        // return _buildMarkAsDeliveredButton(data: data);
-        Map<String, dynamic> newWidgetArgs =
-            DataUtil.updateWidgetArgs(widgetArgs, [
-          context.read<AppBloc>().state.appConfig?['routes']?['/order-details']
-              ?['actions']?['init']?[0]?['stateKey']
-        ]);
-        Map<String, dynamic>? buttonComponent = jsonDecode(jsonEncode(
-            (context.read<AppBloc>().state.appConfig?['routes']?['/home']
-                            ?['body']?[0]?['childComponent']?['childComponent']
-                        ?['sections'] as List?)
-                    ?.last ??
-                {}));
-        if (buttonComponent == null) {
-          return _buildMarkAsDeliveredButton(data: data);
-        }
-        Map<String, dynamic>? resolvedButtonComponent =
-            cubit?.resolve(buttonComponent, widgetArgs: newWidgetArgs) ?? {};
-        var button = cubit?.miFactory
-            .resolve(resolvedButtonComponent ?? {}, newWidgetArgs);
-        if (button is Widget) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            child: button,
-          );
-        }
-        return const SizedBox.shrink();
-      // return cubit?.miFactory.build(resolvedButtonComponent, cubit!) ??
-      //     const SizedBox.shrink();
+        return _buildMarkAsDeliveredButton(data: data);
       case Constants.userRoleDeliveryBoy:
         if (data["CUST_ORDER_STATUS"] == Constants.orderStatusOutForDelivery &&
             data["DELIVERY_BOY_ID"].toString() == currentUserId) {

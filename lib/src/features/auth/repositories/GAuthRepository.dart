@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
@@ -26,7 +26,13 @@ class GAuthRepository extends IAuthRepository {
 
   @override
   Future<Map> signIn() async {
-    GoogleSignInAccount? account = await googleSignIn.signIn();
+    GoogleSignInAccount? account;
+    account = (kIsWeb)
+        ? await googleSignIn.signInSilently()
+        : await googleSignIn.signIn();
+    if (kIsWeb && account == null) {
+      account = await googleSignIn.signIn();
+    }
     if (account != null) {
       GoogleSignInAuthentication googleAuth = await account.authentication;
       String? idToken = googleAuth.idToken;
