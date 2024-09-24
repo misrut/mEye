@@ -4,13 +4,13 @@ import 'package:equatable/equatable.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-class MiNotification extends Equatable {
+class MiNotificationOld extends Equatable {
   final String? messageId;
   final String? title;
   final String? body;
   final Map? data;
 
-  const MiNotification({
+  const MiNotificationOld({
     this.messageId = '',
     this.title = '',
     this.body = '',
@@ -18,13 +18,13 @@ class MiNotification extends Equatable {
     String? message,
   });
 
-  MiNotification copyWith({
+  MiNotificationOld copyWith({
     String? messageId,
     String? title,
     String? body,
     Map? payload,
   }) {
-    return MiNotification(
+    return MiNotificationOld(
       messageId: messageId ?? this.messageId,
       title: title ?? this.title,
       body: body ?? this.body,
@@ -32,7 +32,7 @@ class MiNotification extends Equatable {
     );
   }
 
-  factory MiNotification.fromRemoteMessage(
+  factory MiNotificationOld.fromRemoteMessage(
     RemoteMessage remoteMessage,
   ) {
     Map data = remoteMessage.data;
@@ -42,7 +42,7 @@ class MiNotification extends Equatable {
     if (data['metaData'] is String) {
       data['metaData'] = jsonDecode(data['metaData'] ?? "{}");
     }
-    return MiNotification(
+    return MiNotificationOld(
       messageId: remoteMessage.messageId,
       title: remoteMessage.notification?.title,
       message: remoteMessage.notification?.body,
@@ -61,58 +61,63 @@ class MiNotification extends Equatable {
     return data;
   }
 
-  factory MiNotification.fromNotificationResponse(
+  factory MiNotificationOld.fromNotificationResponse(
     NotificationResponse notificationResponse,
   ) {
     final message = RemoteMessage.fromMap(
       jsonDecode(notificationResponse.payload ?? "{}"),
     );
-    return MiNotification.fromRemoteMessage(message);
+    return MiNotificationOld.fromRemoteMessage(message);
   }
 
   @override
   List<Object?> get props => [messageId, title, body, data];
 }
 
-class MiNotificationNew extends Equatable {
+class MiNotification extends Equatable {
   final String? messageId;
   final String? title;
   final String? body;
   final Map? data;
   final Map? metaData;
+  final Map? remoteMessageMap;
 
-  const MiNotificationNew({
+  const MiNotification({
     this.messageId = '',
     this.title = '',
     this.body = '',
     this.data = const {},
     this.metaData = const {},
+    this.remoteMessageMap = const {},
     String? message,
   });
 
-  MiNotificationNew copyWith({
+  MiNotification copyWith({
     String? messageId,
     String? title,
     String? body,
     Map? data,
     Map? metaData,
+    Map? remoteMessageMap,
   }) {
-    return MiNotificationNew(
+    return MiNotification(
       messageId: messageId ?? this.messageId,
       title: title ?? this.title,
       body: body ?? this.body,
       data: data ?? this.data,
       metaData: metaData ?? this.metaData,
+      remoteMessageMap: remoteMessageMap ?? this.remoteMessageMap,
     );
   }
 
-  factory MiNotificationNew.fromMap(Map? map) {
-    return MiNotificationNew(
+  factory MiNotification.fromMap(Map? map) {
+    return MiNotification(
       messageId: map?['messageId'],
       title: map?['title'],
       body: map?['body'],
       data: map?['data'],
       metaData: map?['metaData'],
+      remoteMessageMap: map?['remoteMessageMap'],
     );
   }
 
@@ -123,10 +128,11 @@ class MiNotificationNew extends Equatable {
       "body": body,
       "data": data,
       "metaData": metaData,
+      "remoteMessageMap": remoteMessageMap,
     };
   }
 
-  factory MiNotificationNew.fromRemoteMessage(
+  factory MiNotification.fromRemoteMessage(
     RemoteMessage remoteMessage,
   ) {
     Map data = {};
@@ -141,22 +147,29 @@ class MiNotificationNew extends Equatable {
     } else if (remoteMessage.data['metaData'] is Map) {
       metaData = remoteMessage.data['metaData'];
     }
-    return MiNotificationNew(
+    return MiNotification(
       messageId: remoteMessage.messageId,
       title: remoteMessage.notification?.title,
       message: remoteMessage.notification?.body,
       data: data,
       metaData: metaData,
+      remoteMessageMap: remoteMessage.toMap(),
     );
   }
 
-  factory MiNotificationNew.fromNotificationResponse(
+  RemoteMessage get remoteMessage {
+    return RemoteMessage.fromMap(
+        (remoteMessageMap ?? {}).cast<String, dynamic>());
+  }
+
+  factory MiNotification.fromNotificationResponse(
     NotificationResponse notificationResponse,
   ) {
-    return MiNotificationNew.fromMap(
+    return MiNotification.fromMap(
         jsonDecode(notificationResponse.payload ?? "{}"));
   }
 
   @override
-  List<Object?> get props => [messageId, title, body, data, metaData];
+  List<Object?> get props =>
+      [messageId, title, body, data, metaData, remoteMessageMap];
 }

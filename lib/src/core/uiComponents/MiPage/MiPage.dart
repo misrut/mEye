@@ -69,10 +69,11 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
       ..updateContext(context: context)
       ..getPageDataFromAPI(pageArgs: widget.pageArgs);
     if (widget.cubit.notificationRepository != null) {
-      notificationSubscription = widget.cubit.notificationRepository?.stream.listen((event) {
-        if (event.data?['data']?['ROUTE'] != null) {
+      notificationSubscription =
+          widget.cubit.notificationRepository?.stream.listen((event) {
+        if (event.metaData?['ROUTE'] != null) {
           if (mounted) {
-            GoRouter.of(context).push(event.data?['data']?['ROUTE']);
+            GoRouter.of(context).push(event.metaData?['ROUTE']);
           }
         }
       });
