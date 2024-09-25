@@ -1,23 +1,16 @@
 import 'package:misrut_core/src/core/constants/Constants.dart';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 class MiUserRepository extends IUserRepository {
-  final APIRepository apiRepository;
-  final StorageRepository storageRepository;
   Map<String, dynamic>? _user;
 
   MiUserRepository({
-    required this.apiRepository,
-    required this.storageRepository,
-  })  : _user = null,
-        super(
-            apiRepository: apiRepository, storageRepository: storageRepository);
+    required super.apiRepository,
+    required super.storageRepository,
+  })  : _user = null;
 
   @override
   Future<Map<String, dynamic>?> getUserFromAPI() async {
-    if (_user != null) return _user;
     String? userId = await storageRepository.get(key: 'USER_ID');
     if (userId != null) {
       Map<String, dynamic> data = await apiRepository.post(
