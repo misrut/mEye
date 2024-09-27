@@ -15,9 +15,9 @@ class MiGroupCardListBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiGroupCardList(
       cubit: factory.cubit,
@@ -46,7 +46,7 @@ class MiGroupCardListBuilder implements IMiWidgetBuilder {
           factory.resolve(component['buttons'], widgetArgs)),
       miFactory: factory,
       childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+          Param.nullable<Map, Map>(
         component['childComponent'],
       ),
       titleColor: Param.nullable<String, String>(

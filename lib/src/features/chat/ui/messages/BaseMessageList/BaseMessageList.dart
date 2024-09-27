@@ -69,7 +69,7 @@ class BaseMessageList extends Message {
           for (int index = 0; index < list.length; index++)
             Builder(
               builder: (context) {
-                Map<String, dynamic> newWidgetArgs = {};
+                Map newWidgetArgs = {};
                 if (resolveParam(data) == list) {
                   newWidgetArgs =
                       DataUtil.updateWidgetArgs(widgetArgs, ['\${[$index]}']);
@@ -102,7 +102,7 @@ class BaseMessageList extends Message {
 
   Widget? buildCard({
     required dynamic data,
-    required Map<String, dynamic> widgetArgs,
+    required Map widgetArgs,
     required BoxConstraints constraints,
     required bool active,
   }) {

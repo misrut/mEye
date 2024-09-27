@@ -2,7 +2,7 @@ import 'package:misrut_core/src/core/constants/Constants.dart';
 import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 
 class MiUserRepository extends IUserRepository {
-  Map<String, dynamic>? _user;
+  Map? _user;
 
   MiUserRepository({
     required super.apiRepository,
@@ -10,10 +10,10 @@ class MiUserRepository extends IUserRepository {
   })  : _user = null;
 
   @override
-  Future<Map<String, dynamic>?> getUserFromAPI() async {
+  Future<Map?> getUserFromAPI() async {
     String? userId = await storageRepository.get(key: 'USER_ID');
     if (userId != null) {
-      Map<String, dynamic> data = await apiRepository.post(
+      Map data = await apiRepository.post(
         path: '/gl',
         data: {
           Constants.workflow: "user",
@@ -29,5 +29,5 @@ class MiUserRepository extends IUserRepository {
   }
 
   @override
-  Map<String, dynamic>? get user => _user;
+  Map? get user => _user;
 }

@@ -7,11 +7,11 @@ class InFlowAction extends MiAction {
   const InFlowAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     String? inputMessage =
         resolve(action['inputMessage'], cubit, data, widgetArgs);

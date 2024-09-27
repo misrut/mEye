@@ -64,14 +64,14 @@ class OrderSummaryCard extends BaseMessageCard {
                     ? GestureDetector(
                         onTap: () {
                           if (editable) {
-                            Map<String, dynamic> saveCartAction = {
+                            Map saveCartAction = {
                               "actionType": "cartAction",
                               "actionName": "saveCart"
                             };
                             cubit?.invokeAction(
                                 action: saveCartAction, widgetArgs: widgetArgs);
                           } else {
-                            Map<String, dynamic> editCartAction = {
+                            Map editCartAction = {
                               "actionType": "cartAction",
                               "actionName": "editCart"
                             };
@@ -209,7 +209,7 @@ class OrderSummaryCard extends BaseMessageCard {
                           ),
                           child: InkWell(
                             onTap: () {
-                              Map<String, dynamic> decrementAction = {
+                              Map decrementAction = {
                                 "actionType": "cartAction",
                                 "actionName": "decrement",
                                 "product": product,
@@ -251,7 +251,7 @@ class OrderSummaryCard extends BaseMessageCard {
                           ),
                           child: InkWell(
                             onTap: () {
-                              Map<String, dynamic> incrementAction = {
+                              Map incrementAction = {
                                 "actionType": "cartAction",
                                 "actionName": "increment",
                                 "product": product,

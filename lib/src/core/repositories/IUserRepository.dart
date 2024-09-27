@@ -6,20 +6,20 @@ abstract class IUserRepository {
   final APIRepository apiRepository;
   final StorageRepository storageRepository;
 
-  Map<String, dynamic>? user;
+  Map? user;
 
   IUserRepository({
     required this.apiRepository,
     required this.storageRepository,
   }) : user = null;
 
-  Map<String, dynamic>? get userDetails => user;
+  Map? get userDetails => user;
 
-  Future<Map<String, dynamic>?> getUserFromAPI() async {
+  Future<Map?> getUserFromAPI() async {
     return null;
   }
 
-  Future<void> setUser(Map<String, dynamic> user) async {
+  Future<void> setUser(Map user) async {
     user = user;
     await storageRepository.write(key: 'USER_ID', value: user['USER_ID']);
   }

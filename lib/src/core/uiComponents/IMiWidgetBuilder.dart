@@ -3,26 +3,26 @@ import 'package:misrut_core/src/core/MiFactory.dart';
 
 abstract class IMiWidgetBuilder {
   Widget? build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   );
 
   const IMiWidgetBuilder();
 
-  static Map<String, dynamic>? applyDefault({
+  static Map? applyDefault({
     required dynamic item,
     required String componentName,
-    required Map<String, dynamic> defaults,
+    required Map defaults,
   }) {
     if (item != null) {
-      Map<String, dynamic>? newItem;
+      Map? newItem;
       if (item is String) {
         newItem = {
           'component': componentName,
           componentName: item,
         };
-      } else if (item is Map<String, dynamic> &&
+      } else if (item is Map &&
           item['component'] == componentName) {
         newItem = item;
       }

@@ -29,9 +29,9 @@ class ChatState extends MiState {
 
   @override
   ChatState copyWith({
-    Map<String, dynamic>? data,
-    Map<String, dynamic>? uiConfig,
-    Map<String, dynamic>? pageArgs,
+    Map? data,
+    Map? uiConfig,
+    Map? pageArgs,
     Widget? ui,
     PageState? pageState,
     String? stateMessage,

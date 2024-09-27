@@ -317,7 +317,7 @@ class MiProgressForm extends MiStatelessWidget {
       var childComponent = resolveParam(Param(page['childComponent']));
       if (childComponent != null) {
         for (int i = 0; i < listData.length; i++) {
-          Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+          Map newWidgetArgs = DataUtil.updateWidgetArgs(
               widgetArgs, [page['listKey'], '\${[$i]}']);
           var resolvedChildComponent =
               cubit?.miFactory.resolve(childComponent, newWidgetArgs) ?? [];

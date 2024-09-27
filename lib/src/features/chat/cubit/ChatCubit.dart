@@ -168,15 +168,15 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   void handleNotification(MiNotification event) async {
     // add message as stream updates
     try {
-      Map<String, dynamic>? resolvedData = jsonDecode(event.data?["data"]);
-      Map<String, dynamic>? resolvedMetaData =
+      Map? resolvedData = jsonDecode(event.data?["data"]);
+      Map? resolvedMetaData =
           jsonDecode(event.data?["metaData"]);
       updateData(
         key: "\${${event.messageId}}",
         value: resolvedData,
         widgetArgs: {},
       );
-      Map<String, dynamic> widgetArgs = {
+      Map widgetArgs = {
         "keys": ["\${${event.messageId}}"]
       };
       // print(event.data);
@@ -191,9 +191,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   @override
   Future<void> onExecuteStart({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
       if (action['message']['sentByClient'] != true) {
@@ -222,14 +222,14 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   @override
   Future<void> onExecuteEnd({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
       scrollToBottom();
       if (action['messageUI'] != null) {
-        Map<String, dynamic> message = action.remove('resolvedMessage');
+        Map message = action.remove('resolvedMessage');
         List<Widget> messages = state.messages.toList();
         if (message['sentByClient'] != true) {
           Duration delay = const Duration(milliseconds: 400);
@@ -291,7 +291,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         if (errorAction != null) {
           action.remove('errorAction');
           var errorData = action['errorData'] ?? {};
-          Map<String, dynamic> dataWithErrorData = {...data, ...errorData};
+          Map dataWithErrorData = {...data, ...errorData};
           await resolveAction(
             action: errorAction,
             data: dataWithErrorData,
@@ -321,7 +321,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   dynamic getMessageData({
     required int index,
     required String? key,
-    Map<String, dynamic> widgetArgs = const {},
+    Map widgetArgs = const {},
   }) {
     return getData(
       key: getMessageDataKey(index: index, key: key),
@@ -333,7 +333,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     required int index,
     required String key,
     required dynamic value,
-    Map<String, dynamic> widgetArgs = const {},
+    Map widgetArgs = const {},
   }) {
     updateData(
       key: getMessageDataKey(index: index, key: key),
@@ -432,17 +432,17 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     return data;
   }
 
   FutureOr<void> selectSuggestion({
     required Map<dynamic, dynamic> suggestion,
-    required Map<String, dynamic>? widgetArgs,
+    required Map? widgetArgs,
   }) async {
     suggestion['actionType'] = SelectSuggestionAction.actionType;
     await invokeAction(
@@ -485,7 +485,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
             },
             {
               "actionType": "addMessage",
-              "message": <String, dynamic>{
+              "message": {
                 "component": "message",
                 "text": resolvedValidationMessage,
               }

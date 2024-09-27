@@ -15,9 +15,9 @@ class BaseMessageListBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return BaseMessageList(
       cubit: factory.cubit,

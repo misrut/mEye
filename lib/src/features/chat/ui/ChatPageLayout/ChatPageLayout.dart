@@ -7,7 +7,7 @@ import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
-  final Param<Widget, Map<String, dynamic>>? header;
+  final Param<Widget, Map>? header;
 
   const ChatPageLayout({
     super.key,

@@ -7,19 +7,19 @@ class ListOfMapManipulatorAction extends MiAction {
   const ListOfMapManipulatorAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
-    List<Map<String, dynamic>>? list = (getValue(
+    List<Map>? list = (getValue(
       key: action['list'],
       data: data,
       widgetArgs: widgetArgs,
       cubit: cubit,
     ) as List?)
-        ?.cast<Map<String, dynamic>>();
+        ?.cast<Map>();
 
     if (list != null && list.isNotEmpty) {
       var result = switch (action['method']) {
@@ -39,15 +39,15 @@ class ListOfMapManipulatorAction extends MiAction {
     return data;
   }
 
-  List<Map<String, dynamic>> search({
-    required List<Map<String, dynamic>> list,
+  List<Map> search({
+    required List<Map> list,
     required String queryTerm,
   }) {
     return list;
   }
 
   // dynamic firstWhere({
-  //   required List<Map<String, dynamic>> list,
+  //   required List<Map> list,
   //   required List condition,
   // }) {
   //   return list.firstWhere(

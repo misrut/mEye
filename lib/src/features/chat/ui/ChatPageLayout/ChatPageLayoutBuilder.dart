@@ -15,9 +15,9 @@ class ChatPageLayoutBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return ChatPageLayout(
       cubit: factory.cubit,
@@ -51,7 +51,7 @@ class ChatPageLayoutBuilder implements IMiWidgetBuilder {
         factory.cubit.themeRepository.helper.get,
         'white'
       ),
-      header: Param.nullable<Widget, Map<String, dynamic>>(
+      header: Param.nullable<Widget, Map>(
         factory.resolve(component['header'], widgetArgs),
       ),
     );

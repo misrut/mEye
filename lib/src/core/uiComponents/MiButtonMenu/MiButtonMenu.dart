@@ -29,7 +29,7 @@ class MiButtonMenu extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return PopupMenuButton<Map<String, dynamic>>(
+    return PopupMenuButton<Map>(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
@@ -53,8 +53,8 @@ class MiButtonMenu extends MiStatelessWidget {
           }
         }
         return finalButtons
-            .map((e) => PopupMenuItem<Map<String, dynamic>>(
-                  value: e as Map<String, dynamic>,
+            .map((e) => PopupMenuItem<Map>(
+                  value: e as Map,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,

@@ -154,7 +154,7 @@ class OrderCard extends BaseMessageCard {
     );
   }
 
-  FutureOr<void>? _showPaymentMessage(Map<String, dynamic> orderData) {
+  FutureOr<void>? _showPaymentMessage(Map orderData) {
     if (orderData["PAYMENT_LINK"] != null) {
       return cubit?.invokeAction(
         action: [

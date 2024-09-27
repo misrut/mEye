@@ -24,9 +24,9 @@ class MessageBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     widgetArgs['index'] = component['index'];
     switch (component['messageType']) {

@@ -15,9 +15,9 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MapPageLayout(
         cubit: factory.cubit,
@@ -50,22 +50,22 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
           component['bgColor'],
           factory.cubit.themeRepository.helper.get,
         ),
-        bottomSheet: Param.nullable<Widget, Map<String, dynamic>>(
+        bottomSheet: Param.nullable<Widget, Map>(
           factory.resolve(
             component['bottomSheet'],
             widgetArgs,
           ),
         ),
-        sideSheet: Param.nullable<Widget, Map<String, dynamic>>(
+        sideSheet: Param.nullable<Widget, Map>(
           factory.resolve(
             component['sideSheet'],
             widgetArgs,
           ),
         ),
-        orderData: Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+        orderData: Param.nullable<Map, Map>(
           component['orderData'],
         ),
-        headerLeadingButton: Param.nullable<Widget, Map<String, dynamic>>(
+        headerLeadingButton: Param.nullable<Widget, Map>(
           factory.resolve(
             component['headerLeadingButton'],
             widgetArgs,

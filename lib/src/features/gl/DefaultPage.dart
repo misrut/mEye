@@ -12,7 +12,7 @@ class DefaultPage extends StatefulWidget {
   static const String name = 'default';
   static const String path = '/';
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const DefaultPage({
     super.key,
@@ -33,7 +33,7 @@ class _DefaultPageState extends State<DefaultPage> {
       if (patternParts.length != routeParts.length) {
         continue;
       }
-      Map<String, dynamic> routeInfo = {};
+      Map routeInfo = {};
       bool isMatch = true;
       Map<String, String> pathParams = {};
       for (int i = 0; i < patternParts.length; i++) {
@@ -66,7 +66,7 @@ class _DefaultPageState extends State<DefaultPage> {
   Widget build(BuildContext context) {
     return BlocBuilder<AppBloc, AppState>(
       builder: (context, state) {
-        Map<String, dynamic> pageArgs = widget.pageArgs ?? {};
+        Map pageArgs = widget.pageArgs ?? {};
         if (cubit == null) {
           Map appConfig = jsonDecode(jsonEncode(state.appConfig ?? {}));
           String? route = pageArgs['route'];

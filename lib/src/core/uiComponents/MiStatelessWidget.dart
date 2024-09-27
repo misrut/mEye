@@ -6,7 +6,7 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 abstract class MiStatelessWidget extends StatelessWidget {
   final MiCubit? cubit;
-  final Map<String, dynamic>? widgetArgs;
+  final Map? widgetArgs;
   final Param<EdgeInsets, List>? padding;
   final Param<EdgeInsets, List>? margin;
   final Param<Alignment, String>? alignment;
@@ -31,7 +31,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
   dynamic get defaultThemeValues =>
       cubit?.themeRepository.themeData[componentName];
 
-  dynamic _getValue(String dataKey, [Map<String, dynamic>? widgetArgs]) {
+  dynamic _getValue(String dataKey, [Map? widgetArgs]) {
     return DataUtil.getValue(
       key: dataKey,
       data: cubit?.state.data,
@@ -43,7 +43,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
   dynamic resolve(
     dynamic value, {
     bool root = false,
-    Map<String, dynamic>? widgetArgs,
+    Map? widgetArgs,
   }) {
     dynamic getValue(String dataKey) {
       if (root) {
@@ -53,7 +53,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
     }
     if (value != null) {
       if (cubit != null) {
-        if (value is Map<String, dynamic> && value['condition'] != null) {
+        if (value is Map && value['condition'] != null) {
           value = ConditionalsUtil.resolveCondition(
             conditionMap: value,
             getValue: getValue,
@@ -76,7 +76,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
   T? resolveParam<T, E>(
     Param<T, E>? param, {
     bool root = false,
-    Map<String, dynamic>? widgetArgs,
+    Map? widgetArgs,
   }) {
     dynamic getValue(String dataKey) {
       if (root) {
@@ -88,7 +88,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
     if (param != null) {
       dynamic value = param.value;
       if (cubit != null) {
-        if (value is Map<String, dynamic> && value['condition'] != null) {
+        if (value is Map && value['condition'] != null) {
           value = ConditionalsUtil.resolveCondition(
             conditionMap: value,
             getValue: getValue,

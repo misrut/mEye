@@ -75,7 +75,7 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   void initChat() {
-    Map<String, dynamic>? cartConfig =
+    Map? cartConfig =
         json.decode(json.encode((state.uiConfig['cart'])));
     if (cartConfig != null) {
       updateData(key: "\${cart}", value: cartConfig, widgetArgs: {});
@@ -92,10 +92,10 @@ class CartCubit extends ChatCubit<ChatState> {
   }
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     return data;
   }

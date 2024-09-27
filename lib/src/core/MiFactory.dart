@@ -167,27 +167,27 @@ class MiFactory {
   MiCubit get cubit => _cubit;
 
   Widget? build(
-    Map<String, dynamic> component,
+    Map component,
     MiCubit cubit, [
-    Map<String, dynamic>? widgetArgs,
+    Map? widgetArgs,
   ]) {
     _cubit = cubit;
     return _builders[component['component']]
         ?.build(component, this, widgetArgs ?? {});
   }
 
-  dynamic resolve(dynamic component, Map<String, dynamic> widgetArgs) {
+  dynamic resolve(dynamic component, Map widgetArgs) {
     if (component == null) {
       return null;
     }
-    if (component is Map<String, dynamic> && component['component'] != null) {
+    if (component is Map && component['component'] != null) {
       return _builders[component['component']]
           ?.build(component, this, widgetArgs);
     }
-    if (component is Map<String, dynamic> && component['condition'] != null) {
+    if (component is Map && component['condition'] != null) {
       // component['true'] = resolve(component['true'], widgetArgs);
       // component['false'] = resolve(component['false'], widgetArgs);
-      Map<String, dynamic> newComponent = {
+      Map newComponent = {
         "component": MiConditionBuilder.componentName,
         "widgetCondition": component,
       };

@@ -9,10 +9,10 @@ import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class CardWithBgPageLayout extends PageLayout {
-  final Param<Widget, Map<String, dynamic>>? header;
+  final Param<Widget, Map>? header;
   final Param<List<Widget>, List>? body;
   final Param<double, num>? bodySpacing;
-  final Param<Widget, Map<String, dynamic>>? footer;
+  final Param<Widget, Map>? footer;
   final Param<bool, bool>? canRefresh;
   final Param<CrossAxisAlignment, String>? crossAxisAlignment;
   final Param<MainAxisAlignment, String>? mainAxisAlignment;

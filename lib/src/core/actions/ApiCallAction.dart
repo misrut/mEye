@@ -24,21 +24,21 @@ class ApiCallAction extends MiAction {
   const ApiCallAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     try {
       BuildContext context = cubit.context;
       Map apiData = resolve(action['data'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) ??
           {};
-      Map<String, dynamic>? customHeaders = (resolve(
+      Map? customHeaders = (resolve(
               action['customHeaders'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) as Map<dynamic, dynamic>?)
-          ?.map<String, dynamic>((key, value) => MapEntry(
+          ?.map((key, value) => MapEntry(
                 key.toString(),
                 value,
               ));
@@ -47,7 +47,7 @@ class ApiCallAction extends MiAction {
           apiData[e.key] = action[e.value] ?? apiData[e.key];
         }
       }
-      late Map<String, dynamic> response;
+      late Map response;
       if (action['waitForResponse'] != false) {
         response = await cubit.apiRepository.post(
           path: action['path']!,
@@ -110,10 +110,10 @@ class ApiCallAction extends MiAction {
 
   Future<void> handleError(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
-    Map<String, dynamic> response,
+    Map? widgetArgs,
+    Map action,
+    Map data,
+    Map response,
     Map<dynamic, dynamic> apiData,
   ) async {
     String statusCodeKey = cubit.apiRepository.exceptionHandler.statusCodeKey;
@@ -122,7 +122,7 @@ class ApiCallAction extends MiAction {
     await cubit.reportingRepository?.log(
         "API ERROR: Was executing action: ${action.toString()}, with api data: ${apiData.toString()}, got response: ${response.toString()}");
     if (action['errorHandling'] != null) {
-      Map<String, dynamic> errorHandling = action['errorHandling'];
+      Map errorHandling = action['errorHandling'];
       if (errorHandling[response[statusCodeKey]] != null) {
         dynamic errorAction = errorHandling[response[statusCodeKey]];
         await cubit.invokeAction(

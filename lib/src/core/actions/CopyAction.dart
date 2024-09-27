@@ -12,11 +12,11 @@ class CopyAction extends MiAction {
   const CopyAction();
 
   @override
-  FutureOr<Map<String, dynamic>> execute(
+  FutureOr<Map> execute(
     MiCubit<MiState> cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     String? copyText = resolve(action['copyText'], cubit, data, widgetArgs);
     await Clipboard.setData(ClipboardData(text: copyText ?? "")).then((_) {

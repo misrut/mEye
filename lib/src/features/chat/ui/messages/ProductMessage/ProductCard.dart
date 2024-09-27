@@ -279,7 +279,7 @@ class ProductCard extends BaseMessageCard {
         ),
         child: InkWell(
           onTap: () {
-            Map<String, dynamic> action = {
+            Map action = {
               "actionType": "openUrl",
               "url": product['ITEM_URL_LINK'],
             };
@@ -322,7 +322,7 @@ class ProductCard extends BaseMessageCard {
       child: quantity <= 0
           ? InkWell(
               onTap: () {
-                Map<String, dynamic> incrementAction = {
+                Map incrementAction = {
                   "actionType": "cartAction",
                   "actionName": "increment",
                   "product": product,
@@ -364,7 +364,7 @@ class ProductCard extends BaseMessageCard {
                         ? const SizedBox.shrink()
                         : InkWell(
                             onTap: () {
-                              Map<String, dynamic> decrementAction = {
+                              Map decrementAction = {
                                 "actionType": "cartAction",
                                 "actionName": "decrement",
                                 "product": product,
@@ -415,7 +415,7 @@ class ProductCard extends BaseMessageCard {
                     ? const SizedBox.shrink()
                     : InkWell(
                         onTap: () {
-                          Map<String, dynamic> incrementAction = {
+                          Map incrementAction = {
                             "actionType": "cartAction",
                             "actionName": "increment",
                             "product": product,

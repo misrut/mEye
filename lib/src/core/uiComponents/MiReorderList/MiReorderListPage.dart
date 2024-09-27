@@ -7,7 +7,7 @@ class MiReorderListPage extends StatelessWidget {
   static const String name = 'reorder-list';
   static const String path = '/$name';
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MiReorderListPage({
     super.key,

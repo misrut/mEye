@@ -12,7 +12,7 @@ import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MiButtomSheet extends MiStatefulWidget {
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? orderData;
+  final Param<Map, Map>? orderData;
   const MiButtomSheet({
     super.key,
     required super.cubit,
@@ -41,7 +41,7 @@ class MiButtomSheet extends MiStatefulWidget {
 
   @override
   Widget buildStatefulWidget(BuildContext context) {
-    Map<String, dynamic>? resolveOrderData = resolveParam(orderData);
+    Map? resolveOrderData = resolveParam(orderData);
     String? currentUserRole = context.read<AppBloc>().state.user?['MERCH_ROLE'];
     String? currentUserId = context.read<AppBloc>().state.user?['USER_ID'];
     String? currentUserType = context.read<AppBloc>().state.user?['USER_TYPE'];
@@ -73,7 +73,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget _buildBottomSheet({
-    required Map<String, dynamic> data,
+    required Map data,
     required String? currentUserRole,
     required String? currentUserId,
     required String? currentUserType,
@@ -265,7 +265,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget _buildOrderDetails(
-    Map<String, dynamic> orderData,
+    Map orderData,
     bool showDetails,
     MiCubit? cubit,
   ) {
@@ -412,7 +412,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget buildChargesDetails(
-    Map<String, dynamic> orderData,
+    Map orderData,
   ) {
     if (orderData['CHARGE'] == null) {
       return const SizedBox.shrink();
@@ -512,7 +512,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget buildDiscountDetails(
-    Map<String, dynamic> orderData,
+    Map orderData,
   ) {
     if (orderData['DISCOUNT'] == null) {
       return const SizedBox.shrink();
@@ -619,7 +619,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget _handleUserRoleToShowButton({
-    required Map<String, dynamic> data,
+    required Map data,
     required String? currentUserRole,
     required String? currentUserId,
   }) {
@@ -640,10 +640,10 @@ class MiButtomSheet extends MiStatefulWidget {
     }
   }
 
-  Widget _buildMarkAsDeliveredButton({required Map<String, dynamic> data}) {
+  Widget _buildMarkAsDeliveredButton({required Map data}) {
     return InkWell(
       onTap: () {
-        Map<String, dynamic>? body = {
+        Map? body = {
           "USER_ID": data["CUST_USER_ID"],
           "MERCH_ID": data["MERCH_ID"],
           "DELIVERY_BOY_ID": data["DELIVERY_BOY_ID"],
@@ -839,7 +839,7 @@ class MiButtomSheet extends MiStatefulWidget {
   }
 
   Widget _buildOrderSummaryElement(
-    Map<String, dynamic> data,
+    Map data,
   ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

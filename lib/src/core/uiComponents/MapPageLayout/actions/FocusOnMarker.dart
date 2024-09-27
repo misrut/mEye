@@ -20,8 +20,8 @@ class FocusOnMarker extends MiAction {
   void _zoomInMarker(
     Map marker,
     MapCubit cubit,
-    Map<String, dynamic> data,
-    Map<String, dynamic>? widgetArgs,
+    Map data,
+    Map? widgetArgs,
   ) {
     double lat = resolve(marker['lat'], cubit, data, widgetArgs);
     double long = resolve(marker['long'], cubit, data, widgetArgs);
@@ -33,11 +33,11 @@ class FocusOnMarker extends MiAction {
   }
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     dynamic markerList = DataUtil.getValue(
       key: "\${${MapCubit.markerKey}}",

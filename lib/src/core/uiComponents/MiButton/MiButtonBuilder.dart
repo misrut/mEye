@@ -31,12 +31,12 @@ class MiButtonBuilder extends IMiWidgetBuilder {
 
   @override
   Widget? build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
-    Map<String, dynamic> updatedComponent =
-        Map<String, dynamic>.from(component);
+    Map updatedComponent =
+        Map.from(component);
     updatedComponent['label'] = TextHelper.get(
       item: updatedComponent['label'],
       textDefault: {
@@ -89,7 +89,7 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     );
   }
 
-  List? getPadding(Map<String, dynamic> component) {
+  List? getPadding(Map component) {
     if (component['label'] != null && component['icon'] != null) {
       if (component['large'] == true) {
         return [0, 14, 8, 14];
@@ -117,7 +117,7 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     return null;
   }
 
-  String? getSurfaceColor(Map<String, dynamic> component, String? color) {
+  String? getSurfaceColor(Map component, String? color) {
     return switch (component['type']) {
       'filled' => color ?? 'accent',
       'outlined' => 'transparent',
@@ -128,7 +128,7 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     };
   }
 
-  String? getOnSurfaceColor(Map<String, dynamic> component, String? color) {
+  String? getOnSurfaceColor(Map component, String? color) {
     return switch (component['type']) {
       'filled' => 't2',
       'outlined' => color ?? 'accent',
@@ -139,14 +139,14 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     };
   }
 
-  double? getTextSize(Map<String, dynamic> component) {
+  double? getTextSize(Map component) {
     if (component['large'] == true) {
       return 16;
     }
     return 15;
   }
 
-  double? getIconSize(Map<String, dynamic> component) {
+  double? getIconSize(Map component) {
     if (component['label'] == null) {
       if (component['type'] == 'text') {
         return 28;
@@ -156,7 +156,7 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     return 18;
   }
 
-  double? getBorderRadius(Map<String, dynamic> component) {
+  double? getBorderRadius(Map component) {
     if (component['large'] == true) {
       return 16;
     }

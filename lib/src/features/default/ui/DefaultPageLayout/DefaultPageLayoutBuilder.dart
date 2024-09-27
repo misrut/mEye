@@ -15,9 +15,9 @@ class DefaultPageLayoutBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return DefaultPageLayout(
       cubit: factory.cubit,
@@ -50,7 +50,7 @@ class DefaultPageLayoutBuilder implements IMiWidgetBuilder {
         component['bgColor'],
         factory.cubit.themeRepository.helper.get,
       ),
-      header: Param.nullable<Widget, Map<String, dynamic>>(
+      header: Param.nullable<Widget, Map>(
         factory.resolve(component['header'], widgetArgs),
       ),
       body: Param.nullable<List<Widget>, List>(
@@ -60,7 +60,7 @@ class DefaultPageLayoutBuilder implements IMiWidgetBuilder {
         component['bodySpacing'],
         DoubleHelper.get,
       ),
-      footer: Param.nullable<Widget, Map<String, dynamic>>(
+      footer: Param.nullable<Widget, Map>(
         factory.resolve(component['footer'], widgetArgs),
       ),
       canRefresh: Param.nullable<bool, bool>(

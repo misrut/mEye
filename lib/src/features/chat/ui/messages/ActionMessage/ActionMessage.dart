@@ -56,7 +56,7 @@ class ActionMessage extends BaseMessageList {
   @override
   Widget? buildCard({
     required dynamic data,
-    required Map<String, dynamic> widgetArgs,
+    required Map widgetArgs,
     required BoxConstraints constraints,
     required bool active,
   }) {
