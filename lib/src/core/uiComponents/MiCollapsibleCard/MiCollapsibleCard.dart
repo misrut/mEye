@@ -105,32 +105,35 @@ class MiCollapsibleCard extends MiStatefulWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  if (resolveParam(highlightLine1) != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: MiText.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        text: resolveParam(highlightLine1),
-                        weight: 700,
-                        size: 16,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (resolveParam(highlightLine1) != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text: resolveParam(highlightLine1),
+                          weight: 700,
+                          size: 16,
+                        ),
                       ),
-                    ),
-                  const Spacer(),
-                  if (resolveParam(cornerLabel) != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: MiText.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        text: resolveParam(cornerLabel),
-                        weight: 600,
-                        size: 14,
-                        color: 'primary',
-                      ),
-                    )
-                ]),
+                    const Spacer(),
+                    if (resolveParam(cornerLabel) != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text: resolveParam(cornerLabel),
+                          weight: 600,
+                          size: 14,
+                          color: 'primary',
+                        ),
+                      )
+                  ],
+                ),
                 if (resolveParam(highlightLine2) != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
