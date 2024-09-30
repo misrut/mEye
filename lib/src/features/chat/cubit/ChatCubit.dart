@@ -153,9 +153,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       "nextAction": null,
     }, widgetArgs: {});
     updateData(key: "\${message}", value: null, widgetArgs: {});
-    bool toRefreshOnNotification =
-        state.data['uiConfig']['toRefreshOnNotification'] ?? false;
-    if (toRefreshOnNotification && notificationRepository != null) {
+    bool buildOnChatActions =
+        state.data['uiConfig']['buildOnChatActions'] ?? false;
+    if (buildOnChatActions && notificationRepository != null) {
       _notificationSubscription =
           notificationRepository!.stream.listen(handleNotification);
     }
