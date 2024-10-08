@@ -40,8 +40,6 @@ class AddressMessageBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
       action: Param.nullable(component['action']),
     );
   }

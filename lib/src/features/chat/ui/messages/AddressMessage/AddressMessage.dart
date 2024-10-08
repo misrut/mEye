@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageList.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'AddressMessageCard.dart';
 
-class AddressMessage extends BaseMessageList {
+class AddressMessage extends ChatMessageCardList {
   final Param? action;
 
   @override
@@ -24,28 +24,13 @@ class AddressMessage extends BaseMessageList {
     required super.sentByClient,
     required super.delay,
     required super.data,
-    required super.initialCount,
-    required super.incrementCount,
     required this.action,
   });
-
-  @override
-  int get defaultInitialCount => 3;
-
-  @override
-  int get defaultIncrementCount => 3;
-
-  @override
-  double get spacing => 10;
-
-  @override
-  double get runSpacing => 10;
 
   @override
   Widget? buildCard({
     required dynamic data,
     required Map widgetArgs,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     return AddressMessageCard(
@@ -58,7 +43,6 @@ class AddressMessage extends BaseMessageList {
       width: width,
       height: height,
       data: data,
-      constraints: constraints,
       active: active,
       action: action,
     );
