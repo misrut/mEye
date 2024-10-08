@@ -40,8 +40,6 @@ class CardMessageBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
       line1: Param.nullable<String, String>(component['line1']),
       line2: Param.nullable<String, String>(component['line2']),
       line3: Param.nullable<String, String>(component['line3']),

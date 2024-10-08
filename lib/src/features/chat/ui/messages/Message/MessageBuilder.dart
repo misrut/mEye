@@ -9,6 +9,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMe
 import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CardMessage/CardMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
@@ -56,6 +57,9 @@ class MessageBuilder implements IMiWidgetBuilder {
         return factory.resolve(component, widgetArgs);
       case AddressMessageBuilder.componentTypeName:
         component['component'] = AddressMessageBuilder.componentName;
+        return factory.resolve(component, widgetArgs);
+      case CollapsibleGroupMessageBuilder.componentTypeName:
+        component['component'] = CollapsibleGroupMessageBuilder.componentName;
         return factory.resolve(component, widgetArgs);
     }
     return Message(

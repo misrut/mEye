@@ -161,7 +161,6 @@ class Message extends MiStatelessWidget {
               builder: (context) {
                 Widget? cards = buildCards(
                   context: context,
-                  constraints: constraints,
                   active: active,
                 );
                 if (cards == null) {
@@ -196,7 +195,6 @@ class Message extends MiStatelessWidget {
 
   Widget? buildCards({
     required BuildContext context,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     return null;

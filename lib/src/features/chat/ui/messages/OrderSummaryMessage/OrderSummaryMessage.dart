@@ -28,7 +28,6 @@ class OrderSummaryMessage extends Message {
   @override
   Widget? buildCards({
     required BuildContext context,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     return OrderSummaryCard(
@@ -41,7 +40,6 @@ class OrderSummaryMessage extends Message {
       width: width,
       height: height,
       data: data,
-      constraints: constraints,
       active: active,
       action: null,
     );

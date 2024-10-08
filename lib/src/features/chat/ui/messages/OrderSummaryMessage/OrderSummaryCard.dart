@@ -1,8 +1,8 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class OrderSummaryCard extends BaseMessageCard {
+class OrderSummaryCard extends ChatMessageCard {
   const OrderSummaryCard({
     super.key,
     required super.cubit,
@@ -14,7 +14,6 @@ class OrderSummaryCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required super.action,
   });
@@ -37,84 +36,88 @@ class OrderSummaryCard extends BaseMessageCard {
           ) ??
           false;
     }
-    return StatefulBuilder(
-      builder: (context, setState) {
-        void switchShowFullDetails() {
-          setState(() {
-            showFullDetails = !showFullDetails;
-          });
-        }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            void switchShowFullDetails() {
+              setState(() {
+                showFullDetails = !showFullDetails;
+              });
+            }
+        
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Order Summary',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: resolveColor('t1'),
-                  ),
-                ),
-                const Spacer(),
-                active
-                    ? GestureDetector(
-                        onTap: () {
-                          if (editable) {
-                            Map saveCartAction = {
-                              "actionType": "cartAction",
-                              "actionName": "saveCart"
-                            };
-                            cubit?.invokeAction(
-                                action: saveCartAction, widgetArgs: widgetArgs);
-                          } else {
-                            Map editCartAction = {
-                              "actionType": "cartAction",
-                              "actionName": "editCart"
-                            };
-                            cubit?.invokeAction(
-                                action: editCartAction, widgetArgs: widgetArgs);
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 22, vertical: 6),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: resolveColor('lightAccent'),
-                          ),
-                          child: Text(
-                            editable ? 'Save' : 'Edit',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
-                              color: resolveColor('darkAccent'),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      'Order Summary',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: resolveColor('t1'),
+                      ),
+                    ),
+                    const Spacer(),
+                    active
+                        ? GestureDetector(
+                            onTap: () {
+                              if (editable) {
+                                Map saveCartAction = {
+                                  "actionType": "cartAction",
+                                  "actionName": "saveCart"
+                                };
+                                cubit?.invokeAction(
+                                    action: saveCartAction, widgetArgs: widgetArgs);
+                              } else {
+                                Map editCartAction = {
+                                  "actionType": "cartAction",
+                                  "actionName": "editCart"
+                                };
+                                cubit?.invokeAction(
+                                    action: editCartAction, widgetArgs: widgetArgs);
+                              }
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 22, vertical: 6),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: resolveColor('lightAccent'),
+                              ),
+                              child: Text(
+                                editable ? 'Save' : 'Edit',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: resolveColor('darkAccent'),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+                          )
+                        : const SizedBox.shrink(),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                buildItems(
+                  constraints: constraints,
+                  editCart: editable,
+                ),
+                const SizedBox(height: 4),
+                buildAdditionalDetails(
+                  constraints: constraints,
+                  editable: editable,
+                  showFullDetails: showFullDetails,
+                  switchShowFullDetails: switchShowFullDetails,
+                ),
+                const SizedBox(height: 8),
               ],
-            ),
-            const SizedBox(height: 16),
-            buildItems(
-              constraints: constraints,
-              editCart: editable,
-            ),
-            const SizedBox(height: 4),
-            buildAdditionalDetails(
-              constraints: constraints,
-              editable: editable,
-              showFullDetails: showFullDetails,
-              switchShowFullDetails: switchShowFullDetails,
-            ),
-            const SizedBox(height: 8),
-          ],
+            );
+          },
         );
-      },
+      }
     );
   }
 
@@ -178,8 +181,7 @@ class OrderSummaryCard extends BaseMessageCard {
                               product['COMBO_ITEMS'].isNotEmpty)
                           ? Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: (product['COMBO_ITEMS']
-                                      as List)
+                              children: (product['COMBO_ITEMS'] as List)
                                   .map((item) => Padding(
                                         padding: const EdgeInsets.only(top: 0),
                                         child: Text(
