@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class CategoryCard extends BaseMessageCard {
+class CategoryCard extends ChatMessageCard {
   const CategoryCard({
     super.key,
     required super.cubit,
@@ -14,7 +14,6 @@ class CategoryCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required super.action,
   });
