@@ -3,11 +3,11 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
-class ProductCard extends BaseMessageCard {
-  const ProductCard({
+class ProductMessageCard extends ChatMessageCard {
+  const ProductMessageCard({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -18,7 +18,6 @@ class ProductCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required super.action,
   });
@@ -148,35 +147,36 @@ class ProductCard extends BaseMessageCard {
                       ],
                     ),
                     Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: SizedBox(
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text: (product['COMBO_ITEMS'] as List? ?? [])
+                              .map((item) =>
+                                  "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
+                              .join('\n'),
+                          color: 't4',
+                          size: 14,
+                          collapsible: false,
+                        ),
+                      ),
+                    ),
+                    (product['ITEM_DESC'] == null)
+                        ? const SizedBox.shrink()
+                        : Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: SizedBox(
                               child: MiText.internal(
                                 cubit: cubit,
                                 widgetArgs: widgetArgs,
-                                text: (product['COMBO_ITEMS'] as List? ?? [])
-                                .map((item) => "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
-                                    .join('\n'),
+                                text: product['ITEM_DESC'],
                                 color: 't4',
                                 size: 14,
-                                collapsible: false,
+                                collapsible: true,
                               ),
                             ),
                           ),
-                    (product['ITEM_DESC'] == null)
-                            ? const SizedBox.shrink()
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: SizedBox(
-                                  child: MiText.internal(
-                                    cubit: cubit,
-                                    widgetArgs: widgetArgs,
-                                    text: product['ITEM_DESC'],
-                                    color: 't4',
-                                    size: 14,
-                                    collapsible: true,
-                                  ),
-                                ),
-                              ),
                   ],
                 ),
               ),
