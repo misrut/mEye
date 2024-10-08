@@ -3,13 +3,12 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
 
-class BaseMessageList extends Message {
+class ChatMessageCardList extends Message {
   final Param<dynamic, String>? data;
-  final Param<int, int>? initialCount;
-  final Param<int, int>? incrementCount;
+  final Param<Map, Map>? card;
 
   @override
-  const BaseMessageList({
+  const ChatMessageCardList({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -25,12 +24,9 @@ class BaseMessageList extends Message {
     required super.sentByClient,
     required super.delay,
     required this.data,
-    required this.initialCount,
-    required this.incrementCount,
+    this.card,
   });
 
-  int get defaultInitialCount => 4;
-  int get defaultIncrementCount => 4;
   double get spacing => 4;
   double get runSpacing => 4;
 
@@ -52,47 +48,47 @@ class BaseMessageList extends Message {
   @override
   Widget? buildCards({
     required BuildContext context,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     dynamic resolvedData = getData();
-    List list = [];
     if (resolvedData is List) {
-      list = resolvedData;
+      List list = resolvedData;
+      if (list.isNotEmpty) {
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            return Wrap(
+              spacing: spacing,
+              runSpacing: runSpacing,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (int index = 0; index < list.length; index++)
+                  Builder(
+                    builder: (context) {
+                      Map newWidgetArgs = {};
+                      if (resolveParam(data) == list) {
+                        newWidgetArgs = DataUtil.updateWidgetArgs(
+                            widgetArgs, ['\${[$index]}']);
+                      } else {
+                        newWidgetArgs = Map.from(widgetArgs ?? {});
+                      }
+                      return buildCard(
+                            data: list[index],
+                            widgetArgs: newWidgetArgs,
+                            active: active,
+                          ) ??
+                          const SizedBox.shrink();
+                    },
+                  ),
+              ],
+            );
+          },
+        );
+      }
     }
-    if (list.isNotEmpty) {
-      return Wrap(
-        spacing: spacing,
-        runSpacing: runSpacing,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          for (int index = 0; index < list.length; index++)
-            Builder(
-              builder: (context) {
-                Map newWidgetArgs = {};
-                if (resolveParam(data) == list) {
-                  newWidgetArgs =
-                      DataUtil.updateWidgetArgs(widgetArgs, ['\${[$index]}']);
-                } else {
-                  newWidgetArgs = Map.from(widgetArgs ?? {});
-                }
-                return buildCard(
-                      data: list[index],
-                      widgetArgs: newWidgetArgs,
-                      constraints: constraints,
-                      active: active,
-                    ) ??
-                    const SizedBox.shrink();
-              },
-            ),
-        ],
-      );
-    }
-    if (data != null) {
+    if (resolvedData != null) {
       return buildCard(
             data: resolvedData,
             widgetArgs: widgetArgs ?? {},
-            constraints: constraints,
             active: active,
           ) ??
           const SizedBox.shrink();
@@ -103,9 +99,11 @@ class BaseMessageList extends Message {
   Widget? buildCard({
     required dynamic data,
     required Map widgetArgs,
-    required BoxConstraints constraints,
     required bool active,
   }) {
+    if (resolveParam(card) != null) {
+      return cubit?.miFactory.resolve(resolveParam(card), widgetArgs);
+    }
     return null;
   }
 }

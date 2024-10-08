@@ -6,12 +6,12 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-import 'BaseMessageList.dart';
+import 'ChatMessageCardList.dart';
 
-class BaseMessageListBuilder implements IMiWidgetBuilder {
-  static const componentName = 'messageList';
+class ChatMessageCardListBuilder implements IMiWidgetBuilder {
+  static const componentName = 'messageCardList';
 
-  const BaseMessageListBuilder();
+  const ChatMessageCardListBuilder();
 
   @override
   Widget build(
@@ -19,7 +19,7 @@ class BaseMessageListBuilder implements IMiWidgetBuilder {
     MiFactory factory,
     Map widgetArgs,
   ) {
-    return BaseMessageList(
+    return ChatMessageCardList(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
@@ -39,8 +39,6 @@ class BaseMessageListBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
     );
   }
 }

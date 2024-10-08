@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
-class BaseMessageCard extends MiStatelessWidget {
+class ChatMessageCard extends MiStatelessWidget {
   final dynamic data;
   final Param? action;
-  final BoxConstraints constraints;
   final bool active;
 
-  const BaseMessageCard({
+  const ChatMessageCard({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -21,64 +20,43 @@ class BaseMessageCard extends MiStatelessWidget {
     required super.height,
     required this.data,
     required this.action,
-    required this.constraints,
     required this.active,
   });
 
   Color? get cardColor {
-    if (active) {
-      return resolveColor('white');
-    } else {
-      return resolveColor('disabled');
-    }
+    return resolveColor(ChatMessageCardHelper.cardColor(active));
   }
 
   Color? get onCardColor {
-    if (active) {
-      return resolveColor('primary');
-    } else {
-      return resolveColor('disabled');
-    }
+    return resolveColor(ChatMessageCardHelper.onCardColor(active));
   }
 
   List<BoxShadow>? get cardShadow {
-    // return [];
-    return CustomTheme.shadow100;
+    return ChatMessageCardHelper.cardShadow;
   }
 
   bool get hasBorder {
-    return false;
+    return ChatMessageCardHelper.hasBorder;
   }
 
   Border? get cardBorder {
-    if (!hasBorder) {
-      return Border.all(
-      strokeAlign: BorderSide.strokeAlignInside,
-      color: active
-          ? resolveColor('neutral95') ?? Colors.black
-          : resolveColor('neutral90') ?? Colors.black,
-      width: 1,
+    return ChatMessageCardHelper.cardBorder(
+      hasBorder: hasBorder,
+      active: active,
+      cubit: cubit!,
     );
-    }
-    return Border.all(
-      strokeAlign: BorderSide.strokeAlignInside,
-      color: active
-          ? resolveColor('secondaryContainer') ?? Colors.black
-          : resolveColor('t3') ?? Colors.black,
-      width: 1,
-    );
-  }
-
-  double? get cardWidth {
-    return constraints.maxWidth;
   }
 
   EdgeInsets? get cardPadding {
-    return const EdgeInsets.all(12);
+    return ChatMessageCardHelper.cardPadding;
   }
 
   Alignment? get cardAlignment {
-    return Alignment.centerLeft;
+    return ChatMessageCardHelper.cardAlignment;
+  }
+
+  dynamic getData() {
+    
   }
 
   @override
@@ -100,7 +78,6 @@ class BaseMessageCard extends MiStatelessWidget {
               }
             },
       child: Container(
-        width: cardWidth,
         padding: cardPadding,
         alignment: cardAlignment,
         decoration: BoxDecoration(
