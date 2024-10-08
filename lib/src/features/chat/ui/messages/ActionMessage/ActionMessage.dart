@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageList.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
-class ActionMessage extends BaseMessageList {
+class ActionMessage extends ChatMessageCardList {
   final Param<String, String>? label;
   final Param<bool, bool>? large;
   final Param<bool, bool>? center;
@@ -26,8 +26,6 @@ class ActionMessage extends BaseMessageList {
     required super.sentByClient,
     required super.delay,
     required super.data,
-    required super.initialCount,
-    required super.incrementCount,
     required this.label,
     required this.large,
     required this.center,
@@ -57,7 +55,6 @@ class ActionMessage extends BaseMessageList {
   Widget? buildCard({
     required dynamic data,
     required Map widgetArgs,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     if (data['CUSTOM_ACTION_BUTTON'] == true) {
@@ -71,7 +68,6 @@ class ActionMessage extends BaseMessageList {
         width: width,
         height: height,
         data: data,
-        constraints: constraints,
         active: active,
         label: Param(data['label']),
         large: Param(data['large']),
@@ -89,7 +85,6 @@ class ActionMessage extends BaseMessageList {
       width: width,
       height: height,
       data: data,
-      constraints: constraints,
       active: active,
       label: label,
       large: large,

@@ -40,8 +40,6 @@ class ActionMessageBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
       label: Param.nullable<String, String>(component['label']),
       large: Param.nullable<bool, bool>(component['large']),
       center: Param.nullable<bool, bool>(component['center']),
