@@ -47,3 +47,5 @@ export 'src/features/location/model/LatLong.dart';
 export 'src/features/navigation/router/MiRouter.dart';
 export 'src/features/notification/repositories/NotificationRepository.dart';
 export 'src/core/repositories/IMiReportingRepository.dart';
+export 'src/core/uiShared/MiDefaultLoading.dart';
+export 'src/core/uiShared/MiDefaultError.dart';
