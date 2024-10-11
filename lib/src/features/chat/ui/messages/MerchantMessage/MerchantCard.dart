@@ -61,7 +61,21 @@ class MerchantCard extends BaseMessageCard {
               ),
             ),
             data['ADDR_LN_2'] == null && data['CITY'] == null
-                ? const SizedBox.shrink()
+                ? data['PRIMARY_ADDRESS'] == null
+                    ? const SizedBox.shrink()
+                    : SizedBox(
+                        width: constraints.maxWidth - 110,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(
+                            "${data['PRIMARY_ADDRESS']}",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: resolveColor('t4'),
+                            ),
+                          ),
+                        ),
+                      )
                 : SizedBox(
                     width: constraints.maxWidth - 110,
                     child: Padding(
