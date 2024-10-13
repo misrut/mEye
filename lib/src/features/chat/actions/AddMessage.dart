@@ -39,8 +39,7 @@ class AddMessageAction extends MiAction {
         return data;
       }
     }
-    message = Map.from(resolve(
-        action['message'], cubit, data, widgetArgs,
+    message = Map.from(resolve(action['message'], cubit, data, widgetArgs,
         canReturnNull: true));
     List messages = (getValue(
               key: "\${_MESSAGES}",
@@ -58,8 +57,7 @@ class AddMessageAction extends MiAction {
     if (message['delay'] == null && message['sentByClient'] != true) {
       message['delay'] = 400;
     }
-    Map? newWidgetArgs =
-        Map.from(widgetArgs ?? {});
+    Map? newWidgetArgs = Map.from(widgetArgs ?? {});
     Map? resolvedMessage;
     message['canUpdate'] ??= false;
     if (message['canUpdate'] != true) {
