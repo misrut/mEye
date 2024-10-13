@@ -2,14 +2,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-class MiLargeCard extends MiStatefulWidget {
+class MiLargeCard extends MiStatefulWidgetOld {
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;
   final Param<List, List>? sections;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiSideSheet extends MiStatefulWidget {
+class MiSideSheet extends MiStatefulWidgetOld {
   final Param<String, String>? titleText;
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;

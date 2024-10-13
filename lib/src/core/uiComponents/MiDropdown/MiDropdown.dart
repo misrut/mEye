@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiDropdown extends MiStatefulWidget {
+class MiDropdown extends MiStatefulWidgetOld {
   final Param<dynamic, String>? value;
   final Param<String, String>? label;
   final Param<String, String>? labelBehavior; // hide, separate, inline

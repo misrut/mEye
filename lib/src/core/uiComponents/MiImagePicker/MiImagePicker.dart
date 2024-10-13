@@ -16,14 +16,14 @@ import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
-class MiImagePicker extends MiStatefulWidget {
+class MiImagePicker extends MiStatefulWidgetOld {
   final Param<dynamic, String>? imagePath;
   final Param<String, String>? folderPath;
   final Param<bool, bool>? public;

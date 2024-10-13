@@ -6,12 +6,12 @@ import 'package:misrut_core/src/core/constants/Constants.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class MiOrderCard extends MiStatefulWidget {
+class MiOrderCard extends MiStatefulWidgetOld {
   final Param<Map, Map>? orderData;
   final Param<bool, bool>? isDeliveryCard;
 
