@@ -1,11 +1,102 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/StateVariable.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 
-export 'package:misrut_core/src/core/models/StateVariable.dart';
+abstract class MiStatefulWidget extends StatefulWidget {
+  final MiCubit? cubit;
+  final Map? widgetArgs;
+  final Param<EdgeInsets, List>? padding;
+  final Param<EdgeInsets, List>? margin;
+  final Param<Alignment, String>? alignment;
+  final Param<Color, String>? color;
+  final Param<double, num>? width;
+  final Param<double, num>? height;
 
-abstract class MiStatefulWidget extends MiStatelessWidget {
+  String get componentName => 'statefulWidget';
+
   const MiStatefulWidget({
+    super.key,
+    required this.cubit,
+    required this.widgetArgs,
+    required this.padding,
+    required this.margin,
+    required this.alignment,
+    required this.color,
+    required this.width,
+    required this.height,
+  });
+}
+
+abstract class MiState<W extends MiStatefulWidget> extends State<W> {
+  dynamic get defaultThemeValues => WidgetHelper.defaultThemeValues(
+        componentName: widget.componentName,
+        cubit: widget.cubit,
+      );
+
+  Color? resolveColor(String? color) => WidgetHelper.resolveColor(
+        color: color,
+        cubit: widget.cubit,
+      );
+
+  dynamic resolve(
+    dynamic value, {
+    bool root = false,
+    Map? widgetArgs,
+  }) =>
+      WidgetHelper.resolve(
+        value: value,
+        cubit: widget.cubit,
+        widgetArgs: widgetArgs ?? widgetArgs,
+        root: root,
+      );
+
+  T? resolveParam<T, E>(
+    Param<T, E>? param, {
+    bool root = false,
+    Map? widgetArgs,
+  }) =>
+      WidgetHelper.resolveParam(
+        param: param,
+        cubit: widget.cubit,
+        widgetArgs: widgetArgs ?? widgetArgs,
+        root: root,
+      );
+
+  String? resolveParamToString(
+    Param? param, {
+    bool root = false,
+    Map? widgetArgs,
+  }) =>
+      WidgetHelper.resolveParamToString(
+        param: param,
+        cubit: widget.cubit,
+        widgetArgs: widgetArgs ?? widgetArgs,
+        root: root,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return WidgetHelper.buildWidget(
+      context: context,
+      cubit: widget.cubit,
+      widgetArgs: widget.widgetArgs,
+      padding: widget.padding,
+      margin: widget.margin,
+      alignment: widget.alignment,
+      width: widget.width,
+      height: widget.height,
+      child: buildWidget(context) ?? const SizedBox.shrink(),
+    );
+  }
+
+  Widget? buildWidget(BuildContext context);
+}
+
+class ExampleStatefulWidget extends MiStatefulWidget {
+  final Param<String, String>? exampleParam;
+
+  const ExampleStatefulWidget({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -15,89 +106,30 @@ abstract class MiStatefulWidget extends MiStatelessWidget {
     required super.color,
     required super.width,
     required super.height,
+    required this.exampleParam,
   });
 
   @override
-  String get componentName;
+  String get componentName => 'exampleStatefulWidget';
 
-  String get uniqueKey;
+  @override
+  State<ExampleStatefulWidget> createState() => _ExampleStatefulWidgetState();
+}
 
-  final StateVariable<bool?> initialized =
-      const StateVariable('initialized', null);
-
-  List<StateVariable> get getStateVariables;
-
-  String stateKey([String? key]) {
-    if (key != null) {
-      return "\${$componentName$uniqueKey.$key}";
-    }
-    return "\${$componentName$uniqueKey}";
+class _ExampleStatefulWidgetState extends MiState<ExampleStatefulWidget> {
+  @override
+  void initState() {
+    super.initState();
   }
-
-  T get<T>(StateVariable<T> stateVariable) {
-    return cubit?.getData(
-      key: stateKey(stateVariable.name),
-      widgetArgs: {},
-    );
-  }
-
-  void update<T>(StateVariable<T> stateVariable, T value) {
-    String updatedKey = stateKey(stateVariable.name);
-    cubit?.updateData(
-      key: updatedKey,
-      value: value,
-      widgetArgs: {},
-    );
-  }
-
-  void initWidget() {
-    String updatedKey = stateKey();
-    cubit?.updateData(
-      key: updatedKey,
-      value: {},
-      widgetArgs: {},
-    );
-    update(initialized, false);
-    for (var stateVariable in getStateVariables) {
-      update(stateVariable, stateVariable.value);
-    }
-  }
-
-  Future<void> initState();
-
-  void checkInit() async {
-    // if (cubit?.isClosed == true) {
-    //   return;
-    // }
-    if (get(initialized) == null) {
-      initWidget();
-      await initState();
-      update(initialized, true);
-    }
-  }
-
-  void onStateUpdate() {}
 
   @override
   Widget buildWidget(BuildContext context) {
-    // if (cubit?.isClosed == true) {
-    //   return const SizedBox.shrink();
-    // }
-    checkInit();
-    return StreamBuilder(
-      stream: cubit?.stream,
-      builder: (context, snapshot) {
-        if (get(initialized) != true) {
-          return buildLoadingWidget(context);
-        }
-        return buildStatefulWidget(context);
-      },
+    var resolvedExampleParam = resolveParam(widget.exampleParam);
+    return Text(
+      resolvedExampleParam ?? '',
+      style: TextStyle(
+        color: resolveColor('onSurface'),
+      ),
     );
-  }
-
-  Widget buildStatefulWidget(BuildContext context);
-
-  Widget buildLoadingWidget(BuildContext context) {
-    return const SizedBox.shrink();
   }
 }
