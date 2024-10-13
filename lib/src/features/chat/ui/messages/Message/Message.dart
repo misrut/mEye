@@ -79,7 +79,7 @@ class Message extends MiStatelessWidget {
     if (sentByClient) {
       return resolveColor('primaryContainer') ?? Colors.white;
     }
-    return resolveColor('primary98') ?? Colors.white;
+    return Colors.grey[200] ?? Colors.white;
   }
 
   Border? messageBorder(bool sentByClient) {
@@ -188,6 +188,7 @@ class Message extends MiStatelessWidget {
       resolveParamToString(text) ?? '',
       style: TextStyle(
         fontSize: 15,
+        fontWeight: FontWeight.w400,
         color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
       ),
     );
