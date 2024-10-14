@@ -41,6 +41,8 @@ class ProductMessageBuilder implements IMiWidgetBuilder {
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
       action: Param.nullable<String, String>(component['action']),
+      showMerchDetails:
+          Param.nullable<bool, bool>(component['showMerchDetails']),
     );
   }
 }
