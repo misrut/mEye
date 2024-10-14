@@ -95,7 +95,10 @@ abstract class ILocationRepository {
   Future<LatLong?> getCurrentPosition() async {
     try {
       Position position = await Geolocator.getCurrentPosition(
-          timeLimit: const Duration(seconds: 5));
+        locationSettings: const LocationSettings(
+          timeLimit: Duration(seconds: 5),
+        ),
+      );
       return LatLong(lat: position.latitude, long: position.longitude);
     } catch (_) {
       return null;
@@ -109,6 +112,7 @@ abstract class ILocationRepository {
           permission != LocationPermissionStatus.always) {
         permission = await requestPermission();
       }
+      permission = await checkPermission();
       if (permission == LocationPermissionStatus.whileInUse ||
           permission == LocationPermissionStatus.always) {
         LatLong? latLong = await getCurrentPosition();
