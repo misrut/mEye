@@ -24,6 +24,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMe
 import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CardMessage/CardMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
@@ -46,6 +47,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   static const String inactiveIndexKey = "\${_INACTIVE_INDEX}";
   static const String seenOffsetKey = "\${_SEEN_OFFSET}";
   late StreamSubscription<MiNotification> _notificationSubscription;
+
+  double seenOffset = 0;
 
   ChatCubit({
     required super.context,
@@ -115,6 +118,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       MerchantMessageBuilder.componentName: const MerchantMessageBuilder(),
       ImageMessageBuilder.componentName: const ImageMessageBuilder(),
       AddressMessageBuilder.componentName: const AddressMessageBuilder(),
+      CollapsibleGroupMessageBuilder.componentName:
+          const CollapsibleGroupMessageBuilder(),
     };
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
@@ -146,7 +151,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         data: Map.from(state.pageArgs)) as T);
     updateData(key: "\${_MESSAGES}", value: [], widgetArgs: {});
     updateData(key: inactiveIndexKey, value: 0, widgetArgs: {});
-    updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
+    // updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
     updateData(key: "\${$textFieldPropsKey}", value: {
       "label": "Message",
       "value": "\${message}",
@@ -169,8 +174,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     // add message as stream updates
     try {
       Map? resolvedData = jsonDecode(event.data?["data"]);
-      Map? resolvedMetaData =
-          jsonDecode(event.data?["metaData"]);
+      Map? resolvedMetaData = jsonDecode(event.data?["metaData"]);
       updateData(
         key: "\${${event.messageId}}",
         value: resolvedData,
@@ -216,6 +220,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         messages.add(Message.empty(cubit: this));
         emit(state.copyWith(
             messages: messages, data: data, updates: state.updates + 1) as T);
+        Future.delayed(const Duration(milliseconds: 300)).then((value) async {
+          scrollToBottom();
+        });
       }
     }
   }
@@ -344,8 +351,12 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   void scrollToBottom() {
     if (scrollController.hasClients == true) {
-      scrollController.animateTo(scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 100), curve: Curves.easeIn);
+      scrollController
+          .animateTo(scrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 100), curve: Curves.easeIn)
+          .then((_) {
+        updateSeenOffset();
+      });
     }
     // scrollController.jumpTo(scrollController.position.maxScrollExtent);
   }
@@ -355,14 +366,22 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       double offset = scrollController.offset;
       double maxOffset = scrollController.position.maxScrollExtent;
       if ((maxOffset - offset) > 300) {
-        await scrollController.animateTo(maxOffset,
-            duration:
-                Duration(milliseconds: (((maxOffset - offset) / 4)).round()),
-            curve: Curves.easeIn);
+        await scrollController
+            .animateTo(maxOffset,
+                duration: Duration(
+                    milliseconds: (((maxOffset - offset) / 4)).round()),
+                curve: Curves.easeIn)
+            .then((_) {
+          updateSeenOffset();
+        });
       } else {
-        await scrollController.animateTo(maxOffset,
-            duration: const Duration(milliseconds: 100),
-            curve: Curves.decelerate);
+        await scrollController
+            .animateTo(maxOffset,
+                duration: const Duration(milliseconds: 100),
+                curve: Curves.decelerate)
+            .then((_) {
+          updateSeenOffset();
+        });
       }
     }
     // scrollController.jumpTo(scrollController.position.maxScrollExtent);
@@ -370,8 +389,12 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   void scrollToOffset(double offset) {
     if (scrollController.hasClients == true) {
-      scrollController.animateTo(offset,
-          duration: const Duration(milliseconds: 100), curve: Curves.easeIn);
+      scrollController
+          .animateTo(offset,
+              duration: const Duration(milliseconds: 100), curve: Curves.easeIn)
+          .then((_) {
+        updateSeenOffset();
+      });
     }
     // scrollController.jumpTo(scrollController.position.maxScrollExtent);
   }
@@ -382,7 +405,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       maxOffset = scrollController.position.maxScrollExtent;
     }
     if (maxOffset != null) {
-      updateData(key: seenOffsetKey, value: maxOffset, widgetArgs: {});
+      seenOffset = maxOffset;
+      // updateData(key: seenOffsetKey, value: maxOffset, widgetArgs: {});
     }
   }
 
@@ -393,16 +417,13 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     // double seenOffset = getData(key: seenOffsetKey, widgetArgs: {});
     // int inactiveIndex = getInactiveIndex();
     // if (seenOffset <= offset) {
-    if (maxOffset != 0) {
+    if (maxOffset != 0 && seenOffset != 0) {
       if ((maxOffset - offset) > 300) {
         scrollToOffset(offset + 300);
       } else {
         scrollToBottom();
       }
     }
-    // } else {
-    //   scrollToBottom();
-    // }
   }
 
   void scrollToPosition(String scrollPosition) async {
