@@ -32,6 +32,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/Message/MessageBuilder
 import 'package:misrut_core/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
+import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
 import 'package:misrut_core/src/features/notification/MiNotification.dart';
 
 part 'ChatState.dart';
@@ -193,6 +194,45 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   void initChat() async {}
 
+  Future<void> addLoadingMessage({
+    required Map data,
+  }) async {
+    List messagesState = (DataUtil.getValue(
+              key: "\${_MESSAGES}",
+              data: data,
+              extraArgs: {},
+              context: context,
+            ) as List? ??
+            [])
+        .toList();
+    messagesState.add({});
+    DataUtil.updateValue(
+      key: "\${_MESSAGES}",
+      value: messagesState,
+      data: data,
+      extraArgs: {},
+    );
+    List<Widget> messages = state.messages.toList();
+    messages.add(Message.empty(cubit: this));
+    emit(state.copyWith(
+        messages: messages, data: data, updates: state.updates + 1) as T);
+  }
+
+  Future<void> removeLastLoadingMessage() async {
+    List messagesState =
+        (getData(key: "\${_MESSAGES}", widgetArgs: null) as List? ?? [])
+            .toList();
+    messagesState.removeLast();
+    updateData(
+      key: "\${_MESSAGES}",
+      value: messagesState,
+      widgetArgs: {},
+    );
+    List<Widget> messages = state.messages.toList();
+    messages.removeLast();
+    emit(state.copyWith(messages: messages, updates: state.updates + 1) as T);
+  }
+
   @override
   Future<void> onExecuteStart({
     required Map action,
@@ -201,29 +241,17 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
       if (action['message']['sentByClient'] != true) {
-        List messagesState = (DataUtil.getValue(
-                  key: "\${_MESSAGES}",
-                  data: data,
-                  extraArgs: {},
-                  context: context,
-                ) as List? ??
-                [])
-            .toList();
-        messagesState.add({});
-        DataUtil.updateValue(
-          key: "\${_MESSAGES}",
-          value: messagesState,
-          data: data,
-          extraArgs: {},
-        );
-        List<Widget> messages = state.messages.toList();
-        messages.add(Message.empty(cubit: this));
-        emit(state.copyWith(
-            messages: messages, data: data, updates: state.updates + 1) as T);
+        await addLoadingMessage(data: data);
         Future.delayed(const Duration(milliseconds: 300)).then((value) async {
           scrollToBottom();
         });
       }
+    }
+    if (action['actionType'] == CaptureLocationAction.actionType) {
+      await addLoadingMessage(data: data);
+      Future.delayed(const Duration(milliseconds: 300)).then((value) async {
+        scrollToBottom();
+      });
     }
   }
 
@@ -275,25 +303,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
           await Future.delayed(const Duration(milliseconds: 300));
         }
       } else {
-        List messagesState = (DataUtil.getValue(
-                  key: "\${_MESSAGES}",
-                  data: data,
-                  extraArgs: {},
-                  context: context,
-                ) as List? ??
-                [])
-            .toList();
-        messagesState.removeLast();
-        DataUtil.updateValue(
-          key: "\${_MESSAGES}",
-          value: messagesState,
-          data: data,
-          extraArgs: {},
-        );
-        List<Widget> messages = state.messages.toList();
-        messages.removeLast();
-        emit(state.copyWith(
-            messages: messages, data: data, updates: state.updates + 1) as T);
+        removeLastLoadingMessage();
         var errorAction = action['errorAction'];
         if (errorAction != null) {
           action.remove('errorAction');
@@ -313,6 +323,11 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         }
         throw DoNothingException();
       }
+    } else if (action['actionType'] == CaptureLocationAction.actionType) {
+      await removeLastLoadingMessage();
+      Future.delayed(const Duration(milliseconds: 300)).then((value) async {
+        scrollToBottom();
+      });
     } else {
       emit(state.copyWith(data: data, updates: state.updates + 1) as T);
     }
