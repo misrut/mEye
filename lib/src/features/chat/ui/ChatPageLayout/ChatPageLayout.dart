@@ -204,7 +204,10 @@ class ChatPageLayout extends PageLayout {
     return ListenableBuilder(
       listenable: (cubit as ChatCubit).scrollController,
       builder: (context, snapshot) {
-        if ((cubit as ChatCubit).scrollController.position.hasViewportDimension) {
+        if ((cubit as ChatCubit)
+            .scrollController
+            .position
+            .hasViewportDimension) {
           if ((cubit as ChatCubit).scrollController.offset ==
               (cubit as ChatCubit).scrollController.position.maxScrollExtent) {
             return const SizedBox.shrink();
