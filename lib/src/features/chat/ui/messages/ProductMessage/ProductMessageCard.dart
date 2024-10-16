@@ -55,9 +55,9 @@ class ProductMessageCard extends ChatMessageCard {
           height: getCardHeight(constraints, product),
           child: Column(
             children: [
-              product['MERCH_NAME'] == null
-                  ? const SizedBox.shrink()
-                  : Padding(
+              product['MERCH_NAME'] != null &&
+                      resolveParam(showMerchDetails) == true
+                  ? Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Row(
                         children: [
@@ -88,12 +88,10 @@ class ProductMessageCard extends ChatMessageCard {
                           ),
                         ],
                       ),
-                    ),
+                    )
+                  : const SizedBox.shrink(),
               Row(
-                crossAxisAlignment:
-                    (product['ITEM_PHOTO_PATH'] as List? ?? []).isEmpty
-                        ? CrossAxisAlignment.center
-                        : CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
@@ -106,6 +104,7 @@ class ProductMessageCard extends ChatMessageCard {
                         children: [
                           Text(
                             '${product['ITEM_NAME']}',
+                            maxLines: 3,
                             softWrap: true,
                             style: TextStyle(
                               fontSize: 18,
