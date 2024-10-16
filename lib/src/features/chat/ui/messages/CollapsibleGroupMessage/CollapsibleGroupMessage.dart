@@ -69,6 +69,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
                             widgetArgs: newWidgetArgs,
                             active: active,
                             constraints: constraints,
+                            index: index,
                           ) ??
                           const SizedBox.shrink();
                     },
@@ -83,6 +84,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
                 widgetArgs: widgetArgs ?? {},
                 active: active,
                 constraints: constraints,
+                index: 0,
               ) ??
               const SizedBox.shrink();
         }
@@ -105,6 +107,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required Map widgetArgs,
     required bool active,
     required BoxConstraints constraints,
+    required int index,
   }) {
     return CollapsibleGroupCardBody(
       cubit: cubit,
@@ -121,6 +124,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
       childCard: childCard,
       innerChildListKey: innerChildListKey,
       constraints: constraints,
+      index: index,
     );
   }
 }
