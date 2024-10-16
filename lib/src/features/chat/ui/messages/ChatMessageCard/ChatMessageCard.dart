@@ -82,7 +82,7 @@ class ChatMessageCard extends MiStatelessWidget {
         alignment: cardAlignment,
         decoration: BoxDecoration(
           color: cardColor,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(16),
           border: cardBorder,
           boxShadow: cardShadow,
         ),

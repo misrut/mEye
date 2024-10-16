@@ -27,8 +27,8 @@ class ChatMessageCardList extends Message {
     this.card,
   });
 
-  double get spacing => 4;
-  double get runSpacing => 4;
+  double get spacing => 8;
+  double get runSpacing => 8;
 
   dynamic getData() {
     var resolvedData = resolveParam(data);
