@@ -54,19 +54,19 @@ class CartCubit extends ChatCubit<ChatState> {
           "actionType": "setSuggestions",
           "suggestions": [
             {
-              "text": "Main menu",
+              "text": "View Menu",
               "action": {
                 "actionType": "inFlow",
-                "nextAction": "mainMenu",
-                "inputMessage": "Main menu"
+                "nextAction": "viewMenu",
+                "inputMessage": "View Menu"
               }
             },
             {
-              "text": "Review order",
+              "text": "View Cart",
               "action": {
                 "actionType": "inFlow",
-                "nextAction": "reviewOrder",
-                "inputMessage": "Review order"
+                "nextAction": "viewCart",
+                "inputMessage": "View Cart"
               }
             }
           ]
@@ -75,8 +75,7 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   void initChat() {
-    Map? cartConfig =
-        json.decode(json.encode((state.uiConfig['cart'])));
+    Map? cartConfig = json.decode(json.encode((state.uiConfig['cart'])));
     if (cartConfig != null) {
       updateData(key: "\${cart}", value: cartConfig, widgetArgs: {});
       if (cartConfig['enabled'] == null) {
