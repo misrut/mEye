@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCard.dart';
 
@@ -13,6 +15,7 @@ class CollapsibleGroupCardBody extends MiStatefulWidget {
   final dynamic data;
   final bool active;
   final BoxConstraints constraints;
+  final int? index;
 
   const CollapsibleGroupCardBody({
     super.key,
@@ -30,6 +33,7 @@ class CollapsibleGroupCardBody extends MiStatefulWidget {
     required this.data,
     required this.active,
     required this.constraints,
+    this.index,
   });
 
   @override
@@ -39,9 +43,12 @@ class CollapsibleGroupCardBody extends MiStatefulWidget {
   State<CollapsibleGroupCardBody> createState() => _CollapsibleGroupCardState();
 }
 
-class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
+class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
+    with AutomaticKeepAliveClientMixin {
   bool collapsed = true;
   bool showItems = false;
+
+  final GlobalKey _key = GlobalKey();
 
   double getHalfWidth(BoxConstraints constraints) {
     return (constraints.maxWidth / 2) - 4;
@@ -56,18 +63,60 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
   }
 
   @override
-  void initState() {
-    super.initState();
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return WidgetHelper.buildWidget(
+      context: context,
+      cubit: widget.cubit,
+      widgetArgs: widget.widgetArgs,
+      padding: widget.padding,
+      margin: widget.margin,
+      alignment: widget.alignment,
+      width: widget.width,
+      height: widget.height,
+      child: buildWidget(context) ?? const SizedBox.shrink(),
+    );
+  }
+
+  void scrollToFocus() {
+    ScrollController controller = (widget.cubit as ChatCubit).scrollController;
+    double offset = controller.offset;
+    double maxOffset = controller.position.maxScrollExtent;
+    RenderBox? box = _key.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null) {
+      return;
+    }
+    Offset position = box.localToGlobal(Offset.zero);
+    double y = position.dy;
+    double height = MediaQuery.of(context).size.height;
+    double targetY = (height / 4);
+    print("offset: $offset, maxOffset: $maxOffset, height: $height, y: $y");
+    // if (y > targetY) {
+    double scrollOffset = offset + (y - targetY);
+    print("scrollOffset: $scrollOffset");
+    if (scrollOffset > maxOffset) {
+      scrollOffset = maxOffset;
+    }
+    controller.animateTo(scrollOffset,
+        duration: const Duration(milliseconds: 300), curve: Curves.easeIn);
+    // }
   }
 
   @override
-  Widget buildWidget(BuildContext context) {
+  Widget? buildWidget(BuildContext context) {
     String? categoryPhoto = widget.data['CAT_PHOTO_PATH'];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: (widget.index ?? 0) % 2 == 0
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.end,
       children: [
         GestureDetector(
+          key: _key,
           onTap: () {
+            // scrollToFocus();
             setState(() {
               collapsed = !collapsed;
             });
@@ -76,6 +125,9 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
             onEnd: () {
               setState(() {
                 showItems = !collapsed;
+              });
+              Future.delayed(const Duration(milliseconds: 100)).then((_) {
+                scrollToFocus();
               });
             },
             curve: Curves.easeIn,
@@ -99,7 +151,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
                 if (categoryPhoto != null)
                   AnimatedContainer(
                     curve: Curves.easeIn,
-                    duration: const Duration(milliseconds: 400),
+                    duration: const Duration(milliseconds: 300),
                     height: getCardHeight(widget.constraints),
                     width: getCardWidth(widget.constraints),
                     child: MiNetworkImage.internal(
@@ -111,7 +163,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
                   ),
                 if (categoryPhoto != null)
                   AnimatedContainer(
-                    duration: const Duration(milliseconds: 400),
+                    duration: const Duration(milliseconds: 300),
                     curve: Curves.easeIn,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -124,7 +176,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
                           if (collapsed) Colors.black.withOpacity(0),
                           if (collapsed) Colors.black.withOpacity(0),
                           if (collapsed) Colors.black.withOpacity(0),
-                          if (collapsed) Colors.black.withOpacity(0.4),
+                          if (collapsed) Colors.black.withOpacity(0.5),
                           if (collapsed) Colors.black.withOpacity(0.7),
                         ],
                       ),
@@ -151,13 +203,15 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
                               ),
                             )
                           : const SizedBox.shrink(),
-                      if (collapsed) const Spacer(),
-                      if (collapsed)
+                      if (!showItems && collapsed) const Spacer(),
+                      if (!showItems && collapsed)
                         widget.data['CAT_DESC'] != null
                             ? Padding(
                                 padding: const EdgeInsets.only(bottom: 4),
                                 child: Text(
                                   widget.data['CAT_DESC'] ?? '',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: categoryPhoto != null
@@ -175,6 +229,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
             ),
           ),
         ),
+        if (!collapsed) SizedBox(height: 1, width: widget.constraints.maxWidth),
         if (showItems)
           Builder(
             builder: (context) {
@@ -182,7 +237,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody> {
                   DataUtil.extractKey(key: widget.innerChildListKey?.value)];
               return Column(
                 children: [
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   for (int i = 0; i < list.length; i++)
                     Builder(
                       builder: (context) {
