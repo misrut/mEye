@@ -79,7 +79,7 @@ class Message extends MiStatelessWidget {
     if (sentByClient) {
       return resolveColor('primaryContainer') ?? Colors.white;
     }
-    return Colors.grey[200] ?? Colors.white;
+    return Colors.grey[100] ?? Colors.white;
   }
 
   Border? messageBorder(bool sentByClient) {
@@ -167,7 +167,7 @@ class Message extends MiStatelessWidget {
                   return const SizedBox.shrink();
                 }
                 return Padding(
-                  padding: const EdgeInsets.only(top: 5, bottom: 4),
+                  padding: const EdgeInsets.only(top: 8, bottom: 4),
                   child: cards,
                 );
               },
