@@ -59,7 +59,7 @@ class MiRouter {
           ShellRoute(
             builder: (context, state, child) {
               routeInit(context, state, child);
-              return MiAppWrapper(
+              return OldMiAppWrapper(
                 child: context.read<IAuthRepository?>() != null
                     ? MiAuthWrapper(
                         routerState: state,

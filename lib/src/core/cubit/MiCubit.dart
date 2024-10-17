@@ -42,6 +42,7 @@ import 'package:misrut_core/src/features/location/actions/CheckLocationStatusAct
 import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
+import 'package:misrut_core/src/features/notification/MiNotification.dart';
 import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
@@ -73,6 +74,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
+  late StreamSubscription<MiNotification> _notificationSubscription;
 
   MiCubit(
     T initialState, {
@@ -221,6 +223,18 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
     await invokeAction(action: 'init', widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success) as T);
+    bool toRefreshOnNotification =
+        state.data['uiConfig']['toRefreshOnNotification'] ?? false;
+    if (toRefreshOnNotification && notificationRepository != null) {
+      _notificationSubscription =
+          notificationRepository!.stream.listen(handleNotification);
+    }
+  }
+
+  void handleNotification(MiNotification event) async {
+    try {
+      await invokeAction(action: 'init', widgetArgs: null);
+    } catch (_) {}
   }
 
   FutureOr<void> invokeAction({
@@ -546,5 +560,11 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         emit(state.copyWith(pageState: PageState.silentError) as T);
       }
     }
+  }
+
+  @override
+  Future<void> close() {
+    _notificationSubscription.cancel();
+    return super.close();
   }
 }
