@@ -216,7 +216,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                                     fontSize: 14,
                                     color: categoryPhoto != null
                                         ? resolveColor('onPrimary')
-                                        : resolveColor('tertiary'),
+                                        : resolveColor('outline'),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
