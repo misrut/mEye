@@ -42,6 +42,10 @@ import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFiel
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButtonBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeaderBuilder.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
@@ -66,6 +70,10 @@ class MiFactory {
     MiRowBuilder miRowBuilder = const MiRowBuilder(),
     MiHeaderBuilder miHeaderBuilder = const MiHeaderBuilder(),
     MiListViewBuilder miListViewBuilder = const MiListViewBuilder(),
+    IMiBottomSheetBuilder iMiBottomSheetBuilder = const IMiBottomSheetBuilder(),
+    MiListBottomSheetBuilder miListBottomSheetBuilder = const MiListBottomSheetBuilder(),
+    MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder = const MiDefaultBottomSheetBuilder(),
+    MiSelectFromListBottomSheetBuilder miSelectFromListBottomSheetBuilder = const MiSelectFromListBottomSheetBuilder(),
     MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
     MiGroupCardListBuilder miGroupCardListBuilder =
         const MiGroupCardListBuilder(),
@@ -121,6 +129,10 @@ class MiFactory {
     _builders[MiRowBuilder.componentName] = miRowBuilder;
     _builders[MiHeaderBuilder.componentName] = miHeaderBuilder;
     _builders[MiListViewBuilder.componentName] = miListViewBuilder;
+    _builders[IMiBottomSheetBuilder.componentName] = iMiBottomSheetBuilder;
+    _builders[MiListBottomSheetBuilder.componentName] = miListBottomSheetBuilder;
+    _builders[MiDefaultBottomSheetBuilder.componentName] = miDefaultBottomSheetBuilder;
+    _builders[MiSelectFromListBottomSheetBuilder.componentName] = miSelectFromListBottomSheetBuilder;
     _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
     _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
     _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;
