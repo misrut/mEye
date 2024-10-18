@@ -23,37 +23,22 @@ class ChatPageLayoutBuilder implements IMiWidgetBuilder {
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-        component['color'],
-        factory.cubit.themeRepository.helper.get,
-      ),
-      width: Param.nullable<double, num>(
-        component['width'],
-        DoubleHelper.get,
-      ),
+          component['color'], factory.cubit.themeRepository.helper.get),
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
-        component['padding'],
-        EdgeInsetsHelper.get,
-      ),
+          component['padding'], EdgeInsetsHelper.get),
       margin: Param.nullable<EdgeInsets, List>(
-        component['margin'],
-        EdgeInsetsHelper.get,
-      ),
+          component['margin'], EdgeInsetsHelper.get),
       alignment: Param.nullable<Alignment, String>(
-        component['alignment'],
-        AlignmentHelper.get,
-      ),
-      height: Param.nullable<double, num>(
-        component['height'],
-        DoubleHelper.get,
-      ),
-      bgColor: Param.nullable<Color, String>(
-        component['bgColor'],
-        factory.cubit.themeRepository.helper.get,
-        'white'
-      ),
+          component['alignment'], AlignmentHelper.get),
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      bgColor: Param.nullable<Color, String>(component['bgColor'],
+          factory.cubit.themeRepository.helper.get, 'white'),
       header: Param.nullable<Widget, Map>(
-        factory.resolve(component['header'], widgetArgs),
-      ),
+          factory.resolve(component['header'], widgetArgs)),
+      progressBarConfig:
+          Param.nullable<Map, Map>(component['progressBarConfig']),
     );
   }
 }
