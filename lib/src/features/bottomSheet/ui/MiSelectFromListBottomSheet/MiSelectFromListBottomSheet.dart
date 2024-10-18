@@ -60,7 +60,7 @@ class MiSelectFromListBottomSheet extends IMiBottomSheet {
     List? padding,
     List? margin,
     String? alignment,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     String? listKey,
     bool? searchable,
     double? spacing,

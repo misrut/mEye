@@ -16,9 +16,9 @@ class MiSelectFromListBottomSheetBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiSelectFromListBottomSheet(
       cubit: factory.cubit,
@@ -54,8 +54,7 @@ class MiSelectFromListBottomSheetBuilder implements IMiWidgetBuilder {
           factory.resolve(component['button'], widgetArgs)),
       isRequired: Param.nullable<bool, bool>(component['isRequired']),
       pagePopAction: Param.nullable<Map, Map>(component['pagePopAction']),
-      childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+      childComponent: Param.nullable<Map, Map>(
         component['childComponent'],
       ),
     );

@@ -16,9 +16,9 @@ class MiListBottomSheetBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiListBottomSheet(
       cubit: factory.cubit,
@@ -38,8 +38,7 @@ class MiListBottomSheetBuilder implements IMiWidgetBuilder {
       spacing:
           Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
       miFactory: factory,
-      childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+      childComponent: Param.nullable<Map, Map>(
         component['childComponent'],
       ),
       emptyDisplayText:

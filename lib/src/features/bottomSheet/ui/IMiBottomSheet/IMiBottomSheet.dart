@@ -6,7 +6,8 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 abstract class IMiBottomSheet extends MiStatelessWidget {
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
+  final Param<Map, Map>? childComponent;
+  
   const IMiBottomSheet({
     super.key,
     required super.cubit,
@@ -30,7 +31,7 @@ abstract class IMiBottomSheet extends MiStatelessWidget {
     List? padding,
     List? margin,
     String? alignment,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
   })  : childComponent = Param(childComponent),
         super(
           padding: Param(padding, EdgeInsetsHelper.get),

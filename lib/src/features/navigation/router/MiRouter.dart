@@ -117,9 +117,7 @@ class MiRouter {
                         name: "route3",
                         path: ":route3",
                         builder: (context, state) {
-                          Map<String, dynamic> args =
-                              (state.extra as Map?)?.cast<String, dynamic>() ??
-                                  {};
+                          Map args = state.extra as Map? ?? {};
                           args.addEntries(state.pathParameters.entries);
                           args.addEntries(state.uri.queryParameters.entries);
                           args['route'] = state.matchedLocation;

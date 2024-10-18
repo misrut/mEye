@@ -15,7 +15,7 @@ class MiBottomCard extends MiStatelessWidget {
   final Param<bool, bool>? searchable;
   final Param<double, num>? spacing;
   final MiFactory? miFactory;
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
+  final Param<Map, Map>? childComponent;
   final Param<String, String>? emptyDisplayText;
   final Param<String, String>? layoutConfig;
   static final DraggableScrollableController _scrollController =
@@ -53,7 +53,7 @@ class MiBottomCard extends MiStatelessWidget {
     bool? searchable,
     double? spacing,
     MiFactory? miFactory,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
   })  : listKey = Param(listKey),
@@ -104,7 +104,7 @@ class MiBottomCard extends MiStatelessWidget {
     List? data,
     bool? searchable,
     MiFactory? miFactory,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -170,7 +170,7 @@ class MiBottomCard extends MiStatelessWidget {
       return const SizedBox.shrink();
     }
     var resolvedSpacing = resolveParam(spacing) ?? 20;
-    Map<String, dynamic> newWidgetArgs =
+    Map newWidgetArgs =
         DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
     Widget resolvedChildComponent = miFactory?.resolve(
             resolveParam(childComponent, widgetArgs: newWidgetArgs),

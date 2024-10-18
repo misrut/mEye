@@ -306,7 +306,7 @@ class ProductMessageCard extends ChatMessageCard {
         child: quantity <= 0
             ? InkWell(
                 onTap: () {
-                  Map<String, dynamic> action = {
+                  Map action = {
                     "actionType": "showBottomSheet",
                     "bottomSheet": {
                       "component": "selectFromListBottomSheet",
@@ -369,7 +369,7 @@ class ProductMessageCard extends ChatMessageCard {
                           ? const SizedBox.shrink()
                           : InkWell(
                               onTap: () {
-                                Map<String, dynamic> decrementAction = {
+                                Map decrementAction = {
                                   "actionType": "cartAction",
                                   "actionName": "decrement",
                                   "product": product,
@@ -420,7 +420,7 @@ class ProductMessageCard extends ChatMessageCard {
                       ? const SizedBox.shrink()
                       : InkWell(
                           onTap: () {
-                            Map<String, dynamic> incrementAction = {
+                            Map incrementAction = {
                               "actionType": "cartAction",
                               "actionName": "increment",
                               "product": product,

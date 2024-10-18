@@ -16,9 +16,9 @@ class MiDefaultBottomSheetBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiDefaultBottomSheet(
       miFactory: factory,
@@ -35,10 +35,7 @@ class MiDefaultBottomSheetBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
-        component['childComponent'],
-      ),
+      childComponent: Param.nullable<Map, Map>(component['childComponent']),
     );
   }
 }

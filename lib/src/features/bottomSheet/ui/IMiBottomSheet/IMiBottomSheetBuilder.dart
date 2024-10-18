@@ -12,11 +12,10 @@ class IMiBottomSheetBuilder implements IMiWidgetBuilder {
   const IMiBottomSheetBuilder();
 
   @override
-
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     switch (component[typeKey]) {
       case MiListBottomSheetBuilder.typeValue:
@@ -26,7 +25,8 @@ class IMiBottomSheetBuilder implements IMiWidgetBuilder {
         component['component'] = MiDefaultBottomSheetBuilder.componentName;
         return factory.resolve(component, widgetArgs);
       case MiSelectFromListBottomSheetBuilder.typeValue:
-        component['component'] = MiSelectFromListBottomSheetBuilder.componentName;
+        component['component'] =
+            MiSelectFromListBottomSheetBuilder.componentName;
         return factory.resolve(component, widgetArgs);
       default:
         return const SizedBox.shrink();

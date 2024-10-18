@@ -8,6 +8,7 @@ import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottom
 
 class MiDefaultBottomSheet extends IMiBottomSheet {
   final MiFactory? miFactory;
+  
   const MiDefaultBottomSheet({
     super.key,
     required super.cubit,
@@ -32,7 +33,7 @@ class MiDefaultBottomSheet extends IMiBottomSheet {
     List? padding,
     List? margin,
     String? alignment,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     MiFactory? miFactory,
   })  : miFactory = cubit?.miFactory,
         super(

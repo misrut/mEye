@@ -46,7 +46,7 @@ class MiListBottomSheet extends IMiBottomSheet {
     List? padding,
     List? margin,
     String? alignment,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     String? listKey,
     bool? searchable,
     double? spacing,
@@ -77,7 +77,8 @@ class MiListBottomSheet extends IMiBottomSheet {
     return Container(
       height: resolveParam(height) ?? 300,
       width: resolveParam(width) ?? double.infinity,
-      padding: resolveParam(padding) ?? const EdgeInsets.symmetric(horizontal: 20),
+      padding:
+          resolveParam(padding) ?? const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
         color: resolveParam(color) ?? resolveColor('bgColor'),
         borderRadius: const BorderRadius.vertical(
@@ -140,7 +141,7 @@ class MiListBottomSheet extends IMiBottomSheet {
       return const SizedBox.shrink();
     }
     var resolvedSpacing = resolveParam(spacing) ?? 20;
-    Map<String, dynamic> newWidgetArgs =
+    Map newWidgetArgs =
         DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
     Widget resolvedChildComponent = miFactory?.resolve(
             resolveParam(childComponent, widgetArgs: newWidgetArgs),
