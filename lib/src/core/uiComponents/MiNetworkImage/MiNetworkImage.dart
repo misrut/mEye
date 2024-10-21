@@ -11,7 +11,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
 class MiNetworkImage extends MiStatelessWidget {
-  final Param<String, String>? imageUrl;
+  final Param? imageUrl;
   final Param<String, String>? assetPath;
   final Param<double, num>? borderRadius;
 
@@ -59,29 +59,39 @@ class MiNetworkImage extends MiStatelessWidget {
   Widget? buildWidget(BuildContext context) {
     var resolvedBorderRadius = resolveParam(borderRadius) ?? 0;
     var resolvedImageUrl = resolveParam(imageUrl);
-    if (resolvedImageUrl != null) {
-      resolvedImageUrl = ImageUrlUtil.resolve(
-        url: resolvedImageUrl,
+    String? finalUrl;
+    if (resolvedImageUrl is List && resolvedImageUrl.isNotEmpty) {
+      finalUrl = resolvedImageUrl[0];
+    } else if (resolvedImageUrl is String) {
+      finalUrl = resolvedImageUrl;
+    }
+    if (finalUrl != null) {
+      finalUrl = ImageUrlUtil.resolve(
+        url: finalUrl,
         baseUrl: context.read<APIRepository>().baseUrl,
       );
       return ClipRRect(
         borderRadius: BorderRadius.circular(resolvedBorderRadius),
         child: (kIsWeb)
             ? Image.network(
-                resolvedImageUrl,
+                finalUrl,
                 loadingBuilder: loadingBuilder,
                 errorBuilder: errorBuilder,
                 fit: BoxFit.cover,
               )
             : FastCachedImage(
-                url: resolvedImageUrl,
-                loadingBuilder: (context, progress) =>
-                    FractionallySizedBox(
-                  widthFactor: 0.6,
-                  heightFactor: 0.6,
-                  child: CircularProgressIndicator(
-                    value: progress.progressPercentage.value,
-                    color: resolveColor('accent'),
+                url: finalUrl,
+                loadingBuilder: (context, progress) => FractionallySizedBox(
+                  widthFactor: 0.5,
+                  heightFactor: 0.5,
+                  child: Center(
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: CircularProgressIndicator(
+                        value: progress.progressPercentage.value,
+                        color: resolveColor('accent'),
+                      ),
+                    ),
                   ),
                 ),
                 errorBuilder: (context, url, error) =>

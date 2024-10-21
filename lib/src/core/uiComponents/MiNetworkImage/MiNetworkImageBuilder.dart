@@ -33,7 +33,7 @@ class MiNetworkImageBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      imageUrl: Param.nullable<String, String>(component['imageUrl']),
+      imageUrl: Param.nullable(component['imageUrl']),
       assetPath: Param.nullable<String, String>(component['assetPath']),
       borderRadius: Param.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),

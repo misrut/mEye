@@ -35,10 +35,13 @@ class MiImageCarouselBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      imageUrls: Param.nullable<List, List>(
-          component['imageUrls']),
+      imageUrls: Param.nullable<List, List>(component['imageUrls']),
       autoPlay: Param.nullable(component['autoPlay']),
-          
+      previewNextImage: Param.nullable(component['previewNextImage']),
+      borderRadius: Param.nullable<double, num>(
+          component['borderRadius'], DoubleHelper.get),
+      aspectRatio: Param.nullable<double, num>(
+          component['aspectRatio'], DoubleHelper.get),
     );
   }
 }
