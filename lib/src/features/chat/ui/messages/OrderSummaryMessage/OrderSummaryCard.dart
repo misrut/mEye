@@ -112,7 +112,7 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
                   ),
                 ),
                 const Spacer(),
-                widget.active ? buildSaveButton() : const SizedBox.shrink(),
+                widget.active && !saving ? buildSaveButton() : const SizedBox.shrink(),
               ],
             ),
             Padding(
