@@ -13,6 +13,7 @@ import 'package:misrut_core/src/features/cart/actions/SaveCartAction.dart';
 import 'package:misrut_core/src/features/cart/actions/SetCartItemsAction.dart';
 import 'package:misrut_core/src/features/cart/actions/SetProductCartMapAction.dart';
 import 'package:misrut_core/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:misrut_core/src/features/cart/ui/CartAddButton/CartAddButtonBuilder.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 
 class CartCubit extends ChatCubit<ChatState> {
@@ -38,7 +39,9 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   Map<String, IMiWidgetBuilder>? getAdditionalChatBuilders() {
-    return {};
+    return {
+      CartAddButtonBuilder.componentName: const CartAddButtonBuilder(),
+    };
   }
 
   @override
