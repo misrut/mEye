@@ -6,13 +6,13 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-import 'CardMessage.dart';
+import 'SmallCardMessage.dart';
 
-class CardMessageBuilder implements IMiWidgetBuilder {
-  static const componentName = 'cardMessage';
-  static const componentTypeName = 'card';
+class SmallCardMessageBuilder implements IMiWidgetBuilder {
+  static const componentName = 'smallCardMessage';
+  static const componentTypeName = 'smallCard';
 
-  const CardMessageBuilder();
+  const SmallCardMessageBuilder();
 
   @override
   Widget build(
@@ -20,7 +20,7 @@ class CardMessageBuilder implements IMiWidgetBuilder {
     MiFactory factory,
     Map widgetArgs,
   ) {
-    return CardMessage(
+    return SmallCardMessage(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(

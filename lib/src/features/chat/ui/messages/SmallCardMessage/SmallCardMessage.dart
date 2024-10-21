@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
-import 'CustomCard.dart';
+import 'SmallCardChat.dart';
 
-class CardMessage extends ChatMessageCardList {
+class SmallCardMessage extends ChatMessageCardList {
   final Param<String, String>? line1;
   final Param<String, String>? line2;
   final Param<String, String>? line3;
   final Param? action;
 
   @override
-  const CardMessage({
+  const SmallCardMessage({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -39,7 +39,7 @@ class CardMessage extends ChatMessageCardList {
     required Map widgetArgs,
     required bool active,
   }) {
-    return CustomCard(
+    return SmallCardChat(
       cubit: cubit,
       widgetArgs: widgetArgs,
       padding: padding,

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class CustomCard extends ChatMessageCard {
+class SmallCardChat extends ChatMessageCard {
   final Param<String, String>? line1;
   final Param<String, String>? line2;
   final Param<String, String>? line3;
 
-  const CustomCard({
+  const SmallCardChat({
     super.key,
     required super.cubit,
     required super.widgetArgs,
