@@ -21,7 +21,6 @@ class MiDefaultBottomSheetBuilder implements IMiWidgetBuilder {
     Map widgetArgs,
   ) {
     return MiDefaultBottomSheet(
-      miFactory: factory,
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(

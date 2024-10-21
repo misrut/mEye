@@ -7,7 +7,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 abstract class IMiBottomSheet extends MiStatelessWidget {
   final Param<Map, Map>? childComponent;
-  
+
   const IMiBottomSheet({
     super.key,
     required super.cubit,
@@ -46,7 +46,6 @@ abstract class IMiBottomSheet extends MiStatelessWidget {
   Widget buildWidget(BuildContext context) {
     return Container(
       color: resolveParam(color) ?? resolveColor('bgColor'),
-      height: resolveParam(height) ?? 200,
       child: childComponent?.value,
     );
   }
