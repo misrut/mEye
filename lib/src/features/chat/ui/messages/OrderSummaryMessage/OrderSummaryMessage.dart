@@ -30,7 +30,7 @@ class OrderSummaryMessage extends Message {
     required BuildContext context,
     required bool active,
   }) {
-    return OrderSummaryCard(
+    return OrderSummaryCardBody(
       cubit: cubit,
       widgetArgs: widgetArgs,
       padding: padding,
@@ -41,7 +41,6 @@ class OrderSummaryMessage extends Message {
       height: height,
       data: data,
       active: active,
-      action: null,
     );
   }
 }
