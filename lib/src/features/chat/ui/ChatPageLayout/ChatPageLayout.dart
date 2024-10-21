@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
@@ -25,10 +26,18 @@ class ChatPageLayout extends PageLayout {
     required this.progressBarConfig,
   });
 
+  // @override
+  // bool get listenToStateChanges => false;
+
   @override
   Widget buildPageLayout(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        // if ((cubit as ChatCubit).seenOffset != 0) {
+        //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        //     (cubit as ChatCubit).scrollToBottom();
+        //   });
+        // }
         return SizedBox(
           height: constraints.maxHeight,
           width: constraints.maxWidth,
@@ -86,7 +95,7 @@ class ChatPageLayout extends PageLayout {
         return i;
       }
     }
-    return progressPoints.length - 1;
+    return progressPoints.length;
   }
 
   Widget buildProgressBar(BoxConstraints constraints) {
@@ -207,13 +216,15 @@ class ChatPageLayout extends PageLayout {
                               width: 1,
                             ),
                           ),
-                          child: Icon(
-                            Icons.add_shopping_cart_rounded,
-                            color: resolveColor(i < currentPointIndex
+                          child: MiIcon.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            icon: progressPoints[i]['icon'],
+                            color: i < currentPointIndex
                                 ? 'onTertiary'
                                 : i == currentPointIndex
                                     ? 'tertiary'
-                                    : 'outline'),
+                                    : 'outline',
                             size: 16,
                           ),
                         ),
@@ -229,8 +240,8 @@ class ChatPageLayout extends PageLayout {
   }
 
   Widget _buildSuggestions(ChatState state) {
-    List<Map> suggestions = resolveParam(
-        Param((state.data['_SUGGESTIONS'] as List? ?? []).cast<Map>()));
+    List<Map?> suggestions =
+        resolve((state.data['_SUGGESTIONS'] as List? ?? []).cast<Map?>());
     if (suggestions.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -242,49 +253,50 @@ class ChatPageLayout extends PageLayout {
         spacing: 12,
         runSpacing: 10,
         children: [
-          for (Map suggestion in suggestions)
-            Builder(
-              builder: (context) {
-                Map resolvedSuggestion = resolveParam(Param(suggestion));
-                return GestureDetector(
-                  onTap: () {
-                    (cubit as ChatCubit?)?.selectSuggestion(
-                      suggestion: resolvedSuggestion,
-                      widgetArgs: widgetArgs,
-                    );
-                  },
-                  child: Container(
-                    // width: 181,
-                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                    decoration: BoxDecoration(
-                      color: (resolvedSuggestion['priority'] == true)
-                          ? resolveColor('tertiary')
-                          : resolveColor('white'),
-                      borderRadius: BorderRadius.circular(40),
-                      border: Border.all(
-                        color: resolveColor('tertiary') ?? Colors.black,
-                        width: 1.5,
+          for (Map? suggestion in suggestions)
+            if (resolve(suggestion) != null)
+              Builder(
+                builder: (context) {
+                  Map resolvedSuggestion = resolve(suggestion);
+                  return GestureDetector(
+                    onTap: () {
+                      (cubit as ChatCubit?)?.selectSuggestion(
+                        suggestion: resolvedSuggestion,
+                        widgetArgs: widgetArgs,
+                      );
+                    },
+                    child: Container(
+                      // width: 181,
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                      decoration: BoxDecoration(
+                        color: (resolvedSuggestion['priority'] == true)
+                            ? resolveColor('tertiary')
+                            : resolveColor('white'),
+                        borderRadius: BorderRadius.circular(40),
+                        border: Border.all(
+                          color: resolveColor('tertiary') ?? Colors.black,
+                          width: 1.5,
+                        ),
                       ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 0),
-                      child: Text(
-                        resolvedSuggestion['text'],
-                        // textWidthBasis: TextWidthBasis.parent,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: (resolvedSuggestion['priority'] == true)
-                              ? resolveColor('white')
-                              : resolveColor('tertiary'),
-                          fontWeight: FontWeight.w700,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 0),
+                        child: Text(
+                          resolvedSuggestion['text'],
+                          // textWidthBasis: TextWidthBasis.parent,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: (resolvedSuggestion['priority'] == true)
+                                ? resolveColor('white')
+                                : resolveColor('tertiary'),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
-            )
+                  );
+                },
+              )
         ],
       ),
     );
