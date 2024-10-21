@@ -244,6 +244,113 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                         Map newWidgetArgs = DataUtil.updateWidgetArgs(
                             widget.widgetArgs,
                             [widget.innerChildListKey?.value, '\${[$i]}']);
+                        Map action = {
+                          "actionType": "showBottomSheet",
+                          "bottomSheet": {
+                            "component": "defaultBottomSheet",
+                            "margin": [12],
+                            "childComponent": {
+                              "component": "column",
+                              "spacing": 0,
+                              "children": [
+                                {
+                                  "condition": [
+                                    "isNotNull",
+                                    "\${ITEM_PHOTO_PATH}",
+                                  ],
+                                  "true": {
+                                    "component": "imageCarousel",
+                                    "imageUrls": "\${ITEM_PHOTO_PATH}",
+                                    "aspectRatio": 1.3,
+                                    "borderRadius": 23,
+                                  },
+                                },
+                                {
+                                  "component": "spacing",
+                                  "height": 10,
+                                },
+                                {
+                                  "component": "column",
+                                  "spacing": 0,
+                                  "margin": [6],
+                                  "children": [
+                                    {
+                                      "component": "text",
+                                      "text": "\${ITEM_NAME}",
+                                      "size": 18,
+                                      "weight": 700,
+                                    },
+                                    {
+                                      "component": "spacing",
+                                      "height": 4,
+                                    },
+                                    {
+                                      "component": "row",
+                                      "children": [
+                                        {
+                                          "component": "text",
+                                          "text": "₹\${ITEM_PRICE}",
+                                          "size": 16,
+                                          "weight": 500,
+                                        },
+                                        {
+                                          "component": "spacing",
+                                          "width": 12,
+                                        },
+                                        {
+                                          "condition": [
+                                            "isNotNull",
+                                            "\${TAG_ID}",
+                                          ],
+                                          "true": {
+                                            "component": "container",
+                                            "padding": [8, 4],
+                                            "color": "\${TAG_COLOUR}",
+                                            "borderRadius": 30,
+                                            "child": {
+                                              "component": "text",
+                                              "text": "\${TAG_NAME}",
+                                              "size": 12,
+                                              "weight": 600,
+                                              "color": "white",
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "component": "spacing",
+                                      "height": 6,
+                                    },
+                                    {
+                                      "condition": [
+                                        "isNotNull",
+                                        "\${ITEM_DESC}",
+                                      ],
+                                      "true": {
+                                        "component": "text",
+                                        "text": "\${ITEM_DESC}",
+                                        "size": 14,
+                                        "weight": 400,
+                                        "color": "outline",
+                                      },
+                                    },
+                                    {
+                                      "component": "spacing",
+                                      "height": 8,
+                                    },
+                                    {
+                                      "component": "cartAddButton",
+                                      "productData": "\${this}",
+                                      "alignment": "centerRight",
+                                      "active": widget.active,
+                                    },
+                                  ],
+                                }
+                              ],
+                            },
+                          },
+                        };
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: ProductMessageCard(
@@ -257,7 +364,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                             height: null,
                             data: list[i],
                             active: widget.active,
-                            action: null,
+                            action: Param(action),
                             showMerchDetails: const Param(false),
                           ),
                         );
