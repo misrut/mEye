@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 import 'package:misrut_core/src/theme/theme.dart';
@@ -243,10 +242,10 @@ class ProductMessageCard extends ChatMessageCard {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       height: getImageHeight(constraints),
       width: getImageWidth(constraints),
-      child: MiNetworkImageWithDialog.internal(
+      child: MiNetworkImage.internal(
         cubit: cubit,
         widgetArgs: widgetArgs,
-        imageUrl: product['ITEM_PHOTO_PATH'],
+        imageUrl: (product['ITEM_PHOTO_PATH'] as List?)?[0],
       ),
     );
   }
@@ -486,7 +485,8 @@ class ProductMessageCard extends ChatMessageCard {
         ),
       );
     }
-    if (product['ITEM_STATUS'] == "Inactive" || product['CAT_STATUS'] == "Inactive") {
+    if (product['ITEM_STATUS'] == "Inactive" ||
+        product['CAT_STATUS'] == "Inactive") {
       return Container(
         height: 32,
         width: 100,
@@ -495,8 +495,7 @@ class ProductMessageCard extends ChatMessageCard {
           borderRadius: BorderRadius.circular(8),
         ),
         child: InkWell(
-          onTap: () {
-          },
+          onTap: () {},
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
