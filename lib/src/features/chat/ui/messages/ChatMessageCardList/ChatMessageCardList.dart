@@ -85,15 +85,12 @@ class ChatMessageCardList extends Message {
         );
       }
     }
-    if (resolvedData != null) {
-      return buildCard(
-            data: resolvedData,
-            widgetArgs: widgetArgs ?? {},
-            active: active,
-          ) ??
-          const SizedBox.shrink();
-    }
-    return null;
+    return buildCard(
+          data: resolvedData,
+          widgetArgs: widgetArgs ?? {},
+          active: active,
+        ) ??
+        const SizedBox.shrink();
   }
 
   Widget? buildCard({
@@ -101,8 +98,11 @@ class ChatMessageCardList extends Message {
     required Map widgetArgs,
     required bool active,
   }) {
-    if (resolveParam(card) != null) {
-      return cubit?.miFactory.resolve(resolveParam(card), widgetArgs);
+    Map? resolvedCard = resolveParam(card);
+    if (resolvedCard != null) {
+      resolvedCard['active'] = active;
+      resolvedCard['data'] = data;
+      return cubit?.miFactory.resolve(resolvedCard, widgetArgs);
     }
     return null;
   }

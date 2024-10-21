@@ -5,11 +5,14 @@ import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
 
 import 'ChatMessageCardList.dart';
 
 class ChatMessageCardListBuilder implements IMiWidgetBuilder {
   static const componentName = 'messageCardList';
+  static const componentTypeName = 'cardList';
+  static const componentTypeNameSecondary = 'card';
 
   const ChatMessageCardListBuilder();
 
@@ -19,6 +22,11 @@ class ChatMessageCardListBuilder implements IMiWidgetBuilder {
     MiFactory factory,
     Map widgetArgs,
   ) {
+    Map? card;
+    if (component['cardType'] != null) {
+      card = {...component};
+      card["component"] = ChatMessageCardBuilder.componentName;
+    }
     return ChatMessageCardList(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
@@ -39,6 +47,7 @@ class ChatMessageCardListBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
+      card: Param.nullable<Map, Map>(card),
     );
   }
 }

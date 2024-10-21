@@ -7,7 +7,8 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CardMessage/CardMessageBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
@@ -31,8 +32,12 @@ class MessageBuilder implements IMiWidgetBuilder {
   ) {
     widgetArgs['index'] = component['index'];
     switch (component['messageType']) {
-      case CardMessageBuilder.componentTypeName:
-        component['component'] = CardMessageBuilder.componentName;
+      case ChatMessageCardListBuilder.componentTypeName ||
+            ChatMessageCardListBuilder.componentTypeNameSecondary:
+        component['component'] = ChatMessageCardListBuilder.componentName;
+        return factory.resolve(component, widgetArgs);
+      case SmallCardMessageBuilder.componentTypeName:
+        component['component'] = SmallCardMessageBuilder.componentName;
         return factory.resolve(component, widgetArgs);
       case ActionMessageBuilder.componentTypeName:
         component['component'] = ActionMessageBuilder.componentName;
