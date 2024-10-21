@@ -167,7 +167,8 @@ class Message extends MiStatelessWidget {
                   return const SizedBox.shrink();
                 }
                 return Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 4),
+                  padding: EdgeInsets.only(
+                      top: resolveParam(text) != null ? 8 : 0, bottom: 4),
                   child: cards,
                 );
               },
