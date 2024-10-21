@@ -4,12 +4,14 @@ import 'package:dio/dio.dart';
 import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
 import 'package:misrut_core/src/core/exception/MiExceptionHandler.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 class APIRepository {
   final StorageRepository _storageRepository;
   final IAuthRepository? _authRepository;
+  final IMiReportingRepository? _crashRepository;
   final IMiExceptionHandler _exceptionHandler;
 
   final Map _baseUrls;
@@ -25,6 +27,7 @@ class APIRepository {
   APIRepository({
     required StorageRepository storageRepository,
     IAuthRepository? authRepository,
+    IMiReportingRepository? crashRepository,
     IMiExceptionHandler exceptionHandler = const MiExceptionHandler(),
     Map extraApiDataKeyMap = const {},
     required Map baseUrls,
@@ -43,6 +46,7 @@ class APIRepository {
         _token = token,
         _tokenKey = tokenKey,
         _timeout = timeout,
+        _crashRepository = crashRepository,
         _dio = Dio(
           BaseOptions(
             headers: tokenKey != null ? {tokenKey: token} : {},
@@ -128,7 +132,9 @@ class APIRepository {
         return handleErrorResponse(responseData!);
       }
       throw MiException(errorCode: '???');
-    } catch (e) {
+    } catch (e, stackTrace) {
+      await _crashRepository?.log("API Call Failed: ${e.toString()}");
+      await _crashRepository?.reportError(e, stackTrace: stackTrace);
       if (e is MiException) {
         rethrow;
       }

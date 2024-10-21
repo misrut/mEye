@@ -310,6 +310,41 @@ class ProductCard extends BaseMessageCard {
         ),
       );
     }
+    if (product['ITEM_STATUS'] == "Inactive" || product['CAT_STATUS'] == "Inactive") {
+      return Container(
+        height: 32,
+        width: 100,
+        decoration: BoxDecoration(
+          color: resolveColor('white'),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: InkWell(
+          onTap: () {
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Icon(
+                Icons.remove_shopping_cart_outlined,
+                size: 18,
+                color: resolveColor('red'),
+              ),
+              const SizedBox(width: 2),
+              Text(
+                'Out of stock',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w500,
+                  color: resolveColor('red'),
+                ),
+              ),
+              const Spacer(),
+            ],
+          ),
+        ),
+      );
+    }
     return Container(
       height: 32,
       width: 80,

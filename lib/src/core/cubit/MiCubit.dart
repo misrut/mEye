@@ -26,6 +26,7 @@ import 'package:misrut_core/src/core/exception/ValidationException.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
@@ -37,14 +38,16 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/features/location/actions/AcceptOrderAction.dart';
 import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
+import 'package:misrut_core/src/features/location/actions/CheckLocationStatusAction.dart';
 import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:misrut_core/src/features/notification/MiNotification.dart';
+import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
 import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
@@ -55,7 +58,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   BuildContext context;
   APIRepository apiRepository;
   IAuthRepository? authRepository;
-  UserRepository userRepository;
+  IUserRepository userRepository;
   ThemeRepository themeRepository;
   DrawerRepository? drawerRepository;
   PopupRepository? popupRepository;
@@ -65,18 +68,20 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
+  IMiReportingRepository? reportingRepository;
 
   DataUtil dataUtil = const DataUtil();
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
+  late StreamSubscription<MiNotification> _notificationSubscription;
 
   MiCubit(
     T initialState, {
     required this.context,
   })  : apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
-        userRepository = context.read<UserRepository>(),
+        userRepository = context.read<IUserRepository>(),
         themeRepository = context.read<ThemeRepository>(),
         drawerRepository = context.read<DrawerRepository?>(),
         popupRepository = context.read<PopupRepository?>(),
@@ -85,6 +90,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
+        reportingRepository = context.read<IMiReportingRepository?>(),
         super(initialState);
 
   late MiFactory miFactory;
@@ -120,6 +126,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
     ScannerAction scannerAction = const ScannerAction(),
     PrintAction printAction = const PrintAction(),
+    CheckLocationStatusAction checkLocationStatusAction =
+        const CheckLocationStatusAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -146,6 +154,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
     actionProcessors[ScannerAction.actionType] = scannerAction;
     actionProcessors[PrintAction.actionType] = printAction;
+    actionProcessors[CheckLocationStatusAction.actionType] =
+        checkLocationStatusAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
@@ -213,6 +223,18 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
     await invokeAction(action: 'init', widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success) as T);
+    bool toRefreshOnNotification =
+        state.data['uiConfig']['toRefreshOnNotification'] ?? false;
+    if (toRefreshOnNotification && notificationRepository != null) {
+      _notificationSubscription =
+          notificationRepository!.stream.listen(handleNotification);
+    }
+  }
+
+  void handleNotification(MiNotification event) async {
+    try {
+      await invokeAction(action: 'init', widgetArgs: null);
+    } catch (_) {}
   }
 
   FutureOr<void> invokeAction({
@@ -223,6 +245,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     try {
       if (action != null) {
         Map<String, dynamic> data = Map.from(stateData ?? state.data);
+        await reportingRepository?.log(
+            "Executing action: ${action.toString()}, data: ${data.toString()}");
         data = await resolveAction(
             action: action, data: data, widgetArgs: widgetArgs);
         if (!isClosed) {
@@ -232,12 +256,13 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
               pageState: PageState.success) as T);
         }
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      await reportingRepository?.reportError(e, stackTrace: stackTrace);
       handleError(exception: e);
     }
   }
 
-  void handleError({required Object exception}) {
+  void handleError({required Object exception, StackTrace? stackTrace}) {
     if (exception is MiException) {
       if (exception is ValidationException || exception is DoNothingException) {
       } else if (exception is SnackbarException) {
@@ -439,6 +464,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
       }
       return getData(key: dataKey, widgetArgs: widgetArgs);
     }
+
     if (value != null) {
       if (value is Map<String, dynamic> && value['condition'] != null) {
         value = ConditionalsUtil.resolveCondition(
@@ -534,5 +560,11 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         emit(state.copyWith(pageState: PageState.silentError) as T);
       }
     }
+  }
+
+  @override
+  Future<void> close() {
+    _notificationSubscription.cancel();
+    return super.close();
   }
 }

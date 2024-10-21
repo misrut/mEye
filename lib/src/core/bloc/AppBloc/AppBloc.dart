@@ -5,14 +5,15 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
-import 'package:misrut_core/src/core/repositories/UserRepository.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
+import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/notifications_repository.dart';
+import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:path_provider/path_provider.dart';
 
 export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
@@ -24,13 +25,14 @@ part 'AppStatus.dart';
 class AppBloc extends Bloc<AppEvent, AppState> {
   final AppRepository _appRepository;
   final APIRepository _apiRepository;
-  final UserRepository _userRepository;
+  final IUserRepository _userRepository;
   final StorageRepository _storageRepository;
   final IAuthRepository? _authRepository;
   final NotificationRepository? _notificationRepository;
   final DrawerRepository? _drawerRepository;
   final ILocationRepository? _locationRepository;
   final IDeliveryRepository? _deliveryRepository;
+  final IMiReportingRepository? _reportingRepository;
 
   late StreamSubscription<AppStatus?> _appStatusSubscription;
   late StreamSubscription<AuthStatus?> _authStatusSubscription;
@@ -39,13 +41,14 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc({
     required AppRepository appRepository,
     required APIRepository apiRepository,
-    required UserRepository userRepository,
+    required IUserRepository userRepository,
     required StorageRepository storageRepository,
     IAuthRepository? authRepository,
     NotificationRepository? notificationRepository,
     DrawerRepository? drawerRepository,
     ILocationRepository? locationRepository,
     IDeliveryRepository? deliveryRepository,
+    IMiReportingRepository? reportingRepository,
   })  : _appRepository = appRepository,
         _apiRepository = apiRepository,
         _userRepository = userRepository,
@@ -55,6 +58,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
         _drawerRepository = drawerRepository,
         _locationRepository = locationRepository,
         _deliveryRepository = deliveryRepository,
+        _reportingRepository = reportingRepository,
         super(const AppState.uninitialized()) {
     on<AppStarted>(_onAppStarted);
     on<SignOut>(_onSignOut);
@@ -133,7 +137,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           _drawerRepository?.init(
               drawerConfig: _appRepository.appConfig?['drawer']);
           if (!kIsWeb) {
-            await _notificationRepository?.sendNotificationToken();
+            await _notificationRepository?.init();
           }
           Map globalData = Map.from(state.globalData);
           globalData['user'] = _userRepository.user;
@@ -203,6 +207,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await _appRepository.getAppConfig();
       emit(state.copyWith(
         appConfig: _appRepository.appConfig,
+        appStatus: AppStatus.working,
       ));
       _authRepository?.init();
     }

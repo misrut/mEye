@@ -83,7 +83,7 @@ class ApiCallAction extends MiAction {
           }
           return data;
         }
-        await handleError(cubit, widgetArgs, action, data, response);
+        await handleError(cubit, widgetArgs, action, data, response, apiData);
         throw MiException(errorCode: response[statusCodeKey], data: response);
       } else {
         cubit.apiRepository.post(
@@ -91,12 +91,19 @@ class ApiCallAction extends MiAction {
           baseUrlName: action['baseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
-          customHeaders: action['customHeaders'],
+          customHeaders: customHeaders,
           includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
         );
         return data;
       }
-    } catch (_) {
+    } catch (e, stackTrace) {
+      Map apiData = resolve(action['data'], cubit, data, widgetArgs,
+              deep: true, canReturnNull: true) ??
+          {};
+      await cubit.reportingRepository?.log(
+          "API Call Action Error: ${e.toString()}, API Action was: ${action.toString()} and data was API DATA : ${apiData.toString()}");
+      await cubit.reportingRepository
+          ?.reportError(e, stackTrace: stackTrace, fatal: true);
       rethrow;
     }
   }
@@ -107,10 +114,13 @@ class ApiCallAction extends MiAction {
     Map<String, dynamic> action,
     Map<String, dynamic> data,
     Map<String, dynamic> response,
+    Map<dynamic, dynamic> apiData,
   ) async {
     String statusCodeKey = cubit.apiRepository.exceptionHandler.statusCodeKey;
     String statusMessageKey =
         cubit.apiRepository.exceptionHandler.statusMessageKey;
+    await cubit.reportingRepository?.log(
+        "API ERROR: Was executing action: ${action.toString()}, with api data: ${apiData.toString()}, got response: ${response.toString()}");
     if (action['errorHandling'] != null) {
       Map<String, dynamic> errorHandling = action['errorHandling'];
       if (errorHandling[response[statusCodeKey]] != null) {
