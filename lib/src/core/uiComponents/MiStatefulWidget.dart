@@ -3,6 +3,8 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 
+export 'package:misrut_core/src/core/models/Param.dart';
+
 abstract class MiStatefulWidget extends StatefulWidget {
   final MiCubit? cubit;
   final Map? widgetArgs;

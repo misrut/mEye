@@ -73,8 +73,23 @@ abstract class MiStatelessWidget extends StatelessWidget {
         root: root,
       );
 
+  bool get listenToStateChanges => true;
+
   @override
   Widget build(BuildContext context) {
+    if (!listenToStateChanges) {
+      return WidgetHelper.buildWidget(
+        context: context,
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        padding: padding,
+        margin: margin,
+        alignment: alignment,
+        width: width,
+        height: height,
+        child: buildWidget(context) ?? const SizedBox.shrink(),
+      );
+    }
     return StreamBuilder(
       stream: cubit?.stream,
       builder: (context, snapshot) {
@@ -89,7 +104,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
           height: height,
           child: buildWidget(context) ?? const SizedBox.shrink(),
         );
-      }
+      },
     );
   }
 
