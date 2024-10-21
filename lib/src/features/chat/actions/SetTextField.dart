@@ -21,7 +21,16 @@ class SetTextFieldAction extends MiAction {
       "validationRegex": action['validationRegex'],
       "validationMessage": action['validationMessage'],
       "nextAction": action['nextAction'],
+      "focus": action['focus'],
     };
+    if (action['focus'] == true) {
+      Future.delayed(const Duration(milliseconds: 600)).then((_) {
+        (cubit as ChatCubit).focusNode.requestFocus();
+        Future.delayed(const Duration(milliseconds: 1000)).then((_) {
+          cubit.scrollToBottom();
+        });
+      });
+    }
     DataUtil.updateValue(
       key: "\${${ChatCubit.textFieldPropsKey}}",
       value: props,

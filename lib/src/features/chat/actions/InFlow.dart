@@ -18,6 +18,12 @@ class InFlowAction extends MiAction {
     String? nextAction = resolve(action['nextAction'], cubit, data, widgetArgs);
     data = await cubit.resolveAction(
       action: [
+        {
+          "actionType": "clearTextField",
+        },
+        {
+          "actionType": "clearSuggestions",
+        },
         if (inputMessage != null)
           {
             "actionType": "addMessage",
