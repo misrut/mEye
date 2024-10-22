@@ -96,7 +96,7 @@ abstract class ILocationRepository {
     try {
       Position position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          timeLimit: Duration(seconds: 5),
+          timeLimit: Duration(seconds: 10),
         ),
       );
       return LatLong(lat: position.latitude, long: position.longitude);
@@ -120,7 +120,7 @@ abstract class ILocationRepository {
       } else {
         return null;
       }
-    } catch (_) {
+    } catch (e) {
       return null;
     }
   }
