@@ -61,32 +61,35 @@ class ChatMessageCard extends MiStatelessWidget {
 
   @override
   Widget? buildWidget(BuildContext context) {
-    return GestureDetector(
-      onTap: !active
-          ? null
-          : () {
-              if (data == null) {
-                cubit?.invokeAction(
-                  action: resolveParam(action),
-                  widgetArgs: {},
-                );
-              } else {
-                cubit?.invokeAction(
-                  action: resolveParam(action),
-                  widgetArgs: widgetArgs,
-                );
-              }
-            },
-      child: Container(
-        padding: cardPadding,
-        alignment: cardAlignment,
-        decoration: BoxDecoration(
-          color: cardColor,
-          borderRadius: BorderRadius.circular(16),
-          border: cardBorder,
-          boxShadow: cardShadow,
+    return IgnorePointer(
+      ignoring: !active,
+      child: GestureDetector(
+        onTap: !active
+            ? null
+            : () {
+                if (data == null) {
+                  cubit?.invokeAction(
+                    action: resolveParam(action),
+                    widgetArgs: {},
+                  );
+                } else {
+                  cubit?.invokeAction(
+                    action: resolveParam(action),
+                    widgetArgs: widgetArgs,
+                  );
+                }
+              },
+        child: Container(
+          padding: cardPadding,
+          alignment: cardAlignment,
+          decoration: BoxDecoration(
+            color: cardColor,
+            borderRadius: BorderRadius.circular(16),
+            border: cardBorder,
+            boxShadow: cardShadow,
+          ),
+          child: buildCardBody(context),
         ),
-        child: buildCardBody(context),
       ),
     );
   }
