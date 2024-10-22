@@ -51,7 +51,6 @@ class ProductMessageCard extends ChatMessageCard {
     return LayoutBuilder(
       builder: (context, constraints) {
         return SizedBox(
-          height: getCardHeight(constraints, product),
           child: Column(
             children: [
               product['MERCH_NAME'] != null &&
