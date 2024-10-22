@@ -7,6 +7,7 @@ import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
+import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
@@ -129,6 +130,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     PrintAction printAction = const PrintAction(),
     CheckLocationStatusAction checkLocationStatusAction =
         const CheckLocationStatusAction(),
+    EnvReadAction envReadAction = const EnvReadAction(),
     ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
@@ -158,6 +160,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[PrintAction.actionType] = printAction;
     actionProcessors[CheckLocationStatusAction.actionType] =
         checkLocationStatusAction;
+    actionProcessors[EnvReadAction.actionType] = envReadAction;
     actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
