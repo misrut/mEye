@@ -9,11 +9,11 @@ class NavigationAction extends MiAction {
   const NavigationAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     Map? pageArgs = resolve(action['pageArgs'], cubit, data, widgetArgs,
         deep: true, canReturnNull: true);
@@ -28,12 +28,12 @@ class NavigationAction extends MiAction {
         if (pageUrl != null) {
           popData = await GoRouter.of(context).push(
             pageUrl,
-            extra: pageArgs?.cast<String, dynamic>(),
+            extra: pageArgs,
           );
         } else {
           popData = await GoRouter.of(context).pushNamed(
             pageName!,
-            extra: pageArgs?.cast<String, dynamic>(),
+            extra: pageArgs,
           );
         }
         if (popData != null) {
@@ -89,12 +89,12 @@ class NavigationAction extends MiAction {
           if (pageUrl != null) {
             GoRouter.of(context).pushReplacement(
               pageUrl,
-              extra: pageArgs?.cast<String, dynamic>(),
+              extra: pageArgs,
             );
           } else {
             GoRouter.of(context).pushReplacementNamed(
               pageName!,
-              extra: pageArgs?.cast<String, dynamic>(),
+              extra: pageArgs,
             );
           }
         }

@@ -17,7 +17,7 @@ class ThemeCubit extends Cubit<ThemeState> {
     _streamSubscription = _themeRepository.stream.listen(updateTheme);
   }
 
-  void updateTheme(Map<String, dynamic>? themeData) {
+  void updateTheme(Map? themeData) {
     emit(state.copyWith(themeData: themeData));
   }
 

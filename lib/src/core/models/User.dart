@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class User extends Equatable {
-  final Map<String, dynamic> data;
+  final Map data;
 
   const User({
     this.data = const {},
@@ -25,7 +25,7 @@ class User extends Equatable {
   String? get userType => data['USER_TYPE']?.toString();
 
   User copyWith(
-    Map<String, dynamic>? data,
+    Map? data,
   ) {
     return User(
       data: data ?? this.data,

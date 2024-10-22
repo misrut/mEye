@@ -25,9 +25,9 @@ class GLState extends MiState {
 
   @override
   GLState copyWith({
-    Map<String, dynamic>? data,
-    Map<String, dynamic>? uiConfig,
-    Map<String, dynamic>? pageArgs,
+    Map? data,
+    Map? uiConfig,
+    Map? pageArgs,
     Widget? ui,
     PageState? pageState,
     String? stateMessage,

@@ -21,10 +21,10 @@ class MapCubit<T extends MiState> extends MiCubit<T> {
   }) : super(initialState ?? (MiState.init() as T));
 
   @override
-  FutureOr<Map<String, dynamic>> invokeCustomAction(
-      {required Map<String, dynamic> action,
-      required Map<String, dynamic> data,
-      required Map<String, dynamic>? widgetArgs}) {
+  FutureOr<Map> invokeCustomAction(
+      {required Map action,
+      required Map data,
+      required Map? widgetArgs}) {
     return data;
   }
 

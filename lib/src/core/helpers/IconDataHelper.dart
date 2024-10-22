@@ -59,6 +59,7 @@ class IconDataHelper {
       "arrow_outward_rounded" => Icons.arrow_outward_rounded,
       "mail_outline_outlined" => Icons.mail_outline_outlined,
       "play_arrow_outlined" => Icons.play_arrow_outlined,
+      "add_shopping_cart_rounded" => Icons.add_shopping_cart_rounded,
       _ => null,
     };
   }

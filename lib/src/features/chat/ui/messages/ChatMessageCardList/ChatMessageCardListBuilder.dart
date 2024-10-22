@@ -5,21 +5,29 @@ import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
 
-import 'BaseMessageList.dart';
+import 'ChatMessageCardList.dart';
 
-class BaseMessageListBuilder implements IMiWidgetBuilder {
-  static const componentName = 'messageList';
+class ChatMessageCardListBuilder implements IMiWidgetBuilder {
+  static const componentName = 'messageCardList';
+  static const componentTypeName = 'cardList';
+  static const componentTypeNameSecondary = 'card';
 
-  const BaseMessageListBuilder();
+  const ChatMessageCardListBuilder();
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
-    return BaseMessageList(
+    Map? card;
+    if (component['cardType'] != null) {
+      card = {...component};
+      card["component"] = ChatMessageCardBuilder.componentName;
+    }
+    return ChatMessageCardList(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
@@ -39,8 +47,7 @@ class BaseMessageListBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
+      card: Param.nullable<Map, Map>(card),
     );
   }
 }

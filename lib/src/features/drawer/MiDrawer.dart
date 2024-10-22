@@ -184,8 +184,8 @@ class MiDrawer extends MiStatelessWidget {
     List resolvedButtons = [];
     for (var button in buttons) {
       if (button is Map) {
-        Widget? resolvedButton = cubit?.miFactory
-            .build(button.cast<String, dynamic>(), cubit!, widgetArgs);
+        Widget? resolvedButton =
+            cubit?.miFactory.build(button, cubit!, widgetArgs);
         if (resolvedButton != null) {
           resolvedButtons.add(resolvedButton);
         }
@@ -260,8 +260,8 @@ class MiDrawer extends MiStatelessWidget {
     for (var tile in tiles) {
       if (tile is Map) {
         if (tile['component'] != null) {
-          Widget? resolvedTile = cubit?.miFactory
-              .build(tile.cast<String, dynamic>(), cubit!, widgetArgs);
+          Widget? resolvedTile =
+              cubit?.miFactory.build(tile, cubit!, widgetArgs);
           if (resolvedTile != null) {
             resolvedTiles.add(resolvedTile);
           }
@@ -326,8 +326,7 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildFooter({
     required Map footer,
   }) {
-    Widget? resolvedFooter = cubit?.miFactory
-        .build(footer.cast<String, dynamic>(), cubit!, widgetArgs);
+    Widget? resolvedFooter = cubit?.miFactory.build(footer, cubit!, widgetArgs);
     if (resolvedFooter != null) {
       return resolvedFooter;
     }

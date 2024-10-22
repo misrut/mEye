@@ -19,10 +19,10 @@ class MiGroupCard extends MiStatelessWidget {
   final Param<String, String>? titleColor;
   final Param<double, num>? titleSize;
   final Param<List, List>? buttons;
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
+  final Param<Map, Map>? childComponent;
   final Param<String, String>? emptyDisplayText;
   final Param<String, String>? layoutConfig;
-  // final Map<String, dynamic>? childComponent;
+  // final Map? childComponent;
 
   const MiGroupCard({
     super.key,
@@ -66,7 +66,7 @@ class MiGroupCard extends MiStatelessWidget {
     num? titleSize,
     List? buttons,
     MiFactory? miFactory,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
   })  : listKey = Param(listKey),

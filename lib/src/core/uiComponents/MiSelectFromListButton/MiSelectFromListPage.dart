@@ -9,7 +9,7 @@ class MiSelectFromListPage extends StatefulWidget {
   static const String name = 'select-from-list';
   static const String path = '/$name';
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MiSelectFromListPage({
     super.key,
@@ -110,7 +110,7 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
 
   @override
   Widget build(BuildContext context) {
-    Map<String, dynamic> updatedPageArgs = Map.from(widget.pageArgs ?? {});
+    Map updatedPageArgs = Map.from(widget.pageArgs ?? {});
     updatedPageArgs['json'] = jsonEncode(pageJson);
     return MiPage<MiSelectFromListCubit, MiState>(
       cubit: cubit,

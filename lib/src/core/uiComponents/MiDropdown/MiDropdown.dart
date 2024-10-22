@@ -3,10 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiDropdown extends MiStatefulWidget {
+class MiDropdown extends MiStatefulWidgetOld {
   final Param<dynamic, String>? value;
   final Param<String, String>? label;
   final Param<String, String>? labelBehavior; // hide, separate, inline
@@ -83,10 +83,10 @@ class MiDropdown extends MiStatefulWidget {
       if (resolvedApiForItems != null) {
         resolvedApiForItems['stateKey'] = '\${response}';
         resolvedApiForItems['showLoader'] = false;
-        Map<String, dynamic>? tempData = {};
+        Map? tempData = {};
         tempData = await cubit?.executeAction(
-          action: resolvedApiForItems.cast<String, dynamic>(),
-          data: cubit?.state.data.cast<String, dynamic>() ?? {},
+          action: resolvedApiForItems,
+          data: cubit?.state.data ?? {},
           widgetArgs: {},
         );
         var response = tempData?['response'];

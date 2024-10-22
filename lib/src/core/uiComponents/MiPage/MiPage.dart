@@ -15,7 +15,7 @@ import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
   final T cubit;
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MiPage({
     super.key,
@@ -55,7 +55,7 @@ class MiPageView<T extends MiCubit<E>, E extends MiState>
     required this.cubit,
   });
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
   final T cubit;
 
   @override

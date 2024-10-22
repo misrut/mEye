@@ -14,9 +14,9 @@ class MiOrderCardBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiOrderCard(
       cubit: factory.cubit,

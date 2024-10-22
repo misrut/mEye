@@ -4,7 +4,7 @@ import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 
 class ChatPage extends StatefulWidget {
   final String? uiConfig;
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const ChatPage({
     super.key,
@@ -27,7 +27,7 @@ class _ChatPageState extends State<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
-    Map<String, dynamic> updatedPageArgs = Map.from(widget.pageArgs ?? {});
+    Map updatedPageArgs = Map.from(widget.pageArgs ?? {});
     updatedPageArgs['json'] ??= widget.uiConfig;
     return MiPage<ChatCubit, ChatState>(
       cubit: chatCubit,

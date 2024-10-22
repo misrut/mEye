@@ -57,7 +57,7 @@
 
 //   void addToStream(RemoteMessage? message) {
 //     if (message != null) {
-//       Map<String, dynamic> data = message.data;
+//       Map data = message.data;
 //       if (message.notification?.title == "FST") {
 //         data['fullScreenIntent'] = true;
 //       }
@@ -246,7 +246,7 @@
 //     String? notifToken = await _storageRepository.get(key: 'NOTIF_TOKEN');
 //     final firebaseMessaging = FirebaseMessaging.instance;
 //     String? newNotifToken = await firebaseMessaging.getToken();
-//     Map<String, dynamic> resp;
+//     Map resp;
 //     if (notifToken != newNotifToken && newNotifToken != null) {
 //       String? deviceId = await getDeviceId();
 //       if (!_isMerchantApp) {
@@ -269,11 +269,11 @@
 //     }
 //   }
 
-//   Future<Map<String, dynamic>> createCustomerNotifTokenApi({
+//   Future<Map> createCustomerNotifTokenApi({
 //     required String deviceId,
 //     required String notifToken,
 //   }) async {
-//     Map<String, dynamic> resp = await _apiRepository.post(
+//     Map resp = await _apiRepository.post(
 //       path: "/gl",
 //       data: {
 //         Constants.workflow: "notification",
@@ -287,11 +287,11 @@
 //     return resp;
 //   }
 
-//   Future<Map<String, dynamic>> createMerchantNotifTokenApi({
+//   Future<Map> createMerchantNotifTokenApi({
 //     required String deviceId,
 //     required String notifToken,
 //   }) async {
-//     Map<String, dynamic> resp = await _apiRepository.post(
+//     Map resp = await _apiRepository.post(
 //       path: "/gl",
 //       data: {
 //         Constants.workflow: "notification",

@@ -13,6 +13,7 @@ import 'package:misrut_core/src/features/cart/actions/SaveCartAction.dart';
 import 'package:misrut_core/src/features/cart/actions/SetCartItemsAction.dart';
 import 'package:misrut_core/src/features/cart/actions/SetProductCartMapAction.dart';
 import 'package:misrut_core/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:misrut_core/src/features/cart/ui/CartAddButton/CartAddButtonBuilder.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 
 class CartCubit extends ChatCubit<ChatState> {
@@ -38,7 +39,9 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   Map<String, IMiWidgetBuilder>? getAdditionalChatBuilders() {
-    return {};
+    return {
+      CartAddButtonBuilder.componentName: const CartAddButtonBuilder(),
+    };
   }
 
   @override
@@ -54,19 +57,19 @@ class CartCubit extends ChatCubit<ChatState> {
           "actionType": "setSuggestions",
           "suggestions": [
             {
-              "text": "Main menu",
+              "text": "View Menu",
               "action": {
                 "actionType": "inFlow",
-                "nextAction": "mainMenu",
-                "inputMessage": "Main menu"
+                "nextAction": "viewMenu",
+                "inputMessage": "View Menu"
               }
             },
             {
-              "text": "Review order",
+              "text": "View Cart",
               "action": {
                 "actionType": "inFlow",
-                "nextAction": "reviewOrder",
-                "inputMessage": "Review order"
+                "nextAction": "viewCart",
+                "inputMessage": "View Cart"
               }
             }
           ]
@@ -75,8 +78,7 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   void initChat() {
-    Map<String, dynamic>? cartConfig =
-        json.decode(json.encode((state.uiConfig['cart'])));
+    Map? cartConfig = json.decode(json.encode((state.uiConfig['cart'])));
     if (cartConfig != null) {
       updateData(key: "\${cart}", value: cartConfig, widgetArgs: {});
       if (cartConfig['enabled'] == null) {
@@ -92,10 +94,10 @@ class CartCubit extends ChatCubit<ChatState> {
   }
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     return data;
   }

@@ -6,18 +6,18 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 abstract class MiAction {
   const MiAction();
 
-  FutureOr<Map<String, dynamic>> execute(
+  FutureOr<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   );
 
   dynamic resolve(
     dynamic value,
     MiCubit cubit,
-    Map<String, dynamic> data,
-    Map<String, dynamic>? widgetArgs, {
+    Map data,
+    Map? widgetArgs, {
     bool deep = false,
     bool canReturnNull = false,
   }) {
@@ -30,7 +30,7 @@ abstract class MiAction {
           canReturnNull: true);
     }
 
-    if (value is Map<String, dynamic> && value['condition'] != null) {
+    if (value is Map && value['condition'] != null) {
       value = ConditionalsUtil.resolveCondition(
         conditionMap: value,
         getValue: getValueByKey,
@@ -61,8 +61,8 @@ abstract class MiAction {
   dynamic getValue({
     required String key,
     required MiCubit cubit,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map data,
+    required Map? widgetArgs,
     bool canReturnNull = true,
   }) {
     return DataUtil.getValue(
@@ -77,8 +77,8 @@ abstract class MiAction {
   dynamic updateValue({
     required String key,
     required dynamic value,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map data,
+    required Map? widgetArgs,
   }) {
     return DataUtil.updateValue(
       key: key,

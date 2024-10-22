@@ -24,8 +24,8 @@ class DataUtil {
 
   static dynamic getValue({
     required String? key,
-    required Map<String, dynamic>? data,
-    required Map<String, dynamic>? extraArgs,
+    required Map? data,
+    required Map? extraArgs,
     required BuildContext context,
     bool canReturnNull = true,
   }) {
@@ -68,15 +68,15 @@ class DataUtil {
 
   static dynamic _getValueByKey({
     required String? key,
-    required Map<String, dynamic>? data,
-    required Map<String, dynamic>? extraArgs,
+    required Map? data,
+    required Map? extraArgs,
     required BuildContext context,
   }) {
     if (data != null && key != null) {
       if (key.startsWith("global")) {
         List<String> separatedKeys = _separateKey(key);
         if (separatedKeys[1] == 'user') {
-          Map<String, dynamic> user =
+          Map user =
               context.read<IUserRepository>().user ?? {};
           return user[separatedKeys[2]];
         }
@@ -133,8 +133,8 @@ class DataUtil {
   static void updateValue({
     required String? key,
     required dynamic value,
-    required Map<String, dynamic>? data,
-    required Map<String, dynamic>? extraArgs,
+    required Map? data,
+    required Map? extraArgs,
   }) {
     try {
       if (data != null && key != null) {
@@ -189,7 +189,7 @@ class DataUtil {
 
   static String combineKeys(
     String key,
-    Map<String, dynamic>? extraArgs, [
+    Map? extraArgs, [
     bool templateForm = false,
   ]) {
     if (extraArgs?['keys'] == null) {
@@ -221,12 +221,12 @@ class DataUtil {
     return separatedKeys;
   }
 
-  static Map<String, dynamic> updateWidgetArgs(
-    Map<String, dynamic>? widgetArgs,
+  static Map updateWidgetArgs(
+    Map? widgetArgs,
     List<String> keys, {
     bool resetKeys = false,
   }) {
-    Map<String, dynamic> newWidgetArgs = Map.from(widgetArgs ?? {});
+    Map newWidgetArgs = Map.from(widgetArgs ?? {});
     if (newWidgetArgs['keys'] == null || resetKeys) {
       newWidgetArgs['keys'] = [];
     }
@@ -244,8 +244,8 @@ class DataUtil {
 
   static dynamic resolveValue({
     required dynamic value,
-    required Map<String, dynamic>? data,
-    required Map<String, dynamic>? extraArgs,
+    required Map? data,
+    required Map? extraArgs,
     required BuildContext context,
     bool canReturnNull = true,
   }) {
@@ -267,8 +267,8 @@ class DataUtil {
 
   static dynamic _resolveValue({
     required dynamic value,
-    required Map<String, dynamic>? data,
-    required Map<String, dynamic>? extraArgs,
+    required Map? data,
+    required Map? extraArgs,
     required BuildContext context,
     bool canReturnNull = true,
   }) {

@@ -91,12 +91,12 @@ class APIRepository {
     );
   }
 
-  Future<Map<String, dynamic>> post({
+  Future<Map> post({
     String? baseUrl,
     required String path,
     String? baseUrlName,
     Map? data,
-    Map<String, dynamic>? customHeaders,
+    Map? customHeaders,
     bool includeHeadersInResponse = false,
   }) async {
     try {
@@ -110,11 +110,11 @@ class APIRepository {
         path,
         data: data,
         options: Options(
-          headers: customHeaders,
+          headers: customHeaders?.cast<String, dynamic>(),
         ),
       );
       if (response.statusCode == 200) {
-        Map<String, dynamic>? responseData;
+        Map? responseData;
         if (response.data is String &&
             (response.data as String).startsWith('{')) {
           responseData = jsonDecode(response.data);
@@ -147,7 +147,7 @@ class APIRepository {
     }
   }
 
-  dynamic handleErrorResponse(Map<String, dynamic> data) {
+  dynamic handleErrorResponse(Map data) {
     _exceptionHandler.handleErrorResponse(data);
     return data;
   }

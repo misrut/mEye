@@ -79,7 +79,7 @@ class Message extends MiStatelessWidget {
     if (sentByClient) {
       return resolveColor('primaryContainer') ?? Colors.white;
     }
-    return resolveColor('primary98') ?? Colors.white;
+    return Colors.grey[100] ?? Colors.white;
   }
 
   Border? messageBorder(bool sentByClient) {
@@ -161,14 +161,14 @@ class Message extends MiStatelessWidget {
               builder: (context) {
                 Widget? cards = buildCards(
                   context: context,
-                  constraints: constraints,
                   active: active,
                 );
                 if (cards == null) {
                   return const SizedBox.shrink();
                 }
                 return Padding(
-                  padding: const EdgeInsets.only(top: 5, bottom: 4),
+                  padding: EdgeInsets.only(
+                      top: resolveParam(text) != null ? 8 : 0, bottom: 4),
                   child: cards,
                 );
               },
@@ -189,6 +189,7 @@ class Message extends MiStatelessWidget {
       resolveParamToString(text) ?? '',
       style: TextStyle(
         fontSize: 15,
+        fontWeight: FontWeight.w400,
         color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
       ),
     );
@@ -196,7 +197,6 @@ class Message extends MiStatelessWidget {
 
   Widget? buildCards({
     required BuildContext context,
-    required BoxConstraints constraints,
     required bool active,
   }) {
     return null;

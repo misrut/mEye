@@ -10,11 +10,11 @@ class FocusOnRoute extends MiAction {
   const FocusOnRoute();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     dynamic route = DataUtil.getValue(
       key: "\${${MapCubit.routeKey}}",

@@ -8,11 +8,11 @@ class EnvReadAction extends MiAction {
   const EnvReadAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     String envKey = action['envKey'];
     String? envValueStr = dotenv.env[envKey];

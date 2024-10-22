@@ -9,11 +9,11 @@ class DecrementCartAction extends MiAction {
   const DecrementCartAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     Map? product = action['product'];
     Map productCartMap = getValue(

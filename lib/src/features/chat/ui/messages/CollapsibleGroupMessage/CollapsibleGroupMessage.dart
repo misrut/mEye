@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+
+import 'CollapsibleGroupCard.dart';
+
+class CollapsibleGroupMessage extends ChatMessageCardList {
+  final Param<Map, Map>? groupCard;
+  final Param<Map, Map>? childCard;
+  final Param<dynamic, String>? innerChildListKey;
+
+  @override
+  const CollapsibleGroupMessage({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required super.index,
+    required super.text,
+    required super.actions,
+    required super.sentByClient,
+    required super.delay,
+    required super.data,
+    required this.groupCard,
+    required this.childCard,
+    required this.innerChildListKey,
+  });
+
+  @override
+  double get runSpacing => 8;
+
+  @override
+  double get spacing => 8;
+
+  @override
+  Widget? buildCards({
+    required BuildContext context,
+    required bool active,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        dynamic resolvedData = getData();
+        if (resolvedData is List) {
+          List list = resolvedData;
+          if (list.isNotEmpty) {
+            return Wrap(
+              spacing: spacing,
+              runSpacing: runSpacing,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (int index = 0; index < list.length; index++)
+                  Builder(
+                    builder: (context) {
+                      Map newWidgetArgs = {};
+                      if (resolveParam(data) == list) {
+                        newWidgetArgs = DataUtil.updateWidgetArgs(
+                            widgetArgs, ['\${[$index]}']);
+                      } else {
+                        newWidgetArgs = Map.from(widgetArgs ?? {});
+                      }
+                      return buildConstrainedCard(
+                            data: list[index],
+                            widgetArgs: newWidgetArgs,
+                            active: active,
+                            constraints: constraints,
+                            index: index,
+                          ) ??
+                          const SizedBox.shrink();
+                    },
+                  ),
+              ],
+            );
+          }
+        }
+        if (resolvedData != null) {
+          return buildConstrainedCard(
+                data: resolvedData,
+                widgetArgs: widgetArgs ?? {},
+                active: active,
+                constraints: constraints,
+                index: 0,
+              ) ??
+              const SizedBox.shrink();
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+
+  @override
+  Widget? buildCard({
+    required dynamic data,
+    required Map widgetArgs,
+    required bool active,
+  }) {
+    return null;
+  }
+
+  Widget? buildConstrainedCard({
+    required dynamic data,
+    required Map widgetArgs,
+    required bool active,
+    required BoxConstraints constraints,
+    required int index,
+  }) {
+    return CollapsibleGroupCardBody(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      padding: padding,
+      margin: margin,
+      alignment: alignment,
+      color: color,
+      width: width,
+      height: height,
+      data: data,
+      active: active,
+      groupCard: groupCard,
+      childCard: childCard,
+      innerChildListKey: innerChildListKey,
+      constraints: constraints,
+      index: index,
+    );
+  }
+}

@@ -15,9 +15,9 @@ class MiListViewBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiListView(
       cubit: factory.cubit,
@@ -38,7 +38,7 @@ class MiListViewBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
       miFactory: factory,
       childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+          Param.nullable<Map, Map>(
         component['childComponent'],
       ),
       emptyDisplayText:

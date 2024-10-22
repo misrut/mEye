@@ -10,10 +10,10 @@ import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class DefaultPageLayout extends PageLayout {
-  final Param<Widget, Map<String, dynamic>>? header;
+  final Param<Widget, Map>? header;
   final Param<List<Widget>, List>? body;
   final Param<double, num>? bodySpacing;
-  final Param<Widget, Map<String, dynamic>>? footer;
+  final Param<Widget, Map>? footer;
   final Param<bool, bool>? canRefresh;
   final Param<String, String>? layoutConfig;
   final Param<List<Widget>, List>? buttons;

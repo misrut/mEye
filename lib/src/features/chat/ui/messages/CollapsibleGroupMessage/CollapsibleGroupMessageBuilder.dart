@@ -6,21 +6,21 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-import 'CardMessage.dart';
+import 'CollapsibleGroupMessage.dart';
 
-class CardMessageBuilder implements IMiWidgetBuilder {
-  static const componentName = 'cardMessage';
-  static const componentTypeName = 'card';
+class CollapsibleGroupMessageBuilder implements IMiWidgetBuilder {
+  static const componentName = 'collapsibleGroupMessage';
+  static const componentTypeName = 'collapsibleGroup';
 
-  const CardMessageBuilder();
+  const CollapsibleGroupMessageBuilder();
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
-    return CardMessage(
+    return CollapsibleGroupMessage(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
@@ -40,12 +40,10 @@ class CardMessageBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
-      line1: Param.nullable<String, String>(component['line1']),
-      line2: Param.nullable<String, String>(component['line2']),
-      line3: Param.nullable<String, String>(component['line3']),
-      action: Param.nullable(component['action']),
+      groupCard: Param.nullable<Map, Map>(component['groupCard']),
+      childCard: Param.nullable<Map, Map>(component['childCard']),
+      innerChildListKey:
+          Param.nullable<dynamic, String>(component['innerChildListKey']),
     );
   }
 }
