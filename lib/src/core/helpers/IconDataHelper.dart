@@ -57,6 +57,8 @@ class IconDataHelper {
       "admin_panel_settings" => Icons.admin_panel_settings,
       "calculate_outlined" => Icons.calculate_outlined,
       "arrow_outward_rounded" => Icons.arrow_outward_rounded,
+      "mail_outline_outlined" => Icons.mail_outline_outlined,
+      "play_arrow_outlined" => Icons.play_arrow_outlined,
       _ => null,
     };
   }
