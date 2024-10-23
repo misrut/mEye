@@ -2,14 +2,14 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-class MiLargeCard extends MiStatefulWidget {
+class MiLargeCard extends MiStatefulWidgetOld {
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;
   final Param<List, List>? sections;
@@ -164,8 +164,8 @@ class MiLargeCard extends MiStatefulWidget {
     return finalSections.whereType<Widget>().toList();
   }
 
-  Widget? _buildSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget? _buildSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     switch (section['sectionType']) {
       case 'button':
         return _buildButtonSection(constraints, section, widgetArgs);
@@ -177,14 +177,13 @@ class MiLargeCard extends MiStatefulWidget {
         return _buildCollapsibleSection(constraints, section, widgetArgs);
     }
     if (section['component'] != null) {
-      return cubit?.miFactory
-          .build(section.cast<String, dynamic>(), cubit!, widgetArgs);
+      return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
   }
 
-  Widget _buildButtonSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildButtonSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
     dynamic resolvedLine2;
     if (section['line2'] is String) {
@@ -233,8 +232,8 @@ class MiLargeCard extends MiStatefulWidget {
     );
   }
 
-  Widget _buildListSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildListSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
     if (list == null || list.isEmpty) {
       return const SizedBox.shrink();
@@ -258,7 +257,7 @@ class MiLargeCard extends MiStatefulWidget {
             padding: EdgeInsets.only(bottom: section['spacing'] ?? 8),
             child: Builder(
               builder: (context) {
-                Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+                Map newWidgetArgs = DataUtil.updateWidgetArgs(
                     Map.from(widgetArgs ?? {}),
                     [section['listKey'], '\${[$i]}']);
                 if (section['childComponent'] != null) {
@@ -331,8 +330,8 @@ class MiLargeCard extends MiStatefulWidget {
     );
   }
 
-  Widget _buildTextMatrixSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildTextMatrixSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     List<Widget> list = [];
     if ((section['array'] as List? ?? []).isEmpty) {
       return const SizedBox.shrink();
@@ -354,8 +353,7 @@ class MiLargeCard extends MiStatefulWidget {
         itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
         itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
       }
-      Widget? itemWidget = cubit?.miFactory
-          .build(itemMap.cast<String, dynamic>(), cubit!, widgetArgs);
+      Widget? itemWidget = cubit?.miFactory.build(itemMap, cubit!, widgetArgs);
       if (itemWidget != null) {
         list.add(itemWidget);
       }
@@ -372,8 +370,8 @@ class MiLargeCard extends MiStatefulWidget {
     );
   }
 
-  Widget _buildCollapsibleSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildCollapsibleSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     if (section['sections'] == null) {
       return const SizedBox.shrink();
     }
@@ -562,8 +560,8 @@ class MiLargeCard extends MiStatefulWidget {
     return finalSections.whereType<pw.Widget>().toList();
   }
 
-  pw.Widget? _buildPwSection(pw.BoxConstraints? constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  pw.Widget? _buildPwSection(
+      pw.BoxConstraints? constraints, Map section, Map? widgetArgs) {
     switch (section['sectionType']) {
       case 'list':
         return _buildPwListSection(constraints, section, widgetArgs);
@@ -575,8 +573,8 @@ class MiLargeCard extends MiStatefulWidget {
     return null;
   }
 
-  pw.Widget _buildPwCollapsibleSection(pw.BoxConstraints? constraints,
-      Map section, Map<String, dynamic>? widgetArgs) {
+  pw.Widget _buildPwCollapsibleSection(
+      pw.BoxConstraints? constraints, Map section, Map? widgetArgs) {
     if (section['sections'] == null) {
       return pw.SizedBox.shrink();
     }
@@ -600,8 +598,8 @@ class MiLargeCard extends MiStatefulWidget {
     }
   }
 
-  pw.Widget _buildPwTextMatrixSection(pw.BoxConstraints? constraints,
-      Map section, Map<String, dynamic>? widgetArgs) {
+  pw.Widget _buildPwTextMatrixSection(
+      pw.BoxConstraints? constraints, Map section, Map? widgetArgs) {
     List<pw.Widget> list = [];
     if ((section['array'] as List? ?? []).isEmpty) {
       return pw.SizedBox.shrink();
@@ -631,7 +629,7 @@ class MiLargeCard extends MiStatefulWidget {
         ),
       );
       // pw.Widget? itemWidget = cubit?.miFactory
-      //     .build(itemMap.cast<String, dynamic>(), cubit!, widgetArgs);
+      //     .build(itemMap.cast(), cubit!, widgetArgs);
       list.add(itemWidget);
     }
     return pw.Row(
@@ -646,8 +644,8 @@ class MiLargeCard extends MiStatefulWidget {
     );
   }
 
-  pw.Widget _buildPwListSection(pw.BoxConstraints? constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  pw.Widget _buildPwListSection(
+      pw.BoxConstraints? constraints, Map section, Map? widgetArgs) {
     List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
     if (list == null || list.isEmpty) {
       return pw.SizedBox.shrink();
@@ -671,7 +669,7 @@ class MiLargeCard extends MiStatefulWidget {
             padding: pw.EdgeInsets.only(bottom: section['spacing'] ?? 8),
             child: pw.Builder(
               builder: (context) {
-                Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+                Map newWidgetArgs = DataUtil.updateWidgetArgs(
                     Map.from(widgetArgs ?? {}),
                     [section['listKey'], '\${[$i]}']);
                 if (section['childComponent'] != null) {

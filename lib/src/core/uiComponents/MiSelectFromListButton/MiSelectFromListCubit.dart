@@ -10,7 +10,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
   void init() async {
     emit(state.copyWith(
         pageState: PageState.loading, data: Map.from(state.pageArgs)));
-    Map<String, dynamic> apiCall =
+    Map apiCall =
         getData(key: "\${pageItemsApi}", widgetArgs: null);
     apiCall['stateKey'] = '\${itemResponse}';
     await invokeAction(action: apiCall, widgetArgs: null);
@@ -67,10 +67,10 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
   }
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == 'save') {
       await save();
@@ -116,7 +116,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
             .cast<Map>()
             .toList();
     List list = items.where((element) => element['selected'] == true).toList();
-    Map<String, dynamic>? saveApiCall =
+    Map? saveApiCall =
         getData(key: "\${pageSaveApi}", widgetArgs: null);
     if (saveApiCall != null) {
       saveApiCall['data']['ITEMS'] = list;
@@ -127,11 +127,11 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
     }
   }
 
-  // Future<List<Map<String, dynamic>>> save() async {
-  //   List<Map<String, dynamic>> items =
+  // Future<List<Map>> save() async {
+  //   List<Map> items =
   //       ((getData(key: "\${itemResponse.ITEMS}", widgetArgs: null) as List?) ??
   //               [])
-  //           .cast<Map<String, dynamic>>()
+  //           .cast<Map>()
   //           .toList();
   //   return items.where((element) => element['selected'] == true).toList();
   // }

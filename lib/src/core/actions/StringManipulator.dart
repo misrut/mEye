@@ -7,11 +7,11 @@ class StringManipulatorAction extends MiAction {
   const StringManipulatorAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     String? string = resolve(action['string'], cubit, data, widgetArgs);
     String? pattern = action['pattern'];

@@ -10,10 +10,10 @@ class GLCubit extends MiCubit<GLState> {
   }) : super(GLState.init());
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     return data;
   }

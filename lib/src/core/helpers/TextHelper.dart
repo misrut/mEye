@@ -5,18 +5,18 @@ import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
 class TextHelper {
   static Widget? get({
     required dynamic item,
-    required Map<String, dynamic> textDefault,
+    required Map textDefault,
     required MiFactory factory,
-    required Map<String, dynamic> widgetArgs,
+    required Map widgetArgs,
   }) {
     if (item != null) {
-      Map<String, dynamic>? text;
+      Map? text;
       if (item is String) {
         text = {
           'component': 'text',
           'text': item,
         };
-      } else if (item is Map<String, dynamic> &&
+      } else if (item is Map &&
           item['component'] == MiTextBuilder.componentName) {
         text = item;
       }

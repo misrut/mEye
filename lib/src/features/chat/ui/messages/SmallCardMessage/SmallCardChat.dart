@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class CustomCard extends BaseMessageCard {
+class SmallCardChat extends ChatMessageCard {
   final Param<String, String>? line1;
   final Param<String, String>? line2;
   final Param<String, String>? line3;
 
-  const CustomCard({
+  const SmallCardChat({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -18,7 +18,6 @@ class CustomCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required this.line1,
     required this.line2,
@@ -45,7 +44,6 @@ class CustomCard extends BaseMessageCard {
               }
             },
       child: Container(
-        width: constraints.maxWidth,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: cardColor,

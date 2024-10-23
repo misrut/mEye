@@ -9,11 +9,11 @@ class SetTextFieldAction extends MiAction {
   const SetTextFieldAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     Map props = {
       "label": action['label'],
@@ -21,7 +21,16 @@ class SetTextFieldAction extends MiAction {
       "validationRegex": action['validationRegex'],
       "validationMessage": action['validationMessage'],
       "nextAction": action['nextAction'],
+      "focus": action['focus'],
     };
+    if (action['focus'] == true) {
+      Future.delayed(const Duration(milliseconds: 600)).then((_) {
+        (cubit as ChatCubit).focusNode.requestFocus();
+        Future.delayed(const Duration(milliseconds: 1000)).then((_) {
+          cubit.scrollToBottom();
+        });
+      });
+    }
     DataUtil.updateValue(
       key: "\${${ChatCubit.textFieldPropsKey}}",
       value: props,

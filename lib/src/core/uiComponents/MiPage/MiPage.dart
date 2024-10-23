@@ -15,7 +15,7 @@ import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
   final T cubit;
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MiPage({
     super.key,
@@ -25,7 +25,11 @@ class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget? drawer = context.read<DrawerRepository?>()?.getDrawer(cubit);
+    bool showDrawer = pageArgs?['uiConfig']?['showDrawer'] ?? true;
+    Widget? drawer;
+    if (showDrawer) {
+      drawer = context.read<DrawerRepository?>()?.getDrawer(cubit);
+    }
     return Scaffold(
       drawer: drawer,
       body: getChild(),
@@ -51,7 +55,7 @@ class MiPageView<T extends MiCubit<E>, E extends MiState>
     required this.cubit,
   });
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
   final T cubit;
 
   @override

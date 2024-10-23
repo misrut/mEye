@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class ActionCard extends BaseMessageCard {
+class ActionCard extends ChatMessageCard {
   final Param<String, String>? label;
   final Param<bool, bool>? large;
   final Param<bool, bool>? center;
@@ -18,20 +18,12 @@ class ActionCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required this.label,
     required this.large,
     required this.center,
     required super.action,
   });
-
-  @override
-  double? get cardWidth {
-    return (resolveParam(large) ?? false)
-        ? constraints.maxWidth
-        : constraints.maxWidth / 2 - 5;
-  }
 
   @override
   Alignment? get cardAlignment {

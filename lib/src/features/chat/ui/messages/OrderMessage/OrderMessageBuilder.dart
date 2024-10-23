@@ -16,9 +16,9 @@ class OrderMessageBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return OrderMessage(
       cubit: factory.cubit,
@@ -40,8 +40,6 @@ class OrderMessageBuilder implements IMiWidgetBuilder {
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
-      initialCount: Param.nullable<int, int>(component['initialCount']),
-      incrementCount: Param.nullable<int, int>(component['incrementCount']),
       action: Param.nullable<String, String>(component['action']),
     );
   }

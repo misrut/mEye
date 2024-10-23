@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-class OrderCard extends BaseMessageCard {
+class OrderCard extends ChatMessageCard {
   const OrderCard({
     super.key,
     required super.cubit,
@@ -15,7 +15,6 @@ class OrderCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
     required super.action,
   });
@@ -154,7 +153,7 @@ class OrderCard extends BaseMessageCard {
     );
   }
 
-  FutureOr<void>? _showPaymentMessage(Map<String, dynamic> orderData) {
+  FutureOr<void>? _showPaymentMessage(Map orderData) {
     if (orderData["PAYMENT_LINK"] != null) {
       return cubit?.invokeAction(
         action: [

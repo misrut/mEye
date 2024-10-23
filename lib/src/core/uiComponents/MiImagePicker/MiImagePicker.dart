@@ -16,14 +16,14 @@ import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
-class MiImagePicker extends MiStatefulWidget {
+class MiImagePicker extends MiStatefulWidgetOld {
   final Param<dynamic, String>? imagePath;
   final Param<String, String>? folderPath;
   final Param<bool, bool>? public;
@@ -193,13 +193,13 @@ class MiImagePicker extends MiStatefulWidget {
         String contentTypeKey = DataUtil.extractKey(
             key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
         apiData[contentTypeKey] = contentType;
-        Map<String, dynamic> apiCall = {
+        Map apiCall = {
           "actionType": "apiCall",
           "path": resolvedSignedUrlApi['path'],
           "data": apiData
         };
         apiCall['stateKey'] = '\${response}';
-        Map<String, dynamic>? tempData = {};
+        Map? tempData = {};
         tempData = await cubit?.executeAction(
           action: apiCall,
           data: tempData,
@@ -235,7 +235,7 @@ class MiImagePicker extends MiStatefulWidget {
       String extension = file.name.split('.').last;
       String type = MimeUtil.fromExtension(extension);
       int length = await file.length();
-      Map<String, dynamic> headers = {
+      Map headers = {
         "Content-Type": type,
         "Content-Length": length.toString(),
         "Access-Control-Allow-Origin": '*',
@@ -246,7 +246,7 @@ class MiImagePicker extends MiStatefulWidget {
       Response response = await Dio().put(
         signedUrl,
         options: Options(
-          headers: headers,
+          headers: headers.cast<String, dynamic>(),
         ),
         data: file.openRead(),
       );

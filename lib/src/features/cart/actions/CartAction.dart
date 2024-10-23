@@ -7,14 +7,14 @@ class CartAction extends MiAction {
   const CartAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     String? actionName = resolve(action['actionName'], cubit, data, widgetArgs);
-    Map<String, dynamic> newAction = Map<String, dynamic>.from(action);
+    Map newAction = Map.from(action);
     newAction.remove('actionName');
     newAction['actionType'] = "cartAction_$actionName";
     data = await cubit.resolveAction(

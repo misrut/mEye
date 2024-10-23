@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageList.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
-import 'CustomCard.dart';
+import 'SmallCardChat.dart';
 
-class CardMessage extends BaseMessageList {
+class SmallCardMessage extends ChatMessageCardList {
   final Param<String, String>? line1;
   final Param<String, String>? line2;
   final Param<String, String>? line3;
   final Param? action;
 
   @override
-  const CardMessage({
+  const SmallCardMessage({
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -27,8 +27,6 @@ class CardMessage extends BaseMessageList {
     required super.sentByClient,
     required super.delay,
     required super.data,
-    required super.initialCount,
-    required super.incrementCount,
     required this.line1,
     required this.line2,
     required this.line3,
@@ -36,25 +34,12 @@ class CardMessage extends BaseMessageList {
   });
 
   @override
-  int get defaultInitialCount => 4;
-
-  @override
-  int get defaultIncrementCount => 4;
-
-  @override
-  double get spacing => 10;
-
-  @override
-  double get runSpacing => 10;
-
-  @override
   Widget? buildCard({
     required dynamic data,
-    required Map<String, dynamic> widgetArgs,
-    required BoxConstraints constraints,
+    required Map widgetArgs,
     required bool active,
   }) {
-    return CustomCard(
+    return SmallCardChat(
       cubit: cubit,
       widgetArgs: widgetArgs,
       padding: padding,
@@ -64,7 +49,6 @@ class CardMessage extends BaseMessageList {
       width: width,
       height: height,
       data: data,
-      constraints: constraints,
       active: active,
       line1: line1,
       line2: line2,

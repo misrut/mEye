@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ITheme {
   const ITheme();
 
-  Map<String, dynamic> get themeData => {
+  Map get themeData => {
         "textField": {
           "fontSize": 14,
           "labelBehaviour": "inline",

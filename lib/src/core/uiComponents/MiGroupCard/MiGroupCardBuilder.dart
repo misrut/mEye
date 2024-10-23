@@ -15,9 +15,9 @@ class MiGroupCardBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiGroupCard(
       cubit: factory.cubit,
@@ -38,7 +38,7 @@ class MiGroupCardBuilder implements IMiWidgetBuilder {
       searchable: Param.nullable<bool, bool>(component['searchable']),
       miFactory: factory,
       childComponent:
-          Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+          Param.nullable<Map, Map>(
         component['childComponent'],
       ),
       title: Param.nullable<String, String>(component['title']),

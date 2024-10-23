@@ -9,6 +9,7 @@ import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
+import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
@@ -53,6 +54,7 @@ import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
+import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 
 part 'MiState.dart';
 
@@ -130,6 +132,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     PrintAction printAction = const PrintAction(),
     CheckLocationStatusAction checkLocationStatusAction =
         const CheckLocationStatusAction(),
+    EnvReadAction envReadAction = const EnvReadAction(),
+    ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
     CaptureBrowserData captureBrowserDataAction = const CaptureBrowserData(),
     CaptureUserAgentMobile captureUserAgentMobileAction =
         const CaptureUserAgentMobile(),
@@ -161,6 +165,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     actionProcessors[PrintAction.actionType] = printAction;
     actionProcessors[CheckLocationStatusAction.actionType] =
         checkLocationStatusAction;
+    actionProcessors[EnvReadAction.actionType] = envReadAction;
+    actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
     actionProcessors[CaptureBrowserData.actionType] = captureBrowserDataAction;
     actionProcessors[CaptureUserAgentMobile.actionType] =
         captureUserAgentMobileAction;
@@ -179,9 +185,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     return null;
   }
 
-  void getPageDataFromAPI({Map<String, dynamic>? pageArgs}) async {
+  void getPageDataFromAPI({Map? pageArgs}) async {
     if (pageArgs != null) {
-      Map<String, dynamic>? uiConfig;
+      Map? uiConfig;
       // try {
       //   Map? appConfig = jsonDecode(app_configPageJsonEg);
       //   String? route = pageArgs['route'];
@@ -247,12 +253,12 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   FutureOr<void> invokeAction({
     required dynamic action,
-    required Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic>? stateData,
+    required Map? widgetArgs,
+    Map? stateData,
   }) async {
     try {
       if (action != null) {
-        Map<String, dynamic> data = Map.from(stateData ?? state.data);
+        Map data = Map.from(stateData ?? state.data);
         await reportingRepository?.log(
             "Executing action: ${action.toString()}, data: ${data.toString()}");
         data = await resolveAction(
@@ -290,10 +296,10 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
   }
 
-  Future<Map<String, dynamic>> resolveAction({
+  Future<Map> resolveAction({
     required dynamic action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action is Map) {
       if (action['condition'] != null) {
@@ -330,7 +336,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
           );
         }
         return await executeAction(
-          action: action.cast<String, dynamic>(),
+          action: action,
           data: data,
           widgetArgs: widgetArgs,
         );
@@ -356,10 +362,10 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     return data;
   }
 
-  Future<Map<String, dynamic>> executeAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> executeAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     await onExecuteStart(
       action: action,
@@ -391,9 +397,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   }
 
   Future<void> onExecuteStart({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == 'apiCall') {
       if (state.pageState != PageState.loading) {
@@ -407,9 +413,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   }
 
   Future<void> onExecuteEnd({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == 'apiCall') {
       emit(state.copyWith(
@@ -418,15 +424,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
   }
 
-  FutureOr<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  FutureOr<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   });
 
   dynamic getData({
     required String key,
-    required Map<String, dynamic>? widgetArgs,
+    required Map? widgetArgs,
   }) {
     return DataUtil.getValue(
       key: key,
@@ -439,9 +445,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   void updateData({
     required String key,
     required dynamic value,
-    required Map<String, dynamic>? widgetArgs,
+    required Map? widgetArgs,
   }) {
-    Map<String, dynamic> data = Map.from(state.data);
+    Map data = Map.from(state.data);
     DataUtil.updateValue(
         key: key, value: value, data: data, extraArgs: widgetArgs);
     if (!isClosed) {
@@ -452,7 +458,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
   }
 
-  // dynamic _getValue(String dataKey, [Map<String, dynamic>? widgetArgs]) {
+  // dynamic _getValue(String dataKey, [Map? widgetArgs]) {
   //   return DataUtil.getValue(
   //     key: dataKey,
   //     data: cubit?.state.data,
@@ -464,7 +470,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   dynamic resolve(
     dynamic value, {
     bool root = false,
-    Map<String, dynamic>? widgetArgs,
+    Map? widgetArgs,
   }) {
     dynamic getValue(String dataKey) {
       if (root) {
@@ -474,7 +480,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
 
     if (value != null) {
-      if (value is Map<String, dynamic> && value['condition'] != null) {
+      if (value is Map && value['condition'] != null) {
         value = ConditionalsUtil.resolveCondition(
           conditionMap: value,
           getValue: getValue,
@@ -498,7 +504,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required List? props,
     required String? nestedListKey,
     required List? nestedProps,
-    required Map<String, dynamic>? widgetArgs,
+    required Map? widgetArgs,
   }) {
     if (listKey == null || props == null) {
       return;
@@ -518,7 +524,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
     List list = getData(key: listKey, widgetArgs: widgetArgs) ?? [];
     for (int i = 0; i < list.length; i++) {
-      Map<String, dynamic> newWidgetArgs =
+      Map newWidgetArgs =
           DataUtil.updateWidgetArgs(widgetArgs, [listKey, '\${[$i]}']);
       bool hasMatch = checkMatch(list[i], props);
       bool itemHasMatch = false;
@@ -526,7 +532,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         List nestedList =
             getData(key: nestedListKey, widgetArgs: newWidgetArgs) ?? [];
         for (int j = 0; j < nestedList.length; j++) {
-          Map<String, dynamic> newNestedWidgetArgs = DataUtil.updateWidgetArgs(
+          Map newNestedWidgetArgs = DataUtil.updateWidgetArgs(
               newWidgetArgs, [nestedListKey, '\${[$j]}']);
           bool nestedHasMatch = checkMatch(nestedList[j], nestedProps);
           if (nestedHasMatch) {

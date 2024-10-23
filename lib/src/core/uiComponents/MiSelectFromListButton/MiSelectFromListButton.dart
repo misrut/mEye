@@ -47,15 +47,14 @@ class MiSelectFromListButton extends MiStatelessWidget {
   });
 
   void onTap(BuildContext context) async {
-    Map<String, dynamic>? resolvedPageSaveApi;
+    Map? resolvedPageSaveApi;
     if (pageSaveApi?.value != null) {
       resolvedPageSaveApi = (DataUtil.resolveValue(
         value: pageSaveApi?.value,
         data: cubit!.state.data,
         extraArgs: widgetArgs,
         context: cubit!.context,
-      ) as Map?)
-          ?.cast<String, dynamic>();
+      ) as Map?);
     }
     var resolvedPageItemsQuantity = resolveParam(pageItemsQuantity);
     var updatedList = await Navigator.of(context).push(
@@ -82,20 +81,19 @@ class MiSelectFromListButton extends MiStatelessWidget {
     if (resolvedPageSaveApi != null) {
       cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
     } else if (updatedList is List) {
-      Map<String, dynamic>? resolvedPagePopAction;
+      Map? resolvedPagePopAction;
       if (pagePopAction?.value != null) {
         resolvedPagePopAction = (resolve(
           pagePopAction?.value,
           widgetArgs: widgetArgs,
-        ) as Map?)
-            ?.cast<String, dynamic>();
+        ) as Map?);
       }
       if (pagePopAction?.value != null) {
         cubit?.invokeAction(action: [
           {
             "actionType": "updateData",
             "key": "${selectedItems?.value}",
-            "value": updatedList.cast<Map<String, dynamic>>(),
+            "value": updatedList.cast<Map>(),
           },
           resolvedPagePopAction,
         ], widgetArgs: widgetArgs);
@@ -104,7 +102,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
           {
             "actionType": "updateData",
             "key": "${selectedItems?.value}",
-            "value": updatedList.cast<Map<String, dynamic>>(),
+            "value": updatedList.cast<Map>(),
           },
         ], widgetArgs: widgetArgs);
       }

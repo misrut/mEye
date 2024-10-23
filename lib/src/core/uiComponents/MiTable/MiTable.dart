@@ -5,11 +5,11 @@ import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
-class MiTable extends MiStatefulWidget {
+class MiTable extends MiStatefulWidgetOld {
   final Param<List, List>? data;
   final Param<List, List>? columns;
   final Param<bool, bool>? canSelectRow;
@@ -525,16 +525,16 @@ class MiTable extends MiStatefulWidget {
             ),
             const Spacer(),
             Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (resolvedCanSelectRow)
-                    getCheckbox(
-                      data: data,
-                      columns: columns,
-                      rowIndex: rowIndex,
-                    )
-                ],
-              ),
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (resolvedCanSelectRow)
+                  getCheckbox(
+                    data: data,
+                    columns: columns,
+                    rowIndex: rowIndex,
+                  )
+              ],
+            ),
           ],
         ),
       ),

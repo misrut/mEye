@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.d
 
 class MapPage extends StatefulWidget {
   final String? uiConfig;
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MapPage({
     super.key,
@@ -27,7 +27,7 @@ class _MapPageState extends State<MapPage> {
 
   @override
   Widget build(BuildContext context) {
-    Map<String, dynamic> updatedPageArgs = Map.from(widget.pageArgs ?? {});
+    Map updatedPageArgs = Map.from(widget.pageArgs ?? {});
     updatedPageArgs['json'] ??= widget.uiConfig;
     return MiPage<MapCubit, MiState>(
       cubit: chatCubit,

@@ -7,11 +7,11 @@ class ReorderListAction extends MiAction {
   const ReorderListAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     dynamic pageTitle = resolve(action['pageTitle'], cubit, data, widgetArgs);
     Map pageItemsApi = resolve(action['pageItemsApi'], cubit, data, widgetArgs,

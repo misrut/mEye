@@ -19,7 +19,7 @@ class MiGroupCardList extends MiStatelessWidget {
   final Param<double, num>? titleSize;
   final Param<List, List>? buttons;
   final MiFactory? miFactory;
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
+  final Param<Map, Map>? childComponent;
 
   const MiGroupCardList({
     super.key,
@@ -64,7 +64,7 @@ class MiGroupCardList extends MiStatelessWidget {
     num? titleSize,
     List? buttons,
     MiFactory? miFactory,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
   })  : listKey = Param(listKey),
         innerListKey = Param(innerListKey),
         spacing = Param(spacing, DoubleHelper.get),
@@ -106,7 +106,7 @@ class MiGroupCardList extends MiStatelessWidget {
                       resolveParam(listKey)?[index]?['match'] == false) {
                     return const SizedBox.shrink();
                   }
-                  Map<String, dynamic> newWidgetArgs =
+                  Map newWidgetArgs =
                       DataUtil.updateWidgetArgs(
                           widgetArgs, [listKey?.value, '\${[$index]}']);
                   return Padding(

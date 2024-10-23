@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
-  final Param<Widget, Map<String, dynamic>>? header;
+  final Param<Widget, Map>? header;
+  final Param<Map, Map>? progressBarConfig;
 
   const ChatPageLayout({
     super.key,
@@ -21,52 +23,58 @@ class ChatPageLayout extends PageLayout {
     required super.height,
     required super.bgColor,
     required this.header,
+    required this.progressBarConfig,
   });
+
+  // @override
+  // bool get listenToStateChanges => false;
 
   @override
   Widget buildPageLayout(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        // if ((cubit as ChatCubit).seenOffset != 0) {
+        //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        //     (cubit as ChatCubit).scrollToBottom();
+        //   });
+        // }
         return SizedBox(
           height: constraints.maxHeight,
           width: constraints.maxWidth,
           child: BlocBuilder<ChatCubit, ChatState>(
             bloc: cubit as ChatCubit,
             builder: (context, state) {
-              return Stack(
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      resolveParam(header) ?? const SizedBox.shrink(),
-                      // const SizedBox(height: 10),
-                      Flexible(
-                        child: Stack(
-                          alignment: Alignment.bottomCenter,
-                          children: [
-                            ListView.builder(
-                              controller: (cubit as ChatCubit).scrollController,
-                              reverse: false,
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: state.messages.length,
-                              padding: const EdgeInsets.only(top: 10),
-                              itemBuilder: (context, index) {
-                                return state.messages[index];
-                              },
-                            ),
-                            Align(
-                              alignment: Alignment.bottomRight,
-                              child: _buildScrollButton(state),
-                            )
-                          ],
+                  resolveParam(header) ?? const SizedBox.shrink(),
+                  if (resolveParam(progressBarConfig) != null)
+                    buildProgressBar(constraints),
+                  // const SizedBox(height: 10),
+                  Flexible(
+                    child: Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        ListView.builder(
+                          controller: (cubit as ChatCubit).scrollController,
+                          reverse: false,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: state.messages.length,
+                          padding: const EdgeInsets.only(top: 10),
+                          itemBuilder: (context, index) {
+                            return state.messages[index];
+                          },
                         ),
-                      ),
-                      _buildSuggestions(state),
-                      _buildMessageSend(state),
-                    ],
+                        Align(
+                          alignment: Alignment.bottomRight,
+                          child: _buildScrollButton(state),
+                        )
+                      ],
+                    ),
                   ),
-                  // _buildPopup(state, constraints),
+                  _buildSuggestions(state),
+                  _buildMessageSend(state),
                 ],
               );
             },
@@ -76,9 +84,164 @@ class ChatPageLayout extends PageLayout {
     );
   }
 
+  int getCurrentPointIndex(List progressPoints) {
+    for (int i = 0; i < progressPoints.length; i++) {
+      Map condition = {
+        "condition": progressPoints[i]['progressCondition'],
+        "true": true,
+        "false": false,
+      };
+      if (resolve(condition) == false) {
+        return i;
+      }
+    }
+    return progressPoints.length;
+  }
+
+  Widget buildProgressBar(BoxConstraints constraints) {
+    Map config = resolveParam(progressBarConfig)!;
+    List progressPoints = config['progressPoints'] ?? [];
+    if (progressPoints.isEmpty || progressPoints.length == 1) {
+      return const SizedBox.shrink();
+    }
+    int currentPointIndex = getCurrentPointIndex(progressPoints);
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      width: constraints.maxWidth,
+      decoration: BoxDecoration(
+        color: resolveColor('white'),
+        border: Border(
+          bottom: BorderSide(
+            color: resolveColor('surfaceContainer') ?? Colors.black,
+            width: 1,
+          ),
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              for (int i = 0; i < progressPoints.length; i++)
+                Flexible(
+                  child: Align(
+                    alignment: i == 0
+                        ? Alignment.centerLeft
+                        : i == progressPoints.length - 1
+                            ? Alignment.centerRight
+                            : Alignment.center,
+                    child: Text(
+                      resolve(progressPoints[i]['label']),
+                      style: TextStyle(
+                        color: resolveColor(i < currentPointIndex
+                            ? 'tertiary'
+                            : i == currentPointIndex
+                                ? 'tertiary'
+                                : 'outline'),
+                        fontSize: 14,
+                        fontWeight: i < currentPointIndex
+                            ? FontWeight.w400
+                            : i == currentPointIndex
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    flex: currentPointIndex,
+                    child: Container(
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: resolveColor('tertiaryContainer'),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color:
+                              resolveColor('tertiaryContainer') ?? Colors.black,
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Flexible(
+                    flex: progressPoints.length - currentPointIndex - 1,
+                    child: Container(
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: resolveColor('onTertiary'),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: resolveColor('outline') ?? Colors.black,
+                          width: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  for (int i = 0; i < progressPoints.length; i++)
+                    Flexible(
+                      child: Align(
+                        alignment: i == 0
+                            ? Alignment.centerLeft
+                            : i == progressPoints.length - 1
+                                ? Alignment.centerRight
+                                : Alignment.center,
+                        child: Container(
+                          height: 30,
+                          width: 30,
+                          decoration: BoxDecoration(
+                            color: resolveColor(i < currentPointIndex
+                                ? 'tertiary'
+                                : i == currentPointIndex
+                                    ? 'onTertiary'
+                                    : 'neutral90'),
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(
+                              color: resolveColor(i < currentPointIndex
+                                      ? 'tertiary'
+                                      : i == currentPointIndex
+                                          ? 'tertiary'
+                                          : 'neutral90') ??
+                                  Colors.black,
+                              width: 1,
+                            ),
+                          ),
+                          child: MiIcon.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            icon: progressPoints[i]['icon'],
+                            color: i < currentPointIndex
+                                ? 'onTertiary'
+                                : i == currentPointIndex
+                                    ? 'tertiary'
+                                    : 'outline',
+                            size: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSuggestions(ChatState state) {
-    List<Map> suggestions = resolveParam(
-        Param((state.data['_SUGGESTIONS'] as List? ?? []).cast<Map>()));
+    List<Map?> suggestions =
+        resolve((state.data['_SUGGESTIONS'] as List? ?? []).cast<Map?>());
     if (suggestions.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -90,49 +253,50 @@ class ChatPageLayout extends PageLayout {
         spacing: 12,
         runSpacing: 10,
         children: [
-          for (Map suggestion in suggestions)
-            Builder(
-              builder: (context) {
-                Map resolvedSuggestion = resolveParam(Param(suggestion));
-                return GestureDetector(
-                  onTap: () {
-                    (cubit as ChatCubit?)?.selectSuggestion(
-                      suggestion: resolvedSuggestion,
-                      widgetArgs: widgetArgs,
-                    );
-                  },
-                  child: Container(
-                    // width: 181,
-                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                    decoration: BoxDecoration(
-                      color: (resolvedSuggestion['priority'] == true)
-                          ? resolveColor('accent')
-                          : resolveColor('white'),
-                      borderRadius: BorderRadius.circular(40),
-                      border: Border.all(
-                        color: resolveColor('accent') ?? Colors.black,
-                        width: 1.5,
+          for (Map? suggestion in suggestions)
+            if (resolve(suggestion) != null)
+              Builder(
+                builder: (context) {
+                  Map resolvedSuggestion = resolve(suggestion);
+                  return GestureDetector(
+                    onTap: () {
+                      (cubit as ChatCubit?)?.selectSuggestion(
+                        suggestion: resolvedSuggestion,
+                        widgetArgs: widgetArgs,
+                      );
+                    },
+                    child: Container(
+                      // width: 181,
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                      decoration: BoxDecoration(
+                        color: (resolvedSuggestion['priority'] == true)
+                            ? resolveColor('tertiary')
+                            : resolveColor('white'),
+                        borderRadius: BorderRadius.circular(40),
+                        border: Border.all(
+                          color: resolveColor('tertiary') ?? Colors.black,
+                          width: 1.5,
+                        ),
                       ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 0),
-                      child: Text(
-                        resolvedSuggestion['text'],
-                        // textWidthBasis: TextWidthBasis.parent,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: (resolvedSuggestion['priority'] == true)
-                              ? resolveColor('white')
-                              : resolveColor('darkAccent'),
-                          fontWeight: FontWeight.w700,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 0),
+                        child: Text(
+                          resolvedSuggestion['text'],
+                          // textWidthBasis: TextWidthBasis.parent,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: (resolvedSuggestion['priority'] == true)
+                                ? resolveColor('white')
+                                : resolveColor('tertiary'),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
-            )
+                  );
+                },
+              )
         ],
       ),
     );
@@ -204,7 +368,10 @@ class ChatPageLayout extends PageLayout {
     return ListenableBuilder(
       listenable: (cubit as ChatCubit).scrollController,
       builder: (context, snapshot) {
-        if ((cubit as ChatCubit).scrollController.position.hasViewportDimension) {
+        if ((cubit as ChatCubit)
+            .scrollController
+            .position
+            .hasViewportDimension) {
           if ((cubit as ChatCubit).scrollController.offset ==
               (cubit as ChatCubit).scrollController.position.maxScrollExtent) {
             return const SizedBox.shrink();
@@ -220,7 +387,7 @@ class ChatPageLayout extends PageLayout {
             },
             child: Container(
               decoration: BoxDecoration(
-                color: resolveColor('accent'),
+                color: resolveColor('tertiary'),
                 shape: BoxShape.circle,
                 // boxShadow: customBoxShadow,
               ),

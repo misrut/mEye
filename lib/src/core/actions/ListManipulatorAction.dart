@@ -7,11 +7,11 @@ class ListManipulatorAction extends MiAction {
   const ListManipulatorAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     List list = List.from(getValue(
           key: action['list'],
@@ -60,7 +60,7 @@ class ListManipulatorAction extends MiAction {
   }
 
   // dynamic firstWhere({
-  //   required List<Map<String, dynamic>> list,
+  //   required List<Map> list,
   //   required List condition,
   // }) {
   //   return list.firstWhere(

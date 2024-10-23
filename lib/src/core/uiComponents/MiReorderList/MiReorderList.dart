@@ -131,7 +131,7 @@ class MiReorderList extends MiStatelessWidget {
             );
           },
           itemBuilder: (context, index) {
-            Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+            Map newWidgetArgs = DataUtil.updateWidgetArgs(
                 widgetArgs, [listKey?.value, '\${[$index]}']);
             String? line1;
             String? line2;

@@ -51,7 +51,7 @@ class MiSliderState extends StatefulWidget {
   final String valueKey;
   final int divisions;
   final MiCubit? cubit;
-  final Map<String, dynamic>? widgetArgs;
+  final Map? widgetArgs;
 
   const MiSliderState({
     super.key,

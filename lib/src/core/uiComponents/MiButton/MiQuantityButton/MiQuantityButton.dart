@@ -37,7 +37,7 @@ class MiQuantityButton extends MiStatelessWidget {
       child: quantity <= 0
           ? InkWell(
               onTap: () {
-                Map<String, dynamic> incrementAction = {
+                Map incrementAction = {
                   "actionType": "updateData",
                   "key": quantityKey?.value,
                   "value": quantity + 1,
@@ -79,7 +79,7 @@ class MiQuantityButton extends MiStatelessWidget {
                     ? const SizedBox.shrink()
                     : InkWell(
                         onTap: () {
-                          Map<String, dynamic> decrementAction = {
+                          Map decrementAction = {
                             "actionType": "updateData",
                             "key": quantityKey?.value,
                             "value": quantity - 1,
@@ -114,7 +114,7 @@ class MiQuantityButton extends MiStatelessWidget {
                 ),
                 InkWell(
                   onTap: () {
-                    Map<String, dynamic> incrementAction = {
+                    Map incrementAction = {
                       "actionType": "updateData",
                       "key": quantityKey?.value,
                       "value": quantity + 1,

@@ -17,9 +17,9 @@ class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return CardWithBgPageLayout(
       cubit: factory.cubit,
@@ -52,7 +52,7 @@ class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
         component['bgColor'],
         factory.cubit.themeRepository.helper.get,
       ),
-      header: Param.nullable<Widget, Map<String, dynamic>>(
+      header: Param.nullable<Widget, Map>(
         factory.resolve(component['header'], widgetArgs),
       ),
       body: Param.nullable<List<Widget>, List>(
@@ -62,7 +62,7 @@ class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
         component['bodySpacing'],
         DoubleHelper.get,
       ),
-      footer: Param.nullable<Widget, Map<String, dynamic>>(
+      footer: Param.nullable<Widget, Map>(
         factory.resolve(component['footer'], widgetArgs),
       ),
       canRefresh: Param.nullable<bool, bool>(

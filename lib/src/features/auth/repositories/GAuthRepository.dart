@@ -37,7 +37,7 @@ class GAuthRepository extends IAuthRepository {
       GoogleSignInAuthentication googleAuth = await account.authentication;
       String? idToken = googleAuth.idToken;
       if (idToken != null) {
-        Map<String, dynamic> accountInfo = {};
+        Map accountInfo = {};
         List<String>? name = account.displayName?.split(" ");
         accountInfo["FIRST_NAME"] = name?[0];
         accountInfo["MIDDLE_NAME"] = "";
