@@ -25,6 +25,7 @@ class OpenWebViewAction extends MiAction {
           onCloseAction: action['onCloseAction'],
           onCloseDataKey: action['onCloseDataKey'],
           javascriptHandlers: action['javascriptHandlers'] ?? [],
+          webEventListeners: action['webEventListeners'] ?? [],
         ),
       ),
     );
