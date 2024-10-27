@@ -456,6 +456,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   void smartScrollToBottom() {
+    if (scrollController.hasClients == false) {
+      return;
+    }
     double offset = scrollController.offset;
     double maxOffset = scrollController.position.maxScrollExtent;
     double threshold = scrollController.position.viewportDimension;
