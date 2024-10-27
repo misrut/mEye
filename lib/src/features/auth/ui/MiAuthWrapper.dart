@@ -59,8 +59,7 @@ class _MiAuthWrapperState extends State<MiAuthWrapper> {
           }
         }
       },
-      buildWhen: (previous, current) =>
-          previous.authStatus != current.authStatus,
+    
       builder: (context, state) {
         String? redirectRoute;
         if (widget.authRedirect != null) {
