@@ -552,7 +552,7 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
                                   SizedBox(
                                     width: 100,
                                     child: Text(
-                                      ' (${charge['CHARGE_ITEM_NAME']})',
+                                      ' (${charge['CUST_ORDER_DETAIL_ITEM_NAME']})',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
