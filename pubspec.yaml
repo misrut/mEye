@@ -55,6 +55,8 @@ dependencies:
   loading_animation_widget: ^1.2.1
   flutter_dotenv: ^5.2.1
   modal_bottom_sheet: ^3.0.0
+  js: ^0.6.7
+  client_information: ^2.1.4
 
 dependency_overrides:
   archive: ^3.6.1
