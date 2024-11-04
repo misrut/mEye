@@ -109,6 +109,7 @@ class MiGroupCard extends MiStatelessWidget {
                   color: resolveParam(titleColor)?? 't1',
                   size: resolvedTitleSize,
                   weight: 800,
+                  maxLines: 2,
                 ),
               ),
               MiRow(
