@@ -101,13 +101,16 @@ class MiGroupCard extends MiStatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              MiText.internal(
-                cubit: cubit,
-                widgetArgs: widgetArgs,
-                text: resolveParam(title),
-                color: resolveParam(titleColor)?? 't1',
-                size: resolvedTitleSize,
-                weight: 800,
+              Expanded(
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: resolveParam(title),
+                  color: resolveParam(titleColor)?? 't1',
+                  size: resolvedTitleSize,
+                  weight: 800,
+                  maxLines: 2,
+                ),
               ),
               MiRow(
                 cubit: cubit,
