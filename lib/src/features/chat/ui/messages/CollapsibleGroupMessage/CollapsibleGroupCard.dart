@@ -193,7 +193,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                               padding: const EdgeInsets.only(bottom: 4),
                               child: Text(
                                 widget.data['CAT_NAME'] ?? '',
-                                maxLines: 4,
+                                maxLines: showItems ? 1 : 4,
                                 style: TextStyle(
                                   fontSize: 18,
                                   color: categoryPhoto != null
