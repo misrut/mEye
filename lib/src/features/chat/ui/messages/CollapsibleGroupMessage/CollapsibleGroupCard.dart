@@ -261,7 +261,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                                   "true": {
                                     "component": "imageCarousel",
                                     "imageUrls": "\${ITEM_PHOTO_PATH}",
-                                    "aspectRatio": 1.3,
+                                    "aspectRatio": 1,
                                     "borderRadius": 23,
                                   },
                                 },
