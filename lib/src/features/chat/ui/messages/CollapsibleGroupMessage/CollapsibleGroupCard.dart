@@ -193,6 +193,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                               padding: const EdgeInsets.only(bottom: 4),
                               child: Text(
                                 widget.data['CAT_NAME'] ?? '',
+                                maxLines: showItems ? 1 : 4,
                                 style: TextStyle(
                                   fontSize: 18,
                                   color: categoryPhoto != null
@@ -261,7 +262,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                                   "true": {
                                     "component": "imageCarousel",
                                     "imageUrls": "\${ITEM_PHOTO_PATH}",
-                                    "aspectRatio": 1.3,
+                                    "aspectRatio": 1,
                                     "borderRadius": 23,
                                   },
                                 },

@@ -89,7 +89,6 @@ class MiNotification extends Equatable {
     this.data = const {},
     this.metaData = const {},
     this.remoteMessageMap = const {},
-    String? message,
   });
 
   MiNotification copyWith({
@@ -150,7 +149,7 @@ class MiNotification extends Equatable {
     return MiNotification(
       messageId: remoteMessage.messageId,
       title: remoteMessage.notification?.title,
-      message: remoteMessage.notification?.body,
+      body: remoteMessage.notification?.body,
       data: data,
       metaData: metaData,
       remoteMessageMap: remoteMessage.toMap(),

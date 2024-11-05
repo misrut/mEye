@@ -108,6 +108,7 @@ class MiSmallCard extends MiStatelessWidget {
                           height: 56,
                           width: 56,
                           child: MiNetworkImageWithDialog.internal(
+                            key: Key("${resolvedImage[0]}"),
                             cubit: cubit,
                             widgetArgs: widgetArgs,
                             imageUrl: resolvedImage,
