@@ -157,12 +157,19 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
                 html.window.addEventListener(eventListener['eventName'],
                     (event) async {
                   final message = event as html.MessageEvent;
+                  print("message data : ${message.data}");
+                  print("data type : ${message.data.runtimeType}");
                   Map? eventData;
                   String? decodedString = decodeBase64(message.data);
                   if (decodedString != null) {
                     if (decodedString.startsWith('{')) {
                       eventData = json.decode(decodedString);
                     }
+                  } else {
+                    if (decodedString!.startsWith('{')) {
+                      eventData = json.decode(decodedString!);
+                    }
+                    eventData = json.decode(message.data);
                   }
                   if (eventListener['eventDataKey'] != null) {
                     widget.cubit.updateData(
