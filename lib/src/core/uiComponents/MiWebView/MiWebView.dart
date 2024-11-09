@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:universal_html/html.dart' as html;
 
 class MiWebViewWidget extends StatefulWidget {
   final MiCubit cubit;
@@ -10,6 +12,7 @@ class MiWebViewWidget extends StatefulWidget {
   final dynamic onCloseAction;
   final String? onCloseDataKey;
   final List javascriptHandlers;
+  final List webEventListeners;
 
   const MiWebViewWidget({
     super.key,
@@ -18,6 +21,7 @@ class MiWebViewWidget extends StatefulWidget {
     this.onCloseAction,
     this.onCloseDataKey,
     this.javascriptHandlers = const [],
+    this.webEventListeners = const [],
   });
 
   @override
@@ -51,6 +55,20 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
         action: widget.onCloseAction,
         widgetArgs: null,
       );
+    }
+  }
+
+  String? decodeBase64(String base64String) {
+    try {
+      // Base64 decode
+      final decodedBytes = base64.decode(base64String);
+      final decodedString = utf8.decode(decodedBytes);
+
+      print('Decoded String: $decodedString');
+      return decodedString;
+    } catch (e) {
+      print('Error decoding Base64: $e');
+      return null;
     }
   }
 
@@ -90,45 +108,90 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
               this.url = url.toString();
               urlController.text = this.url;
             });
-            // Register closeWebView handler
-            controller.addJavaScriptHandler(
-              handlerName: 'closeWebView',
-              callback: (args) async {
-                if (widget.onCloseDataKey != null) {
-                  widget.cubit.updateData(
-                    key: widget.onCloseDataKey!,
-                    value: args,
-                    widgetArgs: null,
-                  );
-                }
-                closeWebView();
-              },
-            );
-            // Register all handlers
-            for (Map handler in widget.javascriptHandlers) {
+
+            if (!kIsWeb) {
+              // Register closeWebView handler
               controller.addJavaScriptHandler(
-                handlerName: handler['handlerName'],
+                handlerName: 'closeWebView',
                 callback: (args) async {
-                  if (handler['argsKey'] != null) {
+                  if (widget.onCloseDataKey != null) {
                     widget.cubit.updateData(
-                      key: handler['argsKey'],
+                      key: widget.onCloseDataKey!,
                       value: args,
                       widgetArgs: null,
                     );
                   }
-                  if (handler['action'] != null) {
-                    await widget.cubit.invokeAction(
-                      action: handler['action'],
+                  closeWebView();
+                },
+              );
+              // Register all handlers
+              for (Map handler in widget.javascriptHandlers) {
+                controller.addJavaScriptHandler(
+                  handlerName: handler['handlerName'],
+                  callback: (args) async {
+                    if (handler['argsKey'] != null) {
+                      widget.cubit.updateData(
+                        key: handler['argsKey'],
+                        value: args,
+                        widgetArgs: null,
+                      );
+                    }
+                    if (handler['action'] != null) {
+                      await widget.cubit.invokeAction(
+                        action: handler['action'],
+                        widgetArgs: null,
+                      );
+                    }
+                    if (handler['returnData'] != null) {
+                      var returnData =
+                          widget.cubit.resolve(handler['returnData']);
+                      return returnData;
+                    }
+                  },
+                );
+              }
+            } else {
+              print("webEventListeners in : ${widget.webEventListeners}");
+              // Listen for the DEBUG_EVENT from the iframe
+              for (Map eventListener in widget.webEventListeners) {
+                html.window.addEventListener(eventListener['eventName'],
+                    (event) async {
+                  final message = event as html.MessageEvent;
+                  print("message data : ${message.data}");
+                  print("data type : ${message.data.runtimeType}");
+                  Map? eventData;
+                  String? decodedString = decodeBase64(message.data);
+                  if (decodedString != null) {
+                    if (decodedString.startsWith('{')) {
+                      eventData = json.decode(decodedString);
+                    }
+                  } else {
+                    if (decodedString!.startsWith('{')) {
+                      eventData = json.decode(decodedString!);
+                    }
+                    eventData = json.decode(message.data);
+                  }
+                  if (eventListener['eventDataKey'] != null) {
+                    widget.cubit.updateData(
+                      key: eventListener['eventDataKey'],
+                      value: eventData,
                       widgetArgs: null,
                     );
                   }
-                  if (handler['returnData'] != null) {
-                    var returnData =
-                        widget.cubit.resolve(handler['returnData']);
-                    return returnData;
+                  if (eventListener['action'] != null) {
+                    dynamic action =
+                        widget.cubit.resolve(eventListener['action']);
+                    if (action is String && action == 'closeWebView') {
+                      closeWebView();
+                    } else {
+                      await widget.cubit.invokeAction(
+                        action: eventListener['action'],
+                        widgetArgs: null,
+                      );
+                    }
                   }
-                },
-              );
+                });
+              }
             }
           },
           onCloseWindow: (controller) async {},

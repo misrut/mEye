@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
+import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
+import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
@@ -132,6 +134,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         const CheckLocationStatusAction(),
     EnvReadAction envReadAction = const EnvReadAction(),
     ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
+    CaptureBrowserData captureBrowserDataAction = const CaptureBrowserData(),
+    CaptureUserAgentMobile captureUserAgentMobileAction =
+        const CaptureUserAgentMobile(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -162,6 +167,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         checkLocationStatusAction;
     actionProcessors[EnvReadAction.actionType] = envReadAction;
     actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
+    actionProcessors[CaptureBrowserData.actionType] = captureBrowserDataAction;
+    actionProcessors[CaptureUserAgentMobile.actionType] =
+        captureUserAgentMobileAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {

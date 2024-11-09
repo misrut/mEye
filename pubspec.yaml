@@ -47,7 +47,7 @@ dependencies:
   pdf: ^3.11.1
   simple_barcode_scanner: ^0.1.1
   fast_cached_network_image: ^1.2.9
-  flutter_inappwebview: ^6.0.0
+  flutter_inappwebview: ^6.1.5
   carousel_slider: ^5.0.0
   percent_indicator: ^4.2.3 #old
   universal_html: ^2.2.4 #old
@@ -55,6 +55,7 @@ dependencies:
   loading_animation_widget: ^1.2.1
   flutter_dotenv: ^5.2.1
   modal_bottom_sheet: ^3.0.0
+  fk_user_agent: ^2.1.0
   js: ^0.6.7
   client_information: ^2.1.4
 
