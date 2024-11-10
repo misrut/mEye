@@ -62,7 +62,7 @@ class MiText extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (text == null || resolveParam(text) == null) {
+    if (text == null || resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
     TextStyle style = TextStyle(
