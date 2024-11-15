@@ -164,8 +164,8 @@ class MiNotification extends Equatable {
   factory MiNotification.fromNotificationResponse(
     NotificationResponse notificationResponse,
   ) {
-    return MiNotification.fromMap(
-        jsonDecode(notificationResponse.payload ?? "{}"));
+    if (notificationResponse.payload == null) return const MiNotification();
+    return MiNotification.fromMap(jsonDecode(notificationResponse.payload!));
   }
 
   @override
