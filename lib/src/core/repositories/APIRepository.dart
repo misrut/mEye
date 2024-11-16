@@ -141,9 +141,10 @@ class APIRepository {
       if (e is DioException) {
         if (e.response?.statusCode == 403) {
           _authRepository?.signOut();
+          throw MiException(errorCode: "MIS-ERR-403", data: e);
         }
       }
-      throw MiException(errorCode: e.toString());
+      throw MiException(errorCode: e.toString(), data: e);
     }
   }
 
