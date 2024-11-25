@@ -60,6 +60,7 @@ class IconDataHelper {
       "mail_outline_outlined" => Icons.mail_outline_outlined,
       "play_arrow_outlined" => Icons.play_arrow_outlined,
       "add_shopping_cart_rounded" => Icons.add_shopping_cart_rounded,
+      "save" => Icons.save,
       _ => null,
     };
   }
