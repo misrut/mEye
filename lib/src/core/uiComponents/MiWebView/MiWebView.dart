@@ -8,7 +8,8 @@ import 'package:universal_html/html.dart' as html;
 
 class MiWebViewWidget extends StatefulWidget {
   final MiCubit cubit;
-  final String url;
+  final String? url;
+  final String? html;
   final dynamic onCloseAction;
   final String? onCloseDataKey;
   final List javascriptHandlers;
@@ -17,7 +18,8 @@ class MiWebViewWidget extends StatefulWidget {
   const MiWebViewWidget({
     super.key,
     required this.cubit,
-    required this.url,
+    this.url,
+    this.html,
     this.onCloseAction,
     this.onCloseDataKey,
     this.javascriptHandlers = const [],
@@ -90,7 +92,11 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
         ),
         body: InAppWebView(
           key: webViewKey,
-          initialUrlRequest: URLRequest(url: WebUri(widget.url)),
+          initialData: widget.html != null
+              ? InAppWebViewInitialData(data: widget.html!)
+              : null,
+          initialUrlRequest:
+              widget.url != null ? URLRequest(url: WebUri(widget.url!)) : null,
           initialSettings: settings,
           pullToRefreshController: pullToRefreshController,
           onWebViewCreated: (controller) {
