@@ -1,3 +1,4 @@
+import 'dart:convert'; // For Base64 decoding
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
@@ -20,7 +21,30 @@ class ShareAction extends MiAction {
   ) async {
     String text = resolve(action['text'], cubit, data, widgetArgs);
     dynamic image = resolve(action['image'], cubit, data, widgetArgs);
-    if (image == null) {
+    String? pdf = resolve(action['pdf'], cubit, data, widgetArgs);
+    String? pdfName = resolve(action['pdfName'], cubit, data, widgetArgs) ?? "SharedDocument";
+
+    if (pdf != null) {
+      try {
+        List<int> pdfBytes = base64.decode(pdf);
+        final directory = await getTemporaryDirectory();
+        File pdfFile = File('${directory.path}/$pdfName.pdf');
+        await pdfFile.writeAsBytes(pdfBytes);
+
+        if (!(await pdfFile.exists())) {
+          return data;
+        }
+        if ((await pdfFile.length()) == 0) {
+          return data;
+        }
+        await Share.shareXFiles(
+          [XFile(pdfFile.path, mimeType: 'application/pdf')],
+          text: text,
+        );
+      } catch (e) {
+        print("Error decoding or sharing PDF: $e");
+      }
+    } else if (image == null) {
       Share.share(text);
     } else if (image is String) {
       image = ImageUrlUtil.resolve(
