@@ -72,6 +72,7 @@ class DefaultPageLayoutBuilder implements IMiWidgetBuilder {
       buttons: Param.nullable<List<Widget>, List>(
         factory.resolve(component['buttons'], widgetArgs),
       ),
+      floatingActionButton: Param.nullable(component['floatingActionButton']),
     );
   }
 }
