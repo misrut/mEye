@@ -14,7 +14,7 @@ class ListOfMapManipulatorAction extends MiAction {
     Map data,
   ) async {
     List<Map>? list = (getValue(
-      key: action['list'],
+      key: action['listKey'],
       data: data,
       widgetArgs: widgetArgs,
       cubit: cubit,
@@ -26,6 +26,13 @@ class ListOfMapManipulatorAction extends MiAction {
         'search' => search(
             list: list,
             queryTerm: action['queryTerm'],
+          ),
+        'filter' => filter(
+            list: list,
+            filterCondition: action['filterCondition'],
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            data: data,
           ),
         _ => null
       };
@@ -46,13 +53,34 @@ class ListOfMapManipulatorAction extends MiAction {
     return list;
   }
 
-  // dynamic firstWhere({
-  //   required List<Map> list,
-  //   required List condition,
-  // }) {
-  //   return list.firstWhere(
-  //     (element) => ,
-  //     orElse: () => {},
-  //   );
-  // }
+  dynamic filter({
+    required List<Map> list,
+    required Map filterCondition,
+    required MiCubit cubit,
+    required Map? widgetArgs,
+    required Map data,
+  }) {
+    return list.where(
+      (element) {
+        dynamic resolvedKey =
+            getValue(key: filterCondition['mapKey'], data: element, cubit: cubit, widgetArgs: {});
+        Map condition = {
+          "condition": [
+            filterCondition['operator'],
+            resolvedKey,
+            filterCondition['value'],
+          ],
+          "true": true,
+          "false": false
+        };
+        var result = resolve(
+          condition,
+          cubit,
+          data,
+          widgetArgs,
+        );
+        return result == true;
+      },
+    ).toList();
+  }
 }
