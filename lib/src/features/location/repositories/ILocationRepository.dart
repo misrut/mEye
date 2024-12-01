@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:misrut_core/src/features/location/model/LatLong.dart';
 import 'package:misrut_core/src/features/location/model/LocationPermission.dart';
@@ -94,11 +95,18 @@ abstract class ILocationRepository {
 
   Future<LatLong?> getCurrentPosition() async {
     try {
-      Position position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          timeLimit: Duration(seconds: 10),
-        ),
-      );
+      Position position;
+      if (kIsWeb) {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: WebSettings()
+        );
+      } else {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            timeLimit: Duration(seconds: 20),
+          ),
+        );
+      }
       return LatLong(lat: position.latitude, long: position.longitude);
     } catch (_) {
       return null;

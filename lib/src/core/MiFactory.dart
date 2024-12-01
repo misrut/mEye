@@ -74,9 +74,12 @@ class MiFactory {
     MiHeaderBuilder miHeaderBuilder = const MiHeaderBuilder(),
     MiListViewBuilder miListViewBuilder = const MiListViewBuilder(),
     IMiBottomSheetBuilder iMiBottomSheetBuilder = const IMiBottomSheetBuilder(),
-    MiListBottomSheetBuilder miListBottomSheetBuilder = const MiListBottomSheetBuilder(),
-    MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder = const MiDefaultBottomSheetBuilder(),
-    MiSelectFromListBottomSheetBuilder miSelectFromListBottomSheetBuilder = const MiSelectFromListBottomSheetBuilder(),
+    MiListBottomSheetBuilder miListBottomSheetBuilder =
+        const MiListBottomSheetBuilder(),
+    MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder =
+        const MiDefaultBottomSheetBuilder(),
+    MiSelectFromListBottomSheetBuilder miSelectFromListBottomSheetBuilder =
+        const MiSelectFromListBottomSheetBuilder(),
     MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
     MiGroupCardListBuilder miGroupCardListBuilder =
         const MiGroupCardListBuilder(),
@@ -106,7 +109,6 @@ class MiFactory {
     MiBottomSheetBuilder miBottomSheetBuilder = const MiBottomSheetBuilder(),
     MiQuantityButtonBuilder miQuantityButtonBuilder =
         const MiQuantityButtonBuilder(),
-    Map<String, IMiWidgetBuilder>? additionalBuilders,
     MiOrderCardBuilder miOrderCardBuilder = const MiOrderCardBuilder(),
     MiOrderCardBuilder miOrderCardTwoBuilder = const MiOrderCardBuilder(),
     MiDividerBuilder miDividerBuilder = const MiDividerBuilder(),
@@ -123,6 +125,7 @@ class MiFactory {
     MiContainerBuilder miContainerBuilder = const MiContainerBuilder(),
     MiSectionBuilder miSectionBuilder = const MiSectionBuilder(),
     MiAspectRatioBuilder miAspectRatioBuilder = const MiAspectRatioBuilder(),
+    Map<String, IMiWidgetBuilder>? additionalBuilders,
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
     _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
@@ -136,9 +139,12 @@ class MiFactory {
     _builders[MiHeaderBuilder.componentName] = miHeaderBuilder;
     _builders[MiListViewBuilder.componentName] = miListViewBuilder;
     _builders[IMiBottomSheetBuilder.componentName] = iMiBottomSheetBuilder;
-    _builders[MiListBottomSheetBuilder.componentName] = miListBottomSheetBuilder;
-    _builders[MiDefaultBottomSheetBuilder.componentName] = miDefaultBottomSheetBuilder;
-    _builders[MiSelectFromListBottomSheetBuilder.componentName] = miSelectFromListBottomSheetBuilder;
+    _builders[MiListBottomSheetBuilder.componentName] =
+        miListBottomSheetBuilder;
+    _builders[MiDefaultBottomSheetBuilder.componentName] =
+        miDefaultBottomSheetBuilder;
+    _builders[MiSelectFromListBottomSheetBuilder.componentName] =
+        miSelectFromListBottomSheetBuilder;
     _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
     _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
     _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;
