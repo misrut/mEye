@@ -182,7 +182,7 @@ class Loading extends MiStatelessWidget {
       child: Center(
         child: SpinKitCircle(
           size: size ?? 120,
-          color: resolveColor('accent'),
+          color: resolveColor('primary'),
         ),
       ),
     );
