@@ -27,13 +27,12 @@ class _DefaultPageState extends State<DefaultPage> {
   MiCubit? cubit;
 
   Map resolveRoute(Map routes, String route) {
+    List<String> routeParts = route.split('/');
     for (String routePattern in routes.keys) {
       List<String> patternParts = routePattern.split('/');
-      List<String> routeParts = route.split('/');
       if (patternParts.length != routeParts.length) {
         continue;
       }
-      Map routeInfo = {};
       bool isMatch = true;
       Map<String, String> pathParams = {};
       for (int i = 0; i < patternParts.length; i++) {
@@ -46,6 +45,7 @@ class _DefaultPageState extends State<DefaultPage> {
           }
         }
       }
+      Map routeInfo = {};
       if (isMatch) {
         routeInfo['uiConfig'] = routes[routePattern];
         routeInfo['pathParams'] = pathParams;
@@ -54,6 +54,26 @@ class _DefaultPageState extends State<DefaultPage> {
     }
     return routes['error'] ?? {};
   }
+
+  // Map resolveRouteNew(Map routesMap, String route) {
+  //   List<String> routeParts = route.split('/');
+  //   for (String routePattern in routesMap.keys) {
+  //     List<String> patternParts = routePattern.split('/');
+  //     bool isMatch = true;
+  //     Map<String, String> pathParams = {};
+  //     for (int i = 0; i < patternParts.length; i++) {
+  //       if (patternParts[i] != routeParts[i]) {
+  //         if (!patternParts[i].startsWith(":")) {
+  //           isMatch = false;
+  //           break;
+  //         } else {
+  //           pathParams[patternParts[i].substring(1)] = routeParts[i];
+  //         }
+  //       }
+  //     }
+  //   }
+  //   return routesMap['error'] ?? {};
+  // }
 
   @override
   void dispose() {
