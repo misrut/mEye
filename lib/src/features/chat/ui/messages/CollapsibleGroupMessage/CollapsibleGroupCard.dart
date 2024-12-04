@@ -334,6 +334,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                                         "size": 14,
                                         "weight": 400,
                                         "color": "outline",
+                                        "maxLines": 12,
                                       },
                                     },
                                     {
