@@ -42,6 +42,7 @@ import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dar
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFieldBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButtonBuilder.dart';
@@ -125,6 +126,7 @@ class MiFactory {
     MiContainerBuilder miContainerBuilder = const MiContainerBuilder(),
     MiSectionBuilder miSectionBuilder = const MiSectionBuilder(),
     MiAspectRatioBuilder miAspectRatioBuilder = const MiAspectRatioBuilder(),
+    MiTimePickerBuilder miTimePickerBuilder = const MiTimePickerBuilder(),
     Map<String, IMiWidgetBuilder>? additionalBuilders,
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
@@ -186,6 +188,7 @@ class MiFactory {
     _builders[MiContainerBuilder.componentName] = miContainerBuilder;
     _builders[MiSectionBuilder.componentName] = miSectionBuilder;
     _builders[MiAspectRatioBuilder.componentName] = miAspectRatioBuilder;
+    _builders[MiTimePickerBuilder.componentName] = miTimePickerBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
