@@ -111,21 +111,28 @@ class MapPageLayout extends PageLayout {
   }
 
   Widget _buildCompactView(MiState state) {
-    return Stack(
-      children: [
-        Stack(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Stack(
           children: [
-            _buildMap(state),
-            _buildNoLocationOverlay(data: state.data['orderData'])
+            Padding(
+              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.5),
+              child: Stack(
+                children: [
+                  _buildMap(state),
+                  _buildNoLocationOverlay(data: state.data['orderData'])
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 24, left: 24),
+              child: resolveParam(headerLeadingButton),
+            ),
+            resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
+                const SizedBox.shrink()
           ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 24, left: 24),
-          child: resolveParam(headerLeadingButton),
-        ),
-        resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
-            const SizedBox.shrink()
-      ],
+        );
+      }
     );
   }
 

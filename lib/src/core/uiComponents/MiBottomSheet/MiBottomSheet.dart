@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 class MiButtomSheet extends MiStatefulWidgetOld {
   final Param<Map, Map>? orderData;
+
   const MiButtomSheet({
     super.key,
     required super.cubit,
@@ -25,8 +26,10 @@ class MiButtomSheet extends MiStatefulWidgetOld {
     required super.height,
     this.orderData,
   });
+
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
+  
   final StateVariable<bool> showOrderDetails =
       const StateVariable('showOrderDetails', false);
 
@@ -47,10 +50,11 @@ class MiButtomSheet extends MiStatefulWidgetOld {
     String? currentUserType = context.read<AppBloc>().state.user?['USER_TYPE'];
     return DraggableScrollableSheet(
       controller: _scrollController,
-      minChildSize: 0.2,
-      initialChildSize: 0.3,
-      maxChildSize: 0.45,
+      minChildSize: 0.5,
+      initialChildSize: 0.65,
+      maxChildSize: 0.8,
       snap: false,
+      expand: true,
       builder: (
         BuildContext context,
         ScrollController scrollController,
