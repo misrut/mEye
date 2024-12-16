@@ -45,31 +45,26 @@ class ChatPageLayout extends PageLayout {
             bloc: cubit as ChatCubit,
             builder: (context, state) {
               return Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  resolveParam(header) ?? const SizedBox.shrink(),
-                  if (resolveParam(progressBarConfig) != null)
-                    buildProgressBar(constraints),
-                  // const SizedBox(height: 10),
                   Flexible(
-                    child: Stack(
-                      alignment: Alignment.bottomCenter,
-                      children: [
-                        ListView.builder(
-                          controller: (cubit as ChatCubit).scrollController,
-                          reverse: false,
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: state.messages.length,
-                          padding: const EdgeInsets.only(top: 10),
-                          itemBuilder: (context, index) {
-                            return state.messages[index];
-                          },
+                    child: CustomScrollView(
+                      controller: (cubit as ChatCubit).scrollController,
+                      slivers: [
+                        if (resolveParam(header) != null)
+                          resolveParam(header)!,
+                        // if (resolveParam(progressBarConfig) != null)
+                        //   SliverToBoxAdapter(
+                        //     child: buildProgressBar(constraints),
+                        //   ),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 12),
                         ),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: _buildScrollButton(state),
-                        )
+                        SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) => state.messages[index],
+                            childCount: state.messages.length,
+                          ),
+                        ),
                       ],
                     ),
                   ),
