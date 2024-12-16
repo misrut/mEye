@@ -86,7 +86,7 @@ class MiRouter {
                 ),
               ),
               GoRoute(
-                name: DefaultPage.name,
+                name: "route1",
                 path: "/:route1",
                 builder: (context, state) {
                   Map args = (state.extra as Map?) ?? {};
@@ -98,38 +98,34 @@ class MiRouter {
                     pageArgs: args,
                   );
                 },
-                routes: [
-                  GoRoute(
-                    name: "route2",
-                    path: ":route2",
-                    builder: (context, state) {
-                      Map args = (state.extra as Map?) ?? {};
-                      args.addEntries(state.pathParameters.entries);
-                      args.addEntries(state.uri.queryParameters.entries);
-                      args['route'] = state.matchedLocation;
-                      return DefaultPage(
-                        key: Key(args.toString()),
-                        pageArgs: args,
-                      );
-                    },
-                    routes: [
-                      GoRoute(
-                        name: "route3",
-                        path: ":route3",
-                        builder: (context, state) {
-                          Map args = state.extra as Map? ?? {};
-                          args.addEntries(state.pathParameters.entries);
-                          args.addEntries(state.uri.queryParameters.entries);
-                          args['route'] = state.matchedLocation;
-                          return DefaultPage(
-                            key: Key(args.toString()),
-                            pageArgs: args,
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ],
+              ),
+              GoRoute(
+                name: "route2",
+                path: "/:route1/:route2",
+                builder: (context, state) {
+                  Map args = (state.extra as Map?) ?? {};
+                  args.addEntries(state.pathParameters.entries);
+                  args.addEntries(state.uri.queryParameters.entries);
+                  args['route'] = state.matchedLocation;
+                  return DefaultPage(
+                    key: Key(args.toString()),
+                    pageArgs: args,
+                  );
+                },
+              ),
+              GoRoute(
+                name: "route3",
+                path: "/:route1/:route2/:route3",
+                builder: (context, state) {
+                  Map args = (state.extra as Map?) ?? {};
+                  args.addEntries(state.pathParameters.entries);
+                  args.addEntries(state.uri.queryParameters.entries);
+                  args['route'] = state.matchedLocation;
+                  return DefaultPage(
+                    key: Key(args.toString()),
+                    pageArgs: args,
+                  );
+                },
               ),
             ],
           ),
