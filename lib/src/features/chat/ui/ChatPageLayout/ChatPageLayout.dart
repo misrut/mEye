@@ -48,16 +48,13 @@ class ChatPageLayout extends PageLayout {
             builder: (context, state) {
               return Column(
                 children: [
+                  if (header is! MiSliverAppBar && header != null) header,
                   Flexible(
                     child: CustomScrollView(
                       controller: (cubit as ChatCubit).scrollController,
                       slivers: [
                         if (header is MiSliverAppBar)
-                          header
-                        else if (header != null)
-                          SliverToBoxAdapter(
-                            child: header,
-                          ),
+                          header,
                         if (resolveParam(progressBarConfig) != null)
                           SliverToBoxAdapter(
                             child: buildProgressBar(constraints),
