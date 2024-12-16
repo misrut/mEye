@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -13,6 +14,7 @@ class MiText extends MiStatelessWidget {
   final Param<FontWeight, int>? weight;
   final Param<int, int>? maxLines;
   final Param<bool, bool>? collapsible;
+  final Param<String, String>? fontFamily;
 
   const MiText({
     super.key,
@@ -29,6 +31,7 @@ class MiText extends MiStatelessWidget {
     this.weight,
     this.maxLines,
     this.collapsible,
+    this.fontFamily,
   });
 
   MiText.internal({
@@ -46,11 +49,13 @@ class MiText extends MiStatelessWidget {
     int? weight,
     int? maxLines,
     bool? collapsible,
+    String? fontFamily,
   })  : text = Param(text),
         size = Param(size, DoubleHelper.get),
         weight = Param(weight, FontWeightHelper.get),
         maxLines = Param(maxLines),
         collapsible = Param(collapsible),
+        fontFamily = Param(fontFamily),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -65,11 +70,22 @@ class MiText extends MiStatelessWidget {
     if (text == null || resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
-    TextStyle style = TextStyle(
-      fontSize: resolveParam(size) ?? 16,
-      color: resolveParam(color) ?? resolveColor('t1'),
-      fontWeight: resolveParam(weight),
-    );
+    TextStyle style;
+    var fontFamily = resolveParam(this.fontFamily);
+    if (fontFamily != null) {
+      style = GoogleFonts.getFont(
+        fontFamily,
+        fontSize: resolveParam(size) ?? 16,
+        color: resolveParam(color) ?? resolveColor('t1'),
+        fontWeight: resolveParam(weight),
+      );
+    } else {
+      style = TextStyle(
+        fontSize: resolveParam(size) ?? 16,
+        color: resolveParam(color) ?? resolveColor('t1'),
+        fontWeight: resolveParam(weight),
+      );
+    }
     String resolvedText = resolveParamToString(text) ?? text?.value ?? '';
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
