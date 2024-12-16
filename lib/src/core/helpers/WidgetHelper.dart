@@ -37,6 +37,22 @@ class WidgetHelper {
     return getValue;
   }
 
+  static Widget? buildComponent({
+    required Map componentConfig,
+    required Map? widgetArgs,
+    required MiCubit cubit,
+  }) {
+    return cubit.miFactory.build(componentConfig, cubit, widgetArgs);
+  }
+
+  static dynamic resolveComponent({
+    required Map componentConfig,
+    required Map? widgetArgs,
+    required MiCubit cubit,
+  }) {
+    return cubit.miFactory.build(componentConfig, cubit, widgetArgs);
+  }
+
   static dynamic resolve({
     dynamic value,
     MiCubit? cubit,
