@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
+import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
@@ -31,6 +32,7 @@ class ChatPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
+    var header = resolveParam(this.header);
     return LayoutBuilder(
       builder: (context, constraints) {
         // if ((cubit as ChatCubit).seenOffset != 0) {
@@ -45,31 +47,27 @@ class ChatPageLayout extends PageLayout {
             bloc: cubit as ChatCubit,
             builder: (context, state) {
               return Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  resolveParam(header) ?? const SizedBox.shrink(),
-                  if (resolveParam(progressBarConfig) != null)
-                    buildProgressBar(constraints),
-                  // const SizedBox(height: 10),
+                  if (header is! MiSliverAppBar && header != null) header,
                   Flexible(
-                    child: Stack(
-                      alignment: Alignment.bottomCenter,
-                      children: [
-                        ListView.builder(
-                          controller: (cubit as ChatCubit).scrollController,
-                          reverse: false,
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: state.messages.length,
-                          padding: const EdgeInsets.only(top: 10),
-                          itemBuilder: (context, index) {
-                            return state.messages[index];
-                          },
+                    child: CustomScrollView(
+                      controller: (cubit as ChatCubit).scrollController,
+                      slivers: [
+                        if (header is MiSliverAppBar)
+                          header,
+                        if (resolveParam(progressBarConfig) != null)
+                          SliverToBoxAdapter(
+                            child: buildProgressBar(constraints),
+                          ),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 12),
                         ),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: _buildScrollButton(state),
-                        )
+                        SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) => state.messages[index],
+                            childCount: state.messages.length,
+                          ),
+                        ),
                       ],
                     ),
                   ),

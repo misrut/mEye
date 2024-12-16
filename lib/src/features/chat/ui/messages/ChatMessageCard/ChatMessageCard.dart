@@ -48,6 +48,7 @@ class ChatMessageCard extends MiStatelessWidget {
   }
 
   EdgeInsets? get cardPadding {
+    if (padding != null) return resolveParam(padding);
     return ChatMessageCardHelper.cardPadding;
   }
 

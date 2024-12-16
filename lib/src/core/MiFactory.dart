@@ -53,6 +53,7 @@ import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSh
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeaderBuilder.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
+import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
 class MiFactory {
   final Map<String, IMiWidgetBuilder> _builders;
@@ -127,6 +128,7 @@ class MiFactory {
     MiSectionBuilder miSectionBuilder = const MiSectionBuilder(),
     MiAspectRatioBuilder miAspectRatioBuilder = const MiAspectRatioBuilder(),
     MiTimePickerBuilder miTimePickerBuilder = const MiTimePickerBuilder(),
+    MiSliverAppBarBuilder miSliverAppBarBuilder = const MiSliverAppBarBuilder(),
     Map<String, IMiWidgetBuilder>? additionalBuilders,
   }) {
     _builders[MiConditionBuilder.componentName] = miConditionBuilder;
@@ -189,6 +191,7 @@ class MiFactory {
     _builders[MiSectionBuilder.componentName] = miSectionBuilder;
     _builders[MiAspectRatioBuilder.componentName] = miAspectRatioBuilder;
     _builders[MiTimePickerBuilder.componentName] = miTimePickerBuilder;
+    _builders[MiSliverAppBarBuilder.componentName] = miSliverAppBarBuilder;
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }

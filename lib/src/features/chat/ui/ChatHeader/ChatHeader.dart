@@ -58,14 +58,15 @@ class ChatHeader extends MiStatelessWidget {
                 height: 60,
                 width: constraints.maxWidth,
                 decoration: BoxDecoration(
-                    color: resolveColor('white'),
-                    // boxShadow: CustomTheme.shadow100,
-                    border: Border(
-                      bottom: BorderSide(
-                        color: resolveColor('surfaceContainer') ?? Colors.black,
-                        width: 1,
-                      ),
-                    )),
+                  color: resolveColor('white'),
+                  // boxShadow: CustomTheme.shadow100,
+                  border: Border(
+                    bottom: BorderSide(
+                      color: resolveColor('surfaceContainer') ?? Colors.black,
+                      width: 1,
+                    ),
+                  ),
+                ),
                 child: Row(
                   children: [
                     resolvedBackButtonRoute == null

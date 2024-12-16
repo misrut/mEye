@@ -40,6 +40,7 @@ class MiTextBuilder implements IMiWidgetBuilder {
           component['weight'], FontWeightHelper.get),
       maxLines: Param.nullable<int, int>(component['maxLines']),
       collapsible: Param.nullable<bool, bool>(component['collapsible']),
+      fontFamily: Param.nullable<String, String>(component['fontFamily']),
     );
   }
 }

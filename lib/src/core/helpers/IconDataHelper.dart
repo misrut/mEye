@@ -61,6 +61,10 @@ class IconDataHelper {
       "play_arrow_outlined" => Icons.play_arrow_outlined,
       "add_shopping_cart_rounded" => Icons.add_shopping_cart_rounded,
       "save" => Icons.save,
+      "shopping_cart_outlined" => Icons.shopping_cart_outlined,
+      "groups_outlined" => Icons.groups_outlined,
+      "push_pin" => Icons.push_pin,
+      "push_pin_outlined" => Icons.push_pin_outlined,
       _ => null,
     };
   }

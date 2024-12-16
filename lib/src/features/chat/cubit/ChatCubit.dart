@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -25,6 +26,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/Address
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
@@ -131,6 +133,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       AddressMessageBuilder.componentName: const AddressMessageBuilder(),
       CollapsibleGroupMessageBuilder.componentName:
           const CollapsibleGroupMessageBuilder(),
+      LargeCardChatBuilder.componentName: const LargeCardChatBuilder(),
     };
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
@@ -260,14 +263,18 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
           smartScrollToBottom();
         });
       }
-    }
-    if (action['actionType'] == CaptureLocationAction.actionType) {
+    } else if (action['actionType'] == CaptureLocationAction.actionType) {
       await addLoadingMessage(data: data);
       Future.delayed(const Duration(milliseconds: 100)).then((value) async {
         smartScrollToBottom();
       });
-    }
-    if (action['actionType'] == ClearSuggestionsAction.actionType) {
+    } else if (action['actionType'] == ApiCallAction.actionType &&
+        action['showLoadingMessage'] == true) {
+      await addLoadingMessage(data: data);
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
+    } else if (action['actionType'] == ClearSuggestionsAction.actionType) {
       DataUtil.updateValue(
         key: "\${$suggestionsKey}",
         value: [],
@@ -362,6 +369,12 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         throw DoNothingException();
       }
     } else if (action['actionType'] == CaptureLocationAction.actionType) {
+      await removeLastLoadingMessage();
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
+    } else if (action['actionType'] == ApiCallAction.actionType &&
+        action['showLoadingMessage'] == true) {
       await removeLastLoadingMessage();
       Future.delayed(const Duration(milliseconds: 100)).then((value) async {
         smartScrollToBottom();
