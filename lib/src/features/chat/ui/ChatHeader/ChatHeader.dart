@@ -57,7 +57,7 @@ class ChatHeader extends MiStatelessWidget {
                     color: resolveColor('surfaceContainer') ?? Colors.black,
                     width: 1,
                   ),
-                )
+                ),
               ),
               child: Row(
                 children: [
@@ -119,9 +119,9 @@ class ChatHeader extends MiStatelessWidget {
                           ),
                         )
                       : Expanded(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: SizedBox(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: SizedBox(
                               width: 150,
                               height: 25,
                               child: Shimmer.fromColors(
@@ -132,8 +132,8 @@ class ChatHeader extends MiStatelessWidget {
                                 ),
                               ),
                             ),
+                          ),
                         ),
-                      ),
                   // const Spacer(),
                   ...resolvedTrailingButtons,
                   const SizedBox(width: 12),
