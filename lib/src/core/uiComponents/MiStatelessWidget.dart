@@ -73,6 +73,27 @@ abstract class MiStatelessWidget extends StatelessWidget {
         root: root,
       );
 
+
+  Widget? buildComponent(
+    Map componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.buildComponent(
+        componentConfig: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
+  Widget? resolveComponent(
+    dynamic componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.resolveComponent(
+        componentConfig: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
   bool get listenToStateChanges => true;
 
   @override
