@@ -46,98 +46,108 @@ class ChatHeader extends MiStatelessWidget {
             } else {
               resolvedTrailingButtons = [];
             }
-            return Container(
-              height: 60,
-              width: constraints.maxWidth,
-              decoration: BoxDecoration(
-                color: resolveColor('white'),
-                // boxShadow: CustomTheme.shadow100,
-                border: Border(
-                  bottom: BorderSide(
-                    color: resolveColor('surfaceContainer') ?? Colors.black,
-                    width: 1,
+            return GestureDetector(
+              onTap: () {
+                if (profileTapAction != null) {
+                  var resolvedTapAction = resolveParam(profileTapAction);
+                  cubit?.invokeAction(
+                      action: resolvedTapAction, widgetArgs: widgetArgs);
+                }
+              },
+              child: Container(
+                height: 60,
+                width: constraints.maxWidth,
+                decoration: BoxDecoration(
+                  color: resolveColor('white'),
+                  // boxShadow: CustomTheme.shadow100,
+                  border: Border(
+                    bottom: BorderSide(
+                      color: resolveColor('surfaceContainer') ?? Colors.black,
+                      width: 1,
+                    ),
                   ),
                 ),
-              ),
-              child: Row(
-                children: [
-                  resolvedBackButtonRoute == null
-                      ? const SizedBox(width: 22)
-                      : Container(
-                          height: 40,
-                          padding: const EdgeInsets.only(left: 18),
-                          child: InkWell(
-                            child: Icon(
-                              Icons.arrow_back_ios,
-                              size: 22,
-                              color: CustomTheme.t1,
+                child: Row(
+                  children: [
+                    resolvedBackButtonRoute == null
+                        ? const SizedBox(width: 22)
+                        : Container(
+                            height: 40,
+                            padding: const EdgeInsets.only(left: 18),
+                            child: InkWell(
+                              child: Icon(
+                                Icons.arrow_back_ios,
+                                size: 22,
+                                color: CustomTheme.t1,
+                              ),
+                              onTap: () {
+                                GoRouter.of(context)
+                                    .go(resolvedBackButtonRoute);
+                              },
                             ),
-                            onTap: () {
-                              GoRouter.of(context).go(resolvedBackButtonRoute);
-                            },
                           ),
-                        ),
-                  resolveParam(image) == null
-                      ? const SizedBox.shrink()
-                      : Container(
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
+                    resolveParam(image) == null
+                        ? const SizedBox.shrink()
+                        : Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                            ),
+                            clipBehavior: Clip.antiAliasWithSaveLayer,
+                            height: 40,
+                            width: 40,
+                            child: MiNetworkImage(
+                              imageUrl: image,
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                            ),
                           ),
-                          clipBehavior: Clip.antiAliasWithSaveLayer,
-                          height: 40,
-                          width: 40,
-                          child: MiNetworkImage(
-                            imageUrl: image,
-                            cubit: cubit,
-                            widgetArgs: widgetArgs,
-                          ),
-                        ),
-                  const SizedBox(width: 12),
-                  resolvedName != null
-                      ? Expanded(
-                          child: FittedBox(
-                            alignment: Alignment.centerLeft,
-                            fit: BoxFit.scaleDown,
-                            child: resolvedName == 'misrut'
-                                ? Text(
-                                    'misrut',
-                                    style: GoogleFonts.josefinSans(
-                                      color: resolveColor('accent'),
-                                      fontSize: 24,
-                                      letterSpacing: -0.7,
-                                      fontWeight: FontWeight.w500,
+                    const SizedBox(width: 12),
+                    resolvedName != null
+                        ? Expanded(
+                            child: FittedBox(
+                              alignment: Alignment.centerLeft,
+                              fit: BoxFit.scaleDown,
+                              child: resolvedName == 'misrut'
+                                  ? Text(
+                                      'misrut',
+                                      style: GoogleFonts.josefinSans(
+                                        color: resolveColor('accent'),
+                                        fontSize: 24,
+                                        letterSpacing: -0.7,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    )
+                                  : Text(
+                                      resolvedName,
+                                      style: TextStyle(
+                                        color: resolveColor('t1'),
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  )
-                                : Text(
-                                    resolvedName,
-                                    style: TextStyle(
-                                      color: resolveColor('t1'),
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                            ),
+                          )
+                        : Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: SizedBox(
+                                width: 150,
+                                height: 25,
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.grey[100]!,
+                                  highlightColor: Colors.white,
+                                  child: Container(
+                                    color: Colors.white,
                                   ),
-                          ),
-                        )
-                      : Expanded(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: SizedBox(
-                              width: 150,
-                              height: 25,
-                              child: Shimmer.fromColors(
-                                baseColor: Colors.grey[100]!,
-                                highlightColor: Colors.white,
-                                child: Container(
-                                  color: Colors.white,
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                  // const Spacer(),
-                  ...resolvedTrailingButtons,
-                  const SizedBox(width: 12),
-                ],
+                    // const Spacer(),
+                    ...resolvedTrailingButtons,
+                    const SizedBox(width: 12),
+                  ],
+                ),
               ),
             );
           },

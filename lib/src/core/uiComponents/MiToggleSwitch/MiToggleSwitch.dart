@@ -138,7 +138,7 @@ class MiToggleSwitch extends MiStatelessWidget {
             if (resolveParam(label) != null)
               Container(
                 padding: const EdgeInsets.only(top: 4),
-                width: 45,
+                width: resolveParam(width) ?? 45,
                 // TODO: migrate to MiText (add TextAlign)
                 child: labelWidget,
               ),
