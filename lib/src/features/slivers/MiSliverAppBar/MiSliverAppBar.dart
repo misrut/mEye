@@ -91,7 +91,8 @@ class MiSliverAppBar extends MiStatelessWidget {
               child: Stack(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
                     child: SizedBox(
                       height: contentHeight,
                       width: constraints.maxWidth,
@@ -113,8 +114,8 @@ class MiSliverAppBar extends MiStatelessWidget {
                                     i++)
                                   Expanded(
                                     child: Padding(
-                                      padding: EdgeInsets.only(
-                                          left: i == 0 ? 0 : 16),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8),
                                       child: _buildAppBarCard(
                                         expandRatio: expandRatio,
                                         label: resolvedTabBarButtons[i]
@@ -191,16 +192,19 @@ class MiSliverAppBar extends MiStatelessWidget {
   }) {
     var resolvedAction = resolve(action);
     return GestureDetector(
-      onTap: resolvedAction == null ? null : () {
-        cubit?.invokeAction(
-          action: resolvedAction,
-          widgetArgs: widgetArgs,
-        );
-      },
+      onTap: resolvedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolvedAction,
+                widgetArgs: widgetArgs,
+              );
+            },
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: focus ? resolveColor('primaryContainer') : resolveColor('white'),
+          color:
+              focus ? resolveColor('primaryContainer') : resolveColor('white'),
           boxShadow: CustomTheme.shadow100,
           border: Border.all(
             strokeAlign: BorderSide.strokeAlignOutside,
