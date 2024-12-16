@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
+import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
@@ -31,6 +32,7 @@ class ChatPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
+    var header = resolveParam(this.header);
     return LayoutBuilder(
       builder: (context, constraints) {
         // if ((cubit as ChatCubit).seenOffset != 0) {
@@ -50,12 +52,16 @@ class ChatPageLayout extends PageLayout {
                     child: CustomScrollView(
                       controller: (cubit as ChatCubit).scrollController,
                       slivers: [
-                        if (resolveParam(header) != null)
-                          resolveParam(header)!,
-                        // if (resolveParam(progressBarConfig) != null)
-                        //   SliverToBoxAdapter(
-                        //     child: buildProgressBar(constraints),
-                        //   ),
+                        if (header is MiSliverAppBar)
+                          header
+                        else if (header != null)
+                          SliverToBoxAdapter(
+                            child: header,
+                          ),
+                        if (resolveParam(progressBarConfig) != null)
+                          SliverToBoxAdapter(
+                            child: buildProgressBar(constraints),
+                          ),
                         const SliverToBoxAdapter(
                           child: SizedBox(height: 12),
                         ),
