@@ -14,7 +14,20 @@ class IterateListAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    List<dynamic> list = action['list'] ?? [];
+    dynamic listSource = action['list'];
+    List<dynamic> list;
+    print(listSource);
+    print(data);
+    print(data[listSource]);
+    if (listSource is String) {
+      list = data[listSource] ?? [];
+    } else if (listSource is List) {
+      list = listSource;
+    } else {
+      throw Exception(
+          "Invalid list source. Must be a key in data or a direct list.");
+    }
+
     dynamic currentItem = data['currentItem'];
 
     if (list.isEmpty) {
@@ -33,7 +46,6 @@ class IterateListAction extends MiAction {
       }
     }
 
-    // Update the data map using updateValue method
     String currentItemKey = action['currentItemKey'] ?? 'currentItem';
     updateValue(
       key: currentItemKey,
