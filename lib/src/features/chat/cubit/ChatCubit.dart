@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
@@ -40,6 +41,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/Or
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
 import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
 import 'package:misrut_core/src/features/notification/MiNotification.dart';
+import 'package:universal_html/html.dart' as html;
 
 part 'ChatState.dart';
 
@@ -185,6 +187,19 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     }
     initChat();
     await invokeAction(action: 'init', widgetArgs: null);
+    if (kIsWeb) {
+      html.window.addEventListener('flutter-tab-hidden', (event) {});
+
+      html.window.addEventListener('flutter-tab-visible', (event) {
+        focusNode.unfocus();
+      });
+
+      html.window.addEventListener('flutter-window-blur', (event) {});
+
+      html.window.addEventListener('flutter-window-focus', (event) {
+        focusNode.unfocus();
+      });
+    }
   }
 
   @override
