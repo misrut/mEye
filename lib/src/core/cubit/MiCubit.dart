@@ -10,6 +10,7 @@ import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
+import 'package:misrut_core/src/core/actions/IterateListAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
@@ -140,6 +141,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         const CaptureUserAgentMobile(),
     ListOfMapManipulatorAction listOfMapManipulatorAction =
         const ListOfMapManipulatorAction(),
+    IterateListAction iterateListAction = const IterateListAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -175,6 +177,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         captureUserAgentMobileAction;
     actionProcessors[ListOfMapManipulatorAction.actionType] =
         listOfMapManipulatorAction;
+    actionProcessors[IterateListAction.actionType] = iterateListAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {
