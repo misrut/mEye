@@ -65,6 +65,7 @@ class IconDataHelper {
       "groups_outlined" => Icons.groups_outlined,
       "push_pin" => Icons.push_pin,
       "push_pin_outlined" => Icons.push_pin_outlined,
+      "chat" => Icons.chat,
       _ => null,
     };
   }
