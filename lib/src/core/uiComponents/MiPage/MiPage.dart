@@ -12,6 +12,7 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/notification/MiNotification.dart';
 import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 
 class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
   final T cubit;
@@ -31,6 +32,7 @@ class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
       drawer = context.read<DrawerRepository?>()?.getDrawer(cubit);
     }
     return Scaffold(
+      backgroundColor: context.read<ThemeRepository>().get('bgColor'),
       drawer: drawer,
       body: getChild(),
     );
