@@ -14,6 +14,7 @@ import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
 import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
+import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:path_provider/path_provider.dart';
 
 export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
@@ -33,6 +34,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   final ILocationRepository? _locationRepository;
   final IDeliveryRepository? _deliveryRepository;
   final IMiReportingRepository? _reportingRepository;
+  final ThemeRepository? _themeRepository;
 
   late StreamSubscription<AppStatus?> _appStatusSubscription;
   late StreamSubscription<AuthStatus?> _authStatusSubscription;
@@ -49,6 +51,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     ILocationRepository? locationRepository,
     IDeliveryRepository? deliveryRepository,
     IMiReportingRepository? reportingRepository,
+    ThemeRepository? themeRepository,
   })  : _appRepository = appRepository,
         _apiRepository = apiRepository,
         _userRepository = userRepository,
@@ -59,6 +62,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
         _locationRepository = locationRepository,
         _deliveryRepository = deliveryRepository,
         _reportingRepository = reportingRepository,
+        _themeRepository = themeRepository,
         super(const AppState.uninitialized()) {
     on<AppStarted>(_onAppStarted);
     on<SignOut>(_onSignOut);
@@ -136,6 +140,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           await _userRepository.getUserFromAPI();
           _drawerRepository?.init(
               drawerConfig: _appRepository.appConfig?['drawer']);
+          _themeRepository?.setTheme(_appRepository.appConfig?['theme']);
           if (!kIsWeb) {
             await _notificationRepository?.init();
           }
