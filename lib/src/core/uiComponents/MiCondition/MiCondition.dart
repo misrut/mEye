@@ -35,7 +35,7 @@ class MiCondition extends MiStatelessWidget {
         if (resolvedValue is Widget) {
           return resolvedValue;
         }
-        return cubit?.miFactory.resolve(resolvedValue, widgetArgs ?? {}) ??
+        return buildComponent(resolvedValue, widgetArgs ?? {}) ??
             const SizedBox.shrink();
       },
     );

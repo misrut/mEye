@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -17,13 +17,14 @@ class MiProgressFormBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiProgressForm(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -34,7 +35,7 @@ class MiProgressFormBuilder implements IMiWidgetBuilder {
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       mainHeading: Param.nullable<Widget, Map>(
-          factory.resolve(component['mainHeading'], widgetArgs)),
+          factory.resolve(component['mainHeading'], cubit, widgetArgs)),
       mainTitle: Param.nullable<String, String>(component['mainTitle']),
       mainSubTitle: Param.nullable<String, String>(component['mainSubTitle']),
       sections: Param.nullable<List, List>(component['sections']),

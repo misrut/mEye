@@ -56,166 +56,110 @@ import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgre
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
 class MiFactory {
-  final Map<String, IMiWidgetBuilder> _builders;
-  late MiCubit _cubit;
+  Map<String, IMiWidgetBuilder> _builders;
 
   MiFactory({
     Map<String, IMiWidgetBuilder>? builders,
-  }) : _builders = builders ?? {};
+  }) : _builders = builders ??
+            {
+              ..._coreBuilders,
+              ...builders ?? {},
+            };
 
-  void init({
-    MiConditionBuilder miConditionBuilder = const MiConditionBuilder(),
-    PageLayoutBuilder pageLayoutBuilder = const PageLayoutBuilder(),
-    DefaultPageLayoutBuilder defaultPageLayoutBuilder =
-        const DefaultPageLayoutBuilder(),
-    CardWithBgPageLayoutBuilder cardWithBgPageLayoutBuilder =
-        const CardWithBgPageLayoutBuilder(),
-    MapPageLayoutBuilder mapPageLayoutBuilder = const MapPageLayoutBuilder(),
-    MiColumnBuilder miColumnBuilder = const MiColumnBuilder(),
-    MiRowBuilder miRowBuilder = const MiRowBuilder(),
-    MiHeaderBuilder miHeaderBuilder = const MiHeaderBuilder(),
-    MiListViewBuilder miListViewBuilder = const MiListViewBuilder(),
-    IMiBottomSheetBuilder iMiBottomSheetBuilder = const IMiBottomSheetBuilder(),
-    MiListBottomSheetBuilder miListBottomSheetBuilder =
-        const MiListBottomSheetBuilder(),
-    MiDefaultBottomSheetBuilder miDefaultBottomSheetBuilder =
-        const MiDefaultBottomSheetBuilder(),
-    MiSelectFromListBottomSheetBuilder miSelectFromListBottomSheetBuilder =
-        const MiSelectFromListBottomSheetBuilder(),
-    MiGroupCardBuilder miGroupCardBuilder = const MiGroupCardBuilder(),
-    MiGroupCardListBuilder miGroupCardListBuilder =
-        const MiGroupCardListBuilder(),
-    MiSmallCardBuilder mismallCardBuilder = const MiSmallCardBuilder(),
-    MiButtonBuilder miButtonBuilder = const MiButtonBuilder(),
-    MiTextBuilder miTextBuilder = const MiTextBuilder(),
-    MiIconBuilder miIconBuilder = const MiIconBuilder(),
-    MiTextFormFieldBuilder miTextFormFieldBuilder =
-        const MiTextFormFieldBuilder(),
-    MiSearchFieldBuilder miSearchFieldBuilder = const MiSearchFieldBuilder(),
-    MiDropdownBuilder miDropdownBuilder = const MiDropdownBuilder(),
-    MiCheckboxBuilder miCheckboxBuilder = const MiCheckboxBuilder(),
-    MiToggleSwitchBuilder miToggleSwitchBuilder = const MiToggleSwitchBuilder(),
-    MiButtonMenuBuilder miButtonMenuBuilder = const MiButtonMenuBuilder(),
-    MiDrawerButtonBuilder miDrawerButtonBuilder = const MiDrawerButtonBuilder(),
-    MiBackButtonBuilder miBackButtonBuilder = const MiBackButtonBuilder(),
-    MiShareButtonBuilder miShareButtonBuilder = const MiShareButtonBuilder(),
-    MiReorderListBuilder miReorderListBuilder = const MiReorderListBuilder(),
-    MiNetworkImageBuilder miNetworkImageBuilder = const MiNetworkImageBuilder(),
-    MiRadioBuilder miRadioBuilder = const MiRadioBuilder(),
-    MiSpacingBuilder miSpacingBuilder = const MiSpacingBuilder(),
-    MiImagePickerBuilder miImagePickerBuilder = const MiImagePickerBuilder(),
-    MiDatePickerBuilder miDatePickerBuilder = const MiDatePickerBuilder(),
-    MiProgressFormBuilder miProgressFormBuilder = const MiProgressFormBuilder(),
-    MiSelectFromListButtonBuilder miSelectFromListButtonBuilder =
-        const MiSelectFromListButtonBuilder(),
-    MiBottomSheetBuilder miBottomSheetBuilder = const MiBottomSheetBuilder(),
-    MiQuantityButtonBuilder miQuantityButtonBuilder =
-        const MiQuantityButtonBuilder(),
-    MiOrderCardBuilder miOrderCardBuilder = const MiOrderCardBuilder(),
-    MiOrderCardBuilder miOrderCardTwoBuilder = const MiOrderCardBuilder(),
-    MiDividerBuilder miDividerBuilder = const MiDividerBuilder(),
-    MiCollapsibleCardBuilder miCollapsibleCardBuilder =
-        const MiCollapsibleCardBuilder(),
-    MiSideSheetBuilder miSideSheetBuilder = const MiSideSheetBuilder(),
-    MiTableBuilder miTableBuilder = const MiTableBuilder(),
-    MiImageCarouselBuilder miImageCarouselBuilder =
-        const MiImageCarouselBuilder(),
-    MiProgressBarBuilder miProgressBarBuilder = const MiProgressBarBuilder(),
-    MiFlexibleBuilder miFlexibleBuilder = const MiFlexibleBuilder(),
-    MiLargeCardBuilder miLargeCard = const MiLargeCardBuilder(),
-    MiSliderBuilder miSliderBuilder = const MiSliderBuilder(),
-    MiContainerBuilder miContainerBuilder = const MiContainerBuilder(),
-    MiSectionBuilder miSectionBuilder = const MiSectionBuilder(),
-    MiAspectRatioBuilder miAspectRatioBuilder = const MiAspectRatioBuilder(),
-    MiTimePickerBuilder miTimePickerBuilder = const MiTimePickerBuilder(),
-    MiSliverAppBarBuilder miSliverAppBarBuilder = const MiSliverAppBarBuilder(),
+  factory MiFactory.custom({
     Map<String, IMiWidgetBuilder>? additionalBuilders,
   }) {
-    _builders[MiConditionBuilder.componentName] = miConditionBuilder;
-    _builders[PageLayoutBuilder.componentName] = pageLayoutBuilder;
-    _builders[DefaultPageLayoutBuilder.componentName] =
-        defaultPageLayoutBuilder;
-    _builders[CardWithBgPageLayoutBuilder.componentName] =
-        cardWithBgPageLayoutBuilder;
-    _builders[MapPageLayoutBuilder.componentName] = mapPageLayoutBuilder;
-    _builders[MiColumnBuilder.componentName] = miColumnBuilder;
-    _builders[MiRowBuilder.componentName] = miRowBuilder;
-    _builders[MiHeaderBuilder.componentName] = miHeaderBuilder;
-    _builders[MiListViewBuilder.componentName] = miListViewBuilder;
-    _builders[IMiBottomSheetBuilder.componentName] = iMiBottomSheetBuilder;
-    _builders[MiListBottomSheetBuilder.componentName] =
-        miListBottomSheetBuilder;
-    _builders[MiDefaultBottomSheetBuilder.componentName] =
-        miDefaultBottomSheetBuilder;
-    _builders[MiSelectFromListBottomSheetBuilder.componentName] =
-        miSelectFromListBottomSheetBuilder;
-    _builders[MiGroupCardBuilder.componentName] = miGroupCardBuilder;
-    _builders[MiGroupCardListBuilder.componentName] = miGroupCardListBuilder;
-    _builders[MiSmallCardBuilder.componentName] = mismallCardBuilder;
-    _builders[MiButtonBuilder.componentName] = miButtonBuilder;
-    _builders[MiTextBuilder.componentName] = miTextBuilder;
-    _builders[MiIconBuilder.componentName] = miIconBuilder;
-    _builders[MiTextFormFieldBuilder.componentName] = miTextFormFieldBuilder;
-    _builders[MiSearchFieldBuilder.componentName] = miSearchFieldBuilder;
-    _builders[MiDropdownBuilder.componentName] = miDropdownBuilder;
-    _builders[MiCheckboxBuilder.componentName] = miCheckboxBuilder;
-    _builders[MiToggleSwitchBuilder.componentName] = miToggleSwitchBuilder;
-    _builders[MiButtonMenuBuilder.componentName] = miButtonMenuBuilder;
-    _builders[MiDrawerButtonBuilder.componentName] = miDrawerButtonBuilder;
-    _builders[MiBackButtonBuilder.componentName] = miBackButtonBuilder;
-    _builders[MiShareButtonBuilder.componentName] = miShareButtonBuilder;
-    _builders[MiReorderListBuilder.componentName] = miReorderListBuilder;
-    _builders[MiNetworkImageBuilder.componentName] = miNetworkImageBuilder;
-    _builders[MiRadioBuilder.componentName] = miRadioBuilder;
-    _builders[MiSpacingBuilder.componentName] = miSpacingBuilder;
-    _builders[MiImagePickerBuilder.componentName] = miImagePickerBuilder;
-    _builders[MiDatePickerBuilder.componentName] = miDatePickerBuilder;
-    _builders[MiProgressFormBuilder.componentName] = miProgressFormBuilder;
-    _builders[MiSelectFromListButtonBuilder.componentName] =
-        miSelectFromListButtonBuilder;
-    _builders[MiBottomSheetBuilder.componentName] = miBottomSheetBuilder;
-    _builders[MiQuantityButtonBuilder.componentName] = miQuantityButtonBuilder;
-    _builders[MiOrderCardBuilder.componentName] = miOrderCardBuilder;
-    _builders[MiOrderCardBuilder.componentName] = miOrderCardTwoBuilder;
-    _builders[MiDividerBuilder.componentName] = miDividerBuilder;
-    _builders[MiCollapsibleCardBuilder.componentName] =
-        miCollapsibleCardBuilder;
-    _builders[MiSideSheetBuilder.componentName] = miSideSheetBuilder;
-    _builders[MiTableBuilder.componentName] = miTableBuilder;
-    _builders[MiImageCarouselBuilder.componentName] = miImageCarouselBuilder;
-    _builders[MiProgressBarBuilder.componentName] = miProgressBarBuilder;
-    _builders[MiFlexibleBuilder.componentName] = miFlexibleBuilder;
-    _builders[MiLargeCardBuilder.componentName] = miLargeCard;
-    _builders[MiSliderBuilder.componentName] = miSliderBuilder;
-    _builders[MiContainerBuilder.componentName] = miContainerBuilder;
-    _builders[MiSectionBuilder.componentName] = miSectionBuilder;
-    _builders[MiAspectRatioBuilder.componentName] = miAspectRatioBuilder;
-    _builders[MiTimePickerBuilder.componentName] = miTimePickerBuilder;
-    _builders[MiSliverAppBarBuilder.componentName] = miSliverAppBarBuilder;
+    Map<String, IMiWidgetBuilder> builders = {};
+    builders.addAll(_coreBuilders);
+    if (additionalBuilders != null) {
+      builders.addAll(additionalBuilders);
+    }
+    return MiFactory(builders: builders);
+  }
+
+  static const Map<String, IMiWidgetBuilder> _coreBuilders = {
+    MiConditionBuilder.componentName: MiConditionBuilder(),
+    PageLayoutBuilder.componentName: PageLayoutBuilder(),
+    DefaultPageLayoutBuilder.componentName: DefaultPageLayoutBuilder(),
+    CardWithBgPageLayoutBuilder.componentName: CardWithBgPageLayoutBuilder(),
+    MapPageLayoutBuilder.componentName: MapPageLayoutBuilder(),
+    MiColumnBuilder.componentName: MiColumnBuilder(),
+    MiRowBuilder.componentName: MiRowBuilder(),
+    MiHeaderBuilder.componentName: MiHeaderBuilder(),
+    MiListViewBuilder.componentName: MiListViewBuilder(),
+    IMiBottomSheetBuilder.componentName: IMiBottomSheetBuilder(),
+    MiListBottomSheetBuilder.componentName: MiListBottomSheetBuilder(),
+    MiDefaultBottomSheetBuilder.componentName: MiDefaultBottomSheetBuilder(),
+    MiSelectFromListBottomSheetBuilder.componentName:
+        MiSelectFromListBottomSheetBuilder(),
+    MiGroupCardBuilder.componentName: MiGroupCardBuilder(),
+    MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
+    MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
+    MiButtonBuilder.componentName: MiButtonBuilder(),
+    MiTextBuilder.componentName: MiTextBuilder(),
+    MiIconBuilder.componentName: MiIconBuilder(),
+    MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
+    MiSearchFieldBuilder.componentName: MiSearchFieldBuilder(),
+    MiDropdownBuilder.componentName: MiDropdownBuilder(),
+    MiCheckboxBuilder.componentName: MiCheckboxBuilder(),
+    MiToggleSwitchBuilder.componentName: MiToggleSwitchBuilder(),
+    MiButtonMenuBuilder.componentName: MiButtonMenuBuilder(),
+    MiDrawerButtonBuilder.componentName: MiDrawerButtonBuilder(),
+    MiBackButtonBuilder.componentName: MiBackButtonBuilder(),
+    MiShareButtonBuilder.componentName: MiShareButtonBuilder(),
+    MiReorderListBuilder.componentName: MiReorderListBuilder(),
+    MiNetworkImageBuilder.componentName: MiNetworkImageBuilder(),
+    MiRadioBuilder.componentName: MiRadioBuilder(),
+    MiSpacingBuilder.componentName: MiSpacingBuilder(),
+    MiImagePickerBuilder.componentName: MiImagePickerBuilder(),
+    MiDatePickerBuilder.componentName: MiDatePickerBuilder(),
+    MiProgressFormBuilder.componentName: MiProgressFormBuilder(),
+    MiSelectFromListButtonBuilder.componentName:
+        MiSelectFromListButtonBuilder(),
+    MiBottomSheetBuilder.componentName: MiBottomSheetBuilder(),
+    MiQuantityButtonBuilder.componentName: MiQuantityButtonBuilder(),
+    MiOrderCardBuilder.componentName: MiOrderCardBuilder(),
+    MiDividerBuilder.componentName: MiDividerBuilder(),
+    MiCollapsibleCardBuilder.componentName: MiCollapsibleCardBuilder(),
+    MiSideSheetBuilder.componentName: MiSideSheetBuilder(),
+    MiTableBuilder.componentName: MiTableBuilder(),
+    MiImageCarouselBuilder.componentName: MiImageCarouselBuilder(),
+    MiProgressBarBuilder.componentName: MiProgressBarBuilder(),
+    MiFlexibleBuilder.componentName: MiFlexibleBuilder(),
+    MiLargeCardBuilder.componentName: MiLargeCardBuilder(),
+    MiSliderBuilder.componentName: MiSliderBuilder(),
+    MiContainerBuilder.componentName: MiContainerBuilder(),
+    MiSectionBuilder.componentName: MiSectionBuilder(),
+    MiAspectRatioBuilder.componentName: MiAspectRatioBuilder(),
+    MiTimePickerBuilder.componentName: MiTimePickerBuilder(),
+    MiSliverAppBarBuilder.componentName: MiSliverAppBarBuilder(),
+  };
+
+  void addBuilders({
+    Map<String, IMiWidgetBuilder>? additionalBuilders,
+  }) {
     if (additionalBuilders != null) {
       _builders.addAll(additionalBuilders);
     }
   }
 
-  MiCubit get cubit => _cubit;
-
   Widget? build(
-    Map component,
+    Map? component,
     MiCubit cubit, [
     Map? widgetArgs,
   ]) {
-    _cubit = cubit;
+    if (component == null) return null;
     return _builders[component['component']]
-        ?.build(component, this, widgetArgs ?? {});
+        ?.build(component, this, cubit, widgetArgs ?? {});
   }
 
-  dynamic resolve(dynamic component, Map widgetArgs) {
+  dynamic resolve(dynamic component, MiCubit cubit, Map widgetArgs) {
     if (component == null) {
       return null;
     }
     if (component is Map && component['component'] != null) {
       return _builders[component['component']]
-          ?.build(component, this, widgetArgs);
+          ?.build(component, this, cubit, widgetArgs);
     }
     if (component is Map && component['condition'] != null) {
       // component['true'] = resolve(component['true'], widgetArgs);
@@ -224,10 +168,10 @@ class MiFactory {
         "component": MiConditionBuilder.componentName,
         "widgetCondition": component,
       };
-      return resolve(newComponent, widgetArgs);
+      return resolve(newComponent, cubit, widgetArgs);
     }
     if (component is List) {
-      return component.map((e) => resolve(e, widgetArgs)).toList();
+      return component.map((e) => resolve(e, cubit, widgetArgs)).toList();
     }
     return component;
   }

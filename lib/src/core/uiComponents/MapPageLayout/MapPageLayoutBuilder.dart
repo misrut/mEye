@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -17,14 +17,15 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MapPageLayout(
-        cubit: factory.cubit,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         color: Param.nullable<Color, String>(
           component['color'],
-          factory.cubit.themeRepository.helper.get,
+          cubit.themeRepository.helper.get,
         ),
         width: Param.nullable<double, num>(
           component['width'],
@@ -48,17 +49,19 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
         ),
         bgColor: Param.nullable<Color, String>(
           component['bgColor'],
-          factory.cubit.themeRepository.helper.get,
+          cubit.themeRepository.helper.get,
         ),
         bottomSheet: Param.nullable<Widget, Map>(
           factory.resolve(
             component['bottomSheet'],
+            cubit,
             widgetArgs,
           ),
         ),
         sideSheet: Param.nullable<Widget, Map>(
           factory.resolve(
             component['sideSheet'],
+            cubit,
             widgetArgs,
           ),
         ),
@@ -68,12 +71,14 @@ class MapPageLayoutBuilder implements IMiWidgetBuilder {
         headerLeadingButton: Param.nullable<Widget, Map>(
           factory.resolve(
             component['headerLeadingButton'],
+            cubit,
             widgetArgs,
           ),
         ),
         onMapCreated: Param.nullable<List, List>(
           factory.resolve(
             component['onMapCreated'],
+            cubit,
             widgetArgs,
           ),
         ));

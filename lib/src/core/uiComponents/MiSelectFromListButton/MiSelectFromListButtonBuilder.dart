@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -17,13 +17,14 @@ class MiSelectFromListButtonBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiSelectFromListButton(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -43,14 +44,14 @@ class MiSelectFromListButtonBuilder implements IMiWidgetBuilder {
       pageItemSearchProps:
           Param.nullable<List, List>(component['pageItemSearchProps']),
       pageSearchLabel:
-          Param.nullable<String, String>(component['pageSearchLabel']),      
+          Param.nullable<String, String>(component['pageSearchLabel']),
       pageItemCardLine1:
           Param.nullable<String, String>(component['pageItemCardLine1']),
       pageItemCardLine2:
           Param.nullable<String, String>(component['pageItemCardLine2']),
       pageSaveApi: Param.nullable<Map, Map>(component['pageSaveApi']),
       button: Param.nullable<Widget, Map>(
-          factory.resolve(component['button'], widgetArgs)),
+          factory.resolve(component['button'], cubit, widgetArgs)),
       isRequired: Param.nullable<bool, bool>(component['isRequired']),
       pagePopAction: Param.nullable<Map, Map>(component['pagePopAction']),
     );

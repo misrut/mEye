@@ -102,7 +102,7 @@ class ChatMessageCardList extends Message {
     if (resolvedCard != null) {
       resolvedCard['active'] = active;
       resolvedCard['data'] = data;
-      return cubit?.miFactory.resolve(resolvedCard, widgetArgs);
+      return buildComponent(resolvedCard, widgetArgs);
     }
     return null;
   }

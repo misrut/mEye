@@ -75,7 +75,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
 
 
   Widget? buildComponent(
-    Map componentConfig, [
+    Map? componentConfig, [
     Map? widgetArgs,
   ]) =>
       WidgetHelper.buildComponent(

@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
+
+export 'package:misrut_core/src/core/MiFactory.dart';
+export 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
 abstract class IMiWidgetBuilder {
   Widget? build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   );
 
@@ -22,8 +28,7 @@ abstract class IMiWidgetBuilder {
           'component': componentName,
           componentName: item,
         };
-      } else if (item is Map &&
-          item['component'] == componentName) {
+      } else if (item is Map && item['component'] == componentName) {
         newItem = item;
       }
       if (newItem != null) {

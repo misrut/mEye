@@ -173,7 +173,7 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
                     }
                   } else {
                     if (decodedString!.startsWith('{')) {
-                      eventData = json.decode(decodedString!);
+                      eventData = json.decode(decodedString);
                     }
                     eventData = json.decode(message.data);
                   }

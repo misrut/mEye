@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
@@ -17,13 +17,14 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiProgressBar(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -39,10 +40,9 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
       lineHeight: Param.nullable<double, num>(
           component['lineHeight'], DoubleHelper.get),
       progressColor: Param.nullable<Color, String>(
-          component['progressColor'], factory.cubit.themeRepository.helper.get),
+          component['progressColor'], cubit.themeRepository.helper.get),
       backgroundColor: Param.nullable<Color, String>(
-          component['backgroundColor'],
-          factory.cubit.themeRepository.helper.get),
+          component['backgroundColor'], cubit.themeRepository.helper.get),
       trailingValue: Param.nullable<double, num>(
           component['trailingValue'], DoubleHelper.get),
       leadingValue: Param.nullable<double, num>(

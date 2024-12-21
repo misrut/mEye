@@ -310,7 +310,7 @@ class MiProgressForm extends MiStatelessWidget {
       }
     }
     List fields =
-        cubit?.miFactory.resolve(unresolvedFields, widgetArgs ?? {}) ?? [];
+        resolveComponent(unresolvedFields, widgetArgs ?? {}) as List? ?? [];
     List resolvedList = [];
     if (page['listKey'] != null) {
       List listData = resolveParam(Param(page['listKey'])) ?? [];
@@ -320,7 +320,7 @@ class MiProgressForm extends MiStatelessWidget {
           Map newWidgetArgs = DataUtil.updateWidgetArgs(
               widgetArgs, [page['listKey'], '\${[$i]}']);
           var resolvedChildComponent =
-              cubit?.miFactory.resolve(childComponent, newWidgetArgs) ?? [];
+              buildComponent(childComponent, newWidgetArgs) ?? [];
           resolvedList.add(resolvedChildComponent);
         }
       }

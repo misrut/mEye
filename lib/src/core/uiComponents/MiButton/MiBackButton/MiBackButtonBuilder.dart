@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class MiBackButtonBuilder implements IMiWidgetBuilder {
@@ -11,6 +11,7 @@ class MiBackButtonBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     component = {
@@ -23,6 +24,6 @@ class MiBackButtonBuilder implements IMiWidgetBuilder {
         "navigationType": "pop",
       }
     };
-    return factory.resolve(component, widgetArgs);
+    return factory.resolve(component, cubit, widgetArgs);
   }
 }

@@ -66,7 +66,7 @@ class MiSnackBar {
         margin: _getMargin(cubit.context),
         behavior: SnackBarBehavior.floating,
         backgroundColor: resolveColor('errorContainer'),
-        // duration: const Duration(seconds: 5),
+        duration: const Duration(seconds: 2),
         content: Row(
           children: [
             Icon(

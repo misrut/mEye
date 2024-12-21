@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
@@ -16,21 +16,22 @@ class PageLayoutBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     switch (component[typeKey]) {
       case DefaultPageLayoutBuilder.typeValue:
         component['component'] = DefaultPageLayoutBuilder.componentName;
-        return factory.resolve(component, widgetArgs);
+        return factory.resolve(component, cubit, widgetArgs);
       case ChatPageLayoutBuilder.typeValue:
         component['component'] = ChatPageLayoutBuilder.componentName;
-        return factory.resolve(component, widgetArgs);
+        return factory.resolve(component, cubit, widgetArgs);
       case CardWithBgPageLayoutBuilder.typeValue:
         component['component'] = CardWithBgPageLayoutBuilder.componentName;
-        return factory.resolve(component, widgetArgs);
+        return factory.resolve(component, cubit, widgetArgs);
       case MapPageLayoutBuilder.typeValue:
         component['component'] = MapPageLayoutBuilder.componentName;
-        return factory.resolve(component, widgetArgs);
+        return factory.resolve(component, cubit, widgetArgs);
       default:
         return const SizedBox.shrink();
     }

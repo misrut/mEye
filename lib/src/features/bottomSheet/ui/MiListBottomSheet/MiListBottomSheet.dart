@@ -1,6 +1,6 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -13,7 +13,6 @@ class MiListBottomSheet extends IMiBottomSheet {
   final Param<List, String>? listKey;
   final Param<bool, bool>? searchable;
   final Param<double, num>? spacing;
-  final MiFactory? miFactory;
   final Param<String, String>? emptyDisplayText;
   final Param<String, String>? layoutConfig;
 
@@ -31,7 +30,6 @@ class MiListBottomSheet extends IMiBottomSheet {
     required this.listKey,
     required this.searchable,
     required this.spacing,
-    required this.miFactory,
     required this.emptyDisplayText,
     required this.layoutConfig,
   });
@@ -50,13 +48,11 @@ class MiListBottomSheet extends IMiBottomSheet {
     String? listKey,
     bool? searchable,
     double? spacing,
-    MiFactory? miFactory,
     String? emptyDisplayText,
     String? layoutConfig,
   })  : listKey = Param(listKey),
         searchable = Param(searchable),
         spacing = Param(spacing, DoubleHelper.get),
-        miFactory = cubit?.miFactory,
         emptyDisplayText = Param(emptyDisplayText),
         layoutConfig = Param(layoutConfig),
         super(
@@ -71,7 +67,7 @@ class MiListBottomSheet extends IMiBottomSheet {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -143,8 +139,8 @@ class MiListBottomSheet extends IMiBottomSheet {
     var resolvedSpacing = resolveParam(spacing) ?? 20;
     Map newWidgetArgs =
         DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
-    Widget resolvedChildComponent = miFactory?.resolve(
-            resolveParam(childComponent, widgetArgs: newWidgetArgs),
+    Widget resolvedChildComponent = buildComponent(
+            resolveParam(childComponent, widgetArgs: newWidgetArgs) ?? {},
             newWidgetArgs) ??
         const SizedBox.shrink();
     return Padding(

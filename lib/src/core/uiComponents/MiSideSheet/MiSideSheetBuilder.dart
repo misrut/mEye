@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -16,13 +16,14 @@ class MiSideSheetBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiSideSheet(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -32,8 +33,7 @@ class MiSideSheetBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      titleText:
-          Param.nullable<String, String>(component['titleText']),
+      titleText: Param.nullable<String, String>(component['titleText']),
       highlightLine1:
           Param.nullable<String, String>(component['highlightLine1']),
       highlightLine2:
@@ -41,7 +41,7 @@ class MiSideSheetBuilder implements IMiWidgetBuilder {
       sections: Param.nullable<List, List>(component['sections']),
       action: Param.nullable<String, String>(component['action']),
       borderColor: Param.nullable<Color, String>(
-          component['borderColor'], factory.cubit.themeRepository.helper.get),
+          component['borderColor'], cubit.themeRepository.helper.get),
       borderRadius: Param.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
       borderWidth: Param.nullable<double, num>(

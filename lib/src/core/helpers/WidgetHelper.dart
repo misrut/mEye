@@ -38,7 +38,7 @@ class WidgetHelper {
   }
 
   static Widget? buildComponent({
-    required Map componentConfig,
+    required Map? componentConfig,
     required Map? widgetArgs,
     required MiCubit cubit,
   }) {

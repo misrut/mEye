@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -9,7 +9,6 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiReorderList extends MiStatelessWidget {
-  final MiFactory? miFactory;
   final Param<List, String>? listKey;
   final Param<String, String>? pageItemCardLine1;
   final Param<String, String>? pageItemCardLine2;
@@ -24,7 +23,6 @@ class MiReorderList extends MiStatelessWidget {
     required super.color,
     required super.width,
     required super.height,
-    required this.miFactory,
     required this.listKey,
     required this.pageItemCardLine1,
     required this.pageItemCardLine2,
@@ -40,7 +38,6 @@ class MiReorderList extends MiStatelessWidget {
     List? padding,
     List? margin,
     String? alignment,
-    this.miFactory,
     List? listKey,
     String? pageItemCardLine1,
     String? pageItemCardLine2,
@@ -58,7 +55,7 @@ class MiReorderList extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     Widget proxyDecorator(

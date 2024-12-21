@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
@@ -61,6 +61,7 @@ part 'MiState.dart';
 
 abstract class MiCubit<T extends MiState> extends Cubit<T> {
   BuildContext context;
+  AppRepository appRepository;
   APIRepository apiRepository;
   IAuthRepository? authRepository;
   IUserRepository userRepository;
@@ -70,7 +71,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   SnackbarRepository? snackbarRepository;
   NotificationRepository? notificationRepository;
   ILocationRepository? locationRepository;
-  AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
   IMiReportingRepository? reportingRepository;
@@ -84,7 +84,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   MiCubit(
     T initialState, {
     required this.context,
-  })  : apiRepository = context.read<APIRepository>(),
+  })  : appRepository = context.read<AppRepository>(),
+        apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
         userRepository = context.read<IUserRepository>(),
         themeRepository = context.read<ThemeRepository>(),
@@ -92,7 +93,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         popupRepository = context.read<PopupRepository?>(),
         notificationRepository = context.read<NotificationRepository?>(),
         locationRepository = context.read<ILocationRepository?>(),
-        appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
         reportingRepository = context.read<IMiReportingRepository?>(),
@@ -101,85 +101,51 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   late MiFactory miFactory;
   Map<String, MiAction> actionProcessors = {};
 
-  Map<String, MiAction>? getAdditionalActionProcessors() {
-    return null;
+  void addActions({Map<String, MiAction>? actions}) {
+    if (actions != null) {
+      actionProcessors.addAll(actions);
+    }
   }
 
-  void initActionProcessors({
-    ApiCallAction apiCallAction = const ApiCallAction(),
-    NavigationAction navigationAction = const NavigationAction(),
-    OpenUrlInWebAction openUrlInWebAction = const OpenUrlInWebAction(),
-    OpenDrawerAction openDrawerAction = const OpenDrawerAction(),
-    ValidateFormAction validateFormAction = const ValidateFormAction(),
-    UpdateDataAction updateDataAction = const UpdateDataAction(),
-    SignoutAction signoutAction = const SignoutAction(),
-    StringManipulatorAction stringManipulatorAction =
-        const StringManipulatorAction(),
-    CaptureLocationAction captureLocationAction = const CaptureLocationAction(),
-    ReorderListAction reorderListAction = const ReorderListAction(),
-    ShowPopup showPopup = const ShowPopup(),
-    HidePopup hidePopup = const HidePopup(),
-    ShareAction shareAction = const ShareAction(),
-    CopyAction copyAction = const CopyAction(),
-    TimerAction timerAction = const TimerAction(),
-    AcceptOrderAction acceptOrderAction = const AcceptOrderAction(),
-    MarkAsDeliveredAction markAsDeliveredAction = const MarkAsDeliveredAction(),
-    UpdateDataInStorageAction updateDataInStorageAction =
-        const UpdateDataInStorageAction(),
-    OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
-    SignInAction signInAction = const SignInAction(),
-    ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
-    ScannerAction scannerAction = const ScannerAction(),
-    PrintAction printAction = const PrintAction(),
-    CheckLocationStatusAction checkLocationStatusAction =
-        const CheckLocationStatusAction(),
-    EnvReadAction envReadAction = const EnvReadAction(),
-    ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
-    CaptureBrowserData captureBrowserDataAction = const CaptureBrowserData(),
-    CaptureUserAgentMobile captureUserAgentMobileAction =
-        const CaptureUserAgentMobile(),
-    ListOfMapManipulatorAction listOfMapManipulatorAction =
-        const ListOfMapManipulatorAction(),
-  }) {
-    actionProcessors[ApiCallAction.actionType] = apiCallAction;
-    actionProcessors[NavigationAction.actionType] = navigationAction;
-    actionProcessors[OpenUrlInWebAction.actionType] = openUrlInWebAction;
-    actionProcessors[OpenDrawerAction.actionType] = openDrawerAction;
-    actionProcessors[ValidateFormAction.actionType] = validateFormAction;
-    actionProcessors[UpdateDataAction.actionType] = updateDataAction;
-    actionProcessors[SignoutAction.actionType] = signoutAction;
-    actionProcessors[StringManipulatorAction.actionType] =
-        stringManipulatorAction;
-    actionProcessors[CaptureLocationAction.actionType] = captureLocationAction;
-    actionProcessors[ReorderListAction.actionType] = reorderListAction;
-    actionProcessors[ShowPopup.actionType] = showPopup;
-    actionProcessors[HidePopup.actionType] = hidePopup;
-    actionProcessors[ShareAction.actionType] = shareAction;
-    actionProcessors[CopyAction.actionType] = copyAction;
-    actionProcessors[TimerAction.actionType] = timerAction;
-    actionProcessors[AcceptOrderAction.actionType] = acceptOrderAction;
-    actionProcessors[MarkAsDeliveredAction.actionType] = markAsDeliveredAction;
-    actionProcessors[UpdateDataInStorageAction.actionType] =
-        updateDataInStorageAction;
-    actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
-    actionProcessors[SignInAction.actionType] = signInAction;
-    actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
-    actionProcessors[ScannerAction.actionType] = scannerAction;
-    actionProcessors[PrintAction.actionType] = printAction;
-    actionProcessors[CheckLocationStatusAction.actionType] =
-        checkLocationStatusAction;
-    actionProcessors[EnvReadAction.actionType] = envReadAction;
-    actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
-    actionProcessors[CaptureBrowserData.actionType] = captureBrowserDataAction;
-    actionProcessors[CaptureUserAgentMobile.actionType] =
-        captureUserAgentMobileAction;
-    actionProcessors[ListOfMapManipulatorAction.actionType] =
-        listOfMapManipulatorAction;
-    Map<String, MiAction>? additionalActionProcessors =
-        getAdditionalActionProcessors();
-    if (additionalActionProcessors != null) {
-      actionProcessors.addAll(additionalActionProcessors);
-    }
+  final Map<String, MiAction> defaultActionProcessors = const {
+    ApiCallAction.actionType: ApiCallAction(),
+    NavigationAction.actionType: NavigationAction(),
+    OpenUrlInWebAction.actionType: OpenUrlInWebAction(),
+    OpenDrawerAction.actionType: OpenDrawerAction(),
+    ValidateFormAction.actionType: ValidateFormAction(),
+    UpdateDataAction.actionType: UpdateDataAction(),
+    SignoutAction.actionType: SignoutAction(),
+    StringManipulatorAction.actionType: StringManipulatorAction(),
+    CaptureLocationAction.actionType: CaptureLocationAction(),
+    ReorderListAction.actionType: ReorderListAction(),
+    ShowPopup.actionType: ShowPopup(),
+    HidePopup.actionType: HidePopup(),
+    ShareAction.actionType: ShareAction(),
+    CopyAction.actionType: CopyAction(),
+    TimerAction.actionType: TimerAction(),
+    AcceptOrderAction.actionType: AcceptOrderAction(),
+    MarkAsDeliveredAction.actionType: MarkAsDeliveredAction(),
+    UpdateDataInStorageAction.actionType: UpdateDataInStorageAction(),
+    OpenWebViewAction.actionType: OpenWebViewAction(),
+    SignInAction.actionType: SignInAction(),
+    ListManipulatorAction.actionType: ListManipulatorAction(),
+    ScannerAction.actionType: ScannerAction(),
+    PrintAction.actionType: PrintAction(),
+    CheckLocationStatusAction.actionType: CheckLocationStatusAction(),
+    EnvReadAction.actionType: EnvReadAction(),
+    ShowBottomSheet.actionType: ShowBottomSheet(),
+    CaptureBrowserData.actionType: CaptureBrowserData(),
+    CaptureUserAgentMobile.actionType: CaptureUserAgentMobile(),
+    ListOfMapManipulatorAction.actionType: ListOfMapManipulatorAction(),
+  };
+
+  void initActionProcessors() {
+    addActions(actions: defaultActionProcessors);
+    addActions(actions: getAdditionalActionProcessors());
+  }
+
+  Map<String, MiAction>? getAdditionalActionProcessors() {
+    return null;
   }
 
   void updateContext({required BuildContext context}) async {
@@ -193,32 +159,18 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   void getPageDataFromAPI({Map? pageArgs}) async {
     if (pageArgs != null) {
       Map? uiConfig;
-      // try {
-      //   Map? appConfig = jsonDecode(app_configPageJsonEg);
-      //   String? route = pageArgs['route'];
-      //   if (route != null) {
-      //     uiConfig = appConfig?["data"]?["routes"]?[route];
-      //   }
-      // } catch (_) {}
       if (pageArgs['json'] != null) {
         uiConfig = jsonDecode(pageArgs['json']);
       }
       if (pageArgs['uiConfig'] != null) {
         uiConfig = pageArgs['uiConfig'];
       }
-      // // API CALL
-      // try {
-      //   Map? appConfig = await apiRepository.post(path: '/get-config');
-      //   String? route = pageArgs['route'];
-      //   if (route != null) {
-      //     uiConfig = appConfig["data"]?["routes"]?[route];
-      //   }
-      // } catch (_) {}
-      miFactory = MiFactory();
+      miFactory = appRepository.miFactory;
       Map<String, IMiWidgetBuilder>? additionalBuilders =
           getAdditionalBuilders();
-      miFactory.init(additionalBuilders: additionalBuilders);
+      miFactory.addBuilders(additionalBuilders: additionalBuilders);
       initActionProcessors();
+      addActions(actions: appRepository.customActions);
       Widget? widget =
           miFactory.build(jsonDecode(jsonEncode(uiConfig ?? {})), this);
       if (widget != null) {

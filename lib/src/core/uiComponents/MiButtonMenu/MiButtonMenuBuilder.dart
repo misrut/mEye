@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -18,13 +18,14 @@ class MiButtonMenuBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiButtonMenu(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -37,10 +38,10 @@ class MiButtonMenuBuilder implements IMiWidgetBuilder {
       buttonTiles: Param.nullable<List, List>(component["buttonTiles"]),
       icon: Param.nullable<IconData, String>(
           component['icon'], IconDataHelper.get),
-      iconSize: Param.nullable<double, num>(
-          component['iconSize'], DoubleHelper.get),
+      iconSize:
+          Param.nullable<double, num>(component['iconSize'], DoubleHelper.get),
       iconColor: Param.nullable<Color, String>(
-          component['iconColor'], factory.cubit.themeRepository.helper.get),
+          component['iconColor'], cubit.themeRepository.helper.get),
     );
   }
 }
