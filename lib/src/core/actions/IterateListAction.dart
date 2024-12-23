@@ -29,7 +29,12 @@ class IterateListAction extends MiAction {
     }
 
     dynamic currentItem = data[currentItemKey];
-
+     updateValue(
+        key: currentItemKey,
+        value: currentItem,
+        data: data,
+        widgetArgs: widgetArgs,
+      );
     // Determine the next item to iterate
     int nextIndex = 0; // Default to the first item
     if (currentItem != null) {

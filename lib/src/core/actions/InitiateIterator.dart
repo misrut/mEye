@@ -41,7 +41,6 @@ class InitiateIterator extends MiAction {
 
     print(list);
     print(listId);
-    print(currentItemKey);
     return data;
   }
 }
