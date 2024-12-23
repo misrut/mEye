@@ -10,7 +10,7 @@ import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
-import 'package:misrut_core/src/core/actions/IterateListAction.dart';
+import 'package:misrut_core/src/core/actions/InitiateIterator.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
@@ -25,6 +25,7 @@ import 'package:misrut_core/src/core/actions/TimerActions.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataAction.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataInStorageAction.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
+import 'package:misrut_core/src/core/actions/iterateListAction.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/SnackbarException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -141,6 +142,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         const CaptureUserAgentMobile(),
     ListOfMapManipulatorAction listOfMapManipulatorAction =
         const ListOfMapManipulatorAction(),
+    InitiateIterator initiateIteratorAction = const InitiateIterator(),
     IterateListAction iterateListAction = const IterateListAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
@@ -177,6 +179,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         captureUserAgentMobileAction;
     actionProcessors[ListOfMapManipulatorAction.actionType] =
         listOfMapManipulatorAction;
+    actionProcessors[InitiateIterator.actionType] = initiateIteratorAction;
     actionProcessors[IterateListAction.actionType] = iterateListAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();

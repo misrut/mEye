@@ -14,47 +14,41 @@ class IterateListAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    dynamic listSource = action['list'];
-    List<dynamic> list;
-    print(listSource);
-    print(data);
-    print(data[listSource]);
-    if (listSource is String) {
-      list = data[listSource] ?? [];
-    } else if (listSource is List) {
-      list = listSource;
-    } else {
-      throw Exception(
-          "Invalid list source. Must be a key in data or a direct list.");
+    // Fetch listId and currentItemKey from the action
+    String? listId = action['listId'];
+    String currentItemKey = action['currentItemKey'] ?? 'currentItem';
+
+    if (listId == null) {
+      throw ArgumentError('listId is required for iterateListAction');
     }
 
-    dynamic currentItem = data['currentItem'];
-
-    if (list.isEmpty) {
-      throw Exception("List is empty. Provide a valid list.");
+    // Retrieve the list and currentItem from data
+    List<dynamic>? list = data[listId] as List<dynamic>?;
+    if (list == null || list.isEmpty) {
+      throw StateError('List with id $listId is not initialized or empty.');
     }
 
-    if (currentItem == null) {
-      currentItem = list[0];
-    } else {
+    dynamic currentItem = data[currentItemKey];
+
+    // Determine the next item to iterate
+    int nextIndex = 0; // Default to the first item
+    if (currentItem != null) {
       int currentIndex = list.indexOf(currentItem);
-
-      if (currentIndex == -1 || currentIndex + 1 >= list.length) {
-        currentItem = "LIST_FINISHED";
+      if (currentIndex >= 0 && currentIndex < list.length - 1) {
+        nextIndex = currentIndex + 1;
       } else {
-        currentItem = list[currentIndex + 1];
+        // End of list, set to LIST_FINISHED
+        data[currentItemKey] = "LIST_FINISHED";
+        return data;
       }
     }
 
-    String currentItemKey = action['currentItemKey'] ?? 'currentItem';
-    updateValue(
-      key: currentItemKey,
-      value: currentItem,
-      data: data,
-      widgetArgs: widgetArgs,
-    );
+    // Update the currentItem
+    data[currentItemKey] = list[nextIndex];
+    print('currentItem: ${data[currentItemKey]}');
+    print('nextIndex: $nextIndex');
 
-    // Return updated data
+    // Return the updated data
     return data;
   }
 }
