@@ -14,7 +14,6 @@ class IterateListAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    // Fetch listId and currentItemKey from the action
     String? listId = action['listId'];
     String currentItemKey = action['currentItemKey'] ?? 'currentItem';
 
@@ -22,38 +21,42 @@ class IterateListAction extends MiAction {
       throw ArgumentError('listId is required for iterateListAction');
     }
 
-    // Retrieve the list and currentItem from data
     List<dynamic>? list = data[listId] as List<dynamic>?;
     if (list == null || list.isEmpty) {
       throw StateError('List with id $listId is not initialized or empty.');
     }
 
     dynamic currentItem = data[currentItemKey];
-     updateValue(
-        key: currentItemKey,
-        value: currentItem,
-        data: data,
-        widgetArgs: widgetArgs,
-      );
-    // Determine the next item to iterate
-    int nextIndex = 0; // Default to the first item
+
+    int nextIndex = 0;
     if (currentItem != null) {
       int currentIndex = list.indexOf(currentItem);
       if (currentIndex >= 0 && currentIndex < list.length - 1) {
+        print(currentIndex);
         nextIndex = currentIndex + 1;
       } else {
-        // End of list, set to LIST_FINISHED
         data[currentItemKey] = "LIST_FINISHED";
-        return data;
+        print("fini");
+        print(data[currentItemKey]);
       }
     }
 
-    // Update the currentItem
-    data[currentItemKey] = list[nextIndex];
-    print('currentItem: ${data[currentItemKey]}');
+    if (data[currentItemKey] != "LIST_FINISHED") {
+      data[currentItemKey] = list[nextIndex];
+    }
+
+    dynamic curItem = data[currentItemKey];
+
+    updateValue(
+      key: currentItemKey,
+      value: curItem,
+      data: data,
+      widgetArgs: widgetArgs,
+    );
+
+    print('currentItem: $currentItem');
     print('nextIndex: $nextIndex');
 
-    // Return the updated data
     return data;
   }
 }

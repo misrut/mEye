@@ -32,15 +32,11 @@ class InitiateIterator extends MiAction {
       throw Exception("The resolved list is empty or invalid.");
     }
 
-    // Store the list in the data map
     data[listId] = list;
 
-    // Optionally, initialize currentItemKey to null
     String currentItemKey = action['currentItemKey'] ?? 'currentItem';
     data[currentItemKey] = null;
 
-    print(list);
-    print(listId);
     return data;
   }
 }
