@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/MiAspectRatio/MiAspectRatioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
@@ -11,7 +12,7 @@ import 'package:misrut_core/src/core/uiComponents/MiButton/MiShareButton/MiShare
 import 'package:misrut_core/src/core/uiComponents/MiButtonMenu/MiButtonMenuBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiDrawerButton/MiDrawerButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCollapsibleCard/MiCollapsibleCardBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumnBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiContainer/MiContainerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
@@ -40,18 +41,19 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListViewBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayoutBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButtonBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
-import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
-import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeaderBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
+import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
+import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -79,13 +81,13 @@ class MiFactory {
 
   static const Map<String, IMiWidgetBuilder> _coreBuilders = {
     MiConditionBuilder.componentName: MiConditionBuilder(),
-    PageLayoutBuilder.componentName: PageLayoutBuilder(),
-    DefaultPageLayoutBuilder.componentName: DefaultPageLayoutBuilder(),
-    CardWithBgPageLayoutBuilder.componentName: CardWithBgPageLayoutBuilder(),
-    MapPageLayoutBuilder.componentName: MapPageLayoutBuilder(),
-    MiColumnBuilder.componentName: MiColumnBuilder(),
+    // PageLayoutBuilder.componentName: PageLayoutBuilder(),
+    // DefaultPageLayoutBuilder.componentName: DefaultPageLayoutBuilder(),
+    // CardWithBgPageLayoutBuilder.componentName: CardWithBgPageLayoutBuilder(),
+    // MapPageLayoutBuilder.componentName: MapPageLayoutBuilder(),
+    // MiColumnBuilder.componentName: MiColumnBuilder(),
     MiRowBuilder.componentName: MiRowBuilder(),
-    MiHeaderBuilder.componentName: MiHeaderBuilder(),
+    // MiHeaderBuilder.componentName: MiHeaderBuilder(),
     MiListViewBuilder.componentName: MiListViewBuilder(),
     IMiBottomSheetBuilder.componentName: IMiBottomSheetBuilder(),
     MiListBottomSheetBuilder.componentName: MiListBottomSheetBuilder(),
@@ -96,7 +98,7 @@ class MiFactory {
     MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
     MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
     MiButtonBuilder.componentName: MiButtonBuilder(),
-    MiTextBuilder.componentName: MiTextBuilder(),
+    // MiText.componentName: MiText(),
     MiIconBuilder.componentName: MiIconBuilder(),
     MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
     MiSearchFieldBuilder.componentName: MiSearchFieldBuilder(),
@@ -143,14 +145,39 @@ class MiFactory {
     }
   }
 
+  Map<String, Widget Function(ComponentConfig)> newBuilders = {
+    MiText.componentName: MiText.builder,
+    MiColumn.componentName: MiColumn.builder,
+    PageLayout.componentName: PageLayout.builder,
+    DefaultPageLayout.componentName: DefaultPageLayout.builder,
+    MiHeader.componentName: MiHeader.builder,
+    MapPageLayout.componentName: MapPageLayout.builder,
+    CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
+    ChatPageLayout.componentName: ChatPageLayout.builder,
+  };
+
   Widget? build(
     Map? component,
     MiCubit cubit, [
     Map? widgetArgs,
   ]) {
     if (component == null) return null;
-    return _builders[component['component']]
+    Widget? widget = _builders[component['component']]
         ?.build(component, this, cubit, widgetArgs ?? {});
+    if (widget != null) {
+      return widget;
+    } else {
+      Widget Function(ComponentConfig)? builder =
+          newBuilders[component['component']];
+      if (builder != null) {
+        return builder(ComponentConfig(
+          config: component,
+          cubit: cubit,
+          widgetArgs: widgetArgs,
+        ));
+      }
+    }
+    return null;
   }
 
   dynamic resolve(dynamic component, MiCubit cubit, Map widgetArgs) {
@@ -158,8 +185,21 @@ class MiFactory {
       return null;
     }
     if (component is Map && component['component'] != null) {
-      return _builders[component['component']]
+      Widget? widget = _builders[component['component']]
           ?.build(component, this, cubit, widgetArgs);
+      if (widget != null) {
+        return widget;
+      } else {
+        Widget Function(ComponentConfig)? builder =
+            newBuilders[component['component']];
+        if (builder != null) {
+          return builder(ComponentConfig(
+            config: component,
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+          ));
+        }
+      }
     }
     if (component is Map && component['condition'] != null) {
       // component['true'] = resolve(component['true'], widgetArgs);
