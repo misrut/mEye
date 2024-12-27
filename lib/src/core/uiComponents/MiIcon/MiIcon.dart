@@ -3,12 +3,12 @@ import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiIcon extends MiStatelessWidget {
-  final Param<IconData, String>? icon;
-  final Param<double, num>? size;
+class MiIcon extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<IconData, String>? icon;
+  final ParamDeprecated<double, num>? size;
 
   const MiIcon({
     super.key,
@@ -36,15 +36,15 @@ class MiIcon extends MiStatelessWidget {
     String? alignment,
     String? icon,
     num? size,
-  })  : icon = Param(icon, IconDataHelper.get),
-        size = Param(size, DoubleHelper.get),
+  })  : icon = ParamDeprecated(icon, IconDataHelper.get),
+        size = ParamDeprecated(size, DoubleHelper.get),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

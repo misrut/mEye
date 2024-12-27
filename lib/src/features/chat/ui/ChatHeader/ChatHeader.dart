@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:shimmer/shimmer.dart';
 
-class ChatHeader extends MiStatelessWidget {
-  final Param<String, String>? image;
-  final Param<String, String>? name;
-  final Param<String, String>? profileTapAction;
-  final Param<String, String>? backButtonRoute;
-  final Param<List, List>? trailingButtons;
+class ChatHeader extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? image;
+  final ParamDeprecated<String, String>? name;
+  final ParamDeprecated<String, String>? profileTapAction;
+  final ParamDeprecated<String, String>? backButtonRoute;
+  final ParamDeprecated<List, List>? trailingButtons;
 
   const ChatHeader({
     super.key,

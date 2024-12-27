@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
-class MiBottomCard extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<bool, bool>? searchable;
-  final Param<double, num>? spacing;
-  final Param<Map, Map>? childComponent;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+class MiBottomCard extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<bool, bool>? searchable;
+  final ParamDeprecated<double, num>? spacing;
+  final ParamDeprecated<Map, Map>? childComponent;
+  final ParamDeprecated<String, String>? emptyDisplayText;
+  final ParamDeprecated<String, String>? layoutConfig;
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
 
@@ -54,19 +54,19 @@ class MiBottomCard extends MiStatelessWidget {
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        searchable = Param(searchable),
-        spacing = Param(spacing, DoubleHelper.get),
-        childComponent = Param(childComponent),
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
+  })  : listKey = ParamDeprecated(listKey),
+        searchable = ParamDeprecated(searchable),
+        spacing = ParamDeprecated(spacing, DoubleHelper.get),
+        childComponent = ParamDeprecated(childComponent),
+        emptyDisplayText = ParamDeprecated(emptyDisplayText),
+        layoutConfig = ParamDeprecated(layoutConfig),
         super(
-            color: Param(color, cubit?.themeRepository.helper.get),
-            width: Param(width, DoubleHelper.get),
-            height: Param(height, DoubleHelper.get),
-            padding: Param(padding, EdgeInsetsHelper.get),
-            margin: Param(margin, EdgeInsetsHelper.get),
-            alignment: Param(alignment, AlignmentHelper.get));
+            color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+            width: ParamDeprecated(width, DoubleHelper.get),
+            height: ParamDeprecated(height, DoubleHelper.get),
+            padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+            margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+            alignment: ParamDeprecated(alignment, AlignmentHelper.get));
 
   @override
   Widget buildWidget(BuildContext context) {

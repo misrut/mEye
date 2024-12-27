@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
@@ -9,35 +11,28 @@ import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCard.dart';
 
 class CollapsibleGroupCardBody extends MiStatefulWidget {
-  final Param<Map, Map>? groupCard;
-  final Param<Map, Map>? childCard;
-  final Param<dynamic, String>? innerChildListKey;
-  final dynamic data;
-  final bool active;
-  final BoxConstraints constraints;
-  final int? index;
+  final Param<Map, Map> groupCard = const Param('groupCard');
+  final Param<Map, Map> childCard = const Param('childCard');
+  final Param<dynamic, String> innerChildListKey =
+      const Param('innerChildListKey');
+  final Param<dynamic, dynamic> data = const Param('data');
+  final Param<bool, bool> active = const Param('active');
+  final Param<BoxConstraints, BoxConstraints> constraints =
+      const Param('constraints');
+  final Param<int, int> index = const Param('index');
 
   const CollapsibleGroupCardBody({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.groupCard,
-    required this.childCard,
-    required this.innerChildListKey,
-    required this.data,
-    required this.active,
-    required this.constraints,
-    this.index,
+    required super.componentConfig,
   });
 
+  const CollapsibleGroupCardBody.builder(ComponentConfig componentConfig,
+      {super.key})
+      : super(componentConfig: componentConfig);
+
+  static const String componentName = 'collapsibleGroupCardBody';
   @override
-  String get componentName => 'collapsibleGroupCardBody';
+  String get getComponentName => componentName;
 
   @override
   State<CollapsibleGroupCardBody> createState() => _CollapsibleGroupCardState();
@@ -70,8 +65,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
     super.build(context);
     return WidgetHelper.buildWidget(
       context: context,
-      cubit: widget.cubit,
-      widgetArgs: widget.widgetArgs,
+      componentConfig: widget.componentConfig,
       padding: widget.padding,
       margin: widget.margin,
       alignment: widget.alignment,
@@ -107,11 +101,14 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
 
   @override
   Widget? buildWidget(BuildContext context) {
-    String? categoryPhoto = widget.data['CAT_PHOTO_PATH'];
+    dynamic data = resolveParam(widget.data);
+    int index = resolveParam(widget.index) ?? 0;
+    bool active = resolveParam(widget.active) ?? true;
+    BoxConstraints constraints = resolveParam(widget.constraints)!;
+    String? categoryPhoto = data['CAT_PHOTO_PATH'];
     return Column(
-      crossAxisAlignment: (widget.index ?? 0) % 2 == 0
-          ? CrossAxisAlignment.start
-          : CrossAxisAlignment.end,
+      crossAxisAlignment:
+          (index) % 2 == 0 ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       children: [
         GestureDetector(
           key: _key,
@@ -132,15 +129,15 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
             },
             curve: Curves.easeIn,
             duration: const Duration(milliseconds: 300),
-            width: getCardWidth(widget.constraints),
-            height: getCardHeight(widget.constraints),
+            width: getCardWidth(constraints),
+            height: getCardHeight(constraints),
             clipBehavior: Clip.antiAliasWithSaveLayer,
             alignment: ChatMessageCardHelper.cardAlignment,
             decoration: BoxDecoration(
               color: resolveColor('white'),
               borderRadius: BorderRadius.circular(18),
               border: ChatMessageCardHelper.cardBorder(
-                active: widget.active,
+                active: active,
                 hasBorder: ChatMessageCardHelper.hasBorder,
                 cubit: widget.cubit!,
               ),
@@ -152,8 +149,8 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                   AnimatedContainer(
                     curve: Curves.easeIn,
                     duration: const Duration(milliseconds: 300),
-                    height: getCardHeight(widget.constraints),
-                    width: getCardWidth(widget.constraints),
+                    height: getCardHeight(constraints),
+                    width: getCardWidth(constraints),
                     child: MiNetworkImage.internal(
                       cubit: widget.cubit,
                       widgetArgs: widget.widgetArgs,
@@ -188,11 +185,11 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      widget.data['CAT_NAME'] != null
+                      data['CAT_NAME'] != null
                           ? Padding(
                               padding: const EdgeInsets.only(bottom: 4),
                               child: Text(
-                                widget.data['CAT_NAME'] ?? '',
+                                data['CAT_NAME'] ?? '',
                                 maxLines: showItems ? 1 : 4,
                                 style: TextStyle(
                                   fontSize: 18,
@@ -206,11 +203,11 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                           : const SizedBox.shrink(),
                       if (!showItems && collapsed) const Spacer(),
                       if (!showItems && collapsed)
-                        widget.data['CAT_DESC'] != null
+                        data['CAT_DESC'] != null
                             ? Padding(
                                 padding: const EdgeInsets.only(bottom: 4),
                                 child: Text(
-                                  widget.data['CAT_DESC'] ?? '',
+                                  data['CAT_DESC'] ?? '',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -230,12 +227,12 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
             ),
           ),
         ),
-        if (!collapsed) SizedBox(height: 1, width: widget.constraints.maxWidth),
+        if (!collapsed) SizedBox(height: 1, width: constraints.maxWidth),
         if (showItems)
           Builder(
             builder: (context) {
-              List list = widget.data[
-                  DataUtil.extractKey(key: widget.innerChildListKey?.value)];
+              List list = data[DataUtil.extractKey(
+                  key: getRawValue(widget.innerChildListKey)!)];
               return Column(
                 children: [
                   const SizedBox(height: 6),
@@ -244,7 +241,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                       builder: (context) {
                         Map newWidgetArgs = DataUtil.updateWidgetArgs(
                             widget.widgetArgs,
-                            [widget.innerChildListKey?.value, '\${[$i]}']);
+                            [getRawValue(widget.innerChildListKey)!, '\${[$i]}']);
                         Map action = {
                           "actionType": "showBottomSheet",
                           "bottomSheet": {
@@ -365,9 +362,9 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                             width: null,
                             height: null,
                             data: list[i],
-                            active: widget.active,
-                            action: Param(action),
-                            showMerchDetails: const Param(false),
+                            active: active,
+                            action: ParamDeprecated(action),
+                            showMerchDetails: const ParamDeprecated(false),
                           ),
                         );
                       },

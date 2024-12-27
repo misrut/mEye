@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 class ActionMessage extends ChatMessageCardList {
-  final Param<String, String>? label;
-  final Param<bool, bool>? large;
-  final Param<bool, bool>? center;
-  final Param? action;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? large;
+  final ParamDeprecated<bool, bool>? center;
+  final ParamDeprecated? action;
 
   @override
   const ActionMessage({
@@ -69,10 +69,10 @@ class ActionMessage extends ChatMessageCardList {
         height: height,
         data: data,
         active: active,
-        label: Param(data['label']),
-        large: Param(data['large']),
-        center: Param(data['center']),
-        action: Param(data['action']),
+        label: ParamDeprecated(data['label']),
+        large: ParamDeprecated(data['large']),
+        center: ParamDeprecated(data['center']),
+        action: ParamDeprecated(data['action']),
       );
     }
     return ActionCard(

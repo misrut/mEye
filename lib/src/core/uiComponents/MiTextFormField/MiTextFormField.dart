@@ -3,26 +3,27 @@ import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/TextInputTypeHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiTextFormField extends MiStatelessWidget {
-  final Param<String, String>? label;
-  final Param<String, String>? labelBehavior; // hide, separate, inline
-  final Param<double, num>? fontSize;
-  final Param<String, String>? value;
-  final Param<String, String>? valueType; // double, int
-  final Param<TextInputType, String>? keyboardType;
-  final Param<Color, String>? fillColor;
-  final Param<bool, bool>? roundBorders;
-  final Param<double, num>? borderRadius;
-  final Param<Color, String>? borderColor;
-  final Param<Color, String>? focusBorderColor;
-  final Param<bool, bool>? isRequired;
-  final Param<String, String>? validationRegex;
-  final Param<String, String>? validationMessage;
-  final Param<bool, bool>? enabled;
-  final Param? onChangedAction;
+class MiTextFormField extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>?
+      labelBehavior; // hide, separate, inline
+  final ParamDeprecated<double, num>? fontSize;
+  final ParamDeprecated<String, String>? value;
+  final ParamDeprecated<String, String>? valueType; // double, int
+  final ParamDeprecated<TextInputType, String>? keyboardType;
+  final ParamDeprecated<Color, String>? fillColor;
+  final ParamDeprecated<bool, bool>? roundBorders;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<Color, String>? focusBorderColor;
+  final ParamDeprecated<bool, bool>? isRequired;
+  final ParamDeprecated<String, String>? validationRegex;
+  final ParamDeprecated<String, String>? validationMessage;
+  final ParamDeprecated<bool, bool>? enabled;
+  final ParamDeprecated? onChangedAction;
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;
@@ -93,30 +94,32 @@ class MiTextFormField extends MiStatelessWidget {
     this.onChanged,
     this.controller,
     this.focusNode,
-  })  : label = Param(label),
-        labelBehavior = Param(labelBehavior),
-        fontSize = Param(fontSize, DoubleHelper.get),
-        value = Param(value),
-        valueType = Param(valueType),
-        keyboardType = Param(keyboardType, TextInputTypeHelper.get),
-        fillColor = Param(fillColor, cubit?.themeRepository.helper.get),
-        roundBorders = Param(roundBorders),
-        borderRadius = Param(borderRadius, DoubleHelper.get),
-        borderColor = Param(borderColor, cubit?.themeRepository.helper.get),
-        focusBorderColor =
-            Param(focusBorderColor, cubit?.themeRepository.helper.get),
-        isRequired = Param(isRequired),
-        validationRegex = Param(validationRegex),
-        validationMessage = Param(validationMessage),
-        enabled = Param(enabled),
-        onChangedAction = Param(onChangedAction),
+  })  : label = ParamDeprecated(label),
+        labelBehavior = ParamDeprecated(labelBehavior),
+        fontSize = ParamDeprecated(fontSize, DoubleHelper.get),
+        value = ParamDeprecated(value),
+        valueType = ParamDeprecated(valueType),
+        keyboardType = ParamDeprecated(keyboardType, TextInputTypeHelper.get),
+        fillColor =
+            ParamDeprecated(fillColor, cubit?.themeRepository.helper.get),
+        roundBorders = ParamDeprecated(roundBorders),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+        borderColor =
+            ParamDeprecated(borderColor, cubit?.themeRepository.helper.get),
+        focusBorderColor = ParamDeprecated(
+            focusBorderColor, cubit?.themeRepository.helper.get),
+        isRequired = ParamDeprecated(isRequired),
+        validationRegex = ParamDeprecated(validationRegex),
+        validationMessage = ParamDeprecated(validationMessage),
+        enabled = ParamDeprecated(enabled),
+        onChangedAction = ParamDeprecated(onChangedAction),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   dynamic convertToType(String? value) {

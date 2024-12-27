@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
-class MiPopup extends MiStatelessWidget {
+class MiPopup extends MiStatelessWidgetDeprecated {
   final Map? config;
 
   const MiPopup({
@@ -72,9 +72,11 @@ class MiPopup extends MiStatelessWidget {
   }
 
   Widget buildPopupBody(Map<dynamic, dynamic> resolvedConfig) {
-    String? title = resolveParam(Param(resolvedConfig['title']));
-    String? bodyText = resolveParam(Param(resolvedConfig['bodyText']));
-    dynamic textField = resolveParam(Param(resolvedConfig['textField']));
+    String? title = resolveParam(ParamDeprecated(resolvedConfig['title']));
+    String? bodyText =
+        resolveParam(ParamDeprecated(resolvedConfig['bodyText']));
+    dynamic textField =
+        resolveParam(ParamDeprecated(resolvedConfig['textField']));
     return Form(
       key: cubit?.formKeySecondary,
       child: Column(

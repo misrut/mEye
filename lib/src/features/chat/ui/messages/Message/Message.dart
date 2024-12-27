@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
-class Message extends MiStatelessWidget {
+class Message extends MiStatelessWidgetDeprecated {
   final int? index;
-  final Param<String, String>? text;
-  final Param<List, List>? actions;
-  final Param<bool, bool>? sentByClient;
-  final Param<int, int>? delay;
+  final ParamDeprecated<String, String>? text;
+  final ParamDeprecated<List, List>? actions;
+  final ParamDeprecated<bool, bool>? sentByClient;
+  final ParamDeprecated<int, int>? delay;
 
   const Message({
     super.key,

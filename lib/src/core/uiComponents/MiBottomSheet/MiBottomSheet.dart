@@ -5,14 +5,14 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
 import 'package:misrut_core/src/core/constants/Constants.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MiButtomSheet extends MiStatefulWidgetOld {
-  final Param<Map, Map>? orderData;
+  final ParamDeprecated<Map, Map>? orderData;
 
   const MiButtomSheet({
     super.key,
@@ -29,7 +29,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
 
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
-  
+
   final StateVariable<bool> showOrderDetails =
       const StateVariable('showOrderDetails', false);
 

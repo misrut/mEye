@@ -4,23 +4,23 @@ import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/WrapAlignment.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
-class MiGroupCard extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<double, num>? spacing;
-  final Param<bool, bool>? searchable;
-  final Param<String, String>? title;
-  final Param<String, String>? titleColor;
-  final Param<double, num>? titleSize;
-  final Param<List, List>? buttons;
-  final Param<Map, Map>? childComponent;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+class MiGroupCard extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<double, num>? spacing;
+  final ParamDeprecated<bool, bool>? searchable;
+  final ParamDeprecated<String, String>? title;
+  final ParamDeprecated<String, String>? titleColor;
+  final ParamDeprecated<double, num>? titleSize;
+  final ParamDeprecated<List, List>? buttons;
+  final ParamDeprecated<Map, Map>? childComponent;
+  final ParamDeprecated<String, String>? emptyDisplayText;
+  final ParamDeprecated<String, String>? layoutConfig;
   // final Map? childComponent;
 
   const MiGroupCard({
@@ -66,23 +66,23 @@ class MiGroupCard extends MiStatelessWidget {
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        spacing = Param(spacing, DoubleHelper.get),
-        searchable = Param(searchable),
-        title = Param(title),
-        titleSize = Param(titleSize, DoubleHelper.get),
-        buttons = Param(buttons),
-        childComponent = Param(childComponent),
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
-        titleColor = Param(titleColor),
+  })  : listKey = ParamDeprecated(listKey),
+        spacing = ParamDeprecated(spacing, DoubleHelper.get),
+        searchable = ParamDeprecated(searchable),
+        title = ParamDeprecated(title),
+        titleSize = ParamDeprecated(titleSize, DoubleHelper.get),
+        buttons = ParamDeprecated(buttons),
+        childComponent = ParamDeprecated(childComponent),
+        emptyDisplayText = ParamDeprecated(emptyDisplayText),
+        layoutConfig = ParamDeprecated(layoutConfig),
+        titleColor = ParamDeprecated(titleColor),
         super(
-            color: Param(color, cubit?.themeRepository.helper.get),
-            width: Param(width, DoubleHelper.get),
-            height: Param(height, DoubleHelper.get),
-            padding: Param(padding, EdgeInsetsHelper.get),
-            margin: Param(margin, EdgeInsetsHelper.get),
-            alignment: Param(alignment, AlignmentHelper.get));
+            color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+            width: ParamDeprecated(width, DoubleHelper.get),
+            height: ParamDeprecated(height, DoubleHelper.get),
+            padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+            margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+            alignment: ParamDeprecated(alignment, AlignmentHelper.get));
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -112,10 +112,14 @@ class MiGroupCard extends MiStatelessWidget {
                 cubit: cubit,
                 widgetArgs: widgetArgs,
                 children: buttons,
-                spacing: const Param<double, num>(12, DoubleHelper.get),
-                runSpacing: const Param<double, num>(2, DoubleHelper.get),
-                mainAxisAlignment: const Param('end', WrapAlignmentHelper.get),
-                runAxisAlignment: const Param('end', WrapAlignmentHelper.get),
+                spacing:
+                    const ParamDeprecated<double, num>(12, DoubleHelper.get),
+                runSpacing:
+                    const ParamDeprecated<double, num>(2, DoubleHelper.get),
+                mainAxisAlignment:
+                    const ParamDeprecated('end', WrapAlignmentHelper.get),
+                runAxisAlignment:
+                    const ParamDeprecated('end', WrapAlignmentHelper.get),
               )
               // _buildAddMemberButton(context),
             ],

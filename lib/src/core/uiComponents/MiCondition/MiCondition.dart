@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiCondition extends MiStatelessWidget {
-  final Param? condition;
+class MiCondition extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated? condition;
 
   const MiCondition({
     super.key,

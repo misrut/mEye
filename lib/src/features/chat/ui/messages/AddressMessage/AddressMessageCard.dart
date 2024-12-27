@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class AddressMessageCard extends ChatMessageCard {
@@ -23,7 +23,7 @@ class AddressMessageCard extends ChatMessageCard {
     Map? address;
     if (data is Map) {
       address = data;
-    } else if (data is Param) {
+    } else if (data is ParamDeprecated) {
       address = resolveParam(data);
     } else {
       // address = resolve

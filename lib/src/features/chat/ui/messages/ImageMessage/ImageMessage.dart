@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'ImageCard.dart';
 
 class ImageMessage extends ChatMessageCardList {
-  final Param? imageUrl;
+  final ParamDeprecated? imageUrl;
 
   @override
   const ImageMessage({

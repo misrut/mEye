@@ -1,22 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
+import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
+import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 
 abstract class PageLayout extends MiStatelessWidget {
-  final Param<Color, String>? bgColor;
+  final Param<Color, String> bgColor = const Param('bgColor');
+
+  static const String componentName = 'page';
+  static const String typeKey = 'pageLayout';
+  @override
+  String get getComponentName => componentName;
 
   const PageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.bgColor,
+    required super.componentConfig,
   });
+
+  factory PageLayout.builder(ComponentConfig componentConfig, {Key? key}) {
+    return switch (componentConfig.config?[typeKey]) {
+      DefaultPageLayout.typeValue =>
+        DefaultPageLayout.builder(componentConfig, key: key),
+      CardWithBgPageLayout.typeValue =>
+        CardWithBgPageLayout.builder(componentConfig, key: key),
+      MapPageLayout.typeValue =>
+        MapPageLayout.builder(componentConfig, key: key),
+      ChatPageLayout.typeValue =>
+        ChatPageLayout.builder(componentConfig, key: key),
+      _ => throw MiException(errorCode: 'Invalid Type'),
+      // case ChatPageLayoutBuilder.typeValue:
+      //   component['component'] = ChatPageLayoutBuilder.componentName;
+      //   return factory.resolve(component, cubit, widgetArgs);
+      // case CardWithBgPageLayoutBuilder.typeValue:
+      //   component['component'] = CardWithBgPageLayoutBuilder.componentName;
+      //   return factory.resolve(component, cubit, widgetArgs);
+      // case MapPageLayoutBuilder.typeValue:
+      //   component['component'] = MapPageLayoutBuilder.componentName;
+      //   return factory.resolve(component, cubit, widgetArgs);
+      // default:
+      //   return const SizedBox.shrink();
+    };
+  }
 
   @override
   Widget buildWidget(BuildContext context) {

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
-class MiButtonMenu extends MiStatelessWidget {
-  final Param<List, List>? buttonTiles;
-  final Param<IconData, String>? icon;
-  final Param<double, num>? iconSize;
-  final Param<Color, String>? iconColor;
+class MiButtonMenu extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<List, List>? buttonTiles;
+  final ParamDeprecated<IconData, String>? icon;
+  final ParamDeprecated<double, num>? iconSize;
+  final ParamDeprecated<Color, String>? iconColor;
 
   const MiButtonMenu({
     super.key,
@@ -47,7 +47,8 @@ class MiButtonMenu extends MiStatelessWidget {
         List resolvedButtonTiles = resolveParam(buttonTiles) ?? [];
         List finalButtons = [];
         for (var i = 0; i < resolvedButtonTiles.length; i++) {
-          var resolvedButton = resolveParam(Param(resolvedButtonTiles[i]));
+          var resolvedButton =
+              resolveParam(ParamDeprecated(resolvedButtonTiles[i]));
           if (resolvedButton is Map) {
             finalButtons.add(resolvedButton);
           }
@@ -60,7 +61,8 @@ class MiButtonMenu extends MiStatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        resolveParam(Param(e['icon'], IconDataHelper.get)),
+                        resolveParam(
+                            ParamDeprecated(e['icon'], IconDataHelper.get)),
                         color: resolveColor('onSurface'),
                         size: 18,
                       ),

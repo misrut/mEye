@@ -1,48 +1,51 @@
-import 'package:flutter/material.dart';
+// import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+// import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+// import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+// import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+// import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
+// import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+// import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-import 'MiColumn.dart';
+// import 'MiColumn.dart';
 
-class MiColumnBuilder implements IMiWidgetBuilder {
-  static const componentName = 'column';
+// class MiColumnBuilder implements IMiWidgetBuilder {
+//   static const componentName = 'column';
 
-  const MiColumnBuilder();
+//   const MiColumnBuilder();
 
-  @override
-  Widget build(
-    Map component,
-    MiFactory factory,
-    MiCubit cubit,
-    Map widgetArgs,
-  ) {
-    return MiColumn(
-      cubit: cubit,
-      widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
-          component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
-          component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
-          component['alignment'], AlignmentHelper.get),
-      height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      children:
-          Param.nullable(factory.resolve(component['children'], cubit, widgetArgs)),
-      spacing:
-          Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
-      mainAxisAlignment: Param.nullable(
-          component['mainAxisAlignment'], MainAxisAlignmentHelper.get),
-      crossAxisAlignment: Param.nullable(component['crossAxisAlignment']),
-      layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
-    );
-  }
-}
+//   @override
+//   Widget build(
+//     Map component,
+//     MiFactory factory,
+//     MiCubit cubit,
+//     Map widgetArgs,
+//   ) {
+//     return MiColumn(
+//       cubit: cubit,
+//       widgetArgs: widgetArgs,
+//       color: ParamDeprecated.nullable<Color, String>(
+//           component['color'], cubit.themeRepository.helper.get),
+//       width: ParamDeprecated.nullable<double, num>(
+//           component['width'], DoubleHelper.get),
+//       padding: ParamDeprecated.nullable<EdgeInsets, List>(
+//           component['padding'], EdgeInsetsHelper.get),
+//       margin: ParamDeprecated.nullable<EdgeInsets, List>(
+//           component['margin'], EdgeInsetsHelper.get),
+//       alignment: ParamDeprecated.nullable<Alignment, String>(
+//           component['alignment'], AlignmentHelper.get),
+//       height: ParamDeprecated.nullable<double, num>(
+//           component['height'], DoubleHelper.get),
+//       children: ParamDeprecated.nullable(
+//           factory.resolve(component['children'], cubit, widgetArgs)),
+//       spacing: ParamDeprecated.nullable<double, num>(
+//           component['spacing'], DoubleHelper.get),
+//       mainAxisAlignment: ParamDeprecated.nullable(
+//           component['mainAxisAlignment'], MainAxisAlignmentHelper.get),
+//       crossAxisAlignment:
+//           ParamDeprecated.nullable(component['crossAxisAlignment']),
+//       layoutConfig:
+//           ParamDeprecated.nullable<String, String>(component['layoutConfig']),
+//     );
+//   }
+// }

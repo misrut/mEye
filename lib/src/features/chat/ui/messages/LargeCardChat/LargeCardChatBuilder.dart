@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'LargeCardChat.dart';
@@ -24,21 +24,22 @@ class LargeCardChatBuilder implements IMiWidgetBuilder {
     return LargeCardChat(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(
+          component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      data: Param.nullable<dynamic, String>(component['data']),
-      action: Param.nullable(component['action']),
+      height: ParamDeprecated.nullable<double, num>(
+          component['height'], DoubleHelper.get),
+      data: ParamDeprecated.nullable<dynamic, String>(component['data']),
+      action: ParamDeprecated.nullable(component['action']),
       active: component['active'],
-      children: Param.nullable(component['children']),
+      children: ParamDeprecated.nullable(component['children']),
     );
   }
 }

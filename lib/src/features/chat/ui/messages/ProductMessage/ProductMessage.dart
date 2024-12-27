@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'ProductMessageCard.dart';
 
 class ProductMessage extends ChatMessageCardList {
-  final Param? action;
-  final Param<bool, bool>? showMerchDetails;
+  final ParamDeprecated? action;
+  final ParamDeprecated<bool, bool>? showMerchDetails;
 
   @override
   const ProductMessage({

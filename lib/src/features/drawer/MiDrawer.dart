@@ -3,18 +3,18 @@ import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDrawer extends MiStatelessWidget {
-  final Param<String, String>? imageUrl;
-  final Param<String, String>? title;
-  final Param<List, List>? tiles;
-  final Param<List, List>? buttons;
-  final Param<Map, Map>? bottomTile;
-  final Param<Map, Map>? footer;
+class MiDrawer extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? imageUrl;
+  final ParamDeprecated<String, String>? title;
+  final ParamDeprecated<List, List>? tiles;
+  final ParamDeprecated<List, List>? buttons;
+  final ParamDeprecated<Map, Map>? bottomTile;
+  final ParamDeprecated<Map, Map>? footer;
 
   const MiDrawer({
     super.key,
@@ -50,19 +50,19 @@ class MiDrawer extends MiStatelessWidget {
     List? buttons,
     Map? bottomTile,
     Map? footer,
-  })  : imageUrl = Param(imageUrl),
-        title = Param(title),
-        tiles = Param(tiles),
-        buttons = Param(buttons),
-        bottomTile = Param(bottomTile),
-        footer = Param(footer),
+  })  : imageUrl = ParamDeprecated(imageUrl),
+        title = ParamDeprecated(title),
+        tiles = ParamDeprecated(tiles),
+        buttons = ParamDeprecated(buttons),
+        bottomTile = ParamDeprecated(bottomTile),
+        footer = ParamDeprecated(footer),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   MiDrawer.fromConfig({
@@ -70,19 +70,20 @@ class MiDrawer extends MiStatelessWidget {
     super.cubit,
     super.widgetArgs,
     Map? config,
-  })  : imageUrl = Param(config?['imageUrl']),
-        title = Param(config?['title']),
-        tiles = Param(config?['tiles']),
-        buttons = Param(config?['buttons']),
-        bottomTile = Param(config?['bottomTile']),
-        footer = Param(config?['footer']),
+  })  : imageUrl = ParamDeprecated(config?['imageUrl']),
+        title = ParamDeprecated(config?['title']),
+        tiles = ParamDeprecated(config?['tiles']),
+        buttons = ParamDeprecated(config?['buttons']),
+        bottomTile = ParamDeprecated(config?['bottomTile']),
+        footer = ParamDeprecated(config?['footer']),
         super(
-          color: Param(config?['color'], cubit?.themeRepository.helper.get),
-          width: Param(config?['width'], DoubleHelper.get),
-          height: Param(config?['height'], DoubleHelper.get),
-          padding: Param(config?['padding'], EdgeInsetsHelper.get),
-          margin: Param(config?['margin'], EdgeInsetsHelper.get),
-          alignment: Param(config?['alignment'], AlignmentHelper.get),
+          color: ParamDeprecated(
+              config?['color'], cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(config?['width'], DoubleHelper.get),
+          height: ParamDeprecated(config?['height'], DoubleHelper.get),
+          padding: ParamDeprecated(config?['padding'], EdgeInsetsHelper.get),
+          margin: ParamDeprecated(config?['margin'], EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(config?['alignment'], AlignmentHelper.get),
         );
 
   @override

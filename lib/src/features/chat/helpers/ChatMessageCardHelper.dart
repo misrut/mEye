@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
+import 'package:misrut_core/src/core/helpers/WidgetHelperDeprecated.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatMessageCardHelper {
@@ -12,7 +12,7 @@ class ChatMessageCardHelper {
     }
   }
 
-  static String? onCardColor(bool active) { 
+  static String? onCardColor(bool active) {
     if (active) {
       return 'primary';
     } else {
@@ -38,9 +38,11 @@ class ChatMessageCardHelper {
       return Border.all(
         strokeAlign: BorderSide.strokeAlignOutside,
         color: active
-            ? WidgetHelper.resolveColor(color: 'neutral95', cubit: cubit) ??
+            ? WidgetHelperDeprecated.resolveColor(
+                    color: 'neutral95', cubit: cubit) ??
                 Colors.black
-            : WidgetHelper.resolveColor(color: 'neutral90', cubit: cubit) ??
+            : WidgetHelperDeprecated.resolveColor(
+                    color: 'neutral90', cubit: cubit) ??
                 Colors.black,
         width: 1,
       );
@@ -48,10 +50,10 @@ class ChatMessageCardHelper {
     return Border.all(
       strokeAlign: BorderSide.strokeAlignInside,
       color: active
-          ? WidgetHelper.resolveColor(
+          ? WidgetHelperDeprecated.resolveColor(
                   color: 'secondaryContainer', cubit: cubit) ??
               Colors.black
-          : WidgetHelper.resolveColor(color: 't3', cubit: cubit) ??
+          : WidgetHelperDeprecated.resolveColor(color: 't3', cubit: cubit) ??
               Colors.black,
       width: 1,
     );

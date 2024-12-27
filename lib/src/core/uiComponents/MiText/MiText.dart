@@ -1,43 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/FontWeight.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:readmore/readmore.dart';
 
 class MiText extends MiStatelessWidget {
-  final Param<String, String>? text;
-  final Param<double, num>? size;
-  final Param<FontWeight, int>? weight;
-  final Param<int, int>? maxLines;
-  final Param<bool, bool>? collapsible;
-  final Param<String, String>? fontFamily;
+  final Param<String, String> text = const Param('text');
+  final Param<double, num> size = const Param('size', helper: DoubleHelper.get);
+  final Param<FontWeight, int> weight =
+      const Param('weight', helper: FontWeightHelper.get);
+  final Param<int, int> maxLines = const Param('maxLines');
+  final Param<bool, bool> collapsible = const Param('collapsible');
+  final Param<String, String> fontFamily = const Param('fontFamily');
+
+  static const String componentName = 'text';
+  @override
+  String get getComponentName => componentName;
 
   const MiText({
     super.key,
-    super.cubit,
-    super.widgetArgs,
-    super.color,
-    super.width,
-    super.padding,
-    super.margin,
-    super.alignment,
-    super.height,
-    this.text,
-    this.size,
-    this.weight,
-    this.maxLines,
-    this.collapsible,
-    this.fontFamily,
+    required super.componentConfig,
   });
+
+  const MiText.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiText.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -50,24 +45,30 @@ class MiText extends MiStatelessWidget {
     int? maxLines,
     bool? collapsible,
     String? fontFamily,
-  })  : text = Param(text),
-        size = Param(size, DoubleHelper.get),
-        weight = Param(weight, FontWeightHelper.get),
-        maxLines = Param(maxLines),
-        collapsible = Param(collapsible),
-        fontFamily = Param(fontFamily),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "text": text,
+              "size": size,
+              "weight": weight,
+              "maxLines": maxLines,
+              "collapsible": collapsible,
+              "fontFamily": fontFamily,
+            },
+          ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (text == null || resolveParamToString(text) == null) {
+    if (resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
     TextStyle style;
@@ -86,7 +87,7 @@ class MiText extends MiStatelessWidget {
         fontWeight: resolveParam(weight),
       );
     }
-    String resolvedText = resolveParamToString(text) ?? text?.value ?? '';
+    String resolvedText = resolveParamToString(text) ?? '';
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
             resolvedText,

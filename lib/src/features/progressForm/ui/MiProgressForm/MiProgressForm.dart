@@ -1,17 +1,17 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiProgressForm extends MiStatelessWidget {
-  final Param<Widget, Map>? mainHeading;
-  final Param<String, String>? mainTitle;
-  final Param<String, String>? mainSubTitle;
-  final Param<List, List>? sections;
+class MiProgressForm extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Widget, Map>? mainHeading;
+  final ParamDeprecated<String, String>? mainTitle;
+  final ParamDeprecated<String, String>? mainSubTitle;
+  final ParamDeprecated<List, List>? sections;
 
   const MiProgressForm({
     super.key,
@@ -102,7 +102,7 @@ class MiProgressForm extends MiStatelessWidget {
                 newEnabled = cubit?.getData(
                     key: page['previousButton']?['enabled'], widgetArgs: {});
               } else {
-                newEnabled = resolveParam(Param(enabledValue));
+                newEnabled = resolveParam(ParamDeprecated(enabledValue));
               }
               if (newEnabled is bool) {
                 enabled = newEnabled;
@@ -304,7 +304,7 @@ class MiProgressForm extends MiStatelessWidget {
   Widget buildFields({required Map page, required LayoutType layoutType}) {
     List unresolvedFields = [];
     for (var field in page['fields'] ?? []) {
-      var newField = resolveParam(Param(field));
+      var newField = resolveParam(ParamDeprecated(field));
       if (newField != null) {
         unresolvedFields.add(newField);
       }
@@ -313,8 +313,9 @@ class MiProgressForm extends MiStatelessWidget {
         resolveComponent(unresolvedFields, widgetArgs ?? {}) as List? ?? [];
     List resolvedList = [];
     if (page['listKey'] != null) {
-      List listData = resolveParam(Param(page['listKey'])) ?? [];
-      var childComponent = resolveParam(Param(page['childComponent']));
+      List listData = resolveParam(ParamDeprecated(page['listKey'])) ?? [];
+      var childComponent =
+          resolveParam(ParamDeprecated(page['childComponent']));
       if (childComponent != null) {
         for (int i = 0; i < listData.length; i++) {
           Map newWidgetArgs = DataUtil.updateWidgetArgs(
@@ -477,7 +478,7 @@ class MiProgressForm extends MiStatelessWidget {
         newEnabled =
             cubit?.getData(key: page['nextButton']?['enabled'], widgetArgs: {});
       } else {
-        newEnabled = resolveParam(Param(enabledValue));
+        newEnabled = resolveParam(ParamDeprecated(enabledValue));
       }
       if (newEnabled is bool) {
         enabled = newEnabled;
@@ -569,7 +570,7 @@ class MiProgressForm extends MiStatelessWidget {
         newEnabled = cubit
             ?.getData(key: page['previousButton']?['enabled'], widgetArgs: {});
       } else {
-        newEnabled = resolveParam(Param(enabledValue));
+        newEnabled = resolveParam(ParamDeprecated(enabledValue));
       }
       if (newEnabled is bool) {
         enabled = newEnabled;

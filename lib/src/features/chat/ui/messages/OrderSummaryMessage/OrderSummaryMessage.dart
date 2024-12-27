@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
 
 class OrderSummaryMessage extends Message {
-  final Param<dynamic, String>? data;
+  final ParamDeprecated<dynamic, String>? data;
 
   @override
   const OrderSummaryMessage({
@@ -30,17 +31,20 @@ class OrderSummaryMessage extends Message {
     required BuildContext context,
     required bool active,
   }) {
-    return OrderSummaryCardBody(
+    return OrderSummaryCardBody.builder(ComponentConfig(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      padding: padding,
-      margin: margin,
-      alignment: alignment,
-      color: color,
-      width: width,
-      height: height,
-      data: data,
-      active: active,
-    );
+      config: {
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "color": color,
+        "width": width,
+        "height": height,
+        "data": data,
+        "active": active,
+        "index": index,
+      },
+    ));
   }
 }

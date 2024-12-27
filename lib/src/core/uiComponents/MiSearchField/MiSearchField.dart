@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
-class MiSearchField extends MiStatelessWidget {
-  final Param<String, String>? label;
-  final Param<String, String>? labelBehavior; // hide, separate, inline
-  final Param<double, num>? fontSize;
+class MiSearchField extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>?
+      labelBehavior; // hide, separate, inline
+  final ParamDeprecated<double, num>? fontSize;
   // final Param<String, String>? value;
   // final Param<TextInputType, String>? valueType;
-  final Param<Color, String>? fillColor;
-  final Param<double, num>? borderRadius;
-  final Param<Color, String>? borderColor;
-  final Param<Color, String>? focusBorderColor;
+  final ParamDeprecated<Color, String>? fillColor;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<Color, String>? focusBorderColor;
   // final Param<bool, bool>? isRequired;
   // final Param<String, String>? validationRegex;
   // final Param<String, String>? validationMessage;
@@ -20,11 +21,10 @@ class MiSearchField extends MiStatelessWidget {
   // final void Function(String?)? onChanged;
   // final TextEditingController? controller;
   // final FocusNode? focusNode;
-  final Param<String, String>? listKey;
-  final Param<List, List>? props;
-  final Param<String, String>? nestedListKey;
-  final Param<List, List>? nestedProps;
-
+  final ParamDeprecated<String, String>? listKey;
+  final ParamDeprecated<List, List>? props;
+  final ParamDeprecated<String, String>? nestedListKey;
+  final ParamDeprecated<List, List>? nestedProps;
 
   const MiSearchField({
     super.key,
