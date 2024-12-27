@@ -92,7 +92,7 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
         ),
         body: InAppWebView(
           key: webViewKey,
-          initialData: widget.html != null
+          initialData: (widget.html != null && widget.html! != '')
               ? InAppWebViewInitialData(data: widget.html!)
               : null,
           initialUrlRequest:

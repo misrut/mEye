@@ -61,6 +61,24 @@ class MiTimePicker extends MiStatelessWidgetDeprecated {
     this.focusNode,
   });
 
+  String formatTime(String? isoTime, String format) {
+    if (isoTime == null || isoTime.isEmpty) return '';
+
+    final timeParts = isoTime.split(':');
+    if (timeParts.length < 2) return '';
+
+    final hour = int.tryParse(timeParts[0]) ?? 0;
+    final minute = int.tryParse(timeParts[1]) ?? 0;
+
+    if (format == '24hr') {
+      return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+    } else {
+      int displayHour = hour % 12 == 0 ? 12 : hour % 12;
+      String period = hour >= 12 ? 'PM' : 'AM';
+      return '${displayHour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} $period';
+    }
+  }
+
   void pickTime(BuildContext context) async {
     TimeOfDay? selectedTime = await showTimePicker(
       context: context,
@@ -68,24 +86,15 @@ class MiTimePicker extends MiStatelessWidgetDeprecated {
     );
 
     if (selectedTime != null) {
-      String timeFormat = resolveParam(format) ?? '12hr';
-      String formattedTime;
-      if (timeFormat == '24hr') {
-        formattedTime =
-            '${selectedTime.hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}';
-      } else {
-        int hour = selectedTime.hour % 12 == 0 ? 12 : selectedTime.hour % 12;
-        String period = selectedTime.hour >= 12 ? 'PM' : 'AM';
-        formattedTime =
-            '${hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')} $period';
-      }
       String isoTime =
           '${selectedTime.hour.toString().padLeft(2, '0')}:${selectedTime.minute.toString().padLeft(2, '0')}:00';
+      String timeFormat = resolveParam(format) ?? '12hr';
+
+      String formattedTime = formatTime(isoTime, timeFormat);
 
       if (controller != null) {
         controller!.text = formattedTime;
       }
-
       if (value?.value != null) {
         cubit?.invokeAction(
           action: [
@@ -98,6 +107,9 @@ class MiTimePicker extends MiStatelessWidgetDeprecated {
           ],
           widgetArgs: widgetArgs,
         );
+      }
+      if (onChanged != null) {
+        onChanged!(isoTime);
       }
     }
   }
@@ -152,7 +164,9 @@ class MiTimePicker extends MiStatelessWidgetDeprecated {
             stream: cubit?.stream,
             builder: (context, snapshot) {
               if (controller?.text != resolveParamToString(value)) {
-                controller?.text = resolveParamToString(value) ?? '';
+                String timeFormat = resolveParam(format) ?? '12hr';
+                controller?.text =
+                    formatTime(resolveParamToString(value), timeFormat);
               }
               return Stack(
                 children: [

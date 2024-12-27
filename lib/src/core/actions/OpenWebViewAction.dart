@@ -19,8 +19,11 @@ class OpenWebViewAction extends MiAction {
   ) async {
     String? url = resolve(action['url'], cubit, data, widgetArgs);
     String? html = resolve(action['html'], cubit, data, widgetArgs);
-    List<int> decodedBytesHtml = base64.decode(html!);
-    String decodedStringHtml = utf8.decode(decodedBytesHtml);
+    String decodedStringHtml = '';
+    if (html != null && html.isNotEmpty) {
+      List<int> decodedBytesHtml = base64.decode(html);
+      decodedStringHtml = utf8.decode(decodedBytesHtml);
+    }
     Navigator.push(
       cubit.context,
       MaterialPageRoute(
