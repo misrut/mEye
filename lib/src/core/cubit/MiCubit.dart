@@ -27,7 +27,6 @@ import 'package:misrut_core/src/core/actions/TimerActions.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataAction.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataInStorageAction.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
-import 'package:misrut_core/src/core/actions/iterateListAction.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/SnackbarException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
