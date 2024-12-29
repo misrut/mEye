@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
 class AddItemToListAction extends MiAction {
-  static const String actionType = 'addItemToListAction';
+  static const String actionType = 'addItemToList';
 
   const AddItemToListAction();
 
