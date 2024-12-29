@@ -64,11 +64,7 @@ class AddItemToListAction extends MiAction {
       widgetArgs: widgetArgs,
     );
 
-    print("Updated currentList value after adding item:");
-    print(currentList);
-    print("Updated Current Index after adding item: $currentIndex");
-    print("data[currentIndexKey]: ${data[currentIndexKey]}");
-    print("data[listKey]: ${data[listKey]}");
+
 
     return data;
   }
