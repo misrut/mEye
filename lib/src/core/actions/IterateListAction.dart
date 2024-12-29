@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
-class IterateList extends MiAction {
+class IterateListAction extends MiAction {
   static const String actionType = 'iterateList';
 
-  const IterateList();
+  const IterateListAction();
 
   @override
   FutureOr<Map> execute(

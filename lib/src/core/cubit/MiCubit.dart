@@ -12,6 +12,7 @@ import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
 import 'package:misrut_core/src/core/actions/InitiateIterator.dart';
+import 'package:misrut_core/src/core/actions/IterateListAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
