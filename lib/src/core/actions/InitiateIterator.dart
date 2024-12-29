@@ -36,7 +36,6 @@ class InitiateIterator extends MiAction {
 
     String currentItemKey = action['currentItemKey'] ?? 'currentItem';
     data[currentItemKey] = null;
-
     return data;
   }
 }

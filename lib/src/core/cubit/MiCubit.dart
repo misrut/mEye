@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
+import 'package:misrut_core/src/core/actions/AddItemToListAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
@@ -144,6 +145,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         const ListOfMapManipulatorAction(),
     InitiateIterator initiateIteratorAction = const InitiateIterator(),
     IterateListAction iterateListAction = const IterateListAction(),
+    AddItemToListAction addItemToListAction = const AddItemToListAction(),
   }) {
     actionProcessors[ApiCallAction.actionType] = apiCallAction;
     actionProcessors[NavigationAction.actionType] = navigationAction;
@@ -181,6 +183,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         listOfMapManipulatorAction;
     actionProcessors[InitiateIterator.actionType] = initiateIteratorAction;
     actionProcessors[IterateListAction.actionType] = iterateListAction;
+    actionProcessors[AddItemToListAction.actionType] = addItemToListAction;
     Map<String, MiAction>? additionalActionProcessors =
         getAdditionalActionProcessors();
     if (additionalActionProcessors != null) {

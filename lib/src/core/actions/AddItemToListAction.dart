@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
-class AddToListAction extends MiAction {
-  static const String actionType = 'addToListAction';
+class AddItemToListAction extends MiAction {
+  static const String actionType = 'addItemToListAction';
 
-  const AddToListAction();
+  const AddItemToListAction();
 
   @override
   FutureOr<Map> execute(
@@ -14,25 +14,61 @@ class AddToListAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    // Get the listKey and item from the action
     String listKey = action['listKey'] ?? 'list';
-    Map item = action['item'] ?? {};
-    print(listKey);
-    print(item);
+    String currentListKey = action['currentListKey'] ?? 'currentList';
+    Map item = Map<String, dynamic>.from(
+        resolve(action['item'] ?? {}, cubit, data, widgetArgs, deep: true));
+    String currentIndexKey = '${listKey}_currentIndex';
 
-    // Get the existing list from data or initialize a new list
-    List currentList = data[listKey] ?? [];
+    if (data[listKey] == null) {
+      updateValue(
+        key: listKey,
+        value: [],
+        data: data,
+        widgetArgs: widgetArgs,
+      );
+    }
 
-    // Add the new item to the list
-    currentList.add(item);
+    int currentIndex = data[currentIndexKey] ?? 0;
 
-    // Update the list in the data
+    List currentList = List<Map<String, dynamic>>.from(data[listKey] ?? []);
+
+    if (currentIndex < currentList.length) {
+      currentList[currentIndex] = item;
+    } else {
+      currentList.add(item);
+      data[listKey] = currentList;
+    }
+
+    currentIndex = currentIndex + 1;
+    data[currentIndexKey] = currentIndex;
+
     updateValue(
       key: listKey,
       value: currentList,
       data: data,
       widgetArgs: widgetArgs,
     );
+
+    updateValue(
+      key: currentListKey,
+      value: currentList,
+      data: data,
+      widgetArgs: widgetArgs,
+    );
+
+    updateValue(
+      key: currentIndexKey,
+      value: currentIndex,
+      data: data,
+      widgetArgs: widgetArgs,
+    );
+
+    print("Updated currentList value after adding item:");
+    print(currentList);
+    print("Updated Current Index after adding item: $currentIndex");
+    print("data[currentIndexKey]: ${data[currentIndexKey]}");
+    print("data[listKey]: ${data[listKey]}");
 
     return data;
   }
