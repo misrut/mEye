@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
@@ -229,11 +230,15 @@ class MiDrawer extends MiStatelessWidgetDeprecated {
                       if (resolvedTile['icon'] != null)
                         Padding(
                           padding: const EdgeInsets.only(right: 16),
-                          child: MiIcon.internal(
-                            cubit: cubit,
-                            icon: resolvedTile['icon'],
-                            color: 'primary',
-                            size: 24,
+                          child: MiIcon.builder(
+                            ComponentConfig(
+                              cubit: cubit,
+                              config: {
+                                "icon": resolvedTile['icon'],
+                                "color": 'primary',
+                                "size": 24,
+                              },
+                            )
                           ),
                         ),
                       Text(
@@ -304,11 +309,15 @@ class MiDrawer extends MiStatelessWidgetDeprecated {
           if (tile['icon'] != null)
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: MiIcon.internal(
-                cubit: cubit,
-                icon: tile['icon'],
-                color: 'primary',
-                size: 28,
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": 'primary',
+                    "size": 28,
+                  },
+                ),
               ),
             ),
           Text(

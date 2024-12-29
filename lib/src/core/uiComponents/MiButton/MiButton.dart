@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
@@ -92,7 +92,7 @@ class MiButton extends MiStatelessWidgetDeprecated {
     Widget? resolvedIcon;
     Map? iconConfig = IMiWidgetBuilder.applyDefault(
       item: icon,
-      componentName: MiIconBuilder.componentName,
+      componentName: MiIcon.componentName,
       defaults: {
         'size': getIconSize(label: label, type: type),
         'color': getOnSurfaceColor(color: color, type: type),

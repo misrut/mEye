@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
@@ -218,13 +219,15 @@ class MiSliverAppBar extends MiStatelessWidgetDeprecated {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            MiIcon.internal(
+            MiIcon.builder(ComponentConfig(
               cubit: cubit,
               widgetArgs: widgetArgs,
-              icon: icon,
-              color: focus ? "white" : "black",
-              size: 22,
-            ),
+              config: {
+                "icon": icon,
+                "color": focus ? "white" : "black",
+                "size": 22,
+              }
+            )),
             // const SizedBox(height: 6),
             Text(
               label,

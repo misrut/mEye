@@ -6,7 +6,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 
 import 'MiButtonDeprecated.dart';
 
@@ -50,7 +50,7 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     );
     updatedComponent['icon'] = IMiWidgetBuilder.applyDefault(
       item: updatedComponent['icon'],
-      componentName: MiIconBuilder.componentName,
+      componentName: MiIcon.componentName,
       defaults: {
         'size': getIconSize(updatedComponent),
         'color': getOnSurfaceColor(updatedComponent, updatedComponent['color']),

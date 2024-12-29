@@ -216,17 +216,18 @@ class ChatPageLayout extends PageLayout {
                               width: 1,
                             ),
                           ),
-                          child: MiIcon.internal(
-                            cubit: cubit,
-                            widgetArgs: widgetArgs,
-                            icon: progressPoints[i]['icon'],
-                            color: i < currentPointIndex
-                                ? 'onTertiary'
-                                : i == currentPointIndex
-                                    ? 'tertiary'
-                                    : 'outline',
-                            size: 16,
-                          ),
+                          child: MiIcon.builder(ComponentConfig(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              config: {
+                                "icon": progressPoints[i]['icon'],
+                                "color": i < currentPointIndex
+                                    ? 'onTertiary'
+                                    : i == currentPointIndex
+                                        ? 'tertiary'
+                                        : 'outline',
+                                "size": 16,
+                              })),
                         ),
                       ),
                     ),

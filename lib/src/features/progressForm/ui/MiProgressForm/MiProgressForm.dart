@@ -1,6 +1,7 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
@@ -510,12 +511,15 @@ class MiProgressForm extends MiStatelessWidgetDeprecated {
               ),
             ),
             const SizedBox(width: 8),
-            MiIcon.internal(
-              cubit: cubit,
-              widgetArgs: widgetArgs,
-              icon: 'arrow_forward_ios_rounded',
-              color: 'onTertiary',
-              size: 18,
+            MiIcon.builder(
+              ComponentConfig(
+                cubit: cubit,
+                config: const {
+                  "icon": 'arrow_forward_ios_rounded',
+                  "color": 'onTertiary',
+                  "size": 18,
+                },
+              ),
             ),
           ],
         ),
@@ -589,13 +593,15 @@ class MiProgressForm extends MiStatelessWidgetDeprecated {
         ),
         child: Row(
           children: [
-            MiIcon.internal(
+            MiIcon.builder(ComponentConfig(
               cubit: cubit,
               widgetArgs: widgetArgs,
-              icon: 'arrow_back_ios_rounded',
-              color: enabled ? 'coreTertiary' : 'neutral80',
-              size: 18,
-            ),
+              config: {
+                "icon": 'arrow_back_ios_rounded',
+                "color": enabled ? 'coreTertiary' : 'neutral80',
+                "size": 18,
+              },
+            )),
             const SizedBox(width: 8),
             Text(
               page['previousButton']?['label'] ?? 'Previous step',
@@ -764,13 +770,15 @@ class MiProgressForm extends MiStatelessWidgetDeprecated {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: MiIcon.internal(
+              child: MiIcon.builder(ComponentConfig(
                 cubit: cubit,
                 widgetArgs: widgetArgs,
-                icon: status == 'done' ? 'check' : section['sectionIcon'],
-                size: 24,
-                color: iconColor,
-              ),
+                config: {
+                  "icon": status == 'done' ? 'check' : section['sectionIcon'],
+                  "size": 24,
+                  "color": iconColor,
+                },
+              )),
             ),
           ),
           const SizedBox(width: 17),
