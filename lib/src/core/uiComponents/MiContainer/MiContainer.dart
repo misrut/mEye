@@ -5,9 +5,9 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiContainer extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<Widget, Map>? child;
-  final ParamDeprecated<double, num>? borderRadius;
+class MiContainer extends MiStatelessWidget {
+  final Param<Widget, Map>? child;
+  final Param<double, num>? borderRadius;
 
   const MiContainer({
     super.key,
@@ -35,15 +35,15 @@ class MiContainer extends MiStatelessWidgetDeprecated {
     String? alignment,
     Widget? child,
     num? borderRadius,
-  })  : child = ParamDeprecated(child),
-        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+  })  : child = Param(child),
+        borderRadius = Param(borderRadius, DoubleHelper.get),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override

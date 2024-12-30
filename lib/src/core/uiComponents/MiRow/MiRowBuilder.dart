@@ -24,32 +24,29 @@ class MiRowBuilder implements IMiWidgetBuilder {
     return MiRow(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      children: ParamDeprecated.nullable(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      children: Param.nullable(
           factory.resolve(component['children'], cubit, widgetArgs)),
-      spacing: ParamDeprecated.nullable<double, num>(
-          component['spacing'], DoubleHelper.get),
-      mainAxisAlignment:
-          ParamDeprecated.nullable(component['mainAxisAlignment']),
-      runSpacing: ParamDeprecated.nullable<double, num>(
+      spacing:
+          Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
+      mainAxisAlignment: Param.nullable(component['mainAxisAlignment']),
+      runSpacing: Param.nullable<double, num>(
           component['runSpacing'], DoubleHelper.get),
-      crossAxisAlignment:
-          ParamDeprecated.nullable(component['crossAxisAlignment']),
-      runAxisAlignment: ParamDeprecated.nullable(
+      crossAxisAlignment: Param.nullable(component['crossAxisAlignment']),
+      runAxisAlignment: Param.nullable(
           component['runAxisAlignment'], WrapAlignmentHelper.get),
-      wrap: ParamDeprecated.nullable(component['wrap']),
-      flexibleChildren: ParamDeprecated.nullable(component['flexibleChildren']),
+      wrap: Param.nullable(component['wrap']),
+      flexibleChildren: Param.nullable(component['flexibleChildren']),
     );
   }
 }

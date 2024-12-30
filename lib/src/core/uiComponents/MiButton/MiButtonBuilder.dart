@@ -37,28 +37,26 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     return MiButton(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      action:
-          ParamDeprecated.nullable<dynamic, String>(component['actionName']),
-      label: ParamDeprecated(component['label']),
-      icon: ParamDeprecated(component['icon']),
-      type: ParamDeprecated<String, String>(component['type']),
-      borderRadius: ParamDeprecated.nullable<double, num>(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      action: Param.nullable<dynamic, String>(component['actionName']),
+      label: Param(component['label']),
+      icon: Param(component['icon']),
+      type: Param<String, String>(component['type']),
+      borderRadius: Param.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
-      borderColor: ParamDeprecated.nullable<Color, String>(
+      borderColor: Param.nullable<Color, String>(
           component['borderColor'], cubit.themeRepository.helper.get),
-      large: ParamDeprecated<bool, bool>(component['large']),
+      large: Param<bool, bool>(component['large']),
     );
   }
 }

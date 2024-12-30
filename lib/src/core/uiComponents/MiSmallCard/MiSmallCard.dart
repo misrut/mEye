@@ -3,18 +3,18 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiSmallCard extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<Widget, dynamic>? line1;
-  final ParamDeprecated<Widget, dynamic>? line2;
-  final ParamDeprecated<Widget, dynamic>? line3;
-  final ParamDeprecated<Widget, dynamic>? line4;
-  final ParamDeprecated<Widget, Map>? button1;
-  final ParamDeprecated<Widget, Map>? button2;
-  final ParamDeprecated<dynamic, String>? action;
-  final ParamDeprecated<dynamic, String>? image;
-  final ParamDeprecated<double, num>? borderRadius;
-  final ParamDeprecated<double, num>? borderWidth;
-  final ParamDeprecated<Color, String>? borderColor;
+class MiSmallCard extends MiStatelessWidget {
+  final Param<Widget, dynamic>? line1;
+  final Param<Widget, dynamic>? line2;
+  final Param<Widget, dynamic>? line3;
+  final Param<Widget, dynamic>? line4;
+  final Param<Widget, Map>? button1;
+  final Param<Widget, Map>? button2;
+  final Param<dynamic, String>? action;
+  final Param<dynamic, String>? image;
+  final Param<double, num>? borderRadius;
+  final Param<double, num>? borderWidth;
+  final Param<Color, String>? borderColor;
 
   const MiSmallCard({
     super.key,

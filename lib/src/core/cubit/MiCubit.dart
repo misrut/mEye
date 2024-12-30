@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
-
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/actions/AddItemToListAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';

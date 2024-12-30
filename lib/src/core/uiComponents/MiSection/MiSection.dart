@@ -9,8 +9,8 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiSection extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<Map, Map>? sectionConfig;
+class MiSection extends MiStatelessWidget {
+  final Param<Map, Map>? sectionConfig;
 
   const MiSection({
     super.key,
@@ -36,14 +36,14 @@ class MiSection extends MiStatelessWidgetDeprecated {
     List? margin,
     String? alignment,
     Map? sectionConfig,
-  })  : sectionConfig = ParamDeprecated(sectionConfig),
+  })  : sectionConfig = Param(sectionConfig),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override

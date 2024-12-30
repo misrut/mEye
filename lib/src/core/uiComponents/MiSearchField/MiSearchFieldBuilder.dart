@@ -23,34 +23,31 @@ class MiSearchFieldBuilder implements IMiWidgetBuilder {
     return MiSearchField(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      label: ParamDeprecated.nullable(component['label'], null, "Search"),
-      labelBehavior: ParamDeprecated.nullable(component['labelBehavior']),
-      fontSize:
-          ParamDeprecated.nullable(component['fontSize'], DoubleHelper.get),
-      fillColor: ParamDeprecated.nullable(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      label: Param.nullable(component['label'], null, "Search"),
+      labelBehavior: Param.nullable(component['labelBehavior']),
+      fontSize: Param.nullable(component['fontSize'], DoubleHelper.get),
+      fillColor: Param.nullable(
           component['fillColor'], cubit.themeRepository.helper.get),
-      borderColor: ParamDeprecated.nullable(
+      borderColor: Param.nullable(
           component['borderColor'], cubit.themeRepository.helper.get),
-      focusBorderColor: ParamDeprecated.nullable(
+      focusBorderColor: Param.nullable(
           component['focusBorderColor'], cubit.themeRepository.helper.get),
-      borderRadius:
-          ParamDeprecated.nullable(component['borderRadius'], DoubleHelper.get),
-      listKey: ParamDeprecated.nullable(component['listKey']),
-      props: ParamDeprecated.nullable(component['props']),
-      nestedListKey: ParamDeprecated.nullable(component['nestedListKey']),
-      nestedProps: ParamDeprecated.nullable(component['nestedProps']),
+      borderRadius: Param.nullable(component['borderRadius'], DoubleHelper.get),
+      listKey: Param.nullable(component['listKey']),
+      props: Param.nullable(component['props']),
+      nestedListKey: Param.nullable(component['nestedListKey']),
+      nestedProps: Param.nullable(component['nestedProps']),
     );
   }
 }

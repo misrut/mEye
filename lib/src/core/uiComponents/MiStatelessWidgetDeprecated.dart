@@ -3,19 +3,21 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/WidgetHelperDeprecated.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 
-abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
+@Deprecated(
+    "Use the new MiStatelessWidget in MiStatelessWidget.dart instead. This class will be removed by the end of February 2025")
+abstract class MiStatelessWidget extends StatelessWidget {
   final MiCubit? cubit;
   final Map? widgetArgs;
-  final ParamDeprecated<EdgeInsets, List>? padding;
-  final ParamDeprecated<EdgeInsets, List>? margin;
-  final ParamDeprecated<Alignment, String>? alignment;
-  final ParamDeprecated<Color, String>? color;
-  final ParamDeprecated<double, num>? width;
-  final ParamDeprecated<double, num>? height;
+  final Param<EdgeInsets, List>? padding;
+  final Param<EdgeInsets, List>? margin;
+  final Param<Alignment, String>? alignment;
+  final Param<Color, String>? color;
+  final Param<double, num>? width;
+  final Param<double, num>? height;
 
   String get componentName => 'statelessWidget';
 
-  const MiStatelessWidgetDeprecated({
+  const MiStatelessWidget({
     super.key,
     required this.cubit,
     required this.widgetArgs,
@@ -27,12 +29,12 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
     required this.height,
   });
 
-  dynamic get defaultThemeValues => WidgetHelperDeprecated.defaultThemeValues(
+  dynamic get defaultThemeValues => WidgetHelper.defaultThemeValues(
         componentName: componentName,
         cubit: cubit,
       );
 
-  Color? resolveColor(String? color) => WidgetHelperDeprecated.resolveColor(
+  Color? resolveColor(String? color) => WidgetHelper.resolveColor(
         color: color,
         cubit: cubit,
       );
@@ -42,7 +44,7 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
     bool root = false,
     Map? widgetArgs,
   }) =>
-      WidgetHelperDeprecated.resolve(
+      WidgetHelper.resolve(
         value: value,
         cubit: cubit,
         widgetArgs: widgetArgs ?? this.widgetArgs,
@@ -50,11 +52,11 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
       );
 
   T? resolveParam<T, E>(
-    ParamDeprecated<T, E>? param, {
+    Param<T, E>? param, {
     bool root = false,
     Map? widgetArgs,
   }) =>
-      WidgetHelperDeprecated.resolveParam(
+      WidgetHelper.resolveParam(
         param: param,
         cubit: cubit,
         widgetArgs: widgetArgs ?? this.widgetArgs,
@@ -62,11 +64,11 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
       );
 
   String? resolveParamToString(
-    ParamDeprecated? param, {
+    Param? param, {
     bool root = false,
     Map? widgetArgs,
   }) =>
-      WidgetHelperDeprecated.resolveParamToString(
+      WidgetHelper.resolveParamToString(
         param: param,
         cubit: cubit,
         widgetArgs: widgetArgs ?? this.widgetArgs,
@@ -77,7 +79,7 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
     Map? componentConfig, [
     Map? widgetArgs,
   ]) =>
-      WidgetHelperDeprecated.buildComponent(
+      WidgetHelper.buildComponent(
         componentConfig: componentConfig,
         cubit: cubit!,
         widgetArgs: widgetArgs ?? this.widgetArgs,
@@ -87,7 +89,7 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
     dynamic componentConfig, [
     Map? widgetArgs,
   ]) =>
-      WidgetHelperDeprecated.resolveComponent(
+      WidgetHelper.resolveComponent(
         componentConfig: componentConfig,
         cubit: cubit!,
         widgetArgs: widgetArgs ?? this.widgetArgs,
@@ -98,7 +100,7 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!listenToStateChanges) {
-      return WidgetHelperDeprecated.buildWidget(
+      return WidgetHelper.buildWidget(
         context: context,
         cubit: cubit,
         widgetArgs: widgetArgs,
@@ -113,7 +115,7 @@ abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
     return StreamBuilder(
       stream: cubit?.stream,
       builder: (context, snapshot) {
-        return WidgetHelperDeprecated.buildWidget(
+        return WidgetHelper.buildWidget(
           context: context,
           cubit: cubit,
           widgetArgs: widgetArgs,

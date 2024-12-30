@@ -25,60 +25,58 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
     return MiSmallCard(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      line1: ParamDeprecated.nullable<Widget, Map>(_processLine(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      line1: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line1'],
         lineDefault: _line1TextDefault,
       )),
-      line2: ParamDeprecated.nullable<Widget, Map>(_processLine(
+      line2: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line2'],
         lineDefault: _line2TextDefault,
       )),
-      line3: ParamDeprecated.nullable<Widget, Map>(_processLine(
+      line3: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line3'],
         lineDefault: _line3TextDefault,
       )),
-      line4: ParamDeprecated.nullable<Widget, Map>(_processLine(
+      line4: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line4'],
         lineDefault: _line4TextDefault,
       )),
-      button1: ParamDeprecated.nullable<Widget, Map>(
+      button1: Param.nullable<Widget, Map>(
         factory.resolve(component['button1'], cubit, widgetArgs),
       ),
-      button2: ParamDeprecated.nullable<Widget, Map>(
+      button2: Param.nullable<Widget, Map>(
         factory.resolve(component['button2'], cubit, widgetArgs),
       ),
-      action:
-          ParamDeprecated.nullable<dynamic, String>(component['actionName']),
-      image: ParamDeprecated.nullable<List, String>(component['image']),
-      borderRadius: ParamDeprecated.nullable<double, num>(
+      action: Param.nullable<dynamic, String>(component['actionName']),
+      image: Param.nullable<List, String>(component['image']),
+      borderRadius: Param.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
-      borderWidth: ParamDeprecated.nullable<double, num>(
+      borderWidth: Param.nullable<double, num>(
           component['borderWidth'], DoubleHelper.get),
-      borderColor: ParamDeprecated.nullable<Color, String>(
+      borderColor: Param.nullable<Color, String>(
           component['borderColor'], cubit.themeRepository.helper.get),
     );
   }
@@ -109,9 +107,9 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
       return MiRow(
         cubit: cubit,
         widgetArgs: widgetArgs,
-        children: ParamDeprecated.nullable<List<Widget>, List>(newLine),
-        spacing: const ParamDeprecated<double, num>(12, DoubleHelper.get),
-        runSpacing: const ParamDeprecated<double, num>(2, DoubleHelper.get),
+        children: Param.nullable<List<Widget>, List>(newLine),
+        spacing: const Param<double, num>(12, DoubleHelper.get),
+        runSpacing: const Param<double, num>(2, DoubleHelper.get),
       );
     }
     return null;

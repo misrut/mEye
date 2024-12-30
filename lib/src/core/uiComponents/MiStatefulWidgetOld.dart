@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 export 'package:misrut_core/src/core/models/StateVariable.dart';
 
-abstract class MiStatefulWidgetOld extends MiStatelessWidgetDeprecated {
+abstract class MiStatefulWidgetOld extends MiStatelessWidget {
   const MiStatefulWidgetOld({
     super.key,
     required super.cubit,

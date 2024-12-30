@@ -5,8 +5,8 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'ProductMessageCard.dart';
 
 class ProductMessage extends ChatMessageCardList {
-  final ParamDeprecated? action;
-  final ParamDeprecated<bool, bool>? showMerchDetails;
+  final Param? action;
+  final Param<bool, bool>? showMerchDetails;
 
   @override
   const ProductMessage({

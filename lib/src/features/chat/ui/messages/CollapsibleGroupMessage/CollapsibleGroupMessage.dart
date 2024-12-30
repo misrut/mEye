@@ -7,9 +7,9 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'CollapsibleGroupCard.dart';
 
 class CollapsibleGroupMessage extends ChatMessageCardList {
-  final ParamDeprecated<Map, Map>? groupCard;
-  final ParamDeprecated<Map, Map>? childCard;
-  final ParamDeprecated<dynamic, String>? innerChildListKey;
+  final Param<Map, Map>? groupCard;
+  final Param<Map, Map>? childCard;
+  final Param<dynamic, String>? innerChildListKey;
 
   @override
   const CollapsibleGroupMessage({
@@ -114,19 +114,19 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
       cubit: cubit,
       widgetArgs: widgetArgs,
       config: {
-      "padding": padding,
-      "margin": margin,
-      "alignment": alignment,
-      "color": color,
-      "width": width,
-      "height": height,
-      "data": data,
-      "active": active,
-      "groupCard": groupCard,
-      "childCard": childCard,
-      "innerChildListKey": innerChildListKey,
-      "constraints": constraints,
-      "index": index,
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "color": color,
+        "width": width,
+        "height": height,
+        "data": data,
+        "active": active,
+        "groupCard": groupCard,
+        "childCard": childCard,
+        "innerChildListKey": innerChildListKey,
+        "constraints": constraints,
+        "index": index,
       },
     ));
   }

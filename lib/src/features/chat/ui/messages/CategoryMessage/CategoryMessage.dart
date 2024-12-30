@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'CategoryCard.dart';
 
 class CategoryMessage extends ChatMessageCardList {
-  final ParamDeprecated? action;
+  final Param? action;
 
   @override
   const CategoryMessage({

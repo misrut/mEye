@@ -23,32 +23,31 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
     return MiProgressBar(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      filledPercent: ParamDeprecated.nullable<double, num>(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      filledPercent: Param.nullable<double, num>(
           component['filledPercent'], DoubleHelper.get),
-      label: ParamDeprecated.nullable<String, String>(component['label']),
-      lineHeight: ParamDeprecated.nullable<double, num>(
+      label: Param.nullable<String, String>(component['label']),
+      lineHeight: Param.nullable<double, num>(
           component['lineHeight'], DoubleHelper.get),
-      progressColor: ParamDeprecated.nullable<Color, String>(
+      progressColor: Param.nullable<Color, String>(
           component['progressColor'], cubit.themeRepository.helper.get),
-      backgroundColor: ParamDeprecated.nullable<Color, String>(
+      backgroundColor: Param.nullable<Color, String>(
           component['backgroundColor'], cubit.themeRepository.helper.get),
-      trailingValue: ParamDeprecated.nullable<double, num>(
+      trailingValue: Param.nullable<double, num>(
           component['trailingValue'], DoubleHelper.get),
-      leadingValue: ParamDeprecated.nullable<double, num>(
+      leadingValue: Param.nullable<double, num>(
           component['leadingValue'], DoubleHelper.get),
-      center: ParamDeprecated.nullable<String, String>(component['center']),
+      center: Param.nullable<String, String>(component['center']),
     );
   }
 }

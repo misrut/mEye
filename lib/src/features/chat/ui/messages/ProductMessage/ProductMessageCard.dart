@@ -7,7 +7,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMe
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ProductMessageCard extends ChatMessageCard {
-  final ParamDeprecated<bool, bool>? showMerchDetails;
+  final Param<bool, bool>? showMerchDetails;
 
   const ProductMessageCard({
     super.key,

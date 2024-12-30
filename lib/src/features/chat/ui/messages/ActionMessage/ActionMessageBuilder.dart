@@ -24,29 +24,27 @@ class ActionMessageBuilder implements IMiWidgetBuilder {
     return ActionMessage(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
       index: component['index'],
-      text: ParamDeprecated.nullable<String, String>(component['text']),
-      actions: ParamDeprecated.nullable<List, List>(component['actions']),
-      sentByClient:
-          ParamDeprecated.nullable<bool, bool>(component['sentByClient']),
-      delay: ParamDeprecated.nullable<int, int>(component['delay']),
-      data: ParamDeprecated.nullable<dynamic, String>(component['data']),
-      label: ParamDeprecated.nullable<String, String>(component['label']),
-      large: ParamDeprecated.nullable<bool, bool>(component['large']),
-      center: ParamDeprecated.nullable<bool, bool>(component['center']),
-      action: ParamDeprecated.nullable(component['action']),
+      text: Param.nullable<String, String>(component['text']),
+      actions: Param.nullable<List, List>(component['actions']),
+      sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
+      delay: Param.nullable<int, int>(component['delay']),
+      data: Param.nullable<dynamic, String>(component['data']),
+      label: Param.nullable<String, String>(component['label']),
+      large: Param.nullable<bool, bool>(component['large']),
+      center: Param.nullable<bool, bool>(component['center']),
+      action: Param.nullable(component['action']),
     );
   }
 }

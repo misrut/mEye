@@ -38,11 +38,9 @@ class ChatMessageCardHelper {
       return Border.all(
         strokeAlign: BorderSide.strokeAlignOutside,
         color: active
-            ? WidgetHelperDeprecated.resolveColor(
-                    color: 'neutral95', cubit: cubit) ??
+            ? WidgetHelper.resolveColor(color: 'neutral95', cubit: cubit) ??
                 Colors.black
-            : WidgetHelperDeprecated.resolveColor(
-                    color: 'neutral90', cubit: cubit) ??
+            : WidgetHelper.resolveColor(color: 'neutral90', cubit: cubit) ??
                 Colors.black,
         width: 1,
       );
@@ -50,10 +48,10 @@ class ChatMessageCardHelper {
     return Border.all(
       strokeAlign: BorderSide.strokeAlignInside,
       color: active
-          ? WidgetHelperDeprecated.resolveColor(
+          ? WidgetHelper.resolveColor(
                   color: 'secondaryContainer', cubit: cubit) ??
               Colors.black
-          : WidgetHelperDeprecated.resolveColor(color: 't3', cubit: cubit) ??
+          : WidgetHelper.resolveColor(color: 't3', cubit: cubit) ??
               Colors.black,
       width: 1,
     );

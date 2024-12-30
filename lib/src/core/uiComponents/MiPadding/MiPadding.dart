@@ -5,8 +5,8 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiPadding extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<Widget, Map>? child;
+class MiPadding extends MiStatelessWidget {
+  final Param<Widget, Map>? child;
 
   const MiPadding({
     super.key,
@@ -32,14 +32,14 @@ class MiPadding extends MiStatelessWidgetDeprecated {
     List? margin,
     String? alignment,
     Widget? child,
-  })  : child = ParamDeprecated(child),
+  })  : child = Param(child),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override

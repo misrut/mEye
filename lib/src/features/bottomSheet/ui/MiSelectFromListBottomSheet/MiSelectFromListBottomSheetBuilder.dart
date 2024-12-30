@@ -24,45 +24,38 @@ class MiSelectFromListBottomSheetBuilder implements IMiWidgetBuilder {
     return MiSelectFromListBottomSheet(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      selectedItems:
-          ParamDeprecated.nullable<List, List>(component['selectedItems']),
-      pageTitle:
-          ParamDeprecated.nullable<String, String>(component['pageTitle']),
-      pageItemName:
-          ParamDeprecated.nullable<String, String>(component['pageItemName']),
-      pageItemsApi:
-          ParamDeprecated.nullable<Map, Map>(component['pageItemsApi']),
-      pageItemsId:
-          ParamDeprecated.nullable<String, String>(component['pageItemsId']),
-      pageItemsQuantity: ParamDeprecated.nullable<String, String>(
-          component['pageItemsQuantity']),
-      pageItemSearchProps: ParamDeprecated.nullable<List, List>(
-          component['pageItemSearchProps']),
-      pageSearchLabel: ParamDeprecated.nullable<String, String>(
-          component['pageSearchLabel']),
-      pageItemCardLine1: ParamDeprecated.nullable<String, String>(
-          component['pageItemCardLine1']),
-      pageItemCardLine2: ParamDeprecated.nullable<String, String>(
-          component['pageItemCardLine2']),
-      pageSaveApi: ParamDeprecated.nullable<Map, Map>(component['pageSaveApi']),
-      button: ParamDeprecated.nullable<Widget, Map>(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      selectedItems: Param.nullable<List, List>(component['selectedItems']),
+      pageTitle: Param.nullable<String, String>(component['pageTitle']),
+      pageItemName: Param.nullable<String, String>(component['pageItemName']),
+      pageItemsApi: Param.nullable<Map, Map>(component['pageItemsApi']),
+      pageItemsId: Param.nullable<String, String>(component['pageItemsId']),
+      pageItemsQuantity:
+          Param.nullable<String, String>(component['pageItemsQuantity']),
+      pageItemSearchProps:
+          Param.nullable<List, List>(component['pageItemSearchProps']),
+      pageSearchLabel:
+          Param.nullable<String, String>(component['pageSearchLabel']),
+      pageItemCardLine1:
+          Param.nullable<String, String>(component['pageItemCardLine1']),
+      pageItemCardLine2:
+          Param.nullable<String, String>(component['pageItemCardLine2']),
+      pageSaveApi: Param.nullable<Map, Map>(component['pageSaveApi']),
+      button: Param.nullable<Widget, Map>(
           factory.resolve(component['button'], cubit, widgetArgs)),
-      isRequired: ParamDeprecated.nullable<bool, bool>(component['isRequired']),
-      pagePopAction:
-          ParamDeprecated.nullable<Map, Map>(component['pagePopAction']),
-      childComponent: ParamDeprecated.nullable<Map, Map>(
+      isRequired: Param.nullable<bool, bool>(component['isRequired']),
+      pagePopAction: Param.nullable<Map, Map>(component['pagePopAction']),
+      childComponent: Param.nullable<Map, Map>(
         component['childComponent'],
       ),
     );

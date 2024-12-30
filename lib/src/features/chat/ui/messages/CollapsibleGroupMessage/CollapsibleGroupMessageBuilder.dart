@@ -24,29 +24,27 @@ class CollapsibleGroupMessageBuilder implements IMiWidgetBuilder {
     return CollapsibleGroupMessage(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
       index: component['index'],
-      text: ParamDeprecated.nullable<String, String>(component['text']),
-      actions: ParamDeprecated.nullable<List, List>(component['actions']),
-      sentByClient:
-          ParamDeprecated.nullable<bool, bool>(component['sentByClient']),
-      delay: ParamDeprecated.nullable<int, int>(component['delay']),
-      data: ParamDeprecated.nullable<dynamic, String>(component['data']),
-      groupCard: ParamDeprecated.nullable<Map, Map>(component['groupCard']),
-      childCard: ParamDeprecated.nullable<Map, Map>(component['childCard']),
-      innerChildListKey: ParamDeprecated.nullable<dynamic, String>(
-          component['innerChildListKey']),
+      text: Param.nullable<String, String>(component['text']),
+      actions: Param.nullable<List, List>(component['actions']),
+      sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
+      delay: Param.nullable<int, int>(component['delay']),
+      data: Param.nullable<dynamic, String>(component['data']),
+      groupCard: Param.nullable<Map, Map>(component['groupCard']),
+      childCard: Param.nullable<Map, Map>(component['childCard']),
+      innerChildListKey:
+          Param.nullable<dynamic, String>(component['innerChildListKey']),
     );
   }
 }

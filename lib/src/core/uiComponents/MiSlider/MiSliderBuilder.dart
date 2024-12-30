@@ -23,24 +23,21 @@ class MiSliderBuilder implements IMiWidgetBuilder {
     return MiSlider(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      min: ParamDeprecated.nullable<double, num>(
-          component['min'], DoubleHelper.get),
-      divisions: ParamDeprecated.nullable<int, int>(component['divisions']),
-      max: ParamDeprecated.nullable<double, num>(
-          component['max'], DoubleHelper.get),
-      value: ParamDeprecated.nullable<double, String>(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      min: Param.nullable<double, num>(component['min'], DoubleHelper.get),
+      divisions: Param.nullable<int, int>(component['divisions']),
+      max: Param.nullable<double, num>(component['max'], DoubleHelper.get),
+      value: Param.nullable<double, String>(
         component['value'],
       ),
     );

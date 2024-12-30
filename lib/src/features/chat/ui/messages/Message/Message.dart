@@ -5,12 +5,12 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
-class Message extends MiStatelessWidgetDeprecated {
+class Message extends MiStatelessWidget {
   final int? index;
-  final ParamDeprecated<String, String>? text;
-  final ParamDeprecated<List, List>? actions;
-  final ParamDeprecated<bool, bool>? sentByClient;
-  final ParamDeprecated<int, int>? delay;
+  final Param<String, String>? text;
+  final Param<List, List>? actions;
+  final Param<bool, bool>? sentByClient;
+  final Param<int, int>? delay;
 
   const Message({
     super.key,

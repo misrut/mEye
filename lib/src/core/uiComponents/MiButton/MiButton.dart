@@ -8,14 +8,14 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
-class MiButton extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<dynamic, String>? action;
-  final ParamDeprecated<dynamic, dynamic>? label;
-  final ParamDeprecated<dynamic, dynamic>? icon;
-  final ParamDeprecated<String, String>? type;
-  final ParamDeprecated<double, num>? borderRadius;
-  final ParamDeprecated<bool, bool>? large;
-  final ParamDeprecated<Color, String>? borderColor;
+class MiButton extends MiStatelessWidget {
+  final Param<dynamic, String>? action;
+  final Param<dynamic, dynamic>? label;
+  final Param<dynamic, dynamic>? icon;
+  final Param<String, String>? type;
+  final Param<double, num>? borderRadius;
+  final Param<bool, bool>? large;
+  final Param<Color, String>? borderColor;
 
   const MiButton({
     super.key,
@@ -53,20 +53,20 @@ class MiButton extends MiStatelessWidgetDeprecated {
     double? borderRadius,
     bool? large,
     String? borderColor,
-  })  : action = ParamDeprecated(action),
-        label = ParamDeprecated(label),
-        icon = ParamDeprecated(icon),
-        type = ParamDeprecated(type),
-        borderRadius = ParamDeprecated(borderRadius),
-        large = ParamDeprecated(large),
-        borderColor = ParamDeprecated(borderColor),
+  })  : action = Param(action),
+        label = Param(label),
+        icon = Param(icon),
+        type = Param(type),
+        borderRadius = Param(borderRadius),
+        large = Param(large),
+        borderColor = Param(borderColor),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   Widget? getBody({

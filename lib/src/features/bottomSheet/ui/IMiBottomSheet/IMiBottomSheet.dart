@@ -5,8 +5,8 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-abstract class IMiBottomSheet extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<Map, Map>? childComponent;
+abstract class IMiBottomSheet extends MiStatelessWidget {
+  final Param<Map, Map>? childComponent;
 
   const IMiBottomSheet({
     super.key,
@@ -32,14 +32,14 @@ abstract class IMiBottomSheet extends MiStatelessWidgetDeprecated {
     List? margin,
     String? alignment,
     Map? childComponent,
-  })  : childComponent = ParamDeprecated(childComponent),
+  })  : childComponent = Param(childComponent),
         super(
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
         );
 
   @override

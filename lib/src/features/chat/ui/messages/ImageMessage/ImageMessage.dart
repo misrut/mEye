@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'ImageCard.dart';
 
 class ImageMessage extends ChatMessageCardList {
-  final ParamDeprecated? imageUrl;
+  final Param? imageUrl;
 
   @override
   const ImageMessage({

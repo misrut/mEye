@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'AddressMessageCard.dart';
 
 class AddressMessage extends ChatMessageCardList {
-  final ParamDeprecated? action;
+  final Param? action;
 
   @override
   const AddressMessage({

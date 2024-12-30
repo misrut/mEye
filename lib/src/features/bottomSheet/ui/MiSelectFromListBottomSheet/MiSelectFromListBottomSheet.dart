@@ -8,20 +8,20 @@ import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelec
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiSelectFromListBottomSheet extends IMiBottomSheet {
-  final ParamDeprecated<List, List>? selectedItems;
-  final ParamDeprecated<String, String>? pageTitle;
-  final ParamDeprecated<String, String>? pageItemName;
-  final ParamDeprecated<Map, Map>? pageItemsApi;
-  final ParamDeprecated<String, String>? pageItemsId;
-  final ParamDeprecated<String, String>? pageItemsQuantity;
-  final ParamDeprecated<List, List>? pageItemSearchProps;
-  final ParamDeprecated<String, String>? pageSearchLabel;
-  final ParamDeprecated<String, String>? pageItemCardLine1;
-  final ParamDeprecated<String, String>? pageItemCardLine2;
-  final ParamDeprecated<Map, Map>? pageSaveApi;
-  final ParamDeprecated<Map, Map>? pagePopAction;
-  final ParamDeprecated<Widget, Map>? button;
-  final ParamDeprecated<bool, bool>? isRequired;
+  final Param<List, List>? selectedItems;
+  final Param<String, String>? pageTitle;
+  final Param<String, String>? pageItemName;
+  final Param<Map, Map>? pageItemsApi;
+  final Param<String, String>? pageItemsId;
+  final Param<String, String>? pageItemsQuantity;
+  final Param<List, List>? pageItemSearchProps;
+  final Param<String, String>? pageSearchLabel;
+  final Param<String, String>? pageItemCardLine1;
+  final Param<String, String>? pageItemCardLine2;
+  final Param<Map, Map>? pageSaveApi;
+  final Param<Map, Map>? pagePopAction;
+  final Param<Widget, Map>? button;
+  final Param<bool, bool>? isRequired;
 
   const MiSelectFromListBottomSheet({
     super.key,
@@ -80,28 +80,28 @@ class MiSelectFromListBottomSheet extends IMiBottomSheet {
     Map? pagePopAction,
     Widget? button,
     bool? isRequired,
-  })  : selectedItems = ParamDeprecated(selectedItems),
-        pageTitle = ParamDeprecated(pageTitle),
-        pageItemName = ParamDeprecated(pageItemName),
-        pageItemsApi = ParamDeprecated(pageItemsApi),
-        pageItemsId = ParamDeprecated(pageItemsId),
-        pageItemsQuantity = ParamDeprecated(pageItemsQuantity),
-        pageItemSearchProps = ParamDeprecated(pageItemSearchProps),
-        pageSearchLabel = ParamDeprecated(pageSearchLabel),
-        pageItemCardLine1 = ParamDeprecated(pageItemCardLine1),
-        pageItemCardLine2 = ParamDeprecated(pageItemCardLine2),
-        pageSaveApi = ParamDeprecated(pageSaveApi),
-        pagePopAction = ParamDeprecated(pagePopAction),
-        button = ParamDeprecated(button),
-        isRequired = ParamDeprecated(isRequired),
+  })  : selectedItems = Param(selectedItems),
+        pageTitle = Param(pageTitle),
+        pageItemName = Param(pageItemName),
+        pageItemsApi = Param(pageItemsApi),
+        pageItemsId = Param(pageItemsId),
+        pageItemsQuantity = Param(pageItemsQuantity),
+        pageItemSearchProps = Param(pageItemSearchProps),
+        pageSearchLabel = Param(pageSearchLabel),
+        pageItemCardLine1 = Param(pageItemCardLine1),
+        pageItemCardLine2 = Param(pageItemCardLine2),
+        pageSaveApi = Param(pageSaveApi),
+        pagePopAction = Param(pagePopAction),
+        button = Param(button),
+        isRequired = Param(isRequired),
         super(
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          childComponent: ParamDeprecated(childComponent),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          childComponent: Param(childComponent),
         );
 
   @override

@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
 
 class OrderSummaryMessage extends Message {
-  final ParamDeprecated<dynamic, String>? data;
+  final Param<dynamic, String>? data;
 
   @override
   const OrderSummaryMessage({

@@ -10,10 +10,10 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
-class MiNetworkImage extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated? imageUrl;
-  final ParamDeprecated<String, String>? assetPath;
-  final ParamDeprecated<double, num>? borderRadius;
+class MiNetworkImage extends MiStatelessWidget {
+  final Param? imageUrl;
+  final Param<String, String>? assetPath;
+  final Param<double, num>? borderRadius;
 
   const MiNetworkImage({
     super.key,
@@ -43,16 +43,16 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
     String? imageUrl,
     String? assetPath,
     num? borderRadius,
-  })  : imageUrl = ParamDeprecated(imageUrl),
-        assetPath = ParamDeprecated(assetPath),
-        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+  })  : imageUrl = Param(imageUrl),
+        assetPath = Param(assetPath),
+        borderRadius = Param(borderRadius, DoubleHelper.get),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override

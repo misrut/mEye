@@ -23,34 +23,32 @@ class MiGroupCardListBuilder implements IMiWidgetBuilder {
     return MiGroupCardList(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(component['margin']),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      margin: Param.nullable<EdgeInsets, List>(component['margin']),
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      listKey: ParamDeprecated.nullable<List, String>(component['listKey']),
-      innerListKey:
-          ParamDeprecated.nullable<List, String>(component['innerListKey']),
-      searchable: ParamDeprecated.nullable<bool, bool>(component['searchable']),
-      spacing: ParamDeprecated.nullable<double, num>(
-          component['spacing'], DoubleHelper.get),
-      innerSpacing: ParamDeprecated.nullable<double, num>(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      listKey: Param.nullable<List, String>(component['listKey']),
+      innerListKey: Param.nullable<List, String>(component['innerListKey']),
+      searchable: Param.nullable<bool, bool>(component['searchable']),
+      spacing:
+          Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
+      innerSpacing: Param.nullable<double, num>(
           component['innerSpacing'], DoubleHelper.get),
-      title: ParamDeprecated.nullable<String, String>(component['title']),
-      titleSize: ParamDeprecated.nullable<double, num>(
-          component['titleSize'], DoubleHelper.get),
-      buttons: ParamDeprecated.nullable<List<Widget>, List>(
+      title: Param.nullable<String, String>(component['title']),
+      titleSize:
+          Param.nullable<double, num>(component['titleSize'], DoubleHelper.get),
+      buttons: Param.nullable<List<Widget>, List>(
           factory.resolve(component['buttons'], cubit, widgetArgs)),
-      childComponent: ParamDeprecated.nullable<Map, Map>(
+      childComponent: Param.nullable<Map, Map>(
         component['childComponent'],
       ),
-      titleColor: ParamDeprecated.nullable<String, String>(
+      titleColor: Param.nullable<String, String>(
         component['titleColor'],
       ),
     );

@@ -24,20 +24,20 @@ import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 import 'MiImagePickerTagPage.dart';
 
 class MiImagePicker extends MiStatefulWidgetOld {
-  final ParamDeprecated<dynamic, String>? imagePath;
-  final ParamDeprecated<String, String>? folderPath;
-  final ParamDeprecated<bool, bool>? public;
-  final ParamDeprecated<bool, bool>? allowMultiple;
-  final ParamDeprecated<int, int>? maxImages;
-  final ParamDeprecated<Map, Map>? signedUrlApi;
-  final ParamDeprecated<String, String>? label;
-  final ParamDeprecated<String, String>? description;
-  final ParamDeprecated<String, String>? imageTaggingKey;
-  final ParamDeprecated<String, String>? imageTaggingLabel;
-  final ParamDeprecated<String, String>? imageTaggingTextFieldLabel;
-  final ParamDeprecated<bool, bool>? localPreview;
-  final ParamDeprecated<double, num>? maxUploadSize; // In KBs
-  final ParamDeprecated<List, List>? allowedExtensions;
+  final Param<dynamic, String>? imagePath;
+  final Param<String, String>? folderPath;
+  final Param<bool, bool>? public;
+  final Param<bool, bool>? allowMultiple;
+  final Param<int, int>? maxImages;
+  final Param<Map, Map>? signedUrlApi;
+  final Param<String, String>? label;
+  final Param<String, String>? description;
+  final Param<String, String>? imageTaggingKey;
+  final Param<String, String>? imageTaggingLabel;
+  final Param<String, String>? imageTaggingTextFieldLabel;
+  final Param<bool, bool>? localPreview;
+  final Param<double, num>? maxUploadSize; // In KBs
+  final Param<List, List>? allowedExtensions;
 
   const MiImagePicker({
     super.key,
@@ -89,28 +89,27 @@ class MiImagePicker extends MiStatefulWidgetOld {
     bool? localPreview,
     num? maxUploadSize,
     List? allowedExtensions,
-  })  : imagePath = ParamDeprecated(imagePath),
-        folderPath = ParamDeprecated(folderPath),
-        public = ParamDeprecated(public),
-        allowMultiple = ParamDeprecated(allowMultiple),
-        maxImages = ParamDeprecated(maxImages),
-        signedUrlApi = ParamDeprecated(signedUrlApi),
-        label = ParamDeprecated(label),
-        description = ParamDeprecated(description),
-        imageTaggingKey = ParamDeprecated(imageTaggingKey),
-        imageTaggingLabel = ParamDeprecated(imageTaggingLabel),
-        imageTaggingTextFieldLabel =
-            ParamDeprecated(imageTaggingTextFieldLabel),
-        localPreview = ParamDeprecated(localPreview),
-        maxUploadSize = ParamDeprecated(maxUploadSize, DoubleHelper.get),
-        allowedExtensions = ParamDeprecated(allowedExtensions),
+  })  : imagePath = Param(imagePath),
+        folderPath = Param(folderPath),
+        public = Param(public),
+        allowMultiple = Param(allowMultiple),
+        maxImages = Param(maxImages),
+        signedUrlApi = Param(signedUrlApi),
+        label = Param(label),
+        description = Param(description),
+        imageTaggingKey = Param(imageTaggingKey),
+        imageTaggingLabel = Param(imageTaggingLabel),
+        imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
+        localPreview = Param(localPreview),
+        maxUploadSize = Param(maxUploadSize, DoubleHelper.get),
+        allowedExtensions = Param(allowedExtensions),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override

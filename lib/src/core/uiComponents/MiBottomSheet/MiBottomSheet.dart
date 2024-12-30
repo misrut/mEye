@@ -12,7 +12,7 @@ import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MiButtomSheet extends MiStatefulWidgetOld {
-  final ParamDeprecated<Map, Map>? orderData;
+  final Param<Map, Map>? orderData;
 
   const MiButtomSheet({
     super.key,

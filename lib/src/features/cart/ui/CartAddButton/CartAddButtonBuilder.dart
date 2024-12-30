@@ -23,20 +23,19 @@ class CartAddButtonBuilder implements IMiWidgetBuilder {
     return CartAddButton(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      productData: ParamDeprecated.nullable<Map, Map>(component['productData']),
-      active: ParamDeprecated.nullable<bool, bool>(component['active']),
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      productData: Param.nullable<Map, Map>(component['productData']),
+      active: Param.nullable<bool, bool>(component['active']),
     );
   }
 }

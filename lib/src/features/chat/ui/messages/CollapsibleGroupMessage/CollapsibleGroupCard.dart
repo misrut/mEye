@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart' as old;
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
@@ -87,16 +87,12 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
     double y = position.dy;
     double height = MediaQuery.of(context).size.height;
     double targetY = (height / 4);
-    print("offset: $offset, maxOffset: $maxOffset, height: $height, y: $y");
-    // if (y > targetY) {
     double scrollOffset = offset + (y - targetY);
-    print("scrollOffset: $scrollOffset");
     if (scrollOffset > maxOffset) {
       scrollOffset = maxOffset;
     }
     controller.animateTo(scrollOffset,
         duration: const Duration(milliseconds: 300), curve: Curves.easeIn);
-    // }
   }
 
   @override
@@ -240,8 +236,10 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                     Builder(
                       builder: (context) {
                         Map newWidgetArgs = DataUtil.updateWidgetArgs(
-                            widget.widgetArgs,
-                            [getRawValue(widget.innerChildListKey)!, '\${[$i]}']);
+                            widget.widgetArgs, [
+                          getRawValue(widget.innerChildListKey)!,
+                          '\${[$i]}'
+                        ]);
                         Map action = {
                           "actionType": "showBottomSheet",
                           "bottomSheet": {
@@ -363,8 +361,8 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                             height: null,
                             data: list[i],
                             active: active,
-                            action: ParamDeprecated(action),
-                            showMerchDetails: const ParamDeprecated(false),
+                            action: old.Param(action),
+                            showMerchDetails: const old.Param(false),
                           ),
                         );
                       },

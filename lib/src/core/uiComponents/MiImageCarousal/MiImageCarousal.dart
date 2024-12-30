@@ -6,12 +6,12 @@ import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiImageCarousel extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<List, List>? imageUrls;
-  final ParamDeprecated<bool, bool>? previewNextImage;
-  final ParamDeprecated<bool, bool>? autoPlay;
-  final ParamDeprecated<double, num>? borderRadius;
-  final ParamDeprecated<double, num>? aspectRatio;
+class MiImageCarousel extends MiStatelessWidget {
+  final Param<List, List>? imageUrls;
+  final Param<bool, bool>? previewNextImage;
+  final Param<bool, bool>? autoPlay;
+  final Param<double, num>? borderRadius;
+  final Param<double, num>? aspectRatio;
 
   const MiImageCarousel({
     super.key,

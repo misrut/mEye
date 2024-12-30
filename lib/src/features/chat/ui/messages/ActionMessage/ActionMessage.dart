@@ -4,10 +4,10 @@ import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCa
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 class ActionMessage extends ChatMessageCardList {
-  final ParamDeprecated<String, String>? label;
-  final ParamDeprecated<bool, bool>? large;
-  final ParamDeprecated<bool, bool>? center;
-  final ParamDeprecated? action;
+  final Param<String, String>? label;
+  final Param<bool, bool>? large;
+  final Param<bool, bool>? center;
+  final Param? action;
 
   @override
   const ActionMessage({
@@ -69,10 +69,10 @@ class ActionMessage extends ChatMessageCardList {
         height: height,
         data: data,
         active: active,
-        label: ParamDeprecated(data['label']),
-        large: ParamDeprecated(data['large']),
-        center: ParamDeprecated(data['center']),
-        action: ParamDeprecated(data['action']),
+        label: Param(data['label']),
+        large: Param(data['large']),
+        center: Param(data['center']),
+        action: Param(data['action']),
       );
     }
     return ActionCard(

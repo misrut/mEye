@@ -7,24 +7,23 @@ import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiDropdown extends MiStatefulWidgetOld {
-  final ParamDeprecated<dynamic, String>? value;
-  final ParamDeprecated<String, String>? label;
-  final ParamDeprecated<String, String>?
-      labelBehavior; // hide, separate, inline
-  final ParamDeprecated<double, num>? fontSize;
-  final ParamDeprecated<Color, String>? fillColor;
-  final ParamDeprecated<double, num>? borderRadius;
-  final ParamDeprecated<Color, String>? borderColor;
-  final ParamDeprecated<Color, String>? focusBorderColor;
-  final ParamDeprecated<bool, bool>? isRequired;
-  final ParamDeprecated<bool, bool>? searchable;
-  final ParamDeprecated<bool, bool>? multiSelect;
-  final ParamDeprecated<List, List>? items;
-  final ParamDeprecated<Map, Map>? apiForItems;
-  final ParamDeprecated<String, String>? itemValueKey;
-  final ParamDeprecated<String, String>? itemDisplayKey;
-  final ParamDeprecated? onChangedAction;
-  final ParamDeprecated<String, String>? uniqueId;
+  final Param<dynamic, String>? value;
+  final Param<String, String>? label;
+  final Param<String, String>? labelBehavior; // hide, separate, inline
+  final Param<double, num>? fontSize;
+  final Param<Color, String>? fillColor;
+  final Param<double, num>? borderRadius;
+  final Param<Color, String>? borderColor;
+  final Param<Color, String>? focusBorderColor;
+  final Param<bool, bool>? isRequired;
+  final Param<bool, bool>? searchable;
+  final Param<bool, bool>? multiSelect;
+  final Param<List, List>? items;
+  final Param<Map, Map>? apiForItems;
+  final Param<String, String>? itemValueKey;
+  final Param<String, String>? itemDisplayKey;
+  final Param? onChangedAction;
+  final Param<String, String>? uniqueId;
 
   const MiDropdown({
     super.key,

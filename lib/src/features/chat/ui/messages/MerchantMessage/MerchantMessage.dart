@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'MerchantCard.dart';
 
 class MerchantMessage extends ChatMessageCardList {
-  final ParamDeprecated? action;
+  final Param? action;
 
   @override
   const MerchantMessage({

@@ -4,7 +4,9 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class WidgetHelperDeprecated {
+@Deprecated(
+    "Use the new WidgetHelper in WidgetHelper.dart instead. This class will be removed by the end of February 2025")
+class WidgetHelper {
   static Color? resolveColor({
     String? color,
     MiCubit? cubit,
@@ -85,7 +87,7 @@ class WidgetHelperDeprecated {
   }
 
   static T? resolveParam<T, E>({
-    ParamDeprecated<T, E>? param,
+    Param<T, E>? param,
     MiCubit? cubit,
     Map? widgetArgs,
     bool root = false,
@@ -119,12 +121,12 @@ class WidgetHelperDeprecated {
   }
 
   static String? resolveParamToString({
-    ParamDeprecated? param,
+    Param? param,
     MiCubit? cubit,
     Map? widgetArgs,
     bool root = false,
   }) {
-    ParamDeprecated<dynamic, dynamic> textParam = ParamDeprecated(param?.value);
+    Param<dynamic, dynamic> textParam = Param(param?.value);
     dynamic value = resolveParam(
       param: textParam,
       cubit: cubit,
@@ -138,11 +140,11 @@ class WidgetHelperDeprecated {
     required BuildContext context,
     required MiCubit? cubit,
     required Map? widgetArgs,
-    required ParamDeprecated<EdgeInsets, List>? padding,
-    required ParamDeprecated<EdgeInsets, List>? margin,
-    required ParamDeprecated<Alignment, String>? alignment,
-    required ParamDeprecated<double, num>? width,
-    required ParamDeprecated<double, num>? height,
+    required Param<EdgeInsets, List>? padding,
+    required Param<EdgeInsets, List>? margin,
+    required Param<Alignment, String>? alignment,
+    required Param<double, num>? width,
+    required Param<double, num>? height,
     required Widget child,
     bool listenToStateChanges = true,
   }) {

@@ -23,36 +23,34 @@ class MiTimePickerBuilder implements IMiWidgetBuilder {
     return MiTimePicker(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: ParamDeprecated.nullable<Color, String>(
+      color: Param.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(
-          component['width'], DoubleHelper.get),
-      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+      margin: Param.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: ParamDeprecated.nullable<Alignment, String>(
+      alignment: Param.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height: ParamDeprecated.nullable<double, num>(
-          component['height'], DoubleHelper.get),
-      label: ParamDeprecated.nullable(component['label']),
-      labelBehavior: ParamDeprecated.nullable(component['labelBehavior']),
-      value: ParamDeprecated.nullable(component['value']),
-      format: ParamDeprecated.nullable(component['format']),
-      validationRegex: ParamDeprecated.nullable(component['validationRegex']),
-      validationMessage:
-          ParamDeprecated.nullable(component['validationMessage']),
-      enabled: ParamDeprecated.nullable(component['enabled']),
-      fillColor: ParamDeprecated.nullable(
+      height:
+          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      label: Param.nullable(component['label']),
+      labelBehavior: Param.nullable(component['labelBehavior']),
+      value: Param.nullable(component['value']),
+      format: Param.nullable(component['format']),
+      validationRegex: Param.nullable(component['validationRegex']),
+      validationMessage: Param.nullable(component['validationMessage']),
+      enabled: Param.nullable(component['enabled']),
+      fillColor: Param.nullable(
           component['fillColor'], cubit.themeRepository.helper.get),
-      isRequired: ParamDeprecated.nullable(component['isRequired']),
-      roundBorders: ParamDeprecated.nullable(component['roundBorders']),
-      borderRadius: ParamDeprecated.nullable(component['borderRadius']),
-      borderColor: ParamDeprecated.nullable(
+      isRequired: Param.nullable(component['isRequired']),
+      roundBorders: Param.nullable(component['roundBorders']),
+      borderRadius: Param.nullable(component['borderRadius']),
+      borderColor: Param.nullable(
           component['borderColor'], cubit.themeRepository.helper.get),
-      focusBorderColor: ParamDeprecated.nullable(
+      focusBorderColor: Param.nullable(
           component['focusBorderColor'], cubit.themeRepository.helper.get),
-      onChangedAction: ParamDeprecated.nullable(component['onChangedAction']),
+      onChangedAction: Param.nullable(component['onChangedAction']),
       controller: TextEditingController(),
     );
   }

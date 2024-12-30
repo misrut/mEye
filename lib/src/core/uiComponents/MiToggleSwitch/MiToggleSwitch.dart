@@ -3,16 +3,16 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiToggleSwitch extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<dynamic, String>? value;
-  final ParamDeprecated<bool, bool>? defaultBoolState;
-  final ParamDeprecated<dynamic, String>? trueValue;
-  final ParamDeprecated<dynamic, String>? falseValue;
-  final ParamDeprecated<String, String>? label;
-  final ParamDeprecated<bool, bool>? tile;
-  final ParamDeprecated<Color, String>? activeColor;
-  final ParamDeprecated<Color, String>? inactiveColor;
-  final ParamDeprecated<dynamic, String>? action;
+class MiToggleSwitch extends MiStatelessWidget {
+  final Param<dynamic, String>? value;
+  final Param<bool, bool>? defaultBoolState;
+  final Param<dynamic, String>? trueValue;
+  final Param<dynamic, String>? falseValue;
+  final Param<String, String>? label;
+  final Param<bool, bool>? tile;
+  final Param<Color, String>? activeColor;
+  final Param<Color, String>? inactiveColor;
+  final Param<dynamic, String>? action;
 
   const MiToggleSwitch({
     super.key,

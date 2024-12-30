@@ -10,14 +10,14 @@ import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:sliver_app_bar_builder/sliver_app_bar_builder.dart';
 
-class MiSliverAppBar extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<dynamic, dynamic>? title;
-  final ParamDeprecated<String, String>? onTapAction;
-  final ParamDeprecated<String, String>? backButtonRoute;
-  final ParamDeprecated<List, List>? trailingButtons;
-  final ParamDeprecated<Widget, Map>? pinnedComponent;
-  final ParamDeprecated<Widget, Map>? expandedComponent;
-  final ParamDeprecated<List, List>? tabBarButtons;
+class MiSliverAppBar extends MiStatelessWidget {
+  final Param<dynamic, dynamic>? title;
+  final Param<String, String>? onTapAction;
+  final Param<String, String>? backButtonRoute;
+  final Param<List, List>? trailingButtons;
+  final Param<Widget, Map>? pinnedComponent;
+  final Param<Widget, Map>? expandedComponent;
+  final Param<List, List>? tabBarButtons;
 
   const MiSliverAppBar({
     super.key,
@@ -219,15 +219,12 @@ class MiSliverAppBar extends MiStatelessWidgetDeprecated {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            MiIcon.builder(ComponentConfig(
-              cubit: cubit,
-              widgetArgs: widgetArgs,
-              config: {
-                "icon": icon,
-                "color": focus ? "white" : "black",
-                "size": 22,
-              }
-            )),
+            MiIcon.builder(
+                ComponentConfig(cubit: cubit, widgetArgs: widgetArgs, config: {
+              "icon": icon,
+              "color": focus ? "white" : "black",
+              "size": 22,
+            })),
             // const SizedBox(height: 6),
             Text(
               label,

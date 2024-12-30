@@ -6,15 +6,15 @@ import 'package:misrut_core/src/core/helpers/WrapCrossAlignmentHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiRow extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<List, List>? children;
-  final ParamDeprecated<dynamic, String>? mainAxisAlignment;
-  final ParamDeprecated<dynamic, String>? crossAxisAlignment;
-  final ParamDeprecated<WrapAlignment, String>? runAxisAlignment;
-  final ParamDeprecated<double, num>? spacing;
-  final ParamDeprecated<double, num>? runSpacing;
-  final ParamDeprecated<bool, bool>? wrap;
-  final ParamDeprecated<bool, bool>? flexibleChildren;
+class MiRow extends MiStatelessWidget {
+  final Param<List, List>? children;
+  final Param<dynamic, String>? mainAxisAlignment;
+  final Param<dynamic, String>? crossAxisAlignment;
+  final Param<WrapAlignment, String>? runAxisAlignment;
+  final Param<double, num>? spacing;
+  final Param<double, num>? runSpacing;
+  final Param<bool, bool>? wrap;
+  final Param<bool, bool>? flexibleChildren;
 
   const MiRow({
     super.key,
@@ -74,13 +74,13 @@ class MiRow extends MiStatelessWidgetDeprecated {
       builder: (context, snapshot) {
         if (resolveParam(wrap) == false) {
           return Row(
-            mainAxisAlignment: resolveParam(ParamDeprecated(
+            mainAxisAlignment: resolveParam(Param(
                   mainAxisAlignment?.value,
                   MainAxisAlignmentHelper.get,
                   mainAxisAlignment?.defaultValue,
                 )) ??
                 MainAxisAlignment.start,
-            crossAxisAlignment: resolveParam(ParamDeprecated(
+            crossAxisAlignment: resolveParam(Param(
                   crossAxisAlignment?.value,
                   CrossAxisAlignmentHelper.get,
                   crossAxisAlignment?.defaultValue,
@@ -95,13 +95,13 @@ class MiRow extends MiStatelessWidgetDeprecated {
           );
         }
         return Wrap(
-          alignment: resolveParam(ParamDeprecated(
+          alignment: resolveParam(Param(
                 mainAxisAlignment?.value,
                 WrapAlignmentHelper.get,
                 mainAxisAlignment?.defaultValue,
               )) ??
               WrapAlignment.start,
-          crossAxisAlignment: resolveParam(ParamDeprecated(
+          crossAxisAlignment: resolveParam(Param(
                 crossAxisAlignment?.value,
                 WrapCrossAlignmentHelper.get,
                 crossAxisAlignment?.defaultValue,

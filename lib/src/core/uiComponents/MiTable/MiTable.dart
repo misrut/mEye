@@ -10,12 +10,12 @@ import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBu
 import 'package:misrut_core/src/theme/theme.dart';
 
 class MiTable extends MiStatefulWidgetOld {
-  final ParamDeprecated<List, List>? data;
-  final ParamDeprecated<List, List>? columns;
-  final ParamDeprecated<bool, bool>? canSelectRow;
-  final ParamDeprecated<bool, bool>? allowMultipleSelectRow;
-  final ParamDeprecated? onSelectRow;
-  final ParamDeprecated<dynamic, dynamic>? selectedRowKey;
+  final Param<List, List>? data;
+  final Param<List, List>? columns;
+  final Param<bool, bool>? canSelectRow;
+  final Param<bool, bool>? allowMultipleSelectRow;
+  final Param? onSelectRow;
+  final Param<dynamic, dynamic>? selectedRowKey;
 
   const MiTable({
     super.key,
@@ -51,19 +51,19 @@ class MiTable extends MiStatefulWidgetOld {
     bool? allowMultipleSelectRow,
     dynamic onSelectRow,
     String? selectedRowKey,
-  })  : data = ParamDeprecated(data),
-        columns = ParamDeprecated(columns),
-        canSelectRow = ParamDeprecated(canSelectRow),
-        allowMultipleSelectRow = ParamDeprecated(allowMultipleSelectRow),
-        onSelectRow = ParamDeprecated(onSelectRow),
-        selectedRowKey = ParamDeprecated(selectedRowKey),
+  })  : data = Param(data),
+        columns = Param(columns),
+        canSelectRow = Param(canSelectRow),
+        allowMultipleSelectRow = Param(allowMultipleSelectRow),
+        onSelectRow = Param(onSelectRow),
+        selectedRowKey = Param(selectedRowKey),
         super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
         );
 
   @override
