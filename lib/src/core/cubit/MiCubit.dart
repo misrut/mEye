@@ -6,10 +6,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
+import 'package:misrut_core/src/core/actions/AddItemToListAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
+import 'package:misrut_core/src/core/actions/InitiateIterator.dart';
+import 'package:misrut_core/src/core/actions/IterateListAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
@@ -137,6 +140,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     CaptureBrowserData.actionType: CaptureBrowserData(),
     CaptureUserAgentMobile.actionType: CaptureUserAgentMobile(),
     ListOfMapManipulatorAction.actionType: ListOfMapManipulatorAction(),
+    InitiateIterator.actionType: InitiateIterator(),
+    IterateListAction.actionType: IterateListAction(),
+    AddItemToListAction.actionType: AddItemToListAction(),
   };
 
   void initActionProcessors() {
