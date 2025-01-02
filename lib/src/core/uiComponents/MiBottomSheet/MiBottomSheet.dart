@@ -29,7 +29,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
 
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
-  
+
   final StateVariable<bool> showOrderDetails =
       const StateVariable('showOrderDetails', false);
 
@@ -146,6 +146,24 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                             : 'tel:${data["DELIVERY_BOY_PHONE"]}');
                     launchUrl(phoneno);
                   },
+                ),
+              ),
+            if (data["CUSTOM_MSG"] != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildLabelText(text: "Customer Instructions"),
+                    Text(
+                      "${data["CUSTOM_MSG"]}",
+                      style: TextStyle(
+                        color: CustomTheme.t4,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             if (currentUserType == Constants.userTypeCustomer)
