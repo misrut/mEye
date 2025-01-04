@@ -26,6 +26,7 @@ import 'package:misrut_core/src/core/actions/TimerActions.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataAction.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataInStorageAction.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
+import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/SnackbarException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -86,7 +87,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   MiCubit(
     T initialState, {
     required this.context,
-  })  : appRepository = context.read<AppRepository>(),
+  })  : appRepository = context.read<AppRepository?>() ?? context.read<AppBloc>().appRepository,
         apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
         userRepository = context.read<IUserRepository>(),

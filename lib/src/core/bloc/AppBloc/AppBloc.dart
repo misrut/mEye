@@ -84,6 +84,8 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     }
   }
 
+  AppRepository get appRepository => _appRepository;
+
   @override
   Future<void> close() {
     _appStatusSubscription.cancel();
