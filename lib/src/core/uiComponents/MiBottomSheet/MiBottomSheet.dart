@@ -148,6 +148,24 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                   },
                 ),
               ),
+            if (data["CUSTOM_MSG"] != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildLabelText(text: "Customer Instructions"),
+                    Text(
+                      "${data["CUSTOM_MSG"]}",
+                      style: TextStyle(
+                        color: CustomTheme.t4,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (currentUserType == Constants.userTypeCustomer)
               if (data["DELIVERY_BOY_FIRST_NAME"] != null)
                 (data["DELIVERY_BOY_STATUS"] == "Permanent")

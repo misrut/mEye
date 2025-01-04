@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:misrut_core/src/theme/theme.dart';
 
 class MiHeader extends MiStatelessWidget {
   final Param<Widget, Map> leading = const Param('leading', requiresBuild: true);
   final Param<String, String> title = const Param('title');
   final Param<List, List> actions = const Param('actions');
   final Param<Widget, Map> searchBar = const Param('searchBar', requiresBuild: true);
+  final Param<String, String> popRoute = const Param('popRoute');
 
   static const String componentName = 'header';
   @override
@@ -34,10 +37,8 @@ class MiHeader extends MiStatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(
-                  height: 54,
-                  width: 54,
-                  child: resolveParam(leading),
+                buildLeadingButton(
+                  context,
                 ),
                 const SizedBox(width: 6),
                 // resolveParam(title) ?? const SizedBox.shrink(),
@@ -82,5 +83,38 @@ class MiHeader extends MiStatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget buildLeadingButton(BuildContext context) {
+    if (resolveParam(leading) != null) {
+      return SizedBox(
+        height: 54,
+        width: 54,
+        child: resolveParam(leading),
+      );
+    }
+    bool canPop = GoRouter.of(context).canPop();
+    var resolvedBackButtonRoute = resolveParam(popRoute);
+    if (canPop == true || resolvedBackButtonRoute != null) {
+      return Container(
+        height: 40,
+        padding: const EdgeInsets.only(left: 18, right: 12),
+        child: InkWell(
+          child: Icon(
+            Icons.arrow_back_ios,
+            size: 22,
+            color: CustomTheme.t1,
+          ),
+          onTap: () {
+            if (resolvedBackButtonRoute == null) {
+              GoRouter.of(context).pop();
+            } else {
+              GoRouter.of(context).go(resolvedBackButtonRoute);
+            }
+          },
+        ),
+      );
+    }
+    return const SizedBox.shrink();
   }
 }
