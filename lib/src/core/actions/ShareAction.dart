@@ -21,8 +21,11 @@ class ShareAction extends MiAction {
   ) async {
     String text = resolve(action['text'], cubit, data, widgetArgs);
     dynamic image = resolve(action['image'], cubit, data, widgetArgs);
+    String? base64Image =
+        resolve(action['base64Image'], cubit, data, widgetArgs);
     String? pdf = resolve(action['pdf'], cubit, data, widgetArgs);
-    String? pdfName = resolve(action['pdfName'], cubit, data, widgetArgs) ?? "SharedDocument";
+    String? pdfName =
+        resolve(action['pdfName'], cubit, data, widgetArgs) ?? "SharedDocument";
 
     if (pdf != null) {
       try {
@@ -43,6 +46,16 @@ class ShareAction extends MiAction {
         );
       } catch (e) {
         print("Error decoding or sharing PDF: $e");
+      }
+    } else if (base64Image != null) {
+      try {
+        final decodedBytes = base64.decode(base64Image);
+        final directory = await getTemporaryDirectory();
+        File imageFile = await File('${directory.path}/Image.png')
+            .writeAsBytes(decodedBytes);
+        await Share.shareXFiles([XFile(imageFile.path)], text: text);
+      } catch (e) {
+        print("Error decoding or sharing image: $e");
       }
     } else if (image == null) {
       Share.share(text);
