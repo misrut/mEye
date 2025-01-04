@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
@@ -19,6 +20,7 @@ class DefaultPageLayout extends PageLayout {
   final Param<String, String>? layoutConfig;
   final Param<List<Widget>, List>? buttons;
   final Param<Map, Map>? floatingActionButton;
+  final Param<String, String>? popRoute;
 
   const DefaultPageLayout({
     super.key,
@@ -39,6 +41,7 @@ class DefaultPageLayout extends PageLayout {
     required this.layoutConfig,
     required this.buttons,
     required this.floatingActionButton,
+    required this.popRoute,
   });
 
   DefaultPageLayout.internal({
@@ -60,6 +63,7 @@ class DefaultPageLayout extends PageLayout {
     String? layoutConfig,
     List<Widget>? buttons,
     Map? floatingActionButton,
+    String? popRoute,
   })  : header = Param(header),
         body = Param(body),
         bodySpacing = Param(bodySpacing),
@@ -68,6 +72,7 @@ class DefaultPageLayout extends PageLayout {
         layoutConfig = Param(layoutConfig),
         buttons = Param(buttons),
         floatingActionButton = Param(floatingActionButton),
+        popRoute = Param(popRoute),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -92,19 +97,27 @@ class DefaultPageLayout extends PageLayout {
   @override
   Widget buildPageLayout(BuildContext context) {
     if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
-      return scaffoldWrapper(
-        context: context,
-        body: LiquidPullToRefresh(
-          onRefresh: () async {
-            cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
-          },
-          color: resolveColor('accent'),
-          backgroundColor: resolveColor('white'),
-          showChildOpacityTransition: false,
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics()),
-            child: getPage(),
+      return WillPopScope(
+        onWillPop: () async {
+          if (resolveParam(popRoute) != null) {
+            GoRouter.of(context).go(resolveParam(popRoute!)!);
+          }
+          return true;
+        },
+        child: scaffoldWrapper(
+          context: context,
+          body: LiquidPullToRefresh(
+            onRefresh: () async {
+              cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
+            },
+            color: resolveColor('accent'),
+            backgroundColor: resolveColor('white'),
+            showChildOpacityTransition: false,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics()),
+              child: getPage(),
+            ),
           ),
         ),
       );

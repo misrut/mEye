@@ -40,6 +40,7 @@ class MiHeaderBuilder implements IMiWidgetBuilder {
           factory.resolve(component['actions'], widgetArgs)),
       searchBar: Param.nullable<Widget, Map>(
           factory.resolve(component['searchBar'], widgetArgs)),
+      popRoute: Param.nullable<String, String>(component['popRoute']),
     );
   }
 }
