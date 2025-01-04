@@ -55,7 +55,7 @@ class MiButtonMenu extends MiStatelessWidget {
         List resolvedButtonTiles = resolveParam(buttonTiles) ?? [];
         List finalButtons = [];
         for (var i = 0; i < resolvedButtonTiles.length; i++) {
-          var resolvedButton = resolveParam(Param(resolvedButtonTiles[i]));
+          var resolvedButton = resolve(resolvedButtonTiles[i]);
           if (resolvedButton is Map) {
             finalButtons.add(resolvedButton);
           }
