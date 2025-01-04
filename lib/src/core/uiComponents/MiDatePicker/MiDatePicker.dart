@@ -143,7 +143,7 @@ class MiDatePicker extends MiStatelessWidget {
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime(1900),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2030),
       locale: locale,
     );
     if (selectedDate != null) {

@@ -16,14 +16,14 @@ import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/MimeUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
-class MiImagePicker extends MiStatefulWidget {
+class MiImagePicker extends MiStatefulWidgetOld {
   final Param<dynamic, String>? imagePath;
   final Param<String, String>? folderPath;
   final Param<bool, bool>? public;
@@ -193,13 +193,13 @@ class MiImagePicker extends MiStatefulWidget {
         String contentTypeKey = DataUtil.extractKey(
             key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
         apiData[contentTypeKey] = contentType;
-        Map<String, dynamic> apiCall = {
+        Map apiCall = {
           "actionType": "apiCall",
           "path": resolvedSignedUrlApi['path'],
           "data": apiData
         };
         apiCall['stateKey'] = '\${response}';
-        Map<String, dynamic>? tempData = {};
+        Map? tempData = {};
         tempData = await cubit?.executeAction(
           action: apiCall,
           data: tempData,
@@ -235,7 +235,7 @@ class MiImagePicker extends MiStatefulWidget {
       String extension = file.name.split('.').last;
       String type = MimeUtil.fromExtension(extension);
       int length = await file.length();
-      Map<String, dynamic> headers = {
+      Map headers = {
         "Content-Type": type,
         "Content-Length": length.toString(),
         "Access-Control-Allow-Origin": '*',
@@ -246,7 +246,7 @@ class MiImagePicker extends MiStatefulWidget {
       Response response = await Dio().put(
         signedUrl,
         options: Options(
-          headers: headers,
+          headers: headers.cast<String, dynamic>(),
         ),
         data: file.openRead(),
       );
@@ -314,11 +314,11 @@ class MiImagePicker extends MiStatefulWidget {
   }) async {
     try {
       List imagesToUpload = [];
-      if (imagePickerResult == null || imagePickerResult is! List) {
-        return;
-      }
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
+      }
+      if (imagePickerResult == null || imagePickerResult is! List) {
+        return;
       }
       List updatedImageMaps = get(imageMaps).toList();
       var resolvedMaxUploadSize = resolveParam(maxUploadSize);
@@ -351,23 +351,9 @@ class MiImagePicker extends MiStatefulWidget {
           uploadedImageMaps[i]['state'] = 'uploaded';
           updatedImageMaps.add(uploadedImageMaps[i]);
         }
-        update(imageMaps, updatedImageMaps);
         // Update imagePath
-        dynamic updatedImagePath = resolveParam(imagePath);
-        for (var imageMap in updatedImageMaps) {
-          if (imageMap['state'] == 'uploaded') {
-            if (resolvedAllowMultiple) {
-              updatedImagePath.add(imageMap['s3Path']);
-            } else {
-              updatedImagePath = imageMap['s3Path'];
-            }
-          }
-        }
-        cubit?.updateData(
-          key: imagePath?.value,
-          value: updatedImagePath,
-          widgetArgs: widgetArgs,
-        );
+        updateImagePath(updatedImageMaps);
+        update(imageMaps, updatedImageMaps);
       }
     } catch (e) {
       if (cubit?.context.mounted ?? false) {
@@ -387,6 +373,25 @@ class MiImagePicker extends MiStatefulWidget {
       }
       update(imageMaps, updatedImageMaps);
     }
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    dynamic updatedImagePath;
+    for (var imageMap in imageMaps) {
+      if (includeNotUploaded || (imageMap['state'] == 'uploaded')) {
+        if (resolvedAllowMultiple) {
+          updatedImagePath ??= [];
+          updatedImagePath.add(imageMap['s3Path']);
+        } else {
+          updatedImagePath = imageMap['s3Path'];
+        }
+      }
+    }
+    cubit?.updateData(
+      key: imagePath?.value,
+      value: updatedImagePath,
+      widgetArgs: widgetArgs,
+    );
   }
 
   Future<void> pickImage({
@@ -428,24 +433,10 @@ class MiImagePicker extends MiStatefulWidget {
   }
 
   void removeImage(int index) {
-    dynamic updatedImagePath;
-    if (resolvedAllowMultiple) {
-      List updatedUrls = get(imageMaps);
-      updatedUrls.removeAt(index);
-      if (updatedUrls.isNotEmpty) {
-        updatedImagePath = updatedUrls;
-      } else {
-        updatedImagePath = null;
-      }
-    } else {
-      updatedImagePath = null;
-    }
-    update(imageMaps, updatedImagePath ?? []);
-    cubit?.updateData(
-      key: imagePath?.value,
-      value: updatedImagePath,
-      widgetArgs: widgetArgs,
-    );
+    List updatedImageMaps = get(imageMaps);
+    updatedImageMaps.removeAt(index);
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+    update(imageMaps, updatedImageMaps);
   }
 
   bool get resolvedAllowMultiple => resolveParam(allowMultiple) ?? true;

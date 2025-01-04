@@ -17,9 +17,9 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiSmallCard(
       cubit: factory.cubit,
@@ -35,34 +35,34 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      line1: Param.nullable<Widget, Map<String, dynamic>>(_processLine(
+      line1: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         widgetArgs: widgetArgs,
         line: component['line1'],
         lineDefault: _line1TextDefault,
       )),
-      line2: Param.nullable<Widget, Map<String, dynamic>>(_processLine(
+      line2: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         widgetArgs: widgetArgs,
         line: component['line2'],
         lineDefault: _line2TextDefault,
       )),
-      line3: Param.nullable<Widget, Map<String, dynamic>>(_processLine(
+      line3: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         widgetArgs: widgetArgs,
         line: component['line3'],
         lineDefault: _line3TextDefault,
       )),
-      line4: Param.nullable<Widget, Map<String, dynamic>>(_processLine(
+      line4: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
         widgetArgs: widgetArgs,
         line: component['line4'],
         lineDefault: _line4TextDefault,
       )),
-      button1: Param.nullable<Widget, Map<String, dynamic>>(
+      button1: Param.nullable<Widget, Map>(
         factory.resolve(component['button1'], widgetArgs),
       ),
-      button2: Param.nullable<Widget, Map<String, dynamic>>(
+      button2: Param.nullable<Widget, Map>(
         factory.resolve(component['button2'], widgetArgs),
       ),
       action: Param.nullable<dynamic, String>(component['actionName']),
@@ -78,9 +78,9 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
 
   Widget? _processLine({
     required MiFactory factory,
-    required Map<String, dynamic> widgetArgs,
+    required Map widgetArgs,
     required dynamic line,
-    required Map<String, dynamic> lineDefault,
+    required Map lineDefault,
   }) {
     if (line != null) {
       List newLine = [];
@@ -109,17 +109,17 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
     return null;
   }
 
-  Map<String, dynamic>? _getTextMapFromItem({
+  Map? _getTextMapFromItem({
     required dynamic item,
-    required Map<String, dynamic> textDefault,
+    required Map textDefault,
   }) {
-    Map<String, dynamic>? text;
+    Map? text;
     if (item is String) {
       text = {
         'component': 'text',
         'text': item,
       };
-    } else if (item is Map<String, dynamic> &&
+    } else if (item is Map &&
         item['component'] == MiTextBuilder.componentName) {
       text = item;
     }
@@ -134,29 +134,28 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
     return null;
   }
 
-  final Map<String, dynamic> _line1TextDefault = const {
+  final Map _line1TextDefault = const {
     'size': 16,
     'weight': 600,
     'color': 't1',
     'maxLines': 2,
   };
 
-  final Map<String, dynamic> _line2TextDefault = const {
+  final Map _line2TextDefault = const {
     'size': 15,
     'weight': 400,
     'color': 't4',
     'maxLines': 2,
   };
 
-  final Map<String, dynamic> _line3TextDefault = const {
+  final Map _line3TextDefault = const {
     'size': 14,
     'weight': 300,
     'color': 't4',
     'maxLines': 1,
-    'collapsible': true
   };
 
-  final Map<String, dynamic> _line4TextDefault = const {
+  final Map _line4TextDefault = const {
     'size': 15,
     'weight': 500,
     'color': 't1',

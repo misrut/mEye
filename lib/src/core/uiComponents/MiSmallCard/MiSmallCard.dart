@@ -8,8 +8,8 @@ class MiSmallCard extends MiStatelessWidget {
   final Param<Widget, dynamic>? line2;
   final Param<Widget, dynamic>? line3;
   final Param<Widget, dynamic>? line4;
-  final Param<Widget, Map<String, dynamic>>? button1;
-  final Param<Widget, Map<String, dynamic>>? button2;
+  final Param<Widget, Map>? button1;
+  final Param<Widget, Map>? button2;
   final Param<dynamic, String>? action;
   final Param<dynamic, String>? image;
   final Param<double, num>? borderRadius;
@@ -108,6 +108,7 @@ class MiSmallCard extends MiStatelessWidget {
                           height: 56,
                           width: 56,
                           child: MiNetworkImageWithDialog.internal(
+                            key: Key("${resolvedImage[0]}"),
                             cubit: cubit,
                             widgetArgs: widgetArgs,
                             imageUrl: resolvedImage,
@@ -195,14 +196,14 @@ class MiSmallCard extends MiStatelessWidget {
 
   // factory MismallCard.fromComponent({
   //   required MiCubit cubit,
-  //   required Map<String, dynamic> widgetArgs,
+  //   required Map widgetArgs,
   //   required Map component,
   //   required Param<Widget, dynamic>? line1,
   //   required Param<Widget, dynamic>? line2,
   //   required Param<Widget, dynamic>? line3,
   //   required Param<Widget, dynamic>? line4,
-  //   required Param<Widget, Map<String, dynamic>>? button1,
-  //   required Param<Widget, Map<String, dynamic>>? button2,
+  //   required Param<Widget, Map>? button1,
+  //   required Param<Widget, Map>? button2,
   // }) {
   //   return MismallCard(
   //     cubit: cubit,

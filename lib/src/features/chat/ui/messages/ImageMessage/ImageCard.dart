@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class ImageCard extends BaseMessageCard {
+class ImageCard extends ChatMessageCard {
   final Param? imageUrl;
 
   const ImageCard({
@@ -17,8 +17,8 @@ class ImageCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
+    required super.action,
     required this.imageUrl,
   });
 
@@ -34,19 +34,23 @@ class ImageCard extends BaseMessageCard {
     if (imageUrls.isEmpty) {
       return null;
     }
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: resolveColor('t3'),
-      ),
-      clipBehavior: Clip.antiAliasWithSaveLayer,
-      height: constraints.maxWidth,
-      width: constraints.maxWidth,
-      child: MiNetworkImage.internal(
-        cubit: cubit,
-        widgetArgs: widgetArgs,
-        imageUrl: imageUrls[0],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: resolveColor('t3'),
+          ),
+          clipBehavior: Clip.antiAliasWithSaveLayer,
+          height: constraints.maxWidth,
+          width: constraints.maxWidth,
+          child: MiNetworkImage.internal(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            imageUrl: imageUrls[0],
+          ),
+        );
+      }
     );
   }
 }

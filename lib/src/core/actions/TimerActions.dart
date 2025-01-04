@@ -9,11 +9,11 @@ class TimerAction extends MiAction {
   const TimerAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     int duration = resolve(action['duration'], cubit, data, widgetArgs);
     dynamic startAction =

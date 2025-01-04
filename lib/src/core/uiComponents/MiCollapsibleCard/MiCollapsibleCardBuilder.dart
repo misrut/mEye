@@ -15,9 +15,9 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiCollapsibleCard(
       cubit: factory.cubit,
@@ -33,6 +33,7 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
+      cornerLabel: Param.nullable<String, String>(component['cornerLabel']),
       highlightLine1:
           Param.nullable<String, String>(component['highlightLine1']),
       highlightLine2:
@@ -46,6 +47,7 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
       borderWidth: Param.nullable<double, num>(
           component['borderWidth'], DoubleHelper.get),
       print: Param.nullable<bool, bool>(component['print']),
+      printAction: Param.nullable(component['printAction']),
       uniqueId: Param.nullable(component['uniqueId']),
     );
   }

@@ -6,9 +6,9 @@ import 'package:misrut_core/src/features/theme/ITheme.dart';
 class ThemeRepository {
   ITheme theme;
   ColorHelper helper = ColorHelper(themeData: {});
-  Map<String, dynamic> _currentThemeData;
+  Map _currentThemeData;
 
-  final _controller = StreamController<Map<String, dynamic>?>.broadcast();
+  final _controller = StreamController<Map?>.broadcast();
 
   ThemeRepository({
     this.theme = const ITheme(),
@@ -17,17 +17,17 @@ class ThemeRepository {
           themeData: theme.themeData['colors'] ?? theme,
         );
 
-  Map<String, dynamic> get themeData => _currentThemeData;
+  Map get themeData => _currentThemeData;
 
-  Stream<Map<String, dynamic>?> get stream => _controller.stream;
+  Stream<Map?> get stream => _controller.stream;
 
-  void setTheme(Map<String, dynamic> data) {
+  void setTheme(Map data) {
     _currentThemeData = data;
     helper = ColorHelper(themeData: _currentThemeData['colors']);
     _controller.sink.add(data);
   }
 
-  Future<Map<String, dynamic>?> getTheme() async {
+  Future<Map?> getTheme() async {
     return _controller.stream.last;
   }
 

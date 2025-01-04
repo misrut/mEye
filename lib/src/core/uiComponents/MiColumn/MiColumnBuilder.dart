@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiFactory.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
@@ -17,9 +16,9 @@ class MiColumnBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiColumn(
       cubit: factory.cubit,
@@ -41,8 +40,7 @@ class MiColumnBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
       mainAxisAlignment: Param.nullable(
           component['mainAxisAlignment'], MainAxisAlignmentHelper.get),
-      crossAxisAlignment: Param.nullable(
-          component['crossAxisAlignment'], CrossAxisAlignmentHelper.get),
+      crossAxisAlignment: Param.nullable(component['crossAxisAlignment']),
       layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
     );
   }

@@ -4,12 +4,14 @@ import 'package:dio/dio.dart';
 import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
 import 'package:misrut_core/src/core/exception/MiExceptionHandler.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 
 class APIRepository {
   final StorageRepository _storageRepository;
   final IAuthRepository? _authRepository;
+  final IMiReportingRepository? _crashRepository;
   final IMiExceptionHandler _exceptionHandler;
 
   final Map _baseUrls;
@@ -25,6 +27,7 @@ class APIRepository {
   APIRepository({
     required StorageRepository storageRepository,
     IAuthRepository? authRepository,
+    IMiReportingRepository? crashRepository,
     IMiExceptionHandler exceptionHandler = const MiExceptionHandler(),
     Map extraApiDataKeyMap = const {},
     required Map baseUrls,
@@ -43,6 +46,7 @@ class APIRepository {
         _token = token,
         _tokenKey = tokenKey,
         _timeout = timeout,
+        _crashRepository = crashRepository,
         _dio = Dio(
           BaseOptions(
             headers: tokenKey != null ? {tokenKey: token} : {},
@@ -87,12 +91,12 @@ class APIRepository {
     );
   }
 
-  Future<Map<String, dynamic>> post({
+  Future<Map> post({
     String? baseUrl,
     required String path,
     String? baseUrlName,
     Map? data,
-    Map<String, String>? customHeaders,
+    Map? customHeaders,
     bool includeHeadersInResponse = false,
   }) async {
     try {
@@ -106,11 +110,11 @@ class APIRepository {
         path,
         data: data,
         options: Options(
-          headers: customHeaders,
+          headers: customHeaders?.cast<String, dynamic>(),
         ),
       );
       if (response.statusCode == 200) {
-        Map<String, dynamic>? responseData;
+        Map? responseData;
         if (response.data is String &&
             (response.data as String).startsWith('{')) {
           responseData = jsonDecode(response.data);
@@ -128,20 +132,23 @@ class APIRepository {
         return handleErrorResponse(responseData!);
       }
       throw MiException(errorCode: '???');
-    } catch (e) {
+    } catch (e, stackTrace) {
+      await _crashRepository?.log("API Call Failed: ${e.toString()}");
+      await _crashRepository?.reportError(e, stackTrace: stackTrace);
       if (e is MiException) {
         rethrow;
       }
       if (e is DioException) {
         if (e.response?.statusCode == 403) {
           _authRepository?.signOut();
+          throw MiException(errorCode: "MIS-ERR-403", data: e);
         }
       }
-      throw MiException(errorCode: e.toString());
+      throw MiException(errorCode: e.toString(), data: e);
     }
   }
 
-  dynamic handleErrorResponse(Map<String, dynamic> data) {
+  dynamic handleErrorResponse(Map data) {
     _exceptionHandler.handleErrorResponse(data);
     return data;
   }

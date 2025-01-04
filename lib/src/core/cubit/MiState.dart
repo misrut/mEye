@@ -1,9 +1,9 @@
 part of 'MiCubit.dart';
 
 class MiState extends Equatable {
-  final Map<String, dynamic> data;
-  final Map<String, dynamic> uiConfig;
-  final Map<String, dynamic> pageArgs;
+  final Map data;
+  final Map uiConfig;
+  final Map pageArgs;
   final Widget? ui;
   final PageState pageState;
   final String stateMessage;
@@ -32,9 +32,9 @@ class MiState extends Equatable {
   }
 
   MiState copyWith({
-    Map<String, dynamic>? data,
-    Map<String, dynamic>? uiConfig,
-    Map<String, dynamic>? pageArgs,
+    Map? data,
+    Map? uiConfig,
+    Map? pageArgs,
     Widget? ui,
     PageState? pageState,
     String? stateMessage,

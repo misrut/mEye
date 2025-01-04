@@ -13,8 +13,8 @@ class MiBottomSheetBuilder implements IMiWidgetBuilder {
   const MiBottomSheetBuilder();
 
   @override
-  Widget? build(Map<String, dynamic> component, MiFactory factory,
-      Map<String, dynamic> widgetArgs) {
+  Widget? build(Map component, MiFactory factory,
+      Map widgetArgs) {
     return MiButtomSheet(
       cubit: factory.cubit,
       widgetArgs: widgetArgs,
@@ -42,7 +42,7 @@ class MiBottomSheetBuilder implements IMiWidgetBuilder {
         component['height'],
         DoubleHelper.get,
       ),
-      orderData: Param.nullable<Map<String, dynamic>, Map<String, dynamic>>(
+      orderData: Param.nullable<Map, Map>(
         component['orderData'],
       ),
     );

@@ -9,13 +9,13 @@ class AddMessageAction extends MiAction {
   const AddMessageAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
-    Map<String, dynamic> message = {};
+    Map message = {};
     dynamic apiAction = action['apiCall'];
     if (apiAction != null) {
       try {
@@ -26,18 +26,20 @@ class AddMessageAction extends MiAction {
         );
       } catch (e) {
         if (e is MiException) {
-          Map<String, dynamic>? errorHandling = action['errorHandling'];
+          Map? errorHandling = action['errorHandling'];
           if (errorHandling?[e.errorCode] != null) {
             dynamic errorAction = errorHandling![e.errorCode];
             action['errorAction'] = errorAction;
+            if (e.data is Map) {
+              action['errorData'] = e.data;
+            }
             return data;
           }
         }
         return data;
       }
     }
-    message = Map<String, dynamic>.from(resolve(
-        action['message'], cubit, data, widgetArgs,
+    message = Map.from(resolve(action['message'], cubit, data, widgetArgs,
         canReturnNull: true));
     List messages = (getValue(
               key: "\${_MESSAGES}",
@@ -55,9 +57,8 @@ class AddMessageAction extends MiAction {
     if (message['delay'] == null && message['sentByClient'] != true) {
       message['delay'] = 400;
     }
-    Map<String, dynamic>? newWidgetArgs =
-        Map<String, dynamic>.from(widgetArgs ?? {});
-    Map<String, dynamic>? resolvedMessage;
+    Map? newWidgetArgs = Map.from(widgetArgs ?? {});
+    Map? resolvedMessage;
     message['canUpdate'] ??= false;
     if (message['canUpdate'] != true) {
       for (var e in message.entries) {
@@ -71,7 +72,7 @@ class AddMessageAction extends MiAction {
               e.value;
         }
       }
-      resolvedMessage = Map<String, dynamic>.from(message);
+      resolvedMessage = Map.from(message);
       if (message['data'] != null) {
         newWidgetArgs = {
           "keys": [

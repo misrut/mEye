@@ -54,6 +54,18 @@ class IconDataHelper {
       "gps_fixed_rounded" => Icons.gps_fixed_rounded,
       "map" => Icons.map,
       'file_download' => Icons.file_download,
+      "admin_panel_settings" => Icons.admin_panel_settings,
+      "calculate_outlined" => Icons.calculate_outlined,
+      "arrow_outward_rounded" => Icons.arrow_outward_rounded,
+      "mail_outline_outlined" => Icons.mail_outline_outlined,
+      "play_arrow_outlined" => Icons.play_arrow_outlined,
+      "add_shopping_cart_rounded" => Icons.add_shopping_cart_rounded,
+      "save" => Icons.save,
+      "shopping_cart_outlined" => Icons.shopping_cart_outlined,
+      "groups_outlined" => Icons.groups_outlined,
+      "push_pin" => Icons.push_pin,
+      "push_pin_outlined" => Icons.push_pin_outlined,
+      "chat" => Icons.chat,
       _ => null,
     };
   }

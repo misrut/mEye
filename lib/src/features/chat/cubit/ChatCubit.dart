@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -22,8 +24,14 @@ import 'package:misrut_core/src/features/chat/ui/ChatHeader/ChatHeaderBuilder.da
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CardMessage/CardMessageBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
@@ -31,7 +39,9 @@ import 'package:misrut_core/src/features/chat/ui/messages/Message/MessageBuilder
 import 'package:misrut_core/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
+import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
 import 'package:misrut_core/src/features/notification/MiNotification.dart';
+import 'package:universal_html/html.dart' as html;
 
 part 'ChatState.dart';
 
@@ -46,6 +56,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   static const String inactiveIndexKey = "\${_INACTIVE_INDEX}";
   static const String seenOffsetKey = "\${_SEEN_OFFSET}";
   late StreamSubscription<MiNotification> _notificationSubscription;
+
+  double seenOffset = 0;
 
   ChatCubit({
     required super.context,
@@ -105,9 +117,15 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       ChatPageLayoutBuilder.componentName: const ChatPageLayoutBuilder(),
       ChatHeaderBuilder.componentName: const ChatHeaderBuilder(),
       MessageBuilder.componentName: const MessageBuilder(),
-      CardMessageBuilder.componentName: const CardMessageBuilder(),
+      ChatMessageCardListBuilder.componentName:
+          const ChatMessageCardListBuilder(),
+      ChatMessageCardBuilder.componentName: const ChatMessageCardBuilder(),
+      CustomCardChatBuilder.componentName: const CustomCardChatBuilder(),
+      SmallCardMessageBuilder.componentName: const SmallCardMessageBuilder(),
       ActionMessageBuilder.componentName: const ActionMessageBuilder(),
       ProductMessageBuilder.componentName: const ProductMessageBuilder(),
+      ProductMessageCardBuilder.componentName:
+          const ProductMessageCardBuilder(),
       CategoryMessageBuilder.componentName: const CategoryMessageBuilder(),
       OrderSummaryMessageBuilder.componentName:
           const OrderSummaryMessageBuilder(),
@@ -115,6 +133,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       MerchantMessageBuilder.componentName: const MerchantMessageBuilder(),
       ImageMessageBuilder.componentName: const ImageMessageBuilder(),
       AddressMessageBuilder.componentName: const AddressMessageBuilder(),
+      CollapsibleGroupMessageBuilder.componentName:
+          const CollapsibleGroupMessageBuilder(),
+      LargeCardChatBuilder.componentName: const LargeCardChatBuilder(),
     };
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
@@ -129,7 +150,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   @override
-  void handleError({required Object exception}) async {
+  void handleError({required Object exception, StackTrace? stackTrace}) async {
     if (exception is MiException) {
       if (exception is DoNothingException || exception is ValidationException) {
         return;
@@ -146,14 +167,17 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         data: Map.from(state.pageArgs)) as T);
     updateData(key: "\${_MESSAGES}", value: [], widgetArgs: {});
     updateData(key: inactiveIndexKey, value: 0, widgetArgs: {});
-    updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
+    seenOffset = 0;
+    // updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
     updateData(key: "\${$textFieldPropsKey}", value: {
       "label": "Message",
       "value": "\${message}",
       "nextAction": null,
     }, widgetArgs: {});
     updateData(key: "\${message}", value: null, widgetArgs: {});
-    if (notificationRepository != null) {
+    bool buildOnChatActions =
+        state.data['uiConfig']['buildOnChatActions'] ?? false;
+    if (buildOnChatActions && notificationRepository != null) {
       _notificationSubscription =
           notificationRepository!.stream.listen(handleNotification);
     }
@@ -163,20 +187,33 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     }
     initChat();
     await invokeAction(action: 'init', widgetArgs: null);
+    if (kIsWeb) {
+      html.window.addEventListener('flutter-tab-hidden', (event) {});
+
+      html.window.addEventListener('flutter-tab-visible', (event) {
+        focusNode.unfocus();
+      });
+
+      html.window.addEventListener('flutter-window-blur', (event) {});
+
+      html.window.addEventListener('flutter-window-focus', (event) {
+        focusNode.unfocus();
+      });
+    }
   }
 
+  @override
   void handleNotification(MiNotification event) async {
     // add message as stream updates
     try {
-      Map<String, dynamic>? resolvedData = jsonDecode(event.data?["data"]);
-      Map<String, dynamic>? resolvedMetaData =
-          jsonDecode(event.data?["metaData"]);
+      Map? resolvedData = jsonDecode(event.data?["data"]);
+      Map? resolvedMetaData = jsonDecode(event.data?["metaData"]);
       updateData(
         key: "\${${event.messageId}}",
         value: resolvedData,
         widgetArgs: {},
       );
-      Map<String, dynamic> widgetArgs = {
+      Map widgetArgs = {
         "keys": ["\${${event.messageId}}"]
       };
       // print(event.data);
@@ -189,47 +226,105 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   void initChat() async {}
 
+  Future<void> addLoadingMessage({
+    required Map data,
+  }) async {
+    List messagesState = (DataUtil.getValue(
+              key: "\${_MESSAGES}",
+              data: data,
+              extraArgs: {},
+              context: context,
+            ) as List? ??
+            [])
+        .toList();
+    messagesState.add({});
+    DataUtil.updateValue(
+      key: "\${_MESSAGES}",
+      value: messagesState,
+      data: data,
+      extraArgs: {},
+    );
+    List<Widget> messages = state.messages.toList();
+    messages.add(Message.empty(cubit: this));
+    emit(state.copyWith(
+        messages: messages, data: data, updates: state.updates + 1) as T);
+  }
+
+  Future<void> removeLastLoadingMessage() async {
+    List messagesState =
+        (getData(key: "\${_MESSAGES}", widgetArgs: null) as List? ?? [])
+            .toList();
+    messagesState.removeLast();
+    updateData(
+      key: "\${_MESSAGES}",
+      value: messagesState,
+      widgetArgs: {},
+    );
+    List<Widget> messages = state.messages.toList();
+    messages.removeLast();
+    emit(state.copyWith(messages: messages, updates: state.updates + 1) as T);
+  }
+
   @override
   Future<void> onExecuteStart({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
       if (action['message']['sentByClient'] != true) {
-        List messagesState = (DataUtil.getValue(
-                  key: "\${_MESSAGES}",
-                  data: data,
-                  extraArgs: {},
-                  context: context,
-                ) as List? ??
-                [])
-            .toList();
-        messagesState.add({});
-        DataUtil.updateValue(
-          key: "\${_MESSAGES}",
-          value: messagesState,
-          data: data,
-          extraArgs: {},
-        );
-        List<Widget> messages = state.messages.toList();
-        messages.add(const Message.empty());
-        emit(state.copyWith(
-            messages: messages, data: data, updates: state.updates + 1) as T);
+        await addLoadingMessage(data: data);
+        Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+          smartScrollToBottom();
+        });
       }
+    } else if (action['actionType'] == CaptureLocationAction.actionType) {
+      await addLoadingMessage(data: data);
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
+    } else if (action['actionType'] == ApiCallAction.actionType &&
+        action['showLoadingMessage'] == true) {
+      await addLoadingMessage(data: data);
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
+    } else if (action['actionType'] == ClearSuggestionsAction.actionType) {
+      DataUtil.updateValue(
+        key: "\${$suggestionsKey}",
+        value: [],
+        data: data,
+        extraArgs: null,
+      );
+      emit(state.copyWith(data: data, updates: state.updates + 1) as T);
+    }
+    if (action['actionType'] == ClearTextFieldAction.actionType) {
+      DataUtil.updateValue(
+        key: "\${$textFieldPropsKey}",
+        value: {
+          "label": "Message",
+          "value": "\${message}",
+          "validationRegex": null,
+          "validationMessage": null,
+          "nextAction": null,
+        },
+        data: data,
+        extraArgs: null,
+      );
+      emit(state.copyWith(data: data, updates: state.updates + 1) as T);
     }
   }
 
   @override
   Future<void> onExecuteEnd({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     if (action['actionType'] == AddMessageAction.actionType) {
+      smartScrollToBottom();
       if (action['messageUI'] != null) {
-        scrollToBottom();
-        Map<String, dynamic> message = action.remove('resolvedMessage');
+        Map message = action.remove('resolvedMessage');
         List<Widget> messages = state.messages.toList();
         if (message['sentByClient'] != true) {
           Duration delay = const Duration(milliseconds: 400);
@@ -249,9 +344,10 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
               messages: messages, data: data, updates: state.updates + 1) as T);
           Future.delayed(const Duration(milliseconds: 300)).then((value) async {
             smartScrollToBottom();
-            scrollToBottom();
           });
         } else {
+          // scrollToBottom();
+          await slowScrollToBottom();
           messages.add(action.remove('messageUI'));
           emit(state.copyWith(
               messages: messages, data: data, updates: state.updates + 1) as T);
@@ -267,31 +363,15 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
           await Future.delayed(const Duration(milliseconds: 300));
         }
       } else {
-        List messagesState = (DataUtil.getValue(
-                  key: "\${_MESSAGES}",
-                  data: data,
-                  extraArgs: {},
-                  context: context,
-                ) as List? ??
-                [])
-            .toList();
-        messagesState.removeLast();
-        DataUtil.updateValue(
-          key: "\${_MESSAGES}",
-          value: messagesState,
-          data: data,
-          extraArgs: {},
-        );
-        List<Widget> messages = state.messages.toList();
-        messages.removeLast();
-        emit(state.copyWith(
-            messages: messages, data: data, updates: state.updates + 1) as T);
+        removeLastLoadingMessage();
         var errorAction = action['errorAction'];
         if (errorAction != null) {
           action.remove('errorAction');
+          var errorData = action['errorData'] ?? {};
+          Map dataWithErrorData = {...data, ...errorData};
           await resolveAction(
             action: errorAction,
-            data: data,
+            data: dataWithErrorData,
             widgetArgs: widgetArgs,
           );
         } else {
@@ -303,6 +383,17 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         }
         throw DoNothingException();
       }
+    } else if (action['actionType'] == CaptureLocationAction.actionType) {
+      await removeLastLoadingMessage();
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
+    } else if (action['actionType'] == ApiCallAction.actionType &&
+        action['showLoadingMessage'] == true) {
+      await removeLastLoadingMessage();
+      Future.delayed(const Duration(milliseconds: 100)).then((value) async {
+        smartScrollToBottom();
+      });
     } else {
       emit(state.copyWith(data: data, updates: state.updates + 1) as T);
     }
@@ -318,7 +409,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   dynamic getMessageData({
     required int index,
     required String? key,
-    Map<String, dynamic> widgetArgs = const {},
+    Map widgetArgs = const {},
   }) {
     return getData(
       key: getMessageDataKey(index: index, key: key),
@@ -330,7 +421,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     required int index,
     required String key,
     required dynamic value,
-    Map<String, dynamic> widgetArgs = const {},
+    Map widgetArgs = const {},
   }) {
     updateData(
       key: getMessageDataKey(index: index, key: key),
@@ -347,23 +438,65 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     // scrollController.jumpTo(scrollController.position.maxScrollExtent);
   }
 
+  Future<void> slowScrollToBottom() async {
+    if (scrollController.hasClients == true) {
+      double offset = scrollController.offset;
+      double maxOffset = scrollController.position.maxScrollExtent;
+      if ((maxOffset - offset) > 300) {
+        await scrollController
+            .animateTo(maxOffset,
+                duration: Duration(
+                    milliseconds: (((maxOffset - offset) / 4)).round()),
+                curve: Curves.easeIn)
+            .then((_) {
+          updateSeenOffset();
+        });
+      } else {
+        await scrollController
+            .animateTo(maxOffset,
+                duration: const Duration(milliseconds: 100),
+                curve: Curves.decelerate)
+            .then((_) {
+          updateSeenOffset();
+        });
+      }
+    }
+    // scrollController.jumpTo(scrollController.position.maxScrollExtent);
+  }
+
+  void scrollToOffset(double offset) {
+    if (scrollController.hasClients == true) {
+      scrollController.animateTo(offset,
+          duration: const Duration(milliseconds: 100), curve: Curves.easeIn);
+    }
+    // scrollController.jumpTo(scrollController.position.maxScrollExtent);
+  }
+
   void updateSeenOffset() {
     double? maxOffset;
     if (scrollController.hasClients == true) {
       maxOffset = scrollController.position.maxScrollExtent;
     }
     if (maxOffset != null) {
-      updateData(key: seenOffsetKey, value: maxOffset, widgetArgs: {});
+      seenOffset = maxOffset;
+      // updateData(key: seenOffsetKey, value: maxOffset, widgetArgs: {});
     }
   }
 
   void smartScrollToBottom() {
-    // double offset = scrollController.offset;
-    // double maxOffset = scrollController.position.maxScrollExtent;
-    // double newOffset = 0;
-    // double seenOffset = getData(key: seenOffsetKey, widgetArgs: {});
-    // int inactiveIndex = getInactiveIndex();
-    // if (seenOffset != 0) {}
+    if (scrollController.hasClients == false) {
+      return;
+    }
+    double offset = scrollController.offset;
+    double maxOffset = scrollController.position.maxScrollExtent;
+    double threshold = scrollController.position.viewportDimension;
+    if (maxOffset != 0 && seenOffset != 0) {
+      if ((maxOffset - seenOffset) < threshold) {
+        scrollToBottom();
+      } else if ((seenOffset + threshold) != offset) {
+        scrollToOffset(seenOffset + threshold);
+      }
+    }
   }
 
   void scrollToPosition(String scrollPosition) async {
@@ -393,17 +526,17 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   @override
-  Future<Map<String, dynamic>> invokeCustomAction({
-    required Map<String, dynamic> action,
-    required Map<String, dynamic> data,
-    required Map<String, dynamic>? widgetArgs,
+  Future<Map> invokeCustomAction({
+    required Map action,
+    required Map data,
+    required Map? widgetArgs,
   }) async {
     return data;
   }
 
   FutureOr<void> selectSuggestion({
     required Map<dynamic, dynamic> suggestion,
-    required Map<String, dynamic>? widgetArgs,
+    required Map? widgetArgs,
   }) async {
     suggestion['actionType'] = SelectSuggestionAction.actionType;
     await invokeAction(
@@ -446,7 +579,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
             },
             {
               "actionType": "addMessage",
-              "message": <String, dynamic>{
+              "message": {
                 "component": "message",
                 "text": resolvedValidationMessage,
               }

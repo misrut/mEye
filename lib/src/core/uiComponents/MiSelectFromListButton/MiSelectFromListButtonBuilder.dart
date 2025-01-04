@@ -15,9 +15,9 @@ class MiSelectFromListButtonBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiSelectFromListButton(
       cubit: factory.cubit,
@@ -52,6 +52,7 @@ class MiSelectFromListButtonBuilder implements IMiWidgetBuilder {
       button: Param.nullable<Widget, Map>(
           factory.resolve(component['button'], widgetArgs)),
       isRequired: Param.nullable<bool, bool>(component['isRequired']),
+      pagePopAction: Param.nullable<Map, Map>(component['pagePopAction']),
     );
   }
 }

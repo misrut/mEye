@@ -24,30 +24,37 @@ class ApiCallAction extends MiAction {
   const ApiCallAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     try {
       BuildContext context = cubit.context;
       Map apiData = resolve(action['data'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) ??
           {};
+      Map? customHeaders = (resolve(
+              action['customHeaders'], cubit, data, widgetArgs,
+              deep: true, canReturnNull: true) as Map<dynamic, dynamic>?)
+          ?.map((key, value) => MapEntry(
+                key.toString(),
+                value,
+              ));
       if (cubit.apiRepository.extraApiDataKeyMap.isNotEmpty) {
         for (var e in cubit.apiRepository.extraApiDataKeyMap.entries) {
           apiData[e.key] = action[e.value] ?? apiData[e.key];
         }
       }
-      late Map<String, dynamic> response;
+      late Map response;
       if (action['waitForResponse'] != false) {
         response = await cubit.apiRepository.post(
           path: action['path']!,
           baseUrlName: action['baseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
-          customHeaders: action['customHeaders'],
+          customHeaders: customHeaders,
           includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
         );
         String statusCodeKey =
@@ -76,36 +83,46 @@ class ApiCallAction extends MiAction {
           }
           return data;
         }
-        await handleError(cubit, widgetArgs, action, data, response);
-        throw MiException(errorCode: response[statusCodeKey]);
+        await handleError(cubit, widgetArgs, action, data, response, apiData);
+        throw MiException(errorCode: response[statusCodeKey], data: response);
       } else {
         cubit.apiRepository.post(
           path: action['path']!,
           baseUrlName: action['baseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
-          customHeaders: action['customHeaders'],
+          customHeaders: customHeaders,
           includeHeadersInResponse: action['includeHeadersInResponse'] ?? false,
         );
         return data;
       }
-    } catch (_) {
+    } catch (e, stackTrace) {
+      Map apiData = resolve(action['data'], cubit, data, widgetArgs,
+              deep: true, canReturnNull: true) ??
+          {};
+      await cubit.reportingRepository?.log(
+          "API Call Action Error: ${e.toString()}, API Action was: ${action.toString()} and data was API DATA : ${apiData.toString()}");
+      await cubit.reportingRepository
+          ?.reportError(e, stackTrace: stackTrace, fatal: true);
       rethrow;
     }
   }
 
   Future<void> handleError(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
-    Map<String, dynamic> response,
+    Map? widgetArgs,
+    Map action,
+    Map data,
+    Map response,
+    Map<dynamic, dynamic> apiData,
   ) async {
     String statusCodeKey = cubit.apiRepository.exceptionHandler.statusCodeKey;
     String statusMessageKey =
         cubit.apiRepository.exceptionHandler.statusMessageKey;
+    await cubit.reportingRepository?.log(
+        "API ERROR: Was executing action: ${action.toString()}, with api data: ${apiData.toString()}, got response: ${response.toString()}");
     if (action['errorHandling'] != null) {
-      Map<String, dynamic> errorHandling = action['errorHandling'];
+      Map errorHandling = action['errorHandling'];
       if (errorHandling[response[statusCodeKey]] != null) {
         dynamic errorAction = errorHandling[response[statusCodeKey]];
         await cubit.invokeAction(
@@ -119,6 +136,7 @@ class ApiCallAction extends MiAction {
     // show snackbar
     throw SnackbarException(
         errorCode: response[statusCodeKey],
-        message: response[statusMessageKey] ?? 'Something went wrong!');
+        message: response[statusMessageKey] ?? 'Something went wrong!',
+        data: response);
   }
 }

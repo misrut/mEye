@@ -8,11 +8,11 @@ import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MapPageLayout extends PageLayout {
-  final Param<Widget, Map<String, dynamic>>? bottomSheet;
-  final Param<Widget, Map<String, dynamic>>? sideSheet;
-  final Param<Widget, Map<String, dynamic>>? headerLeadingButton;
+  final Param<Widget, Map>? bottomSheet;
+  final Param<Widget, Map>? sideSheet;
+  final Param<Widget, Map>? headerLeadingButton;
   final Param<List, List>? onMapCreated;
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? orderData;
+  final Param<Map, Map>? orderData;
 
   const MapPageLayout({
     super.key,
@@ -47,7 +47,7 @@ class MapPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
-    Map<String, dynamic>? resolveOrderData = resolveParam(orderData);
+    Map? resolveOrderData = resolveParam(orderData);
     return BlocBuilder<MapCubit, MiState>(
       bloc: cubit as MapCubit,
       builder: (context, state) {
@@ -81,8 +81,8 @@ class MapPageLayout extends PageLayout {
     );
   }
 
-  Widget _buildMediumView(MiState state, double sideBar, double mapSection,
-      Map<String, dynamic>? resolveOrderData) {
+  Widget _buildMediumView(
+      MiState state, double sideBar, double mapSection, Map? resolveOrderData) {
     return Stack(
       children: [
         Row(
@@ -111,21 +111,28 @@ class MapPageLayout extends PageLayout {
   }
 
   Widget _buildCompactView(MiState state) {
-    return Stack(
-      children: [
-        Stack(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Stack(
           children: [
-            _buildMap(state),
-            _buildNoLocationOverlay(data: state.data['orderData'])
+            Padding(
+              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.5),
+              child: Stack(
+                children: [
+                  _buildMap(state),
+                  _buildNoLocationOverlay(data: state.data['orderData'])
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 24, left: 24),
+              child: resolveParam(headerLeadingButton),
+            ),
+            resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
+                const SizedBox.shrink()
           ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 24, left: 24),
-          child: resolveParam(headerLeadingButton),
-        ),
-        resolveParam(bottomSheet, widgetArgs: widgetArgs) ??
-            const SizedBox.shrink()
-      ],
+        );
+      }
     );
   }
 
@@ -153,7 +160,7 @@ class MapPageLayout extends PageLayout {
     );
   }
 
-  Widget _buildNoLocationOverlay({required Map<String, dynamic>? data}) {
+  Widget _buildNoLocationOverlay({required Map? data}) {
     if ((data?["DELIVERY_BOY_STATUS"] != "Permanent") &&
         (data?["CUST_ORDER_STATUS"] == "Out For Delivery") &&
         (data?["CUST_ADDR_LAT"] == null ||

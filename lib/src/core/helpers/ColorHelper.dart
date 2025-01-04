@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ColorHelper {
-  final Map<String, dynamic> themeData;
+  final Map themeData;
 
   ColorHelper({required this.themeData});
 

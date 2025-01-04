@@ -4,5 +4,5 @@ abstract class IMiExceptionHandler {
   String get successCode;
   String get errorCode;
 
-  void handleErrorResponse(Map<String, dynamic>? data);
+  void handleErrorResponse(Map? data);
 }

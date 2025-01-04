@@ -7,7 +7,7 @@ class MiImagePickerTagPage extends StatelessWidget {
   static const String name = 'image-picker-tag';
   static const String path = '/$name';
 
-  final Map<String, dynamic>? pageArgs;
+  final Map? pageArgs;
 
   const MiImagePickerTagPage({
     super.key,

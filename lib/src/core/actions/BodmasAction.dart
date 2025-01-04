@@ -9,11 +9,11 @@ class BodmasAction extends MiAction {
   const BodmasAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     List equation = action['equation'];
     List<dynamic> params = equation

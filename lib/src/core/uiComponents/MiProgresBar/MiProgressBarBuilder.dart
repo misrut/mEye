@@ -15,9 +15,9 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
 
   @override
   Widget build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiProgressBar(
       cubit: factory.cubit,
@@ -33,21 +33,21 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
           component['alignment'], AlignmentHelper.get),
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      filledPercent:
-          Param.nullable<double, num>(component['filledPercent'], DoubleHelper.get),
+      filledPercent: Param.nullable<double, num>(
+          component['filledPercent'], DoubleHelper.get),
       label: Param.nullable<String, String>(component['label']),
-      lineHeight:  Param.nullable<double, num>(component['lineHeight'], DoubleHelper.get),
+      lineHeight: Param.nullable<double, num>(
+          component['lineHeight'], DoubleHelper.get),
       progressColor: Param.nullable<Color, String>(
           component['progressColor'], factory.cubit.themeRepository.helper.get),
       backgroundColor: Param.nullable<Color, String>(
-          component['backgroundColor'], factory.cubit.themeRepository.helper.get),
-      trailingValue: Param.nullable<String, String>(component['trailingValue']),
-      leadingValue: Param.nullable<String, String>(component['leadingValue']),
-      trailingLabel: Param.nullable<String, String>(component['trailingLabel']),
-      leadingLabel: Param.nullable<String, String>(component['leadingLabel']),
+          component['backgroundColor'],
+          factory.cubit.themeRepository.helper.get),
+      trailingValue: Param.nullable<double, num>(
+          component['trailingValue'], DoubleHelper.get),
+      leadingValue: Param.nullable<double, num>(
+          component['leadingValue'], DoubleHelper.get),
       center: Param.nullable<String, String>(component['center']),
-      lineWidth: Param.nullable<double, num>(component['lineWidth'], DoubleHelper.get)
-
     );
   }
 }

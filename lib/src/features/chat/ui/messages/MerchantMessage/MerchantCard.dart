@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/BaseMessageList/BaseMessageCard.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
-class MerchantCard extends BaseMessageCard {
-  final Param? action;
-
+class MerchantCard extends ChatMessageCard {
   const MerchantCard({
     super.key,
     required super.cubit,
@@ -18,39 +14,15 @@ class MerchantCard extends BaseMessageCard {
     required super.width,
     required super.height,
     required super.data,
-    required super.constraints,
     required super.active,
-    required this.action,
+    required super.action,
   });
 
   @override
-  Widget? buildWidget(BuildContext context) {
-    return GestureDetector(
-      onTap: !active
-          ? null
-          : () {
-              if (resolveParam(action) != null) {
-                cubit?.invokeAction(
-                  action: resolveParam(action),
-                  widgetArgs: widgetArgs,
-                );
-              }
-            },
-      child: Container(
-        width: constraints.maxWidth,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-        decoration: BoxDecoration(
-          color: cardColor,
-          borderRadius: BorderRadius.circular(15),
-          boxShadow: [
-              BoxShadow(
-                color: CustomTheme.cardShadow,
-                blurRadius: 15,
-                offset: const Offset(4, 4),
-              ),
-            ],
-        ),
-        child: Row(
+  Widget? buildCardBody(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Row(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -90,7 +62,21 @@ class MerchantCard extends BaseMessageCard {
                   ),
                 ),
                 data['ADDR_LN_2'] == null && data['CITY'] == null
-                    ? const SizedBox.shrink()
+                    ? data['PRIMARY_ADDRESS'] == null
+                        ? const SizedBox.shrink()
+                        : SizedBox(
+                            width: constraints.maxWidth - 110,
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 3),
+                              child: Text(
+                                "${data['PRIMARY_ADDRESS']}",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: resolveColor('t4'),
+                                ),
+                              ),
+                            ),
+                          )
                     : SizedBox(
                         width: constraints.maxWidth - 110,
                         child: Padding(
@@ -116,8 +102,8 @@ class MerchantCard extends BaseMessageCard {
               onTap: () {},
             ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+
+class MiButton extends MiStatelessWidget {
+  final Param<dynamic, String>? action;
+  final Param<Widget, dynamic>? label;
+  final Param<Widget, dynamic>? icon;
+  final Param<double, num>? borderRadius;
+  final Param<bool, bool>? large;
+  final Param<Color, String>? borderColor;
+
+  const MiButton({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.action,
+    required this.label,
+    required this.icon,
+    required this.borderRadius,
+    required this.large,
+    required this.borderColor,
+  });
+
+  MiButton.internal({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    String? action,
+    Widget? label,
+    Widget? icon,
+    double? borderRadius,
+    bool? large,
+    String? borderColor,
+  })  : action = Param(action),
+        label = Param(label),
+        icon = Param(icon),
+        borderRadius = Param(borderRadius),
+        large = Param(large),
+        borderColor = Param(borderColor),
+        super(
+          color: Param(color, cubit?.themeRepository.helper.get),
+          width: Param(width, DoubleHelper.get),
+          height: Param(height, DoubleHelper.get),
+          padding: Param(padding, EdgeInsetsHelper.get),
+          margin: Param(margin, EdgeInsetsHelper.get),
+          alignment: Param(alignment, AlignmentHelper.get),
+        );
+
+  Widget? processedLabel({
+    Param<Widget, dynamic>? label,
+    Param<Widget, dynamic>? icon,
+  }) {
+    Widget? resolvedLabel = resolveParam(label);
+    Widget? resolvedIcon = resolveParam(icon);
+    if (resolvedLabel != null && resolvedIcon != null) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize:
+            resolveParam(large) == true ? MainAxisSize.max : MainAxisSize.min,
+        children: [
+          resolvedIcon,
+          const SizedBox(width: 6),
+          resolvedLabel,
+        ],
+      );
+    }
+    if (resolvedLabel != null) {
+      return resolvedLabel;
+    }
+    if (resolvedIcon != null) {
+      return resolvedIcon;
+    }
+    return null;
+  }
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    var resolvedAction = resolveParam(action);
+    return GestureDetector(
+      onTap: resolvedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolveParam(action),
+                widgetArgs: widgetArgs,
+              );
+            },
+      child: Container(
+        decoration: BoxDecoration(
+          color: resolveParam(color) ?? resolveColor('accent'),
+          borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 80),
+          border: Border.all(
+            color: resolveParam(borderColor) ?? Colors.transparent,
+          ),
+        ),
+        child: MiPadding(
+          padding: padding,
+          child: Param(processedLabel(label: label, icon: icon)),
+        ),
+      ),
+    );
+  }
+}

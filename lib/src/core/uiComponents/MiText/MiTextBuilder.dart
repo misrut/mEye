@@ -16,9 +16,9 @@ class MiTextBuilder implements IMiWidgetBuilder {
 
   @override
   Widget? build(
-    Map<String, dynamic> component,
+    Map component,
     MiFactory factory,
-    Map<String, dynamic> widgetArgs,
+    Map widgetArgs,
   ) {
     return MiText(
       cubit: factory.cubit,
@@ -40,6 +40,7 @@ class MiTextBuilder implements IMiWidgetBuilder {
           component['weight'], FontWeightHelper.get),
       maxLines: Param.nullable<int, int>(component['maxLines']),
       collapsible: Param.nullable<bool, bool>(component['collapsible']),
+      fontFamily: Param.nullable<String, String>(component['fontFamily']),
     );
   }
 }

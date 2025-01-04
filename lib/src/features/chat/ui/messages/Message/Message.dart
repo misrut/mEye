@@ -3,7 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+// import 'package:misrut_core/src/theme/theme.dart';
 
 class Message extends MiStatelessWidget {
   final int? index;
@@ -47,12 +47,14 @@ class Message extends MiStatelessWidget {
   });
 
   dynamic getMessageData(String? key) {
-    return (cubit as ChatCubit?)
-        ?.getMessageData(index: index!, key: key, widgetArgs: {});
+    if (index != null) {
+      return (cubit as ChatCubit?)
+          ?.getMessageData(index: index!, key: key, widgetArgs: {});
+    }
   }
 
   void updateMessageData(String? key, dynamic value) {
-    if (key != null) {
+    if (index != null && key != null) {
       (cubit as ChatCubit?)?.updateMessageData(
           index: index!, key: key, value: value, widgetArgs: {});
     }
@@ -71,13 +73,24 @@ class Message extends MiStatelessWidget {
   EdgeInsets get messagePadding => const EdgeInsets.fromLTRB(0, 0, 40, 10);
 
   EdgeInsets get sentByClientMessagePadding =>
-      const EdgeInsets.fromLTRB(56, 8, 0, 18);
+      const EdgeInsets.fromLTRB(56, 8, 0, 24);
 
   Color messageColor(bool sentByClient) {
     if (sentByClient) {
-      return resolveColor('accent') ?? Colors.white;
+      return resolveColor('primaryContainer') ?? Colors.white;
     }
-    return resolveColor('white') ?? Colors.white;
+    return Colors.grey[100] ?? Colors.white;
+  }
+
+  Border? messageBorder(bool sentByClient) {
+    if (sentByClient) {
+      return null;
+    }
+    return Border.all(
+      strokeAlign: BorderSide.strokeAlignInside,
+      color: resolveColor('neutral95') ?? Colors.black,
+      width: 1,
+    );
   }
 
   @override
@@ -115,63 +128,75 @@ class Message extends MiStatelessWidget {
     required bool sentByClient,
     required bool active,
   }) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(11, 11, 11, 14),
-      decoration: BoxDecoration(
-        color: messageColor(sentByClient),
-        boxShadow: CustomTheme.customBoxShadow,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(sentByClient ? 15 : 4),
-          topRight: Radius.circular(sentByClient ? 4 : 15),
-          bottomLeft: const Radius.circular(15),
-          bottomRight: const Radius.circular(15),
-        ),
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (resolveParam(text) != null)
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: Text(
-                    resolveParamToString(text) ?? '',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: sentByClient
-                          ? resolveColor('t2')
-                          : resolveColor('t1'),
-                    ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (resolveParam(text) != null)
+              Container(
+                padding: sentByClient
+                    ? const EdgeInsets.fromLTRB(14, 10, 14, 14)
+                    : const EdgeInsets.fromLTRB(10, 6, 14, 10),
+                decoration: BoxDecoration(
+                  color: messageColor(sentByClient),
+                  // boxShadow: CustomTheme.shadow100,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(sentByClient ? 20 : 4),
+                    topRight: Radius.circular(sentByClient ? 4 : 20),
+                    bottomLeft: const Radius.circular(20),
+                    bottomRight: const Radius.circular(20),
                   ),
+                  border: messageBorder(sentByClient),
                 ),
-              Builder(
-                builder: (context) {
-                  Widget? cards = buildMessageBody(
-                    context: context,
-                    constraints: constraints,
-                    active: active,
-                  );
-                  if (cards == null) {
-                    return const SizedBox.shrink();
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: cards,
-                  );
-                },
+                child: buildMessageBody(
+                  context: context,
+                  constraints: constraints,
+                  active: active,
+                  sentByClient: sentByClient,
+                ),
               ),
-            ],
-          );
-        },
-      ),
+            Builder(
+              builder: (context) {
+                Widget? cards = buildCards(
+                  context: context,
+                  active: active,
+                );
+                if (cards == null) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.only(
+                      top: resolveParam(text) != null ? 8 : 0, bottom: 4),
+                  child: cards,
+                );
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget? buildMessageBody({
     required BuildContext context,
     required BoxConstraints constraints,
+    required bool active,
+    required bool sentByClient,
+  }) {
+    return Text(
+      resolveParamToString(text) ?? '',
+      style: TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
+      ),
+    );
+  }
+
+  Widget? buildCards({
+    required BuildContext context,
     required bool active,
   }) {
     return null;
@@ -182,15 +207,15 @@ class Message extends MiStatelessWidget {
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.only(bottom: 10, left: 16),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(17, 14, 9, 4),
+        padding: const EdgeInsets.fromLTRB(12, 10, 8, 4),
         decoration: BoxDecoration(
-          color: CustomTheme.white,
-          boxShadow: CustomTheme.customBoxShadow,
+          color: messageColor(false),
+          // boxShadow: CustomTheme.customBoxShadow,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(4),
-            topRight: Radius.circular(15),
-            bottomLeft: Radius.circular(15),
-            bottomRight: Radius.circular(15),
+            topRight: Radius.circular(20),
+            bottomLeft: Radius.circular(20),
+            bottomRight: Radius.circular(20),
           ),
         ),
         child: Row(
@@ -202,7 +227,7 @@ class Message extends MiStatelessWidget {
                 width: 60,
                 padding: const EdgeInsets.only(right: 10, bottom: 10),
                 child: SpinKitThreeBounce(
-                  color: CustomTheme.accent,
+                  color: resolveColor('primary'),
                   size: 20,
                 ),
               ),

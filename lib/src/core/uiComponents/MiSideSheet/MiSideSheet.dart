@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiSideSheet extends MiStatefulWidget {
+class MiSideSheet extends MiStatefulWidgetOld {
   final Param<String, String>? titleText;
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;
@@ -129,8 +129,8 @@ class MiSideSheet extends MiStatefulWidget {
     return finalSections.whereType<Widget>().toList();
   }
 
-  Widget? _buildSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget? _buildSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     switch (section['sectionType']) {
       case 'button':
         return _buildButtonSection(constraints, section, widgetArgs);
@@ -142,14 +142,13 @@ class MiSideSheet extends MiStatefulWidget {
         return _buildCollapsibleSection(constraints, section, widgetArgs);
     }
     if (section['component'] != null) {
-      return cubit?.miFactory
-          .build(section.cast<String, dynamic>(), cubit!, widgetArgs);
+      return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
   }
 
-  Widget _buildButtonSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildButtonSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
     var resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
     return SizedBox(
@@ -191,8 +190,8 @@ class MiSideSheet extends MiStatefulWidget {
     );
   }
 
-  Widget _buildListSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildListSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
     if (list == null || list.isEmpty) {
       return const SizedBox.shrink();
@@ -216,7 +215,7 @@ class MiSideSheet extends MiStatefulWidget {
             padding: EdgeInsets.only(bottom: section['spacing'] ?? 8),
             child: Builder(
               builder: (context) {
-                Map<String, dynamic> newWidgetArgs = DataUtil.updateWidgetArgs(
+                Map newWidgetArgs = DataUtil.updateWidgetArgs(
                     Map.from(widgetArgs ?? {}),
                     [section['listKey'], '\${[$i]}']);
                 if (section['childComponent'] != null) {
@@ -281,8 +280,8 @@ class MiSideSheet extends MiStatefulWidget {
     );
   }
 
-  Widget _buildTextMatrixSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildTextMatrixSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     List<Widget> list = [];
     if ((section['array'] as List? ?? []).isEmpty) {
       return const SizedBox.shrink();
@@ -304,8 +303,7 @@ class MiSideSheet extends MiStatefulWidget {
         itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
         itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
       }
-      Widget? itemWidget = cubit?.miFactory
-          .build(itemMap.cast<String, dynamic>(), cubit!, widgetArgs);
+      Widget? itemWidget = cubit?.miFactory.build(itemMap, cubit!, widgetArgs);
       if (itemWidget != null) {
         list.add(itemWidget);
       }
@@ -322,8 +320,8 @@ class MiSideSheet extends MiStatefulWidget {
     );
   }
 
-  Widget _buildCollapsibleSection(BoxConstraints constraints, Map section,
-      Map<String, dynamic>? widgetArgs) {
+  Widget _buildCollapsibleSection(
+      BoxConstraints constraints, Map section, Map? widgetArgs) {
     if (section['sections'] == null) {
       return const SizedBox.shrink();
     }

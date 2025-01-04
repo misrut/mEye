@@ -1,7 +1,7 @@
 part of 'ThemeCubit.dart';
 
 class ThemeState extends Equatable {
-  final Map<String, dynamic>? themeData;
+  final Map? themeData;
   final ThemeMode themeMode;
 
   const ThemeState({
@@ -10,7 +10,7 @@ class ThemeState extends Equatable {
   });
 
   ThemeState copyWith({
-    Map<String, dynamic>? themeData,
+    Map? themeData,
     ThemeMode? themeMode,
   }) {
     return ThemeState(

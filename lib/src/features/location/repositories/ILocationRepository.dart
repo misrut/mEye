@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:misrut_core/src/features/location/model/LatLong.dart';
 import 'package:misrut_core/src/features/location/model/LocationPermission.dart';
@@ -26,26 +27,27 @@ abstract class ILocationRepository {
       locationPermissionStatusController.stream;
 
   Future<void> init() async {
-    LocationPermissionStatus locationPermissionStatus = await checkPermission();
-    updatePermissionStatus(locationPermissionStatus);
-    LocationStatus locationStatus =
-        await determineLocationStatus(locationPermissionStatus);
-    updateStatus(locationStatus);
+    await checkPermission();
+    await determineLocationStatus();
   }
 
-  Future<LocationStatus> determineLocationStatus(
-      LocationPermissionStatus permission) async {
-    if (permission == LocationPermissionStatus.unableToDetermine) {
-      return LocationStatus.error;
+  Future<LocationStatus> determineLocationStatus() async {
+    LocationStatus status = locationStatus;
+    if (locationPermissionStatus ==
+        LocationPermissionStatus.unableToDetermine) {
+      status = LocationStatus.error;
+    } else if (deniedPermissions.contains(locationPermissionStatus)) {
+      status = LocationStatus.permissionDenied;
+    } else {
+      bool locationEnabled = await isLocationEnabled();
+      if (locationEnabled) {
+        status = LocationStatus.enabled;
+      } else {
+        status = LocationStatus.disabled;
+      }
     }
-    if (deniedPermissions.contains(permission)) {
-      return LocationStatus.permissionDenied;
-    }
-    bool locationEnabled = await isLocationEnabled();
-    if (!locationEnabled) {
-      return LocationStatus.disabled;
-    }
-    return LocationStatus.enabled;
+    updateStatus(status);
+    return status;
   }
 
   List<LocationPermissionStatus> get deniedPermissions => [
@@ -54,19 +56,32 @@ abstract class ILocationRepository {
       ];
 
   Future<LocationPermissionStatus> checkPermission() async {
-    LocationPermission permission = await Geolocator.checkPermission();
-    return _getLocationPermissionStatus(permission);
+    LocationPermissionStatus locationPermissionStatus =
+        _getLocationPermissionStatus(await Geolocator.checkPermission());
+    updatePermissionStatus(locationPermissionStatus);
+    return locationPermissionStatus;
   }
 
   Future<LocationPermissionStatus> requestPermission() async {
-    return _getLocationPermissionStatus(await Geolocator.requestPermission());
+    LocationPermissionStatus locationPermissionStatus =
+        _getLocationPermissionStatus(await Geolocator.requestPermission());
+    updatePermissionStatus(locationPermissionStatus);
+    return locationPermissionStatus;
+  }
+
+  Future<void> openAppSettings() async {
+    await Geolocator.openAppSettings();
+  }
+
+  Future<void> openLocationSettings() async {
+    await Geolocator.openLocationSettings();
   }
 
   Future<LocationStatus> requestPermissionAndUpdateStatus() async {
     LocationPermissionStatus locationPermissionStatus =
         _getLocationPermissionStatus(await Geolocator.requestPermission());
     updatePermissionStatus(locationPermissionStatus);
-    return determineLocationStatus(locationPermissionStatus);
+    return determineLocationStatus();
   }
 
   // Future<LocationPermissionStatus> requestService() async {
@@ -80,8 +95,18 @@ abstract class ILocationRepository {
 
   Future<LatLong?> getCurrentPosition() async {
     try {
-      Position position = await Geolocator.getCurrentPosition(
-          timeLimit: const Duration(seconds: 5));
+      Position position;
+      if (kIsWeb) {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: WebSettings()
+        );
+      } else {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            timeLimit: Duration(seconds: 20),
+          ),
+        );
+      }
       return LatLong(lat: position.latitude, long: position.longitude);
     } catch (_) {
       return null;
@@ -95,6 +120,7 @@ abstract class ILocationRepository {
           permission != LocationPermissionStatus.always) {
         permission = await requestPermission();
       }
+      permission = await checkPermission();
       if (permission == LocationPermissionStatus.whileInUse ||
           permission == LocationPermissionStatus.always) {
         LatLong? latLong = await getCurrentPosition();
@@ -102,7 +128,7 @@ abstract class ILocationRepository {
       } else {
         return null;
       }
-    } catch (_) {
+    } catch (e) {
       return null;
     }
   }

@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
@@ -7,16 +8,20 @@ class SignInAction extends MiAction {
   const SignInAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
-    await cubit.authRepository?.completeSignIn(
-      userId: action["userId"],
-      token: action["token"],
-    );
+    if (action["token"] != null) {
+      String resolvedToken =
+          await resolve(action["token"], cubit, data, widgetArgs);
+      await cubit.authRepository?.completeSignIn(
+        userId: action["userId"],
+        token: resolvedToken,
+      );
+    }
     return data;
   }
 }

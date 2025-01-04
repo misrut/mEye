@@ -8,11 +8,11 @@ class MarkAsDeliveredAction extends MiAction {
   const MarkAsDeliveredAction();
 
   @override
-  Future<Map<String, dynamic>> execute(
+  Future<Map> execute(
     MiCubit cubit,
-    Map<String, dynamic>? widgetArgs,
-    Map<String, dynamic> action,
-    Map<String, dynamic> data,
+    Map? widgetArgs,
+    Map action,
+    Map data,
   ) async {
     // await cubit.deliveryRepository?.markAsDelivered();
     cubit.context.read<IDeliveryRepository>().markAsDelivered();

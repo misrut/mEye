@@ -16,7 +16,7 @@ class MiExceptionHandler implements IMiExceptionHandler {
   String get errorCode => '';
 
   @override
-  void handleErrorResponse(Map<String, dynamic>? data) {
+  void handleErrorResponse(Map? data) {
     
   }
 }

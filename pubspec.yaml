@@ -11,48 +11,64 @@ dependencies:
   flutter:
     sdk: flutter
 
-  equatable: ^2.0.5
-  flutter_bloc: ^8.1.3
-  provider: ^6.1.1
-  go_router: ^11.0.0
-  readmore: ^2.2.0
-  dio: ^5.3.2
-  url_launcher: ^6.1.14
-  flutter_switch: ^0.3.2
-  flutter_secure_storage: ^9.0.0
-  flutter_local_notifications: ^14.1.1
-  google_sign_in: 5.3.3
-  flutter_spinkit: ^5.2.0
-  liquid_pull_to_refresh: ^3.0.1
-  device_info_plus: ^9.1.0
+  equatable: ^2.0.5 #old
+  flutter_bloc: ^8.1.6
+  provider: ^6.1.2
+  go_router: ^14.2.3
+  readmore: ^3.0.0
+  dio: ^5.6.0
+  url_launcher: ^6.3.0
+  flutter_switch: ^0.3.2 #old
+  flutter_secure_storage: ^9.2.2
+  flutter_local_notifications: ^17.2.2
+  google_sign_in: ^6.2.1
+  flutter_spinkit: ^5.2.1
+  liquid_pull_to_refresh: ^3.0.1 #old
   firebase_messaging: ^14.7.2
-  shimmer: ^3.0.0
-  hexcolor: ^3.0.1
-  dots_indicator: ^3.0.0
-  dotted_line: ^3.2.2
-  fluttertoast: ^8.2.4
-  google_fonts: ^6.1.0
-  geolocator: ^9.0.2
-  dotted_border: ^2.1.0
-  image_picker: ^1.0.7
-  flutter_image_compress: ^2.1.0
-  intl: ^0.19.0
-  share_plus: ^7.2.2
-  http: ^1.1.0
-  path_provider: ^2.1.2
-  dropdown_search: ^5.0.6
-  google_maps_flutter: ^2.5.3
-  draggable_bottom_sheet: ^1.0.2
-  dynamic_height_grid_view: ^0.0.4  
-  printing: ^5.12.0
-  pdf: ^3.10.8
-  flutter_inappwebview: ^6.0.0  
-  carousel_slider: ^4.2.1
+  shimmer: ^3.0.0 #old
+  hexcolor: ^3.0.1 #old
+  dots_indicator: ^3.0.0 #old
+  dotted_line: ^3.2.2 #old
+  fluttertoast: ^8.2.8
+  google_fonts: ^6.2.1
+  geolocator: ^13.0.1
+  dotted_border: ^2.1.0 #old
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.3.0
+  intl: ^0.19.0 #old
+  share_plus: ^10.0.1
+  http: ^1.2.2
+  path_provider: ^2.1.4
+  dropdown_search: ^5.0.6 #old
+  google_maps_flutter: ^2.9.0
+  draggable_bottom_sheet: ^1.0.2 #old
+  dynamic_height_grid_view: ^0.0.4 #old  
+  printing: ^5.13.2
+  pdf: ^3.11.1
+  simple_barcode_scanner: ^0.1.1
+  fast_cached_network_image: ^1.2.9
+  flutter_inappwebview: ^6.1.5
+  carousel_slider: ^5.0.0
+  percent_indicator: ^4.2.3 #old
+  universal_html: ^2.2.4 #old
+  file_picker: ^8.1.1
+  loading_animation_widget: ^1.2.1
+  flutter_dotenv: ^5.2.1
+  modal_bottom_sheet: ^3.0.0
+  fk_user_agent: ^2.1.0
+  js: ^0.6.7
+  client_information: ^2.1.4
+  sliver_app_bar_builder: ^1.1.0
 
-  percent_indicator: ^4.2.3
-  universal_html: ^2.2.4
-  file_picker: ^8.0.0+1
-  
+dependency_overrides:
+  archive: ^3.6.1
+  web: ^1.0.0
+  permission_handler_html:
+    git:
+      url: https://github.com/hpoul/flutter-permission-handler.git
+      path: permission_handler_html
+      ref: permissiondescriptor
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

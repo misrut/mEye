@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
 // import 'package:fan_carousel_image_slider/fan_carousel_image_slider.dart';
@@ -7,7 +8,10 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiImageCarousel extends MiStatelessWidget {
   final Param<List, List>? imageUrls;
+  final Param<bool, bool>? previewNextImage;
   final Param<bool, bool>? autoPlay;
+  final Param<double, num>? borderRadius;
+  final Param<double, num>? aspectRatio;
 
   const MiImageCarousel({
     super.key,
@@ -20,7 +24,10 @@ class MiImageCarousel extends MiStatelessWidget {
     required super.width,
     required super.height,
     required this.imageUrls,
-    required this.autoPlay
+    required this.previewNextImage,
+    required this.autoPlay,
+    required this.borderRadius,
+    required this.aspectRatio,
   });
 
   @override
@@ -31,6 +38,16 @@ class MiImageCarousel extends MiStatelessWidget {
     } else if (resolveParam(imageUrls) is String) {
       resolvedImageUrls = [resolveParam(imageUrls) as String];
     }
+    if (resolveParam(previewNextImage) != true) {
+      return AspectRatio(
+        aspectRatio: resolveParam(aspectRatio) ?? 16 / 9,
+        child: ImageCarousel(
+          imageList: resolvedImageUrls,
+          cubit: cubit,
+          borderRadius: resolveParam(borderRadius),
+        ),
+      );
+    }
     return CarouselSlider(
       options: CarouselOptions(
         height: 180.0,
@@ -39,7 +56,7 @@ class MiImageCarousel extends MiStatelessWidget {
         initialPage: 0,
         enableInfiniteScroll: true,
         reverse: false,
-        autoPlay: resolveParam(autoPlay)?? false,
+        autoPlay: resolveParam(autoPlay) ?? false,
         autoPlayInterval: const Duration(seconds: 3),
         autoPlayAnimationDuration: const Duration(milliseconds: 800),
         autoPlayCurve: Curves.fastOutSlowIn,
@@ -62,11 +79,84 @@ class MiImageCarousel extends MiStatelessWidget {
               ),
               child: MiNetworkImage.internal(
                 imageUrl: i,
+                borderRadius: resolveParam(borderRadius),
               ),
             );
           },
         );
       }).toList(),
+    );
+  }
+}
+
+class ImageCarousel extends StatefulWidget {
+  final List imageList;
+  final MiCubit? cubit;
+  final double? borderRadius;
+
+  const ImageCarousel({
+    super.key,
+    required this.imageList,
+    required this.cubit,
+    required this.borderRadius,
+  });
+
+  @override
+  State<ImageCarousel> createState() => _ImageCarouselState();
+}
+
+class _ImageCarouselState extends State<ImageCarousel> {
+  final _controller = PageController();
+  double position = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(() {
+      setState(() {
+        position = _controller.page!;
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        PageView(
+          physics: const BouncingScrollPhysics(),
+          controller: _controller,
+          pageSnapping: true,
+          onPageChanged: (value) {},
+          children: [
+            for (int i = 0; i < widget.imageList.length; i++)
+              MiNetworkImage.internal(
+                cubit: widget.cubit,
+                imageUrl: widget.imageList[i],
+                borderRadius: widget.borderRadius,
+              ),
+          ],
+        ),
+        if (widget.imageList.length > 1)
+          Container(
+            padding: const EdgeInsets.all(4),
+            margin: const EdgeInsets.all(8.0),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: DotsIndicator(
+              dotsCount: widget.imageList.length,
+              position: position.toInt(),
+              decorator: DotsDecorator(
+                activeColor: CustomTheme.accent,
+                size: const Size(5, 5),
+                spacing: const EdgeInsets.all(3),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

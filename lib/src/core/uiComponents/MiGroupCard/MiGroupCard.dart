@@ -16,12 +16,13 @@ class MiGroupCard extends MiStatelessWidget {
   final Param<double, num>? spacing;
   final Param<bool, bool>? searchable;
   final Param<String, String>? title;
+  final Param<String, String>? titleColor;
   final Param<double, num>? titleSize;
   final Param<List, List>? buttons;
-  final Param<Map<String, dynamic>, Map<String, dynamic>>? childComponent;
+  final Param<Map, Map>? childComponent;
   final Param<String, String>? emptyDisplayText;
   final Param<String, String>? layoutConfig;
-  // final Map<String, dynamic>? childComponent;
+  // final Map? childComponent;
 
   const MiGroupCard({
     super.key,
@@ -38,6 +39,7 @@ class MiGroupCard extends MiStatelessWidget {
     required this.spacing,
     required this.searchable,
     required this.title,
+    required this.titleColor,
     required this.titleSize,
     required this.buttons,
     required this.childComponent,
@@ -60,10 +62,11 @@ class MiGroupCard extends MiStatelessWidget {
     double? spacing,
     bool? searchable,
     String? title,
+    String? titleColor,
     num? titleSize,
     List? buttons,
     MiFactory? miFactory,
-    Map<String, dynamic>? childComponent,
+    Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
   })  : listKey = Param(listKey),
@@ -76,6 +79,7 @@ class MiGroupCard extends MiStatelessWidget {
         childComponent = Param(childComponent),
         emptyDisplayText = Param(emptyDisplayText),
         layoutConfig = Param(layoutConfig),
+        titleColor = Param(titleColor),
         super(
             color: Param(color, cubit?.themeRepository.helper.get),
             width: Param(width, DoubleHelper.get),
@@ -97,13 +101,16 @@ class MiGroupCard extends MiStatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              MiText.internal(
-                cubit: cubit,
-                widgetArgs: widgetArgs,
-                text: resolveParam(title),
-                color: 't1',
-                size: resolvedTitleSize,
-                weight: 800,
+              Expanded(
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: resolveParam(title),
+                  color: resolveParam(titleColor)?? 't1',
+                  size: resolvedTitleSize,
+                  weight: 800,
+                  maxLines: 2,
+                ),
               ),
               MiRow(
                 cubit: cubit,
