@@ -8,13 +8,17 @@ import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class CardWithBgPageLayout extends PageLayout {
-  final Param<Widget, Map> header = const Param('header');
-  final Param<List<Widget>, List> body = const Param('body');
-  final Param<double, num> bodySpacing = const Param('bodySpacing', helper: DoubleHelper.get);
-  final Param<Widget, Map> footer = const Param('footer');
+  final Param<Widget, Map> header = const Param('header', requiresBuild: true);
+  final Param<List<Widget>, List> body =
+      const Param('body', requiresBuild: true);
+  final Param<double, num> bodySpacing =
+      const Param('bodySpacing', helper: DoubleHelper.get);
+  final Param<Widget, Map> footer = const Param('footer', requiresBuild: true);
   final Param<bool, bool> canRefresh = const Param('canRefresh');
-  final Param<CrossAxisAlignment, String> crossAxisAlignment = const Param('crossAxisAlignment', helper: CrossAxisAlignmentHelper.get);
-  final Param<MainAxisAlignment, String> mainAxisAlignment = const Param('mainAxisAlignment', helper: MainAxisAlignmentHelper.get);
+  final Param<CrossAxisAlignment, String> crossAxisAlignment =
+      const Param('crossAxisAlignment', helper: CrossAxisAlignmentHelper.get);
+  final Param<MainAxisAlignment, String> mainAxisAlignment =
+      const Param('mainAxisAlignment', helper: MainAxisAlignmentHelper.get);
   final Param<String, String> layoutConfig = const Param('layoutConfig');
 
   static const String componentName = 'cardWithBgPageLayout';
@@ -26,8 +30,9 @@ class CardWithBgPageLayout extends PageLayout {
     super.key,
     required super.componentConfig,
   });
-  
-  const CardWithBgPageLayout.builder(ComponentConfig componentConfig, {super.key})
+
+  const CardWithBgPageLayout.builder(ComponentConfig componentConfig,
+      {super.key})
       : super(componentConfig: componentConfig);
 
   @override

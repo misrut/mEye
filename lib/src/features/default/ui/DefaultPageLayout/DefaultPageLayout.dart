@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -12,8 +13,9 @@ import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 class DefaultPageLayout extends PageLayout {
   final Param<Widget, Map> header = const Param('header', requiresBuild: true);
   final Param<List, List> body = const Param('body', requiresBuild: true);
-  final Param<double, num> bodySpacing = const Param('bodySpacing');
-  final Param<Widget, Map> footer = const Param('footer');
+  final Param<double, num> bodySpacing =
+      const Param('bodySpacing', helper: DoubleHelper.get);
+  final Param<Widget, Map> footer = const Param('footer', requiresBuild: true);
   final Param<bool, bool> canRefresh = const Param('canRefresh');
   final Param<String, String> layoutConfig = const Param('layoutConfig');
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
