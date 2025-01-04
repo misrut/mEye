@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -17,13 +17,14 @@ class MiTimePickerBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiTimePicker(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -41,14 +42,14 @@ class MiTimePickerBuilder implements IMiWidgetBuilder {
       validationMessage: Param.nullable(component['validationMessage']),
       enabled: Param.nullable(component['enabled']),
       fillColor: Param.nullable(
-          component['fillColor'], factory.cubit.themeRepository.helper.get),
+          component['fillColor'], cubit.themeRepository.helper.get),
       isRequired: Param.nullable(component['isRequired']),
       roundBorders: Param.nullable(component['roundBorders']),
       borderRadius: Param.nullable(component['borderRadius']),
       borderColor: Param.nullable(
-          component['borderColor'], factory.cubit.themeRepository.helper.get),
-      focusBorderColor: Param.nullable(component['focusBorderColor'],
-          factory.cubit.themeRepository.helper.get),
+          component['borderColor'], cubit.themeRepository.helper.get),
+      focusBorderColor: Param.nullable(
+          component['focusBorderColor'], cubit.themeRepository.helper.get),
       onChangedAction: Param.nullable(component['onChangedAction']),
       controller: TextEditingController(),
     );

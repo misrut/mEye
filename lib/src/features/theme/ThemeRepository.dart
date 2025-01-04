@@ -21,7 +21,8 @@ class ThemeRepository {
 
   Stream<Map?> get stream => _controller.stream;
 
-  void setTheme(Map data) {
+  void setTheme(Map? data) {
+    if (data == null) return;
     _currentThemeData = data;
     helper = ColorHelper(themeData: _currentThemeData['colors']);
     _controller.sink.add(data);
@@ -42,23 +43,39 @@ class ThemeRepository {
       onPrimary: get('onPrimary')!,
       primaryContainer: get('primaryContainer'),
       onPrimaryContainer: get('onPrimaryContainer'),
+      primaryFixed: get('primaryFixed'),
+      primaryFixedDim: get('primaryFixedDim'),
+      onPrimaryFixed: get('onPrimaryFixed'),
+      onPrimaryFixedVariant: get('onPrimaryFixedVariant'),
       secondary: get('secondary')!,
       onSecondary: get('onSecondary')!,
       secondaryContainer: get('secondaryContainer'),
       onSecondaryContainer: get('onSecondaryContainer'),
+      secondaryFixed: get('secondaryFixed'),
+      secondaryFixedDim: get('secondaryFixedDim'),
+      onSecondaryFixed: get('onSecondaryFixed'),
+      onSecondaryFixedVariant: get('onSecondaryFixedVariant'),
       tertiary: get('tertiary'),
       onTertiary: get('onTertiary'),
       tertiaryContainer: get('tertiaryContainer'),
       onTertiaryContainer: get('onTertiaryContainer'),
+      tertiaryFixed: get('tertiaryFixed'),
+      tertiaryFixedDim: get('tertiaryFixedDim'),
+      onTertiaryFixed: get('onTertiaryFixed'),
+      onTertiaryFixedVariant: get('onTertiaryFixedVariant'),
       error: get('error')!,
       onError: get('onError')!,
       errorContainer: get('errorContainer'),
       onErrorContainer: get('onErrorContainer'),
-      background: get('background')!,
-      onBackground: get('onBackground')!,
       surface: get('surface')!,
       onSurface: get('onSurface')!,
-      surfaceVariant: get('surfaceVariant'),
+      surfaceDim: get('surfaceDim'),
+      surfaceBright: get('surfaceBright'),
+      surfaceContainerLowest: get('surfaceContainerLowest'),
+      surfaceContainerLow: get('surfaceContainerLow'),
+      surfaceContainer: get('surfaceContainer'),
+      surfaceContainerHigh: get('surfaceContainerHigh'),
+      surfaceContainerHighest: get('surfaceContainerHighest'),
       onSurfaceVariant: get('onSurfaceVariant'),
       outline: get('outline'),
       outlineVariant: get('outlineVariant'),

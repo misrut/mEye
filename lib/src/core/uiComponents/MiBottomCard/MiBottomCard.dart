@@ -1,11 +1,11 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/theme/theme.dart';
@@ -14,12 +14,12 @@ class MiBottomCard extends MiStatelessWidget {
   final Param<List, String>? listKey;
   final Param<bool, bool>? searchable;
   final Param<double, num>? spacing;
-  final MiFactory? miFactory;
   final Param<Map, Map>? childComponent;
   final Param<String, String>? emptyDisplayText;
   final Param<String, String>? layoutConfig;
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
+
   const MiBottomCard({
     super.key,
     required super.cubit,
@@ -33,7 +33,6 @@ class MiBottomCard extends MiStatelessWidget {
     required this.listKey,
     required this.searchable,
     required this.spacing,
-    required this.miFactory,
     required this.childComponent,
     required this.emptyDisplayText,
     required this.layoutConfig,
@@ -52,14 +51,12 @@ class MiBottomCard extends MiStatelessWidget {
     String? listKey,
     bool? searchable,
     double? spacing,
-    MiFactory? miFactory,
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
   })  : listKey = Param(listKey),
         searchable = Param(searchable),
         spacing = Param(spacing, DoubleHelper.get),
-        miFactory = cubit?.miFactory,
         childComponent = Param(childComponent),
         emptyDisplayText = Param(emptyDisplayText),
         layoutConfig = Param(layoutConfig),
@@ -73,7 +70,7 @@ class MiBottomCard extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     return DraggableScrollableSheet(
@@ -90,7 +87,6 @@ class MiBottomCard extends MiStatelessWidget {
               _buildBottomCard(
                 data: resolveParam(listKey),
                 searchable: resolveParam(searchable),
-                miFactory: miFactory,
                 childComponent: resolveParam(childComponent),
               ),
             ],
@@ -103,7 +99,6 @@ class MiBottomCard extends MiStatelessWidget {
   Widget _buildBottomCard({
     List? data,
     bool? searchable,
-    MiFactory? miFactory,
     Map? childComponent,
   }) {
     return Container(
@@ -172,8 +167,8 @@ class MiBottomCard extends MiStatelessWidget {
     var resolvedSpacing = resolveParam(spacing) ?? 20;
     Map newWidgetArgs =
         DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
-    Widget resolvedChildComponent = miFactory?.resolve(
-            resolveParam(childComponent, widgetArgs: newWidgetArgs),
+    Widget resolvedChildComponent = buildComponent(
+            resolveParam(childComponent, widgetArgs: newWidgetArgs) ?? {},
             newWidgetArgs) ??
         const SizedBox.shrink();
     return Padding(

@@ -4,8 +4,8 @@ import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/AxisHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiDivider extends MiStatelessWidget {
   final Param<Axis, String>? direction;
@@ -62,7 +62,7 @@ class MiDivider extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (resolveParam(dotted) == true) { 
+    if (resolveParam(dotted) == true) {
       return DottedLine(
         direction: resolveParam(direction) ?? Axis.horizontal,
         dashColor: resolveParam(color) ?? Colors.black,

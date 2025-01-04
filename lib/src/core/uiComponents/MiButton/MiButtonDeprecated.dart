@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiButton extends MiStatelessWidget {
   final Param<dynamic, String>? action;

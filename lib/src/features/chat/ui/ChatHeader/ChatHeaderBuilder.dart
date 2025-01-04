@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'ChatHeader.dart';
@@ -17,13 +17,14 @@ class ChatHeaderBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return ChatHeader(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -35,10 +36,12 @@ class ChatHeaderBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       image: Param.nullable<String, String>(component['image']),
       name: Param.nullable<String, String>(component['name']),
-      profileTapAction: Param.nullable<String, String>(component['profileTapAction']),
-      backButtonRoute: Param.nullable<String, String>(component['backButtonRoute']),
+      profileTapAction:
+          Param.nullable<String, String>(component['profileTapAction']),
+      backButtonRoute:
+          Param.nullable<String, String>(component['backButtonRoute']),
       trailingButtons: Param.nullable<List, List>(
-          factory.resolve(component['trailingButtons'], widgetArgs)),
+          factory.resolve(component['trailingButtons'], cubit, widgetArgs)),
     );
   }
 }

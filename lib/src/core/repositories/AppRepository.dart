@@ -1,22 +1,33 @@
 import 'dart:async';
 
 import 'package:misrut_core/misrut_core.dart';
+import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class AppRepository {
   final APIRepository _apiRepository;
   final _controller = StreamController<AppStatus>.broadcast();
-  final Future<Map?> Function(APIRepository apiRepository) _getAppConfig;
-  Map? _appConfig;
-
   AppStatus status = AppStatus.uninitialized;
+
+  Map? _appConfig;
+  MiFactory miFactory;
+  Map<String, MiAction> customActions;
+
   Stream<AppStatus> get statusStream => _controller.stream;
+
+  final Future<Map?> Function(APIRepository apiRepository) _getAppConfig;
 
   AppRepository({
     required APIRepository apiRepository,
     required Future<Map?> Function(APIRepository apiRepository) getAppConfig,
+    Map<String, IMiWidgetBuilder> customComponents = const {},
+    this.customActions = const {},
   })  : _appConfig = null,
         _getAppConfig = getAppConfig,
-        _apiRepository = apiRepository;
+        _apiRepository = apiRepository,
+        miFactory = MiFactory.custom(
+          additionalBuilders: customComponents,
+        );
 
   Map? get appConfig => _appConfig;
 

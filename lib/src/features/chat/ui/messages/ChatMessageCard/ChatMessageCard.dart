@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
 class ChatMessageCard extends MiStatelessWidget {
@@ -56,9 +56,7 @@ class ChatMessageCard extends MiStatelessWidget {
     return ChatMessageCardHelper.cardAlignment;
   }
 
-  dynamic getData() {
-    
-  }
+  dynamic getData() {}
 
   @override
   Widget? buildWidget(BuildContext context) {

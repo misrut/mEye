@@ -1,34 +1,31 @@
 class Param<T, E> {
+  final String key;
+  final E? defaultValue;
   final T? Function(E?)? helper;
-  final dynamic value;
-  final dynamic defaultValue;
+  final bool nullable;
+  final bool requiresBuild;
 
   const Param(
-    this.value, [
-    this.helper,
+    this.key, {
     this.defaultValue,
-  ]);
+    this.helper,
+    this.nullable = true,
+    this.requiresBuild = false,
+  });
 
   Param<T, E> copyWith({
+    String? value,
+    E? defaultValue,
     T? Function(E?)? helper,
-    dynamic value,
-    dynamic defaultValue,
+    bool? nullable,
+    bool? requiresBuild,
   }) {
     return Param<T, E>(
-      helper ?? this.helper,
-      value ?? this.value,
-      defaultValue ?? this.defaultValue,
+      value ?? this.key,
+      helper: helper ?? this.helper,
+      defaultValue: defaultValue ?? this.defaultValue,
+      nullable: nullable ?? this.nullable,
+      requiresBuild: requiresBuild ?? this.requiresBuild,
     );
-  }
-
-  static Param<T, E>? nullable<T, E>(
-    dynamic value, [
-    T? Function(E?)? helper,
-    dynamic defaultValue,
-  ]) {
-    if (value != null || defaultValue != null) {
-      return Param<T, E>(value, helper, defaultValue);
-    }
-    return null;
   }
 }

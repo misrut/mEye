@@ -1,29 +1,27 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/uiShared/MiLoadingPage.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
 class OrderSummaryCardBody extends MiStatefulWidget {
-  final dynamic data;
-  final bool active;
+  final Param<dynamic, dynamic> data = const Param('data');
+  final Param<bool, bool> active = const Param('active');
 
   const OrderSummaryCardBody({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.data,
-    required this.active,
+    required super.componentConfig,
   });
 
+  const OrderSummaryCardBody.builder(ComponentConfig componentConfig,
+      {super.key})
+      : super(componentConfig: componentConfig);
+
+  static const String componentName = 'orderSummaryCardBody';
   @override
-  String get componentName => 'orderSummaryCardBody';
+  String get getComponentName => componentName;
 
   @override
   State<OrderSummaryCardBody> createState() => _OrderSummaryCardBodyState();
@@ -34,6 +32,8 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
   bool saving = false;
   bool showFullDetails = false;
 
+  bool get active => resolveParam(widget.active) ?? false;
+
   EdgeInsets? get cardPadding {
     return const EdgeInsets.all(8);
   }
@@ -42,7 +42,7 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
   void initState() {
     super.initState();
     if (widget.cubit?.getData(key: "\${cart}", widgetArgs: {}) == null ||
-        !widget.active) {
+        !(resolveParam(widget.active) != false)) {
       editable = false;
     } else {
       editable = widget.cubit?.getData(
@@ -55,7 +55,7 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
 
   void updateEditable() {
     if (widget.cubit?.getData(key: "\${cart}", widgetArgs: {}) == null ||
-        !widget.active) {
+        !active) {
       editable = false;
     } else {
       editable = widget.cubit?.getData(
@@ -78,10 +78,10 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
       padding: cardPadding,
       alignment: ChatMessageCardHelper.cardAlignment,
       decoration: BoxDecoration(
-        color: resolveColor(ChatMessageCardHelper.cardColor(widget.active)),
+        color: resolveColor(ChatMessageCardHelper.cardColor(active)),
         borderRadius: BorderRadius.circular(16),
         border: ChatMessageCardHelper.cardBorder(
-          active: widget.active,
+          active: active,
           hasBorder: ChatMessageCardHelper.hasBorder,
           cubit: widget.cubit!,
         ),
@@ -112,7 +112,9 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
                   ),
                 ),
                 const Spacer(),
-                widget.active && !saving ? buildSaveButton() : const SizedBox.shrink(),
+                active && !saving
+                    ? buildSaveButton()
+                    : const SizedBox.shrink(),
               ],
             ),
             Padding(

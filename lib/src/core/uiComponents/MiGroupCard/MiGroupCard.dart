@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/WrapAlignment.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 class MiGroupCard extends MiStatelessWidget {
-  final MiFactory? miFactory;
   final Param<List, String>? listKey;
   final Param<double, num>? spacing;
   final Param<bool, bool>? searchable;
@@ -34,7 +33,6 @@ class MiGroupCard extends MiStatelessWidget {
     super.color,
     super.width,
     super.height,
-    required this.miFactory,
     required this.listKey,
     required this.spacing,
     required this.searchable,
@@ -65,7 +63,6 @@ class MiGroupCard extends MiStatelessWidget {
     String? titleColor,
     num? titleSize,
     List? buttons,
-    MiFactory? miFactory,
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
@@ -75,7 +72,6 @@ class MiGroupCard extends MiStatelessWidget {
         title = Param(title),
         titleSize = Param(titleSize, DoubleHelper.get),
         buttons = Param(buttons),
-        miFactory = cubit?.miFactory,
         childComponent = Param(childComponent),
         emptyDisplayText = Param(emptyDisplayText),
         layoutConfig = Param(layoutConfig),
@@ -90,7 +86,7 @@ class MiGroupCard extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     var resolvedTitleSize = resolveParam(titleSize) ?? 24;
@@ -106,7 +102,7 @@ class MiGroupCard extends MiStatelessWidget {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: resolveParam(title),
-                  color: resolveParam(titleColor)?? 't1',
+                  color: resolveParam(titleColor) ?? 't1',
                   size: resolvedTitleSize,
                   weight: 800,
                   maxLines: 2,
@@ -137,7 +133,6 @@ class MiGroupCard extends MiStatelessWidget {
           height: height,
           listKey: listKey,
           spacing: spacing,
-          miFactory: miFactory,
           childComponent: childComponent,
           searchable: searchable,
           emptyDisplayText: emptyDisplayText,

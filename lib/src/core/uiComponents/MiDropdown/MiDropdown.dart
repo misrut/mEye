@@ -2,7 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 

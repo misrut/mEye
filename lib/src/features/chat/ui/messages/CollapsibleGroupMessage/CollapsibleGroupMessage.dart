@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
@@ -109,22 +110,24 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required BoxConstraints constraints,
     required int index,
   }) {
-    return CollapsibleGroupCardBody(
+    return CollapsibleGroupCardBody.builder(ComponentConfig(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      padding: padding,
-      margin: margin,
-      alignment: alignment,
-      color: color,
-      width: width,
-      height: height,
-      data: data,
-      active: active,
-      groupCard: groupCard,
-      childCard: childCard,
-      innerChildListKey: innerChildListKey,
-      constraints: constraints,
-      index: index,
-    );
+      config: {
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "color": color,
+        "width": width,
+        "height": height,
+        "data": data,
+        "active": active,
+        "groupCard": groupCard,
+        "childCard": childCard,
+        "innerChildListKey": innerChildListKey,
+        "constraints": constraints,
+        "index": index,
+      },
+    ));
   }
 }

@@ -3,10 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiDrawer extends MiStatelessWidget {
   final Param<String, String>? imageUrl;
@@ -228,12 +229,14 @@ class MiDrawer extends MiStatelessWidget {
                       if (resolvedTile['icon'] != null)
                         Padding(
                           padding: const EdgeInsets.only(right: 16),
-                          child: MiIcon.internal(
+                          child: MiIcon.builder(ComponentConfig(
                             cubit: cubit,
-                            icon: resolvedTile['icon'],
-                            color: 'primary',
-                            size: 24,
-                          ),
+                            config: {
+                              "icon": resolvedTile['icon'],
+                              "color": 'primary',
+                              "size": 24,
+                            },
+                          )),
                         ),
                       Text(
                         resolvedTile['label'],
@@ -303,11 +306,15 @@ class MiDrawer extends MiStatelessWidget {
           if (tile['icon'] != null)
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: MiIcon.internal(
-                cubit: cubit,
-                icon: tile['icon'],
-                color: 'primary',
-                size: 28,
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": 'primary',
+                    "size": 28,
+                  },
+                ),
               ),
             ),
           Text(

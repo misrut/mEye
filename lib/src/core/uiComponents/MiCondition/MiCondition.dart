@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiCondition extends MiStatelessWidget {
   final Param? condition;
@@ -35,7 +35,7 @@ class MiCondition extends MiStatelessWidget {
         if (resolvedValue is Widget) {
           return resolvedValue;
         }
-        return cubit?.miFactory.resolve(resolvedValue, widgetArgs ?? {}) ??
+        return buildComponent(resolvedValue, widgetArgs ?? {}) ??
             const SizedBox.shrink();
       },
     );

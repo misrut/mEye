@@ -1,35 +1,40 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCondition/MiCondition.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MiColumn extends MiStatelessWidget {
-  final Param<List, List>? children;
-  final Param<double, num>? spacing;
-  final Param<MainAxisAlignment, String>? mainAxisAlignment;
-  final Param<CrossAxisAlignment, String>? crossAxisAlignment;
-  final Param<String, String>? layoutConfig;
+  final Param<List, List> children =
+      const Param('children', requiresBuild: true);
+  final Param<double, num> spacing =
+      const Param('spacing', helper: DoubleHelper.get, defaultValue: 20);
+  final Param<MainAxisAlignment, String> mainAxisAlignment = const Param(
+      'mainAxisAlignment',
+      helper: MainAxisAlignmentHelper.get,
+      defaultValue: "start");
+  final Param<CrossAxisAlignment, String> crossAxisAlignment = const Param(
+      'crossAxisAlignment',
+      helper: CrossAxisAlignmentHelper.get,
+      defaultValue: "start");
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
+
+  static const String componentName = 'column';
+  @override
+  String get getComponentName => componentName;
 
   const MiColumn({
     super.key,
-    super.cubit,
-    super.widgetArgs,
-    super.padding,
-    super.margin,
-    super.alignment,
-    super.color,
-    super.width,
-    super.height,
-    this.children,
-    this.spacing,
-    this.mainAxisAlignment,
-    this.crossAxisAlignment,
-    this.layoutConfig,
+    required super.componentConfig,
   });
+
+  const MiColumn.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   List<Widget> resolveChildren() {
     List<Widget> finalChildren = [];
@@ -66,22 +71,10 @@ class MiColumn extends MiStatelessWidget {
           return SizedBox(
             width: constraints.maxWidth,
             child: Column(
-              mainAxisAlignment: resolveParam(
-                    Param(
-                      mainAxisAlignment?.value,
-                      MainAxisAlignmentHelper.get,
-                      mainAxisAlignment?.defaultValue,
-                    ),
-                  ) ??
-                  MainAxisAlignment.start,
-              crossAxisAlignment: resolveParam(
-                    Param(
-                      crossAxisAlignment?.value,
-                      CrossAxisAlignmentHelper.get,
-                      crossAxisAlignment?.defaultValue,
-                    ),
-                  ) ??
-                  CrossAxisAlignment.start,
+              mainAxisAlignment:
+                  resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
+              crossAxisAlignment:
+                  resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
               children: applyPadding(
                     resolveChildren(),
                     resolveParam(spacing),
@@ -98,14 +91,8 @@ class MiColumn extends MiStatelessWidget {
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: resolveParam(spacing) ?? 20,
           crossAxisSpacing: resolveParam(spacing) ?? 20,
-          rowCrossAxisAlignment: resolveParam(
-                Param(
-                  crossAxisAlignment?.value,
-                  CrossAxisAlignmentHelper.get,
-                  crossAxisAlignment?.defaultValue,
-                ),
-              ) ??
-              CrossAxisAlignment.start,
+          rowCrossAxisAlignment:
+              resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
           builder: (context, index) {
             return resolvedList[index];
           },

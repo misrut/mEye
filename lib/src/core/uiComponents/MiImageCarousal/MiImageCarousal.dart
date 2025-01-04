@@ -3,8 +3,8 @@ import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
 // import 'package:fan_carousel_image_slider/fan_carousel_image_slider.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiImageCarousel extends MiStatelessWidget {
   final Param<List, List>? imageUrls;

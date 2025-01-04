@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
@@ -9,23 +10,25 @@ import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.d
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
-  final Param<Widget, Map>? header;
-  final Param<Map, Map>? progressBarConfig;
+  final Param<Widget, Map> header = const Param('header', requiresBuild: true);
+  final Param<Map, Map> progressBarConfig = const Param('progressBarConfig');
+
+  @override
+  Param<Color, String> get bgColor =>
+      const Param('bgColor', defaultValue: "white");
+
+  static const String componentName = 'chatPageLayout';
+  static const String typeValue = 'chat';
+  @override
+  String get getComponentName => componentName;
 
   const ChatPageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required super.bgColor,
-    required this.header,
-    required this.progressBarConfig,
+    required super.componentConfig,
   });
+
+  const ChatPageLayout.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   // @override
   // bool get listenToStateChanges => false;
@@ -53,8 +56,7 @@ class ChatPageLayout extends PageLayout {
                     child: CustomScrollView(
                       controller: (cubit as ChatCubit).scrollController,
                       slivers: [
-                        if (header is MiSliverAppBar)
-                          header,
+                        if (header is MiSliverAppBar) header,
                         if (resolveParam(progressBarConfig) != null)
                           SliverToBoxAdapter(
                             child: buildProgressBar(constraints),
@@ -214,17 +216,18 @@ class ChatPageLayout extends PageLayout {
                               width: 1,
                             ),
                           ),
-                          child: MiIcon.internal(
-                            cubit: cubit,
-                            widgetArgs: widgetArgs,
-                            icon: progressPoints[i]['icon'],
-                            color: i < currentPointIndex
-                                ? 'onTertiary'
-                                : i == currentPointIndex
-                                    ? 'tertiary'
-                                    : 'outline',
-                            size: 16,
-                          ),
+                          child: MiIcon.builder(ComponentConfig(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              config: {
+                                "icon": progressPoints[i]['icon'],
+                                "color": i < currentPointIndex
+                                    ? 'onTertiary'
+                                    : i == currentPointIndex
+                                        ? 'tertiary'
+                                        : 'outline',
+                                "size": 16,
+                              })),
                         ),
                       ),
                     ),

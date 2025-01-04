@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiToggleSwitch.dart';
@@ -17,13 +17,14 @@ class MiToggleSwitchBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiToggleSwitch(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -41,9 +42,9 @@ class MiToggleSwitchBuilder implements IMiWidgetBuilder {
       label: Param.nullable<String, String>(component['label']),
       tile: Param.nullable<bool, bool>(component['tile']),
       activeColor: Param.nullable<Color, String>(
-          component['activeColor'], factory.cubit.themeRepository.helper.get),
+          component['activeColor'], cubit.themeRepository.helper.get),
       inactiveColor: Param.nullable<Color, String>(
-          component['inactiveColor'], factory.cubit.themeRepository.helper.get),
+          component['inactiveColor'], cubit.themeRepository.helper.get),
       action: Param.nullable<dynamic, String>(component['actionName']),
     );
   }

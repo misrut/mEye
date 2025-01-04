@@ -1,82 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class CardWithBgPageLayout extends PageLayout {
-  final Param<Widget, Map>? header;
-  final Param<List<Widget>, List>? body;
-  final Param<double, num>? bodySpacing;
-  final Param<Widget, Map>? footer;
-  final Param<bool, bool>? canRefresh;
-  final Param<CrossAxisAlignment, String>? crossAxisAlignment;
-  final Param<MainAxisAlignment, String>? mainAxisAlignment;
+  final Param<Widget, Map> header = const Param('header');
+  final Param<List<Widget>, List> body = const Param('body');
+  final Param<double, num> bodySpacing = const Param('bodySpacing', helper: DoubleHelper.get);
+  final Param<Widget, Map> footer = const Param('footer');
+  final Param<bool, bool> canRefresh = const Param('canRefresh');
+  final Param<CrossAxisAlignment, String> crossAxisAlignment = const Param('crossAxisAlignment', helper: CrossAxisAlignmentHelper.get);
+  final Param<MainAxisAlignment, String> mainAxisAlignment = const Param('mainAxisAlignment', helper: MainAxisAlignmentHelper.get);
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
+
+  static const String componentName = 'cardWithBgPageLayout';
+  static const String typeValue = 'cardWithBg';
+  @override
+  String get getComponentName => componentName;
 
   const CardWithBgPageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required super.bgColor,
-    required this.header,
-    required this.body,
-    required this.bodySpacing,
-    required this.footer,
-    required this.canRefresh,
-    required this.crossAxisAlignment,
-    required this.mainAxisAlignment,
+    required super.componentConfig,
   });
-
-  CardWithBgPageLayout.internal({
-    super.key,
-    super.cubit,
-    super.widgetArgs,
-    String? color,
-    num? width,
-    num? height,
-    List? padding,
-    List? margin,
-    String? alignment,
-    String? bgColor,
-    Widget? header,
-    List<Widget>? body,
-    double? bodySpacing,
-    Widget? footer,
-    bool? canRefresh,
-    String? crossAxisAlignment,
-    String? mainAxisAlignment,
-  })  : header = Param(header),
-        body = Param(body),
-        bodySpacing = Param(bodySpacing),
-        footer = Param(footer),
-        canRefresh = Param(canRefresh),
-        crossAxisAlignment = Param(
-          crossAxisAlignment,
-          CrossAxisAlignmentHelper.get,
-        ),
-        mainAxisAlignment = Param(
-          mainAxisAlignment,
-          MainAxisAlignmentHelper.get,
-        ),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          bgColor: Param(bgColor, cubit?.themeRepository.helper.get),
-        );
+  
+  const CardWithBgPageLayout.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -88,7 +40,7 @@ class CardWithBgPageLayout extends PageLayout {
         ),
       ),
     );
-    if (bgColor?.value == 'circles') {
+    if (getRawValue(bgColor) == 'circles') {
       return buildPageWithCircles(page);
     }
     return Container(
@@ -145,7 +97,7 @@ class CardWithBgPageLayout extends PageLayout {
               ),
             ),
             Container(
-              color: bgColor?.value == 'circles'
+              color: getRawValue(bgColor) == 'circles'
                   ? null
                   : resolveParam(bgColor) ?? resolveColor('bgColor'),
               child: page,
@@ -174,14 +126,16 @@ class CardWithBgPageLayout extends PageLayout {
             mainAxisAlignment:
                 resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
             children: [
-              if (body != null)
-                MiColumn(
-                  crossAxisAlignment: crossAxisAlignment,
-                  mainAxisAlignment: mainAxisAlignment,
-                  cubit: cubit,
-                  children: body,
-                  spacing: const Param(0, DoubleHelper.get),
-                ),
+              if (resolveParam(body) != null)
+                MiColumn.builder(componentConfig.copyWith(
+                  config: {
+                    "children": resolveParam(body),
+                    "spacing": resolveParam(bodySpacing) ?? 20,
+                    "crossAxisAlignment": resolveParam(crossAxisAlignment),
+                    "mainAxisAlignment": resolveParam(mainAxisAlignment),
+                    "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
+                  },
+                )),
             ],
           ),
         ),

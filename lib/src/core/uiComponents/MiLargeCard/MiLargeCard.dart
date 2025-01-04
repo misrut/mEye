@@ -1,7 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
@@ -113,24 +114,28 @@ class MiLargeCard extends MiStatefulWidgetOld {
                 if (resolveParam(highlightLine1) != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.internal(
+                    child: MiText.builder(ComponentConfig(
                       cubit: cubit,
                       widgetArgs: widgetArgs,
-                      text: resolveParam(highlightLine1),
-                      weight: 700,
-                      size: 16,
-                    ),
+                      config: {
+                        'text': resolveParam(highlightLine1),
+                        'size': 16,
+                        'weight': 700,
+                      },
+                    )),
                   ),
                 if (resolveParam(highlightLine2) != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.internal(
+                    child: MiText.builder(ComponentConfig(
                       cubit: cubit,
                       widgetArgs: widgetArgs,
-                      text: resolveParam(highlightLine2),
-                      weight: 600,
-                      size: 14,
-                    ),
+                      config: {
+                        'text': resolveParam(highlightLine2),
+                        'weight': 600,
+                        'size': 14,
+                      },
+                    )),
                   ),
                 ..._resolvedSections(constraints, resolveParam(sections)),
                 const SizedBox(height: 8),

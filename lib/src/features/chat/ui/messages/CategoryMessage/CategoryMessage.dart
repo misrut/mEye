@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'CategoryCard.dart';
@@ -26,8 +26,6 @@ class CategoryMessage extends ChatMessageCardList {
     required super.data,
     required this.action,
   });
-
-
 
   @override
   Widget? buildCard({

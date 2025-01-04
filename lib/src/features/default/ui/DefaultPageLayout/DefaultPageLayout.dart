@@ -2,52 +2,41 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class DefaultPageLayout extends PageLayout {
-  final Param<Widget, Map>? header;
-  final Param<List<Widget>, List>? body;
-  final Param<double, num>? bodySpacing;
-  final Param<Widget, Map>? footer;
-  final Param<bool, bool>? canRefresh;
-  final Param<String, String>? layoutConfig;
-  final Param<List<Widget>, List>? buttons;
-  final Param<Map, Map>? floatingActionButton;
-  final Param<String, String>? popRoute;
+  final Param<Widget, Map> header = const Param('header', requiresBuild: true);
+  final Param<List, List> body = const Param('body', requiresBuild: true);
+  final Param<double, num> bodySpacing = const Param('bodySpacing');
+  final Param<Widget, Map> footer = const Param('footer');
+  final Param<bool, bool> canRefresh = const Param('canRefresh');
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
+  final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
+  final Param<Map, Map> floatingActionButton =
+      const Param('floatingActionButton');
+  final Param<String, String> popRoute = const Param('popRoute');
+
+  static const String componentName = 'defaultPageLayout';
+  static const String typeValue = 'default';
+  @override
+  String get getComponentName => componentName;
 
   const DefaultPageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required super.bgColor,
-    required this.header,
-    required this.body,
-    required this.bodySpacing,
-    required this.footer,
-    required this.canRefresh,
-    required this.layoutConfig,
-    required this.buttons,
-    required this.floatingActionButton,
-    required this.popRoute,
+    required super.componentConfig,
   });
 
+  const DefaultPageLayout.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
   DefaultPageLayout.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -64,23 +53,29 @@ class DefaultPageLayout extends PageLayout {
     List<Widget>? buttons,
     Map? floatingActionButton,
     String? popRoute,
-  })  : header = Param(header),
-        body = Param(body),
-        bodySpacing = Param(bodySpacing),
-        footer = Param(footer),
-        canRefresh = Param(canRefresh),
-        layoutConfig = Param(layoutConfig),
-        buttons = Param(buttons),
-        floatingActionButton = Param(floatingActionButton),
-        popRoute = Param(popRoute),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          bgColor: Param(bgColor, cubit?.themeRepository.helper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "bgColor": bgColor,
+              "header": header,
+              "body": body,
+              "bodySpacing": bodySpacing,
+              "footer": footer,
+              "canRefresh": canRefresh,
+              "layoutConfig": layoutConfig,
+              "buttons": buttons,
+              "floatingActionButton": floatingActionButton,
+              "popRoute": popRoute,
+            },
+          ),
         );
 
   @override
@@ -167,31 +162,26 @@ class DefaultPageLayout extends PageLayout {
       children: [
         resolveParam(header) ?? const SizedBox.shrink(),
         const SizedBox(height: 8),
-        if (body != null)
-          MiPadding(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            padding: padding ?? const Param([20, 0], EdgeInsetsHelper.get),
-            child: Param(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MiColumn(
-                    cubit: cubit,
-                    children: body,
-                    spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
-                    layoutConfig: layoutConfig ?? const Param('3-1'),
-                  ),
-                  SizedBox(height: resolveParam(bodySpacing) ?? 20),
-                  MiColumn(
-                    cubit: cubit,
-                    children: buttons,
-                    spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
-                    layoutConfig: layoutConfig ?? const Param('1'),
-                  ),
-                ],
-              ),
+        if (resolveParam(body) != null)
+          Padding(
+            padding: resolveParam(padding) ??
+                const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                MiColumn.builder(componentConfig.copyWith(
+                  config: {
+                    "children": resolveParam(body),
+                    "spacing": resolveParam(bodySpacing) ?? 20,
+                    "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
+                  },
+                )),
+                SizedBox(height: resolveParam(bodySpacing) ?? 20),
+                Column(
+                  children: (resolveParam(buttons))?.cast<Widget>() ?? [],
+                ),
+              ],
             ),
           ),
         const SizedBox(height: 16),

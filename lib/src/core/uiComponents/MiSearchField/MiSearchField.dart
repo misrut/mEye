@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
 class MiSearchField extends MiStatelessWidget {
@@ -24,7 +24,6 @@ class MiSearchField extends MiStatelessWidget {
   final Param<List, List>? props;
   final Param<String, String>? nestedListKey;
   final Param<List, List>? nestedProps;
-
 
   const MiSearchField({
     super.key,

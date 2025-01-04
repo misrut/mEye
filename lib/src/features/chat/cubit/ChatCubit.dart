@@ -21,7 +21,6 @@ import 'package:misrut_core/src/features/chat/actions/SetSuggestions.dart';
 import 'package:misrut_core/src/features/chat/actions/SetTextField.dart';
 import 'package:misrut_core/src/features/chat/actions/UpdateInactiveIndex.dart';
 import 'package:misrut_core/src/features/chat/ui/ChatHeader/ChatHeaderBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayoutBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
@@ -114,7 +113,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   @override
   Map<String, IMiWidgetBuilder>? getAdditionalBuilders() {
     Map<String, IMiWidgetBuilder>? additionalBuilders = {
-      ChatPageLayoutBuilder.componentName: const ChatPageLayoutBuilder(),
+      // ChatPageLayoutBuilder.componentName: const ChatPageLayoutBuilder(),
       ChatHeaderBuilder.componentName: const ChatHeaderBuilder(),
       MessageBuilder.componentName: const MessageBuilder(),
       ChatMessageCardListBuilder.componentName:

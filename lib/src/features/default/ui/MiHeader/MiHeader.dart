@@ -1,36 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/FontWeight.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class MiHeader extends MiStatelessWidget {
-  final Param<Widget, Map>? leading;
-  final Param<String, String>? title;
-  final Param<List, List>? actions;
-  final Param<Widget, Map>? searchBar;
-  final Param<String, String>? popRoute;
+  final Param<Widget, Map> leading = const Param('leading', requiresBuild: true);
+  final Param<String, String> title = const Param('title');
+  final Param<List, List> actions = const Param('actions');
+  final Param<Widget, Map> searchBar = const Param('searchBar', requiresBuild: true);
+  final Param<String, String> popRoute = const Param('popRoute');
+
+  static const String componentName = 'header';
+  @override
+  String get getComponentName => componentName;
 
   const MiHeader({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.leading,
-    required this.title,
-    required this.actions,
-    required this.searchBar,
-    required this.popRoute,
+    required super.componentConfig,
   });
+
+  const MiHeader.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -72,13 +65,20 @@ class MiHeader extends MiStatelessWidget {
           ),
           const SizedBox(height: 4),
           MiText(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            text: title,
-            margin: const Param([20, 0], EdgeInsetsHelper.get),
-            size: const Param(24, DoubleHelper.get),
-            weight: const Param(800, FontWeightHelper.get),
-            color: Param('t1', cubit?.themeRepository.helper.get),
+            // text: title,
+            // margin: const Param([20, 0], EdgeInsetsHelper.get),
+            // size: const Param(24, DoubleHelper.get),
+            // weight: const Param(800, FontWeightHelper.get),
+            // color: Param('t1', cubit?.themeRepository.helper.get),
+            componentConfig: componentConfig.copyWith(
+              config: {
+                'text': resolveParam(title),
+                'margin': const [20, 0],
+                'size': 24,
+                'weight': 800,
+                'color': 't1',
+              },
+            ),
           )
         ],
       ),

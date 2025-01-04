@@ -3,8 +3,8 @@ import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/WrapAlignment.dart';
 import 'package:misrut_core/src/core/helpers/WrapCrossAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiRow extends MiStatelessWidget {
   final Param<List, List>? children;

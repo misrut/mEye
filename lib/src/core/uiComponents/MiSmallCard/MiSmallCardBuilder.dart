@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 import 'MiSmallCard.dart';
 
@@ -19,13 +19,14 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiSmallCard(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
+          component['color'], cubit.themeRepository.helper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       padding: Param.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
@@ -37,33 +38,37 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       line1: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line1'],
         lineDefault: _line1TextDefault,
       )),
       line2: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line2'],
         lineDefault: _line2TextDefault,
       )),
       line3: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line3'],
         lineDefault: _line3TextDefault,
       )),
       line4: Param.nullable<Widget, Map>(_processLine(
         factory: factory,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         line: component['line4'],
         lineDefault: _line4TextDefault,
       )),
       button1: Param.nullable<Widget, Map>(
-        factory.resolve(component['button1'], widgetArgs),
+        factory.resolve(component['button1'], cubit, widgetArgs),
       ),
       button2: Param.nullable<Widget, Map>(
-        factory.resolve(component['button2'], widgetArgs),
+        factory.resolve(component['button2'], cubit, widgetArgs),
       ),
       action: Param.nullable<dynamic, String>(component['actionName']),
       image: Param.nullable<List, String>(component['image']),
@@ -72,12 +77,13 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
       borderWidth: Param.nullable<double, num>(
           component['borderWidth'], DoubleHelper.get),
       borderColor: Param.nullable<Color, String>(
-          component['borderColor'], factory.cubit.themeRepository.helper.get),
+          component['borderColor'], cubit.themeRepository.helper.get),
     );
   }
 
   Widget? _processLine({
     required MiFactory factory,
+    required MiCubit cubit,
     required Map widgetArgs,
     required dynamic line,
     required Map lineDefault,
@@ -95,11 +101,11 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
         ];
       }
       newLine = newLine
-          .map((e) => factory.resolve(e, widgetArgs))
+          .map((e) => factory.resolve(e, cubit, widgetArgs))
           .whereType<Widget>()
           .toList();
       return MiRow(
-        cubit: factory.cubit,
+        cubit: cubit,
         widgetArgs: widgetArgs,
         children: Param.nullable<List<Widget>, List>(newLine),
         spacing: const Param<double, num>(12, DoubleHelper.get),
@@ -119,8 +125,7 @@ class MiSmallCardBuilder implements IMiWidgetBuilder {
         'component': 'text',
         'text': item,
       };
-    } else if (item is Map &&
-        item['component'] == MiTextBuilder.componentName) {
+    } else if (item is Map && item['component'] == MiText.componentName) {
       text = item;
     }
     if (text != null) {

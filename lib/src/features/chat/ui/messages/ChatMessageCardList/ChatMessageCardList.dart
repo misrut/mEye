@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
 
@@ -102,7 +102,7 @@ class ChatMessageCardList extends Message {
     if (resolvedCard != null) {
       resolvedCard['active'] = active;
       resolvedCard['data'] = data;
-      return cubit?.miFactory.resolve(resolvedCard, widgetArgs);
+      return buildComponent(resolvedCard, widgetArgs);
     }
     return null;
   }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiDefaultBottomSheet extends IMiBottomSheet {
@@ -42,6 +42,7 @@ class MiDefaultBottomSheet extends IMiBottomSheet {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ?? const SizedBox.shrink();
+    return cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ??
+        const SizedBox.shrink();
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
+import 'package:misrut_core/src/core/helpers/WidgetHelperDeprecated.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatMessageCardHelper {
@@ -12,7 +12,7 @@ class ChatMessageCardHelper {
     }
   }
 
-  static String? onCardColor(bool active) { 
+  static String? onCardColor(bool active) {
     if (active) {
       return 'primary';
     } else {

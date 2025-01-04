@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/StateVariable.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 export 'package:misrut_core/src/core/models/StateVariable.dart';
 

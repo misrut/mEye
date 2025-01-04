@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiGroupCardList extends MiStatelessWidget {
@@ -18,7 +18,6 @@ class MiGroupCardList extends MiStatelessWidget {
   final Param<String, String>? titleColor;
   final Param<double, num>? titleSize;
   final Param<List, List>? buttons;
-  final MiFactory? miFactory;
   final Param<Map, Map>? childComponent;
 
   const MiGroupCardList({
@@ -40,7 +39,6 @@ class MiGroupCardList extends MiStatelessWidget {
     required this.titleColor,
     required this.titleSize,
     required this.buttons,
-    required this.miFactory,
     required this.childComponent,
   });
 
@@ -63,7 +61,6 @@ class MiGroupCardList extends MiStatelessWidget {
     String? titleColor,
     num? titleSize,
     List? buttons,
-    MiFactory? miFactory,
     Map? childComponent,
   })  : listKey = Param(listKey),
         innerListKey = Param(innerListKey),
@@ -74,7 +71,6 @@ class MiGroupCardList extends MiStatelessWidget {
         titleColor = Param(titleColor),
         titleSize = Param(titleSize, DoubleHelper.get),
         buttons = Param(buttons),
-        miFactory = cubit?.miFactory,
         childComponent = Param(childComponent),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
@@ -87,7 +83,7 @@ class MiGroupCardList extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     var resolvedSpacing = resolveParam(spacing) ?? 16;
@@ -106,9 +102,8 @@ class MiGroupCardList extends MiStatelessWidget {
                       resolveParam(listKey)?[index]?['match'] == false) {
                     return const SizedBox.shrink();
                   }
-                  Map newWidgetArgs =
-                      DataUtil.updateWidgetArgs(
-                          widgetArgs, [listKey?.value, '\${[$index]}']);
+                  Map newWidgetArgs = DataUtil.updateWidgetArgs(
+                      widgetArgs, [listKey?.value, '\${[$index]}']);
                   return Padding(
                     padding: EdgeInsets.only(bottom: resolvedSpacing),
                     child: MiGroupCard(
@@ -121,7 +116,6 @@ class MiGroupCardList extends MiStatelessWidget {
                       titleColor: titleColor,
                       titleSize: titleSize,
                       buttons: buttons,
-                      miFactory: miFactory,
                       childComponent: childComponent,
                     ),
                   );

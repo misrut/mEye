@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 class MiButton extends MiStatelessWidget {
   final Param<dynamic, String>? action;
@@ -79,7 +79,7 @@ class MiButton extends MiStatelessWidget {
     Widget? resolvedLabel;
     Map? textConfig = IMiWidgetBuilder.applyDefault(
       item: label,
-      componentName: MiTextBuilder.componentName,
+      componentName: MiText.componentName,
       defaults: {
         'size': getTextSize(large: large),
         'weight': 600,
@@ -92,7 +92,7 @@ class MiButton extends MiStatelessWidget {
     Widget? resolvedIcon;
     Map? iconConfig = IMiWidgetBuilder.applyDefault(
       item: icon,
-      componentName: MiIconBuilder.componentName,
+      componentName: MiIcon.componentName,
       defaults: {
         'size': getIconSize(label: label, type: type),
         'color': getOnSurfaceColor(color: color, type: type),
