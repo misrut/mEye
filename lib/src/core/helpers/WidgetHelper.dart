@@ -112,7 +112,7 @@ class WidgetHelper {
     if (param.helper != null && value is E) {
       return param.helper!(value);
     }
-    if (T == Color) {
+    if (T == Color  && value is String) {
       return (resolveColor(color: value, cubit: componentConfig.cubit) as T?);
     }
     if (param.requiresBuild) {
