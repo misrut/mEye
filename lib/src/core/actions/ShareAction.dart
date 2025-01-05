@@ -26,6 +26,9 @@ class ShareAction extends MiAction {
     String? pdf = resolve(action['pdf'], cubit, data, widgetArgs);
     String? pdfName =
         resolve(action['pdfName'], cubit, data, widgetArgs) ?? "SharedDocument";
+    String? xlsx = resolve(action['xlsx'], cubit, data, widgetArgs);
+    String? xlsxName = resolve(action['xlsxName'], cubit, data, widgetArgs) ??
+        "SharedDocument";
 
     if (pdf != null) {
       try {
@@ -46,6 +49,26 @@ class ShareAction extends MiAction {
         );
       } catch (e) {
         print("Error decoding or sharing PDF: $e");
+      }
+    } else if (xlsx != null) {
+      try {
+        List<int> xlsxBytes = base64.decode(xlsx);
+        final directory = await getTemporaryDirectory();
+        File xlsxFile = File('${directory.path}/$xlsxName.xlsx');
+        await xlsxFile.writeAsBytes(xlsxBytes);
+
+        if (!(await xlsxFile.exists())) {
+          return data;
+        }
+        if ((await xlsxFile.length()) == 0) {
+          return data;
+        }
+        await Share.shareXFiles(
+          [XFile(xlsxFile.path, mimeType: 'application/xlsx')],
+          text: text,
+        );
+      } catch (e) {
+        print("Error decoding or sharing xlsx: $e");
       }
     } else if (base64Image != null) {
       try {
