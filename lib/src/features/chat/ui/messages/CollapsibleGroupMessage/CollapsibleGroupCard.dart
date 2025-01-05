@@ -340,7 +340,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                                       "component": "cartAddButton",
                                       "productData": "\${this}",
                                       "alignment": "centerRight",
-                                      "active": widget.active,
+                                      "active": resolveParam(widget.active),
                                     },
                                   ],
                                 }
