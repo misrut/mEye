@@ -10,7 +10,7 @@ class MiHeader extends MiStatelessWidget {
   final Param<Widget, Map> leading =
       const Param('leading', requiresBuild: true);
   final Param<String, String> title = const Param('title');
-  final Param<List, List> actions = const Param('actions');
+  final Param<List, List> actions = const Param('actions',requiresBuild: true);
   final Param<Widget, Map> searchBar =
       const Param('searchBar', requiresBuild: true);
   final Param<String, String> popRoute = const Param('popRoute');
