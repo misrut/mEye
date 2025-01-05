@@ -41,7 +41,7 @@ class OrderSummaryMessage extends Message {
         "color": color,
         "width": width,
         "height": height,
-        "data": data,
+        "data": data?.value,
         "active": active,
         "index": index,
       },
