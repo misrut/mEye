@@ -164,29 +164,31 @@ class MiReorderList extends MiStatelessWidget {
                 child: Column(
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              line1 != null
-                                  ? Text(
-                                      line1,
-                                      style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500),
-                                    )
-                                  : const SizedBox.shrink(),
-                              line2 != null
-                                  ? Text(
-                                      line2,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ],
+                        Flexible(
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                line1 != null
+                                    ? Text(
+                                        line1,
+                                        style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    : const SizedBox.shrink(),
+                                line2 != null
+                                    ? Text(
+                                        line2,
+                                      )
+                                    : const SizedBox.shrink(),
+                              ],
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         const Icon(Icons.reorder),
                       ],
                     )
