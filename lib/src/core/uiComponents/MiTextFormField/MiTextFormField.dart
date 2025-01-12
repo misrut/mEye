@@ -282,6 +282,7 @@ class MiTextFormField extends MiStatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           decoration: InputDecoration(
+            alignLabelWithHint: true,
             label: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
