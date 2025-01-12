@@ -35,7 +35,6 @@ class DefaultPageLayout extends PageLayout {
 
   const DefaultPageLayout.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
-
   DefaultPageLayout.internal({
     super.key,
     MiCubit? cubit,
@@ -84,9 +83,12 @@ class DefaultPageLayout extends PageLayout {
   @override
   Widget responsiveWrapper(BuildContext context, Widget page) {
     if (kIsWeb) {
-      return SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: page,
+      return scaffoldWrapper(
+        context: context,
+        body: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: page,
+        ),
       );
     }
     return page;
@@ -94,50 +96,39 @@ class DefaultPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        if (resolveParam(popRoute) != null) {
-          GoRouter.of(context).go(resolveParam(popRoute)!);
-        }
-        return true;
-      },
-      child: Builder(
-        builder: (context) {
-          if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
-            return scaffoldWrapper(
-              context: context,
-              body: LiquidPullToRefresh(
-                onRefresh: () async {
-                  cubit?.invokeAction(
-                      action: "refresh", widgetArgs: widgetArgs);
-                },
-                color: resolveColor('accent'),
-                backgroundColor: resolveColor('white'),
-                showChildOpacityTransition: false,
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(
-                      parent: AlwaysScrollableScrollPhysics()),
-                  child: getPage(),
-                ),
-              ),
-            );
+    if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
+      return WillPopScope(
+        onWillPop: () async {
+          if (resolveParam(popRoute) != null) {
+            GoRouter.of(context).go(resolveParam(popRoute!)!);
           }
-          if (!kIsWeb) {
-            return SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: scaffoldWrapper(
-                context: context,
-                body: getPage(),
-              ),
-            );
-          }
-          return scaffoldWrapper(
-            context: context,
-            body: getPage(),
-          );
+          return true;
         },
-      ),
-    );
+        child: scaffoldWrapper(
+          context: context,
+          body: LiquidPullToRefresh(
+            onRefresh: () async {
+              cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
+            },
+            color: resolveColor('accent'),
+            backgroundColor: resolveColor('white'),
+            showChildOpacityTransition: false,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics()),
+              child: getPage(),
+            ),
+          ),
+        ),
+      );
+    }
+    if (!kIsWeb) {
+      return SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: getPage(),
+      );
+    }
+    return getPage();
   }
 
   Widget scaffoldWrapper({
