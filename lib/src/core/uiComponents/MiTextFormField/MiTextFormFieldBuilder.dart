@@ -54,6 +54,7 @@ class MiTextFormFieldBuilder implements IMiWidgetBuilder {
       focusBorderColor: Param.nullable(
           component['focusBorderColor'], cubit.themeRepository.helper.get),
       onChangedAction: Param.nullable(component['onChangedAction']),
+      maxLines: Param.nullable(component['maxLines']),
       // controller: TextEditingController(),
     );
   }

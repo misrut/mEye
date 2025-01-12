@@ -23,6 +23,7 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<String, String>? validationMessage;
   final Param<bool, bool>? enabled;
   final Param? onChangedAction;
+  final Param<int, int>? maxLines;
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;
@@ -57,6 +58,7 @@ class MiTextFormField extends MiStatelessWidget {
     this.validationMessage,
     this.enabled,
     this.onChangedAction,
+    this.maxLines,
     this.validator,
     this.onChanged,
     this.controller,
@@ -79,6 +81,7 @@ class MiTextFormField extends MiStatelessWidget {
     String? value,
     String? valueType,
     String? keyboardType,
+    int? maxLines,
     String? fillColor,
     bool? roundBorders,
     num? borderRadius,
@@ -110,6 +113,7 @@ class MiTextFormField extends MiStatelessWidget {
         validationMessage = Param(validationMessage),
         enabled = Param(enabled),
         onChangedAction = Param(onChangedAction),
+        maxLines = Param(maxLines),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -227,6 +231,7 @@ class MiTextFormField extends MiStatelessWidget {
           initialValue: resolvedInitialValue,
           cursorColor: resolveColor('accent'),
           keyboardType: resolveParam(keyboardType),
+          maxLines: resolveParam(maxLines),
           autovalidateMode: resolvedOnChangedAction != null
               ? AutovalidateMode.onUserInteraction
               : AutovalidateMode.disabled,
