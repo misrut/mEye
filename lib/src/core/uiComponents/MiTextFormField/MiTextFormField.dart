@@ -231,7 +231,7 @@ class MiTextFormField extends MiStatelessWidget {
           initialValue: resolvedInitialValue,
           cursorColor: resolveColor('accent'),
           keyboardType: resolveParam(keyboardType),
-          maxLines: resolveParam(maxLines),
+          maxLines: resolveParam(maxLines) ?? 1,
           autovalidateMode: resolvedOnChangedAction != null
               ? AutovalidateMode.onUserInteraction
               : AutovalidateMode.disabled,
