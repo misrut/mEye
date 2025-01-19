@@ -13,37 +13,35 @@ class StringManipulatorAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    String? string = resolve(action['string'], cubit, data, widgetArgs);
-    if (string != null) {
-      var result = switch (action['method']) {
-        'split' => split(
-            string: string,
-            pattern: action['pattern'],
-          ),
-        'iterateAndAppend' => iterateAndAppend(
-            cubit: cubit,
-            list: resolve(action['list'], cubit, data, widgetArgs),
-            itemKey: action['itemKey'],
-            initialString:
-                resolve(action['initialString'], cubit, data, widgetArgs),
-            seperator: resolve(action['seperator'], cubit, data, widgetArgs),
-          ),
-        _ => null
-      };
-      updateValue(
-        key: action['result'],
-        value: result,
-        data: data,
-        widgetArgs: widgetArgs,
-      );
-    }
+    var result = switch (action['method']) {
+      'split' => split(
+          string: resolve(action['string'], cubit, data, widgetArgs),
+          pattern: action['pattern'],
+        ),
+      'iterateAndAppend' => iterateAndAppend(
+          cubit: cubit,
+          list: resolve(action['list'], cubit, data, widgetArgs),
+          itemKey: action['itemKey'],
+          initialString:
+              resolve(action['initialString'], cubit, data, widgetArgs),
+          seperator: resolve(action['seperator'], cubit, data, widgetArgs),
+        ),
+      _ => null
+    };
+    updateValue(
+      key: action['result'],
+      value: result,
+      data: data,
+      widgetArgs: widgetArgs,
+    );
     return data;
   }
 
   dynamic split({
-    required String string,
+    required String? string,
     String? pattern,
   }) {
+    if (string == null) return null;
     return string.split(pattern ?? ' ');
   }
 
