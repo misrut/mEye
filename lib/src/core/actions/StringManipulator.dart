@@ -14,17 +14,16 @@ class StringManipulatorAction extends MiAction {
     Map data,
   ) async {
     String? string = resolve(action['string'], cubit, data, widgetArgs);
-    String? pattern = action['pattern'];
     if (string != null) {
       var result = switch (action['method']) {
         'split' => split(
             string: string,
-            pattern: pattern,
+            pattern: action['pattern'],
           ),
         'iterateAndAppend' => iterateAndAppend(
             cubit: cubit,
             list: resolve(action['list'], cubit, data, widgetArgs),
-            key: action['key'],
+            itemKey: action['itemKey'],
             initialString:
                 resolve(action['initialString'], cubit, data, widgetArgs),
             seperator: resolve(action['seperator'], cubit, data, widgetArgs),
@@ -51,15 +50,15 @@ class StringManipulatorAction extends MiAction {
   dynamic iterateAndAppend({
     required MiCubit cubit,
     required List list,
-    required String? key,
+    required String? itemKey,
     required String? initialString,
     required String? seperator,
   }) {
     String finalStr = initialString ?? '';
     for (var element in list) {
-      if (key != null && element is Map) {
+      if (itemKey != null && element is Map) {
         element =
-            getValue(key: key, data: element, cubit: cubit, widgetArgs: {});
+            getValue(key: itemKey, data: element, cubit: cubit, widgetArgs: {});
       }
       if (element is String) {
         finalStr += "${seperator ?? " "}$element";
