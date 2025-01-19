@@ -21,6 +21,14 @@ class StringManipulatorAction extends MiAction {
             string: string,
             pattern: pattern,
           ),
+        'iterateAndAppend' => iterateAndAppend(
+            cubit: cubit,
+            list: resolve(action['list'], cubit, data, widgetArgs),
+            key: action['key'],
+            initialString:
+                resolve(action['initialString'], cubit, data, widgetArgs),
+            seperator: resolve(action['seperator'], cubit, data, widgetArgs),
+          ),
         _ => null
       };
       updateValue(
@@ -38,5 +46,25 @@ class StringManipulatorAction extends MiAction {
     String? pattern,
   }) {
     return string.split(pattern ?? ' ');
+  }
+
+  dynamic iterateAndAppend({
+    required MiCubit cubit,
+    required List list,
+    required String? key,
+    required String? initialString,
+    required String? seperator,
+  }) {
+    String finalStr = initialString ?? '';
+    for (var element in list) {
+      if (key != null && element is Map) {
+        element =
+            getValue(key: key, data: element, cubit: cubit, widgetArgs: {});
+      }
+      if (element is String) {
+        finalStr += "${seperator ?? " "}$element";
+      }
+    }
+    return finalStr;
   }
 }
