@@ -139,7 +139,7 @@ class DefaultPageLayout extends PageLayout {
     dynamic floatingActionButtonAction =
         resolve(floatingActionButton?['actionName']);
     return Scaffold(
-      backgroundColor: resolveColor('bgColor'),
+      backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
       floatingActionButton: floatingActionButton == null
           ? null
           : FloatingActionButton(
