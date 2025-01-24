@@ -39,7 +39,7 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
       "body": [
         {
           "component": "searchField",
-          "listKey": "\${itemResponse.ITEMS}",
+          "listKey": "\${itemResponse.ITEMS}" ?? "\${itemList}",
           "label": widget.pageArgs?["pageSearchLabel"],
           "showLabel": false,
           "props": widget.pageArgs?["pageItemSearchProps"]

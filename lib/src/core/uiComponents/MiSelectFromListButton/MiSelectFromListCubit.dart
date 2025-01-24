@@ -10,16 +10,25 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
   void init() async {
     emit(state.copyWith(
         pageState: PageState.loading, data: Map.from(state.pageArgs)));
-    Map apiCall =
-        getData(key: "\${pageItemsApi}", widgetArgs: null);
-    apiCall['stateKey'] = '\${itemResponse}';
-    await invokeAction(action: apiCall, widgetArgs: null);
-    List<Map> items =
-        ((getData(key: "\${itemResponse.DATA.ITEMS}", widgetArgs: null)
-                    as List?) ??
-                [])
-            .cast<Map>()
-            .toList();
+    List<Map> items = [];
+
+    List<Map>? itemList =
+        (getData(key: "\${itemList}", widgetArgs: null) as List?)?.cast<Map>();
+
+    if (itemList == null) {
+      Map apiCall = getData(key: "\${pageItemsApi}", widgetArgs: null);
+      apiCall['stateKey'] = '\${itemResponse}';
+      await invokeAction(action: apiCall, widgetArgs: null);
+      items = ((getData(key: "\${itemResponse.DATA.ITEMS}", widgetArgs: null)
+                  as List?) ??
+              [])
+          .cast<Map>()
+          .toList();
+    }
+    else{
+      items = itemList;
+    }
+    
     String itemId = getData(key: "\${pageItemsId}", widgetArgs: null);
     if (items.isNotEmpty) {
       if (!items.first.containsKey(itemId)) {
@@ -116,8 +125,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
             .cast<Map>()
             .toList();
     List list = items.where((element) => element['selected'] == true).toList();
-    Map? saveApiCall =
-        getData(key: "\${pageSaveApi}", widgetArgs: null);
+    Map? saveApiCall = getData(key: "\${pageSaveApi}", widgetArgs: null);
     if (saveApiCall != null) {
       saveApiCall['data']['ITEMS'] = list;
       await invokeAction(action: saveApiCall, widgetArgs: null);

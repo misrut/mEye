@@ -19,6 +19,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
   final Param<Map, Map>? pagePopAction;
   final Param<Widget, Map>? button;
   final Param<bool, bool>? isRequired;
+  final Param<List, List>? itemList;
 
   const MiSelectFromListButton({
     super.key,
@@ -44,6 +45,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
     required this.pagePopAction,
     required this.button,
     required this.isRequired,
+    required this.itemList,
   });
 
   void onTap(BuildContext context) async {
@@ -74,6 +76,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
             "pageItemCardLine1": pageItemCardLine1?.value,
             "pageItemCardLine2": pageItemCardLine2?.value,
             "pageSaveApi": resolvedPageSaveApi,
+            "itemList":resolveParam(itemList),
           },
         ),
       ),
