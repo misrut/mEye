@@ -204,6 +204,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     }
     if (_authRepository == null) {
       await _appRepository.getAppConfig();
+      _drawerRepository?.init(
+          drawerConfig: _appRepository.appConfig?['drawer']);
+      _themeRepository?.setTheme(_appRepository.appConfig?['theme']);
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
         appConfig: _appRepository.appConfig,
