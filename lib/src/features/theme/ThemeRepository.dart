@@ -24,7 +24,9 @@ class ThemeRepository {
   void setTheme(Map? data) {
     if (data == null) return;
     _currentThemeData = data;
-    helper = ColorHelper(themeData: _currentThemeData['colors']);
+    if (_currentThemeData['colors'] != null) {
+      helper = ColorHelper(themeData: _currentThemeData['colors']);
+    }
     _controller.sink.add(data);
   }
 

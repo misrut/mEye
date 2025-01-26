@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
 class IconDataHelper {
   static IconData? get(String? icon) {
@@ -68,5 +69,10 @@ class IconDataHelper {
       "chat" => Icons.chat,
       _ => null,
     };
+  }
+
+  static String? getIconSvg({required MiCubit cubit, String? icon}) {
+    Map? icons = cubit.themeRepository.themeData['icons']?['customIcons'];
+    return icons?[icon];
   }
 }
