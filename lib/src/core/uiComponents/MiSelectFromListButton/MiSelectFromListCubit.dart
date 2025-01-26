@@ -27,6 +27,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
     }
     else{
       items = itemList;
+      updateData(key: "\${itemResponse}", value: {}, widgetArgs: null);
     }
     
     String itemId = getData(key: "\${pageItemsId}", widgetArgs: null);
@@ -71,6 +72,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
         key: "\${selectedItemsLength}",
         value: selectedItems.length,
         widgetArgs: null);
+    
     updateData(key: "\${itemResponse.ITEMS}", value: items, widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success));
   }
