@@ -25,6 +25,7 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
@@ -156,6 +157,7 @@ class MiFactory {
     MapPageLayout.componentName: MapPageLayout.builder,
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
+    MiLineChart.componentName: MiLineChart.builder,
   };
 
   Widget? build(
