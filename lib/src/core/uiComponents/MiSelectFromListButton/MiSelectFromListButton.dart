@@ -76,7 +76,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
             "pageItemCardLine1": pageItemCardLine1?.value,
             "pageItemCardLine2": pageItemCardLine2?.value,
             "pageSaveApi": resolvedPageSaveApi,
-            "itemList":resolveParam(itemList),
+            "itemList": resolveParam(itemList),
           },
         ),
       ),

@@ -11,10 +11,8 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
     emit(state.copyWith(
         pageState: PageState.loading, data: Map.from(state.pageArgs)));
     List<Map> items = [];
-
     List<Map>? itemList =
         (getData(key: "\${itemList}", widgetArgs: null) as List?)?.cast<Map>();
-
     if (itemList == null) {
       Map apiCall = getData(key: "\${pageItemsApi}", widgetArgs: null);
       apiCall['stateKey'] = '\${itemResponse}';
@@ -24,12 +22,10 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
               [])
           .cast<Map>()
           .toList();
-    }
-    else{
+    } else {
       items = itemList;
       updateData(key: "\${itemResponse}", value: {}, widgetArgs: null);
     }
-    
     String itemId = getData(key: "\${pageItemsId}", widgetArgs: null);
     if (items.isNotEmpty) {
       if (!items.first.containsKey(itemId)) {
@@ -72,7 +68,7 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
         key: "\${selectedItemsLength}",
         value: selectedItems.length,
         widgetArgs: null);
-    
+
     updateData(key: "\${itemResponse.ITEMS}", value: items, widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success));
   }
