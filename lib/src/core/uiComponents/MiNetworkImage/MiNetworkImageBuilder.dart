@@ -38,7 +38,7 @@ class MiNetworkImageBuilder implements IMiWidgetBuilder {
       assetPath: Param.nullable<String, String>(component['assetPath']),
       borderRadius: Param.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
-      base64Image: Param.nullable<String, String>(component['base64Image']),
+      base64Image: Param.nullable(component['base64Image']),
     );
   }
 }
