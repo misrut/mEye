@@ -9,7 +9,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 class MiButton extends MiStatelessWidget {
-  final Param<dynamic, String>? action;
+  final Param<dynamic, dynamic>? action;
   final Param<dynamic, dynamic>? label;
   final Param<dynamic, dynamic>? icon;
   final Param<String, String>? type;
@@ -46,7 +46,7 @@ class MiButton extends MiStatelessWidget {
     List? padding,
     List? margin,
     String? alignment,
-    String? action,
+    dynamic action,
     dynamic label,
     dynamic icon,
     String? type,
