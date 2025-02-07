@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +14,7 @@ import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
 class MiNetworkImage extends MiStatelessWidget {
   final Param? imageUrl;
+  final Param? base64Image;
   final Param<String, String>? assetPath;
   final Param<double, num>? borderRadius;
 
@@ -28,6 +31,7 @@ class MiNetworkImage extends MiStatelessWidget {
     this.imageUrl,
     this.assetPath,
     this.borderRadius,
+    this.base64Image,
   });
 
   MiNetworkImage.internal({
@@ -43,9 +47,11 @@ class MiNetworkImage extends MiStatelessWidget {
     String? imageUrl,
     String? assetPath,
     num? borderRadius,
+    String? base64Image,
   })  : imageUrl = Param(imageUrl),
         assetPath = Param(assetPath),
         borderRadius = Param(borderRadius, DoubleHelper.get),
+        base64Image = Param(base64Image),
         super(
           color: Param(color, cubit?.themeRepository.helper.get),
           width: Param(width, DoubleHelper.get),
@@ -60,6 +66,19 @@ class MiNetworkImage extends MiStatelessWidget {
     var resolvedBorderRadius = resolveParam(borderRadius) ?? 0;
     var resolvedImageUrl = resolveParam(imageUrl);
     String? finalUrl;
+
+    var resolvedBase64Image = resolveParam(base64Image);
+    if (resolvedBase64Image is String && resolvedBase64Image.isNotEmpty) {
+      Uint8List imageBytes = base64Decode(resolvedBase64Image);
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.memory(
+          imageBytes,
+          fit: BoxFit.cover,
+          errorBuilder: errorBuilder,
+        ),
+      );
+    }
     if (resolvedImageUrl is List && resolvedImageUrl.isNotEmpty) {
       finalUrl = resolvedImageUrl[0];
     } else if (resolvedImageUrl is String) {
