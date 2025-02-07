@@ -207,7 +207,7 @@ class MiSection extends MiStatelessWidget {
                 }
                 dynamic line1;
                 var resolvedLine1 =
-                    resolve(section['line1'], widgetArgs: widgetArgs);
+                    resolve(section['line1'], widgetArgs: newWidgetArgs);
                 if (resolvedLine1 != null) {
                   Map? line1Config = IMiWidgetBuilder.applyDefault(
                     item: resolvedLine1,
@@ -226,7 +226,7 @@ class MiSection extends MiStatelessWidget {
                 dynamic resolvedLine2;
                 if (section['line2'] is String) {
                   resolvedLine2 =
-                      resolve(section['line2'], widgetArgs: widgetArgs);
+                      resolve(section['line2'], widgetArgs: newWidgetArgs);
                 } else if (section['line2'] is Map) {
                   resolvedLine2 =
                       _buildSection(section['line2'], newWidgetArgs);
