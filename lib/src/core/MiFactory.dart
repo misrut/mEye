@@ -54,6 +54,8 @@ import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSh
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
+import 'package:misrut_core/src/features/drawer/MiDrawer.dart';
+import 'package:misrut_core/src/features/drawer/MiSidebar.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -156,6 +158,8 @@ class MiFactory {
     MapPageLayout.componentName: MapPageLayout.builder,
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
+    MiDrawer.componentName: MiDrawer.builder,
+    MiSidebar.componentName: MiSidebar.builder,
   };
 
   Widget? build(
