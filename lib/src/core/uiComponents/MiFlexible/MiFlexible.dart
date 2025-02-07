@@ -48,6 +48,11 @@ class MiFlexible extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
+    return build(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Flexible(
       flex: resolveParam(flex) ?? 1,
       child: resolveParam(child)!,
