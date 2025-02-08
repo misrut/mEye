@@ -44,7 +44,7 @@ The following parameters can be configured for the `MiText` component through JS
 
 ```json
 {
-    "componentName": "text",
+    "component": "text",
     "text": "This is a longer text example to demonstrate the MiText component. It showcases the use of size, weight, maxLines, collapsible, and fontFamily parameters. When collapsible is true, you will see a 'show more'/'show less' toggle.",
     "size": 18,
     "weight": 700,
@@ -58,7 +58,7 @@ The following parameters can be configured for the `MiText` component through JS
 
 **Explanation of Example:**
 
-* **`componentName: "text"`:** Identifies this configuration as being for a `MiText` component.
+* **`component: "text"`:** Identifies this configuration as being for a `MiText` component.
 * **`text`:** Sets the text to be displayed.
 * **`size: 18`:** Sets the font size to 18.0.
 * **`weight: 700`:** Sets the font weight to bold (700).
