@@ -67,5 +67,3 @@ The following parameters can be configured for the `MiText` component through JS
 * **`fontFamily: "Roboto"`:** Sets the font family to Roboto (make sure Google Fonts or similar is set up to use Google Fonts).
 * **`color: "blue"`:** Sets the text color to blue.
 * **`alignment: "center"`:** Sets the text alignment to center.
-
-This documentation should provide a comprehensive guide for users to understand and configure the `MiText` component using JSON within your Flutter framework. Remember to consult the documentation for `MiStatelessWidget` and `ComponentConfig` for further details on inherited properties and component structure.

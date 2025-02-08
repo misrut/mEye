@@ -107,5 +107,3 @@ The `MiButton` component is highly customizable through the following JSON param
     * **`actionType: "navigate"`:** Specifies a navigation action.
     * **`navigationType: "push"`:**  Indicates a "push" navigation, adding the settings page to the navigation stack.
     * **`pageName: "settingsPage"`:**  Specifies the target page as "settingsPage".
-
-These examples highlight the flexibility of the `MiButton` component, showcasing both simple and more complex configurations for labels and actions, now including the `navigationType` parameter. For complete customization options and advanced features, refer to the documentation for `MiStatelessWidget`, `MiIcon`, `MiText`, and `MiAction`.
