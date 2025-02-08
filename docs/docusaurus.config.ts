@@ -98,11 +98,11 @@ const config: Config = {
           items: [
             {
               label: 'Introduction',
-              to: '/introduction',
+              to: '/',
             },
             {
               label: 'Components',
-              to: '/components',
+              to: '/category/components',
             },
           ],
         },
