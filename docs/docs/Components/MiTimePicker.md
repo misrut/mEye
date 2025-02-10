@@ -1,6 +1,6 @@
 # MiTimePicker
 
-The `MiTimePicker` component is a stateless Flutter widget that provides a user interface for selecting a time. It utilizes Flutter's `showTimePicker` to display a time selection dialog and integrates with the application's data binding and theming systems. This component is designed for forms and settings where users need to input a specific time.
+The `MiTimePicker` component is a stateless Flutter widget that provides a user interface for selecting a time. It utilizes Flutter's `showTimePicker` to display a time selection dialog and integrates with the application's data binding and theming. This component is designed for forms and settings where users need to input a specific time.
 
 ## Overview
 
@@ -34,7 +34,7 @@ JSON key: `"component": "timePicker"`.
 | `focusBorderColor` | `String` | `Color` | **Focus Border Color:** Color of the border of the time picker input field when it is focused. | Theme's `accent` color or `Colors.black` | Yes | No |
 | `isRequired` | `bool` | `bool` | **Is Required:** If `true`, indicates that time selection is mandatory. An asterisk (`*`) may be displayed next to the label, and validation will fail if no time is selected. | `false` | Yes | No |
 | `enabled` | `bool` | `bool` | **Enabled:**  If `true` (default), the time picker input is enabled and interactive. If `false`, it is disabled and non-interactive. | `true` | Yes | No |
-| `onChangedAction` | `Map` | `Map` | **On Changed Action (Optional):** JSON configuration for an action to be invoked when the selected time changes (i.e., when a time is picked from the dialog). This can be used to trigger data updates, API calls, or other actions in response to time selection.  Should be a standard action configuration as used with `invokeAction`. | `null` | Yes | No |
+| `onChangedAction` | `Map` | `Map` | **On Changed Action (Optional):** JSON action to be invoked when the selected time changes (i.e., when a time is picked from the dialog). This can be used to trigger data updates, API calls, or other actions in response to time selection.  Should be a standard action configuration as used with `invokeAction`. | `null` | Yes | No |
 | `validator` | `Function` | `String? Function(String?)?` | **Custom Validator Function (Optional):**  A custom Flutter validator function that can be provided for more complex validation logic. It takes the input value as a string and returns an error message string if validation fails, or `null` if it passes.  This parameter is for programmatic validator injection and is typically not set directly via JSON, but through code when using `MiTimePicker` programmatically. | `null` | Yes | No |
 | `onChanged` | `Function` | `void Function(String?)?` | **On Changed Callback (Optional):** A callback function invoked when the selected time changes. It receives the selected time in ISO format (HH:mm:ss) as a string argument.  Similar to `validator`, this is for programmatic callback injection and is typically set via code, not JSON. | `null` | Yes | No |
 | `controller` | `TextEditingController` | `TextEditingController?` | **Text Editing Controller (Optional):** An optional `TextEditingController` to manage the text field's content programmatically.  Usually created internally by the component, but can be provided externally for specific control needs. | `null` (internally managed) | Yes | No |

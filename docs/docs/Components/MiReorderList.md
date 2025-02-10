@@ -1,4 +1,3 @@
-
 # MiReorderList
 
 The `MiReorderList` component is a stateless Flutter widget that displays a list of items which can be reordered by the user using drag and drop. It leverages Flutter's `ReorderableListView` to provide a user-friendly interface for list reordering, and it updates the underlying data list bound to the component when the order changes.

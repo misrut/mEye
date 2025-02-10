@@ -1,35 +1,33 @@
-
 # MiSlider
 The `MiSlider` component is a Flutter widget for creating interactive sliders that allow users to select a value from a continuous range, configurable via JSON.
 
 ## Overview
 
-`MiSlider` extends `MiStatelessWidget` (defined in `MiStatelessWidget.dart`), serving as a customizable slider component within the mEye Framework. It allows users to select a value from a specified range by dragging a thumb along a track. The selected value can be linked to a key in the application's state management system, and the slider supports action execution upon value change, making it suitable for various use cases in dynamic user interfaces.
+`MiSlider` extends `MiStatelessWidget`, serving as a customizable slider component. It allows users to select a value from a specified range by dragging a thumb along a track. The selected value can be linked to a key in the application's state management system, and the slider supports action execution upon value change..
 
 **Component Name:** `slider`
 
-In JSON configurations, `MiSlider` components are identified using the key `"component": "slider"`.
+JSON key: `"component": "slider"`
 
 ## Parameters
 | Parameter Key | JSON Value Type | Flutter Type | Description | Default Value | Nullable | Requires Build |
 |---|---|---|---|---|---|---|
-| `value` | `String` | `double` | The key representing the slider's value in the application's state management. When the slider is moved, the value associated with this key is updated to reflect the new selected value. This key should be formatted as `${key}` (e.g., `${volume}`). Refer to `Key`.  The `value` resolves to a `double` that is passed to the `MiSliderState`'s `stateValue` which is then used in the Slider's `value`. | `0.0` (Passed to the internal `MiSliderState` widget and initialized in `initState`) | No | Yes |
+| `value` | `String` | `double` | The key representing the slider's value in the state. When the slider is moved, the value associated with this key is updated to reflect the new selected value. This key should be formatted as `${key}` (e.g., `${volume}`). Refer to `Key`. | `0.0` | No | Yes |
 | `min` | `num` (Number) | `double` | The minimum value of the slider. The slider's thumb cannot be dragged to a value less than this. | `0.0` | Yes | No |
 | `max` | `num` (Number) | `double` | The maximum value of the slider. The slider's thumb cannot be dragged to a value greater than this. | `100.0` | Yes | No |
 | `divisions` | `int` | `int` | The number of discrete divisions the slider has. This determines how many distinct values the slider can select. The slider's thumb will snap to these divisions as it is dragged. | `10` | Yes | No |
-| `color` | `String` | `Color` | The color of the slider when active. Accepts Flutter color names or hex codes. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | Theme default color | Yes | No |
-| `width` | `num` (Number) | `double` | The width of the slider component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None (Intrinsic width) | Yes | No |
-| `height` | `num` (Number) | `double` | The height of the slider component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None (Intrinsic height) | Yes | No |
-| `padding` | `List<num>` | `EdgeInsets` | Padding to be applied around the slider. Expects a list of numbers representing padding values (e.g., `[left, top, right, bottom]`). **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None | Yes | No |
-| `margin` | `List<num>` | `EdgeInsets` | Margin to be applied around the slider. Expects a list of numbers representing margin values (e.g., `[left, top, right, bottom]`). **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None | Yes | No |
-| `alignment` | `String` | `AlignmentGeometry` | How the slider should be aligned within its allocated space. Accepts alignment keywords like 'topLeft', 'center', 'bottomRight', etc. Refer to Flutter's `Alignment` documentation. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | Defaults to `topLeft` | Yes | No |
+| `color` | `String` | `Color` | The color of the slider when active. Accepts Flutter color names or hex codes.  | Theme default color | Yes | No |
+| `width` | `num` (Number) | `double` | The width of the slider component.  | None (Intrinsic width) | Yes | No |
+| `height` | `num` (Number) | `double` | The height of the slider component.  | None (Intrinsic height) | Yes | No |
+| `padding` | `List<num>` | `EdgeInsets` | Padding to be applied around the slider. Expects a list of numbers representing padding values (e.g., `[left, top, right, bottom]`).  | None | Yes | No |
+| `margin` | `List<num>` | `EdgeInsets` | Margin to be applied around the slider. Expects a list of numbers representing margin values (e.g., `[left, top, right, bottom]`).  | None | Yes | No |
+| `alignment` | `String` | `AlignmentGeometry` | How the slider should be aligned within its allocated space. Accepts alignment keywords like 'topLeft', 'center', 'bottomRight', etc. Refer to Flutter's `Alignment` documentation.  | Defaults to `topLeft` | Yes | No |
 
 **Note:**
-- **Action-Driven Behavior and State Management:** When the slider's value changes, the component dispatches an `updateData` action to the `MiCubit`. This action updates the state variable referenced by the `value` parameter (formatted as `${key}`). This mechanism ensures that the slider's state is synchronized with the application's data model, enabling dynamic UI updates based on user interaction within the mEye Framework.
-- **Inherited Parameters:** The `color`, `alignment`, `width`, `height`, `padding`, and `margin` parameters are inherited from `MiStatelessWidget` (defined in `MiStatelessWidget.dart` Framework Context File). These parameters provide styling and layout capabilities for the `MiSlider` component within the mEye Framework. **Refer to `MiStatelessWidget.dart` for more details on these inherited parameters.**
+- **Inherited Parameters:** The `color`, `alignment`, `width`, `height`, `padding`, and `margin` parameters are inherited from `MiStatelessWidget`. These parameters provide styling and layout capabilities for the `MiSlider` component.
 - **Internal `MiSliderState` Widget:** The `MiSlider` component uses an internal `MiSliderState` stateful widget to manage the slider's state and handle user interactions. The parameters like `min`, `max`, `value`, `divisions`, and `valueKey` are passed to this internal widget.
 - **`DoubleHelper` Class:** Helper Class `DoubleHelper` assists in converting JSON values from num or String, to the correct Flutter types for `min` and `max`.
-- **State Management Integration:** The `value` parameter represents a key in the application's state management system. When the slider is dragged, the value associated with this key is updated to reflect the slider's value. This allows for seamless integration with the mEye Framework's state management, ensuring that the UI remains in sync with the underlying data model.
+- **State Management Integration:** The `value` parameter represents a key in the application's state management system. When the slider is dragged, the value associated with this key is updated to reflect the slider's value. 
 
 ## Example JSON Configurations
 
