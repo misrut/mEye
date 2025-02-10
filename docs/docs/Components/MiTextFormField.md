@@ -1,6 +1,6 @@
 # MiTextFormField
 
-The `MiTextFormField` component is a stateful Flutter widget that creates a customizable text input field, leveraging Flutter's `TextFormField` for form handling and validation.  It's designed to be configured via JSON and offers various styling and validation options.
+The `MiTextFormField` component is a stateful Flutter widget that creates a customizable text input field, leveraging Flutter's `TextFormField` for form handling and validation.  It offers various styling and validation options.
 
 ## Overview
 
@@ -31,7 +31,7 @@ The `MiTextFormField` component offers customization through these JSON paramete
 | `validationRegex` | `String` | `String` | **Validation Regex:** A regular expression string used for input validation. If provided, the input will be validated against this regex. | `null` | Yes |
 | `validationMessage` | `String` | `String` | **Validation Message:** Custom error message to display if the input fails validation (either required or regex validation). | `"Invalid [label or value]!"` | Yes |
 | `enabled` | `bool` | `bool` | **Enabled:** If `true`, the text field is enabled and editable. If `false`, it's disabled and non-editable (greyed out). | `true` | Yes |
-| `onChangedAction` | `dynamic` | `dynamic` | **On Changed Action:**  Action to be executed when the text field's value changes. Typically used to update state or trigger other actions based on user input. JSON object with `actionType` and parameters. | `null` | Yes |
+| `onChangedAction` | `dynamic` | `dynamic` | **On Changed Action:**  JSON Action to be executed when the text field's value changes. Typically used to update state or trigger other actions based on user input. | `null` | Yes |
 | `maxLines` | `int` | `int` | **Max Lines:** Maximum number of lines for a multiline text field. Defaults to `1` for a single-line field. | `1` | Yes |
 | `padding` | `List<num>` | `EdgeInsets` | **Inner Padding:** Sets padding within the text field container. Inherited from `MiStatelessWidget`. | `null` | Yes |
 | `margin` | `List<num>` | `EdgeInsets` | **Outer Margin:** Defines the margin surrounding the text field widget. Inherited from `MiStatelessWidget`. | `null` | Yes |

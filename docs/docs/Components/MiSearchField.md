@@ -1,10 +1,9 @@
-
 # MiSearchField
 The `MiSearchField` component is a Flutter widget that provides a customizable search input field with integrated list filtering, configurable via JSON.
 
 ## Overview
 
-`MiSearchField` extends `MiStatelessWidget` (defined in `MiStatelessWidget.dart` Framework Context File) and integrates with `MiListView` to enable real-time filtering of list data based on user input. It renders a `MiTextFormField` and automatically triggers a search action on text changes to update which items are visible in an associated `MiListView`, providing a powerful and flexible search interface for applications.
+`MiSearchField` extends `MiStatelessWidget` and integrates with `MiListView` to enable real-time filtering of list data based on user input. It renders a `MiTextFormField` and automatically triggers a search action on text changes to update which items are visible in an associated `MiListView`, providing a powerful and flexible search interface.
 
 **Component Name:** `searchField`
 
@@ -24,19 +23,19 @@ This component is identified in your JSON configurations using the `component` k
 | `props` | `List` | `List<String>` | A list of string values to search within each item of the list identified by `listKey`. Refer to `listKey` for the list to be searched. Each value inside `props` should represent a field of the list's item. | `null` | Yes | No |
 | `nestedListKey` | `String` | `String` | The key (`${key}`) that points to a nested list within each item of the main list (identified by `listKey`).  Used for searching within nested data structures. | `null` | Yes | No |
 | `nestedProps` | `List` | `List<String>` | A list of string values to search within each item of the nested list (identified by `nestedListKey`).  These should be fields of the nested list's items. Refer to `nestedListKey` for the list to be searched. | `null` | Yes | No |
-| `color` | `String` | `Color` | The background color of the search field's container (not the input field itself). **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `null` | Yes | No |
-| `width` | `num` (Number) | `double` | Defines a fixed width for the search field component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `null` | Yes | No |
-| `height` | `num` (Number) | `double` | Defines a fixed height for the search field component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `null` | Yes | No |
-| `padding` | `List<num>` | `EdgeInsets` | Sets padding within the search field container. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `null` | Yes | No |
-| `margin` | `List<num>` | `EdgeInsets` | Defines the margin surrounding the search field widget. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `null` | Yes | No |
-| `alignment` | `String` | `AlignmentGeometry` | Specifies how the search field should be aligned within its parent. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | `"topLeft"` | Yes | No |
+| `color` | `String` | `Color` | The background color of the search field's container (not the input field itself).  | `null` | Yes | No |
+| `width` | `num` (Number) | `double` | Defines a fixed width for the search field component.  | `null` | Yes | No |
+| `height` | `num` (Number) | `double` | Defines a fixed height for the search field component.  | `null` | Yes | No |
+| `padding` | `List<num>` | `EdgeInsets` | Sets padding within the search field container.  | `null` | Yes | No |
+| `margin` | `List<num>` | `EdgeInsets` | Defines the margin surrounding the search field widget.  | `null` | Yes | No |
+| `alignment` | `String` | `AlignmentGeometry` | Specifies how the search field should be aligned within its parent.  | `"topLeft"` | Yes | No |
 
 **Note:**
-- **Inherited Parameters:** `color`, `alignment`, `width`, `height`, `padding`, and `margin` are inherited parameters from `MiStatelessWidget` (defined in `MiStatelessWidget.dart` Framework Context File) and allow for styling and positioning of the `MiSearchField` component within its parent within the mEye Framework. **Refer to `MiStatelessWidget.dart` for more details on these inherited parameters within the mEye Framework.**
+- **Inherited Parameters:** `color`, `alignment`, `width`, `height`, `padding`, and `margin` are inherited parameters from `MiStatelessWidget` and allow for styling and positioning of the `MiSearchField` component.
 - **Integration with MiListView:** `MiSearchField` is designed to work in conjunction with `MiListView`. The `listKey`, `props`, `nestedListKey`, and `nestedProps` parameters must be configured correctly to target the data displayed in the associated `MiListView`. Ensure that the `listKey` in both components refers to the same data source.
-- **State Management and `searchInList`:** When the text in the `MiSearchField` changes, the `searchInList` method within the `MiCubit` (defined in `MiCubit.dart` Framework Context File) is called. This method filters the list data based on the `searchTerm`, `props`, `nestedListKey`, and `nestedProps`. The `searchInList` updates the `"match"` property within each item of the list, which the `MiListView` uses to determine which items to display.
+- **State Management and `searchInList`:** When the text in the `MiSearchField` changes, the `searchInList` method within the `MiCubit` is called. This method filters the list data based on the `searchTerm`, `props`, `nestedListKey`, and `nestedProps`. The `searchInList` updates the `"match"` property within each item of the list, which the `MiListView` uses to determine which items to display.
 - **Data Binding and Keys:** The `listKey`, `props`, `nestedListKey`, and `nestedProps` support state variable keys using the `${}` notation. Ensure to include `${}` in the JSON configuration.
-- **Helper Classes:** `DoubleHelper.get` is used internally to assist in converting JSON values to the correct Flutter types for `fontSize` and `borderRadius` respectively within the mEye Framework.
+- **Helper Classes:** `DoubleHelper.get` is used internally to assist in converting JSON values to the correct Flutter types for `fontSize` and `borderRadius` respectively.
 
 ## Example JSON Configurations
 
@@ -143,5 +142,3 @@ This component is identified in your JSON configurations using the `component` k
                     - `childComponent` - Configuration for the component that will be rendered for each item in the nested list (each product).
                         - `component: "text"` - Renders the product name.
                         - `text: "Product: ${productName}"` - Sets the text to "Product: " followed by the value of the `"productName"` key within each item in the `"products"` list.
-
-These examples demonstrate `MiSearchField`'s versatility in filtering both single-level and nested data structures within `MiListView`, providing flexible search capabilities within the framework.

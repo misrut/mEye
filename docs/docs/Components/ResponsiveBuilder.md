@@ -16,8 +16,6 @@ Key features of `ResponsiveBuilder`:
 
 **Component Name:** `responsiveBuilder`
 
-JSON key: `"component": "responsiveBuilder"` (Although typically used directly in code rather than JSON configuration itself).
-
 **Note:**
 
 *   **Layout Types (`LayoutType` enum):**  `ResponsiveBuilder` categorizes screen widths into the following `LayoutType` enums:
@@ -100,5 +98,3 @@ class MyResponsiveWidget extends StatelessWidget {
 *   The `builder` function receives the `LayoutType`.
 *   Conditional rendering using `if (layout == LayoutType.compact) ...` blocks creates different UI structures for different `LayoutType`s.  For `compact` screens, buttons are arranged in a column. For `medium` and `expanded`, they are in a two-column row. For `large` and `extraLarge`, they are in a three-column row.
 *   The example demonstrates how to access the `LayoutType` (using `layout`) within the `builder` to customize the UI responsively.
-
-In summary, `ResponsiveBuilder` is a powerful tool for building responsive Flutter UIs. By using its `builder` function and the `LayoutType` information, you can create applications that provide an optimal user experience across a wide range of devices and screen sizes.

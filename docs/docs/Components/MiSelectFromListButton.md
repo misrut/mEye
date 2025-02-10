@@ -1,4 +1,3 @@
-
 # MiSelectFromListButton
 
 The `MiSelectFromListButton` component is a stateless Flutter widget that provides a button which, when tapped, navigates the user to a dedicated page (`MiSelectFromListPage`) to select items from a list. It's designed for scenarios where you need to select one or more items from a potentially large dataset, offering search and list display functionalities on a separate page.

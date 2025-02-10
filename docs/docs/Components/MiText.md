@@ -1,7 +1,3 @@
----
-sidebar_position: 1
----
-
 # MiText
 
 The `MiText` component is a Flutter widget designed to display text with various styling options. It is configured using JSON.
@@ -12,7 +8,7 @@ The `MiText` component is a Flutter widget designed to display text with various
 
 **Component Name:** `text`
 
-This component is identified in your JSON configurations using the `componentName` key set to `text`.
+JSON key: `"component": "text"`
 
 ## MiText Parameters
 
