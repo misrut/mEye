@@ -3,11 +3,11 @@
 The `MiDatePicker` component is a stateless Flutter widget for selecting dates using a dialog, configurable via JSON.
 
 ## Overview
-The `MiDatePicker` component is designed to provide a user-friendly interface for date selection within forms and other UI elements.  It leverages Flutter's `showDatePicker` to present a date selection dialog to the user.  It is configured using JSON and seamlessly integrates with the mEye Framework's theming and data binding mechanisms.  This component extends `MiStatelessWidget` (a base component class within the mEye Framework) and inherits its core functionalities and styling parameters.
+The `MiDatePicker` component is designed to provide a user-friendly interface for date selection within forms and other UI elements.  It leverages Flutter's `showDatePicker` to present a date selection dialog to the user.
 
 **Component Name:** `datePicker`
 
-This component is identified in your JSON configurations using the `component` key set to `datePicker`.
+JSON key: `"component": "datePicker"`.
 
 ## Parameters
 | Parameter Key | JSON Value Type | Flutter Type | Description | Default Value | Nullable | Requires Build |
@@ -28,7 +28,7 @@ This component is identified in your JSON configurations using the `component` k
 | `validationRegex` | `String` | `String` | **Validation Regex:**  Regular expression string used to validate the input value. If provided, the input value will be tested against this regex. | `null` | Yes | No |
 | `validationMessage` | `String` | `String` | **Validation Error Message:**  Custom error message to display if the input value fails validation against `validationRegex`. | `null` | Yes | No |
 | `enabled` | `bool` | `bool` | **Enabled State:**  If `true` (default), the date picker is enabled and interactive. If `false`, it is disabled and non-interactive. | `true` | Yes | No |
-| `onChangedAction` | `Map` | `Map` | **On Changed Action:**  JSON configuration for an action to be executed when a date is selected. This allows triggering application logic upon date selection. Refer to `action` in Notes section and `MiCubit.dart` (from Framework Context Files if available) for action system details. | `null` | Yes | No |
+| `onChangedAction` | `Map` | `Map` | **On Changed Action:**  JSON configuration for an action to be executed when a date is selected. This allows triggering application logic upon date selection.  | `null` | Yes | No |
 | `padding` | `List<num>` | `EdgeInsets` | **Padding:**  Padding around the `MiDatePicker` component. Inherited from `MiStatelessWidget`. | `null` | Yes | No |
 | `margin` | `List<num>` | `EdgeInsets` | **Margin:**  Margin around the `MiDatePicker` component. Inherited from `MiStatelessWidget`. | `null` | Yes | No |
 | `alignment` | `String` | `AlignmentGeometry` | **Alignment:**  Alignment of the `MiDatePicker` component within its parent. Inherited from `MiStatelessWidget`. | `"topLeft"` | Yes | No |
@@ -37,12 +37,12 @@ This component is identified in your JSON configurations using the `component` k
 | `height` | `num` | `double` | **Height:** Fixed height of the `MiDatePicker` component. Inherited from `MiStatelessWidget`. | `null` | Yes | No |
 
 **Note:**
-- **Inherited Parameters:** `padding`, `margin`, `alignment`, `color`, `width`, and `height` are inherited from `MiStatelessWidget`, providing standard layout and styling options for all components within the mEye Framework. These parameters control the outer appearance and positioning of the `MiDatePicker`.
+- **Inherited Parameters:** `padding`, `margin`, `alignment`, `color`, `width`, and `height` are inherited from `MiStatelessWidget`, providing standard layout and styling options. These parameters control the outer appearance and positioning of the `MiDatePicker`.
 - **Date Selection Flow:** Tapping the `MiDatePicker` input field triggers the display of a native Flutter date picker dialog. Upon date selection and confirmation, the chosen date is displayed in the input field, formatted according to the `format` parameter. Simultaneously, if the `value` parameter is provided, the selected date in ISO 8601 format (YYYY-MM-DD) is used to update the state variable associated with the `value` key.
 - **Data Binding (`value` Key):** The `value` parameter is crucial for integrating the `MiDatePicker` with the application's state management. By providing a key (e.g., `${DATA_KEY.DATE}`), the selected date is automatically bound to and updates the corresponding state variable.  Ensure that the key is correctly defined in your application's state for proper data binding. Refer to `Key` for state variable access.
 - **Validation:**  The `MiDatePicker` supports client-side validation through the `isRequired`, `validationRegex`, and `validationMessage` parameters, ensuring data integrity before submission or further processing. The `isRequired` parameter enforces mandatory date selection, while `validationRegex` allows for custom validation rules using regular expressions.
 - **Helper Classes:** `DoubleHelper.get`, `EdgeInsetsHelper.get`, `TextInputTypeHelper.get`, and `AlignmentHelper.get` are used internally to convert JSON values to their respective Flutter types (`double`, `EdgeInsets`, `TextInputType`, `Alignment`). These helper classes ensure type safety and proper conversion of configuration values.
-- **Action Handling (`onChangedAction`):** The `onChangedAction` parameter enables triggering actions when a date is selected. This facilitates dynamic behavior and integration with application logic. Actions are processed by the mEye Framework's action handling system. Refer to `MiCubit.dart` (from Framework Context Files if available) and related documentation for details on action configuration and processing within the mEye Framework.
+- **Action Handling (`onChangedAction`):** The `onChangedAction` parameter enables triggering actions when a date is selected. This facilitates dynamic behavior and integration with application logic.
 
 ## Example JSON Configurations
 
@@ -74,8 +74,7 @@ This component is identified in your JSON configurations using the `component` k
   "focusBorderColor": "blueAccent",
   "margin": [0, 10],
   "onChangedAction": {
-    "actionType": "logEvent",
-    "eventName": "dateSelected"
+    "actionType": "customAction"
   }
 }
 ```
@@ -90,9 +89,5 @@ This component is identified in your JSON configurations using the `component` k
 - `roundBorders: true` -  Applies fully rounded borders to the input field for a distinct visual style. See the "roundBorders" parameter description in the table for border styling options.
 - `borderColor: "grey"` - Sets the border color to grey in the normal state, customizing the appearance. See the "borderColor" parameter description in the table for border color customization.
 - `focusBorderColor: "blueAccent"` - Changes the border color to "blueAccent" when the input field is focused, providing visual feedback. See the "focusBorderColor" parameter description in the table for focus border customization.
-- `margin: [0, 10]` - Adds a top and bottom margin of 10 logical pixels for vertical spacing. See the "margin" parameter description in the table and `MiStatelessWidget.dart` (Framework Context File) for details on inherited layout parameters.
-- `onChangedAction`: Configures an action to be triggered when a date is selected. See the "onChangedAction" parameter description in the table and `MiCubit.dart` (Framework Context Files if available) for action system details.
-    - `actionType: "logEvent"` - Specifies the action type as "logEvent", indicating an event logging action. Refer to Framework documentation for available action types.
-    - `eventName: "dateSelected"` -  Provides a parameter specific to the "logEvent" action, setting the event name to "dateSelected". The action system will use this parameter to log the event.
-
-These examples illustrate how to configure the `MiDatePicker` component for basic and more advanced use cases, showcasing parameter variations for labels, styling, validation, data binding, and action handling within the mEye Framework.
+- `margin: [0, 10]` - Adds a top and bottom margin of 10 logical pixels for vertical spacing. See the "margin" parameter description in the table and `MiStatelessWidget.dart`.
+- `onChangedAction`: Specifies the action to be executed. 

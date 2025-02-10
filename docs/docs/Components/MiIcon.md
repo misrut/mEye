@@ -28,7 +28,6 @@ The `MiIcon` component is customizable with these JSON parameters, in addition t
 **Note:**
 
 * **Icon Types:** `MiIcon` supports Material Icons (names like 'add', 'check') and custom SVG icons (raw SVG strings or names referencing theme SVGs).
-* **`Requires Build` Column:**  A value of "Yes" in this column indicates that the parameter's value is processed by the `MiFactory.resolve` method during widget building. For `MiIcon`, none of the parameters directly trigger `factory.resolve` to build child widgets, hence all are marked "No". The `icon` parameter itself is processed by `IconDataHelper`, but this is handled within the `MiIcon` widget's build logic and does not require a separate factory build step for child widgets.
 * **SVG Icon Theming:** SVG icons can be themed using the `color` parameter.
 * **`MiStatelessWidget` Inheritance:** `MiIcon` inherits styling and layout parameters from `MiStatelessWidget`.
 

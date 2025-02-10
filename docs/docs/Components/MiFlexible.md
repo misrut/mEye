@@ -8,24 +8,24 @@ The `MiFlexible` component is a Flutter widget that allows for flexible sizing o
 
 **Component Name:** `flexible`
 
-This component is identified in your JSON configurations using the `component` key set to `flexible`.
+JSON key: `"component": "flexible"`.
 
 ## Parameters
 | Parameter Key | JSON Value Type | Flutter Type | Description | Default Value | Nullable | Requires Build |
 |---|---|---|---|---|---|---|
 | `child` | `Map` | `Widget` | The child widget to be wrapped in a `Flexible` widget. This should be a JSON configuration for a widget. | None | No | No |
 | `flex` | `int` | `int` | The flex factor for the child, determining how much space it occupies relative to other flexible children. A higher value means more space. | `1` | Yes | No |
-| `color` | `String` | `Color` | The background color of the component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | Theme default color | Yes | No |
-| `width` | `num` (Number) | `double` | The width of the component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None (Intrinsic width) | Yes | No |
-| `height` | `num` (Number) | `double` | The height of the component. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None (Intrinsic height) | Yes | No |
-| `padding` | `List<num>` | `EdgeInsets` | Padding to be applied around the child. Expects a list of numbers representing padding values. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None | Yes | No |
-| `margin` | `List<num>` | `EdgeInsets` | Margin to be applied around the child. Expects a list of numbers representing margin values. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | None | Yes | No |
-| `alignment` | `String` | `AlignmentGeometry` | How the child should be aligned within its allocated space. Accepts alignment keywords like 'topLeft', 'center', etc. **(Inherited from `MiStatelessWidget` as defined in `MiStatelessWidget.dart` Framework Context File)** | Defaults to `topLeft` | Yes | No |
+| `color` | `String` | `Color` | The background color of the component. **(Inherited from `MiStatelessWidget`)** | Theme default color | Yes | No |
+| `width` | `num` (Number) | `double` | The width of the component. **(Inherited from `MiStatelessWidget`)** | None (Intrinsic width) | Yes | No |
+| `height` | `num` (Number) | `double` | The height of the component. **(Inherited from `MiStatelessWidget`)** | None (Intrinsic height) | Yes | No |
+| `padding` | `List<num>` | `EdgeInsets` | Padding to be applied around the child. Expects a list of numbers representing padding values. **(Inherited from `MiStatelessWidget`)** | None | Yes | No |
+| `margin` | `List<num>` | `EdgeInsets` | Margin to be applied around the child. Expects a list of numbers representing margin values. **(Inherited from `MiStatelessWidget`)** | None | Yes | No |
+| `alignment` | `String` | `AlignmentGeometry` | How the child should be aligned within its allocated space. Accepts alignment keywords like 'topLeft', 'center', etc. **(Inherited from `MiStatelessWidget` )** | Defaults to `topLeft` | Yes | No |
 
 **Note:**
-- **Inherited Parameters:** `color`, `alignment`, `width`, `height`, `padding`, and `margin` are inherited parameters from `MiStatelessWidget` (defined in `MiStatelessWidget.dart` Framework Context File) and allow for styling and positioning of the `MiFlexible` component within its parent in the mEye Framework. **Refer to `MiStatelessWidget.dart` for more details on these inherited parameters.**
+- **Inherited Parameters:** `color`, `alignment`, `width`, `height`, `padding`, and `margin` are inherited parameters from `MiStatelessWidget' and allow for styling and positioning of the `MiFlexible`. **Refer to `MiStatelessWidget.dart` for more details on these inherited parameters.**
 - **Flex Behavior:** The `flex` parameter is crucial for determining how much space the child occupies relative to other `MiFlexible` components. For example, if one child has a `flex` of `1` and another has a `flex` of `2`, the second child will take up twice as much space as the first within the same parent `Row` or `Column`.
-- **Helper Classes:** The `MiFlexible` component utilizes helper classes like `DoubleHelper` and `EdgeInsetsHelper` for converting JSON values to the appropriate Flutter types for `width`, `height`, `padding`, and `margin`. **Refer to these helper classes for details on parameter value conversion within the mEye Framework.**
+- **Helper Classes:** The `MiFlexible` component utilizes helper classes like `DoubleHelper` and `EdgeInsetsHelper` for converting JSON values to the appropriate Flutter types for `width`, `height`, `padding`, and `margin`.
 
 ## Example JSON Configurations
 
@@ -102,5 +102,3 @@ This component is identified in your JSON configurations using the `component` k
     - The second child is another `MiFlexible` component with:
         - `flex: 1` - This child will occupy 1 part of the available vertical space, taking up less space than the first child.
         - `child` - A nested `MiText` component displaying "Bottom Child" in orange.
-
-These examples illustrate how `MiFlexible` can be used within `MiRow` and `MiColumn` to create responsive layouts where the size of each child is determined by its `flex` value, showcasing the flexibility and power of the mEye Framework's component-based architecture.

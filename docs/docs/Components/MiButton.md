@@ -8,7 +8,7 @@ The `MiButton` component is a versatile Flutter widget for creating interactive 
 
 **Component Name:** `button`
 
-In JSON configurations, `MiButton` components are identified using the key `"component": "button"`.
+JSON key: `"component": "button"`.
 
 ## MiButton Parameters
 

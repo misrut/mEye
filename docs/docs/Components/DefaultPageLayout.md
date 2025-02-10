@@ -7,7 +7,7 @@ The `DefaultPageLayout` component is a stateless Flutter widget that provides a 
 `DefaultPageLayout` simplifies the creation of consistent application pages by providing a pre-defined layout structure.  It includes:
 
 *   **Header, Body, and Footer Sections:**  Clearly defined areas for page header content, the main page body, and a footer.
-*   **Responsive Design:** Adapts to different screen sizes, especially with web support via `SingleChildScrollView` and a maximum page width constraint.
+*   **Responsive Design:** Adapts to different screen sizes.
 *   **Optional Pull-to-Refresh:**  Provides pull-to-refresh functionality on mobile devices (non-web) to trigger a "refresh" action.
 *   **Floating Action Button (FAB) Support:** Allows for adding a floating action button with configurable icon and action.
 *   **Background Color Customization:**  Sets the background color of the entire page.
@@ -26,7 +26,7 @@ JSON key: `"component": "defaultPageLayout"`.
 | Parameter Key | JSON Value Type | Flutter Type | Description | Default Value | Nullable | Requires Build |
 |---|---|---|---|---|---|---|
 | `bgColor` | `String` | `Color` | **Background Color:** Background color of the entire page. Can be a theme color key. Inherited from `PageLayout`. | Theme's `bgColor` | Yes | No |
-| `header` | `Map` | `Widget` | **Header:** JSON configuration for a widget to be used as the page header.  Typically, you would use a `MiHeader` component here for a standard header structure with leading elements, title, and actions. Refer to the documentation for [`MiHeader`](TODO: Add link to MiHeader documentation here once available). | `SizedBox.shrink()` | Yes | Yes |
+| `header` | `Map` | `Widget` | **Header:** JSON configuration for a widget to be used as the page header.  Typically, you would use a `MiHeader` component here for a standard header structure with leading elements, title, and actions. Refer to the documentation for [`MiHeader`]. | `SizedBox.shrink()` | Yes | Yes |
 | `body` | `List<Map>` | `List<Widget>` | **Body:**  List of JSON configurations for widgets to be displayed in the main page body. These widgets will be arranged within a `MiColumn`. | `null` | Yes | Yes |
 | `bodySpacing` | `num` | `double` | **Body Spacing:** Vertical spacing (in logical pixels) between elements within the `body` column and below the body section. | `20.0` | Yes | No |
 | `footer` | `Map` | `Widget` | **Footer:** JSON configuration for a widget to be displayed as the page footer. | `SizedBox.shrink()` | Yes | Yes |
@@ -48,7 +48,6 @@ JSON key: `"component": "defaultPageLayout"`.
 *   **Page Structure:** `DefaultPageLayout` is designed to provide a standard page layout with distinct header, body, and footer sections, enhancing UI consistency across the application.
 *   **Responsiveness and Maximum Width:** The page layout incorporates responsiveness by using `LayoutBuilder` and `SizedBox` to constrain the page body width on larger screens, ensuring readability and optimal layout on various devices, especially on the web.
 *   **Pull-to-Refresh (Mobile Only):** The pull-to-refresh functionality is only enabled on non-web platforms when `canRefresh` is set to `true`. On web, the page uses a simple `SingleChildScrollView`.
-*   **Action Invocation on Refresh:** When pull-to-refresh is triggered, the framework invokes an action named "refresh" through the `MiCubit` (`cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);`). You need to define this "refresh" action in your `MiCubit` to handle the actual data refreshing logic for the page.
 *   **Floating Action Button Configuration:**  To add a FAB, provide a JSON map to the `floatingActionButton` parameter.  This map should include:
     *   `"icon"`:  Icon data key (String) for the FAB icon (e.g., `"add"`).
     *   `"color"`: Color key (String) for the FAB background color (e.g., `"primary"`, `"accent"`).

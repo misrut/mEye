@@ -23,22 +23,22 @@ JSON key: `"component": "imagePicker"`.
 
 | Parameter Key | JSON Value Type | Flutter Type | Description | Default Value | Nullable | Requires Build |
 |---|---|---|---|---|---|---|
-| `imagePath` | `String` or `List<String>` | `dynamic` | **Image Path:** State variable key for uploaded image path(s). List if `allowMultiple` is true, String otherwise. | `null` | Yes | Yes |
-| `folderPath` | `String` | `String` | **Folder Path:** Cloud storage folder path for uploads (e.g., AWS S3). | `null` | Yes | Yes |
-| `public` | `bool` | `bool` | **Public:**  If `true`, images are publicly accessible in cloud storage. | `false` | Yes | Yes |
-| `allowMultiple` | `bool` | `bool` | **Allow Multiple:**  Enables multiple image selection if `true`. | `true` | Yes | Yes |
-| `maxImages` | `int` | `int` | **Max Images:** Maximum number of images selectable when `allowMultiple` is true. | `null` | Yes | Yes |
-| `signedUrlApi` | `Map` | `Map` | **Signed URL API:**  API call details for pre-signed URLs. Includes keys: `"path"`, `"data"`, `"filePathKey"`, `"contentTypeKey"`, `"resultUrlKey"`. | `null` | Yes | Yes |
+| `imagePath` | `String` or `List<String>` | `dynamic` | **Image Path:** State variable key for uploaded image path(s). List if `allowMultiple` is true, String otherwise. | `null` | Yes | No |
+| `folderPath` | `String` | `String` | **Folder Path:** Cloud storage folder path for uploads (e.g., AWS S3). | `null` | Yes | No |
+| `public` | `bool` | `bool` | **Public:**  If `true`, images are publicly accessible in cloud storage. | `false` | Yes | No |
+| `allowMultiple` | `bool` | `bool` | **Allow Multiple:**  Enables multiple image selection if `true`. | `true` | Yes | No |
+| `maxImages` | `int` | `int` | **Max Images:** Maximum number of images selectable when `allowMultiple` is true. | `null` | Yes | No |
+| `signedUrlApi` | `Map` | `Map` | **Signed URL API:**  API call details for pre-signed URLs. Includes keys: `"path"`, `"data"`, `"filePathKey"`, `"contentTypeKey"`, `"resultUrlKey"`. | `null` | Yes | No |
 | `label` | `String` | `String` | **Label:**  Text label above the upload button. | `null` | Yes | No |
 | `description` | `String` | `String` | **Description:**  Descriptive text below the label. | `null` | Yes | No |
-| `imageTaggingKey` | `String` | `String` | **Image Tagging Key:** State variable key for image tag value. Enables tagging if provided. | `null` | Yes | Yes |
+| `imageTaggingKey` | `String` | `String` | **Image Tagging Key:** State variable key for image tag value. Enables tagging if provided. | `null` | Yes | No |
 | `imageTaggingLabel` | `String` | `String` | **Image Tagging Label:** Label for the tagging input/button. | `"Add Tag"` | Yes | No |
 | `imageTaggingTextFieldLabel` | `String` | `String` | **Image Tagging Text Field Label:** Label for the tag text field. | `"Tag"` | Yes | No |
-| `localPreview` | `bool` | `bool` | **Local Preview:** If `true`, show local image previews before upload. | `false` | Yes | Yes |
-| `maxUploadSize` | `num` | `double` | **Max Upload Size:** Maximum image file size in KB. | `null` | Yes | Yes |
-| `allowedExtensions` | `List<String>` | `List` | **Allowed Extensions:** List of allowed file extensions (e.g., `['jpg', 'png']`). | `['jpg', 'png', 'jpeg']` | Yes | Yes |
-| `padding` | `List<num>` | `EdgeInsets` | **Inner Padding:** Padding within the component container. | `null` | Yes | Yes |
-| `margin` | `List<num>` | `EdgeInsets` | **Outer Margin:** Margin around the component. | `null` | Yes | Yes |
+| `localPreview` | `bool` | `bool` | **Local Preview:** If `true`, show local image previews before upload. | `false` | Yes | No |
+| `maxUploadSize` | `num` | `double` | **Max Upload Size:** Maximum image file size in KB. | `null` | Yes | No |
+| `allowedExtensions` | `List<String>` | `List` | **Allowed Extensions:** List of allowed file extensions (e.g., `['jpg', 'png']`). | `['jpg', 'png', 'jpeg']` | Yes | No |
+| `padding` | `List<num>` | `EdgeInsets` | **Inner Padding:** Padding within the component container. | `null` | Yes | No |
+| `margin` | `List<num>` | `EdgeInsets` | **Outer Margin:** Margin around the component. | `null` | Yes | No |
 | `alignment` | `String` | `AlignmentGeometry` | **Alignment:** Alignment of the component within its parent. | `"topLeft"` | Yes | No |
 | `color` | `String` | `Color` | **Background Color:** Background color of the container. | `null` | Yes | No |
 | `width` | `num` | `double` | **Fixed Width:** Fixed component width. | `null` | Yes | No |

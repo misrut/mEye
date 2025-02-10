@@ -56,8 +56,6 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
     * `"actionType"`:  e.g., `"apiCall"` to indicate an API call.
     * API specific parameters like `"apiName"`, `"endpoint"`, `"method"`, `"requestBody"`, etc., as required by your API action implementation.
     * The API response should be a List, where each element is either a primitive type (String, Number) or a Map (if using `itemValueKey` and `itemDisplayKey`).
-* **`Requires Build` Column:**  A value of "Yes" in this column indicates that the parameter's value is processed by the `MiFactory.resolve` method during widget building and might result in building child widgets. For `MiDropDown`, none of the parameters directly trigger `factory.resolve` to build child widgets. The component internally manages item fetching and dropdown functionality.
-* **`MiStatelessWidget` Inheritance:** `MiDropDown` inherits styling and layout parameters from `MiStatelessWidget`.
 
 ## Example JSON Configurations
 
@@ -94,7 +92,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
   "value": "${USER.MERCH_ID}",
   "apiForItems": {
     "actionType": "apiCall",
-    "innerKey": "${DATA.ITEMS}",
+    "stateKey": "${DATA.ITEMS}",
     "path": "/gl",
     "apiWorkflow": "adminMerch",
     "apiAction": "getAllMerchants",
@@ -115,7 +113,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
 * **`value: "${USER.MERCH_ID}"`:** Sets the initial value from state variable `USER.MERCH_ID`.
 * **`apiForItems: ...`:** Configures an API call to fetch merchants.
     * **`actionType: "apiCall"`**: Specifies an API call action.
-    * **`innerKey: "${DATA.ITEMS}"`**:  Indicates that the list of items is nested under the key `ITEMS` in the API response data (state variable `DATA`).
+    * **`stateKey: "${DATA.ITEMS}"`**:  Indicates that the list of items is nested under the key `ITEMS` in the API response data.
     * **API details**:  `"path"`, `"apiWorkflow"`, `"apiAction"`, `"data"` define the specific API endpoint and request parameters.
 * **`itemValueKey: "${ID}"`:** Specifies that the item value is extracted using the state variable placeholder `ID` from each item map in the API response.
 * **`itemDisplayKey: "${MERCH_NAME}"`:** Specifies that the display text is extracted using the state variable placeholder `MERCH_NAME` from each item map.

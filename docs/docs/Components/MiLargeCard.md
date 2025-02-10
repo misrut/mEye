@@ -43,7 +43,6 @@ The `MiLargeCard` component offers a rich set of customization options through t
 - **Collapsible Behavior:** When `collapsible` is true, the card is initially collapsed, showing only sections marked with `"pin": true` and highlight lines. Tapping the card expands it to show all sections. Tapping again collapses it.
 - **Printing Functionality:** When `print` is true, a "Print" button appears. Tapping this button triggers the `printAction`, typically configured to generate and print a PDF document based on the card's content. The `printAction` needs to be defined separately to handle the PDF generation and printing logic.
 - **Styling Inheritance:** `MiLargeCard` inherits styling and layout parameters like `padding`, `margin`, `alignment`, `color`, `width`, and `height` from `MiStatelessWidget`, allowing for consistent styling across your application.
-- **`Requires Build` Column:** A value of "No" in this column indicates that the parameter's value is directly used in the `MiLargeCard` widget's build method and does not trigger the `MiFactory.resolve` method to build child widgets. `MiLargeCard` constructs its sections and content internally without dynamic widget building for these parameters.
 
 ### Sections Parameter Details
 
