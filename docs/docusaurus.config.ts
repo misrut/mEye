@@ -7,13 +7,13 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'mEye',
   tagline: 'Framework documentation',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/mEyeFavicon.ico',
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'https://docs.misrut.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/meye/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -73,7 +73,7 @@ const config: Config = {
       title: 'mEye',
       logo: {
         alt: 'My Site Logo',
-        src: 'img/mascot.png',
+        src: 'img/MascotHead.png',
       },
       items: [
         {
