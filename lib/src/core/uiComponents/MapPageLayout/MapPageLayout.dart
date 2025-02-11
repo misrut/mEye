@@ -272,6 +272,7 @@ class MapPageLayout extends PageLayout {
         double? lat = resolve(marker['lat']);
         double? long = resolve(marker['long']);
         String id = resolve(marker['name']);
+        double? markerHue = (resolve(marker['hue']));
         if (lat != null && long != null) {
           markers.add(
             Marker(
@@ -282,6 +283,9 @@ class MapPageLayout extends PageLayout {
                 title: marker['info'],
               ),
               position: LatLng(lat, long),
+              icon: BitmapDescriptor.defaultMarkerWithHue(
+                markerHue ?? BitmapDescriptor.hueRed,
+              ),
             ),
           );
         }
