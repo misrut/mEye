@@ -88,7 +88,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   MiCubit(
     T initialState, {
     required this.context,
-  })  : appRepository = context.read<AppRepository?>() ?? context.read<AppBloc>().appRepository,
+  })  : appRepository = context.read<AppRepository?>() ??
+            context.read<AppBloc>().appRepository,
         apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
         userRepository = context.read<IUserRepository>(),
@@ -383,9 +384,11 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map? widgetArgs,
   }) async {
     if (action['actionType'] == 'apiCall') {
-      emit(state.copyWith(
-        pageState: PageState.silentSuccess,
-      ) as T);
+      if (state.pageState != PageState.loading) {
+        emit(state.copyWith(
+          pageState: PageState.silentSuccess,
+        ) as T);
+      }
     }
   }
 
