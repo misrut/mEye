@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
@@ -124,7 +125,14 @@ class Message extends MiStatelessWidget {
               margin: const EdgeInsets.only(right: 12, bottom: 20),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: resolveColor('primary'),
+                color: resolveColor('white'),
+              ),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              child: MiNetworkImage.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                // imageUrl: resolveParam(profilePhoto),
+                imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",
               ),
             ),
             Flexible(
@@ -223,7 +231,7 @@ class Message extends MiStatelessWidget {
     return Text(
       resolveParamToString(text) ?? '',
       style: TextStyle(
-        fontSize: 15,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
         color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
       ),
