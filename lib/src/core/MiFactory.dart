@@ -23,7 +23,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
@@ -115,7 +115,7 @@ class MiFactory {
     MiNetworkImageBuilder.componentName: MiNetworkImageBuilder(),
     MiRadioBuilder.componentName: MiRadioBuilder(),
     MiSpacingBuilder.componentName: MiSpacingBuilder(),
-    MiImagePickerBuilder.componentName: MiImagePickerBuilder(),
+    // MiImagePickerBuilder.componentName: MiImagePickerBuilder(),
     MiDatePickerBuilder.componentName: MiDatePickerBuilder(),
     MiProgressFormBuilder.componentName: MiProgressFormBuilder(),
     MiSelectFromListButtonBuilder.componentName:
@@ -160,6 +160,7 @@ class MiFactory {
     ChatPageLayout.componentName: ChatPageLayout.builder,
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
+    MiImagePicker.componentName: MiImagePicker.builder,
   };
 
   Widget? build(
