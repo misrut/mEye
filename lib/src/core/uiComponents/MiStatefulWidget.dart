@@ -34,6 +34,9 @@ abstract class MiStatefulWidget extends StatefulWidget {
 }
 
 abstract class MiState<W extends MiStatefulWidget> extends State<W> {
+  MiCubit? get cubit => widget.componentConfig.cubit;
+  Map? get widgetArgs => widget.componentConfig.widgetArgs;
+
   dynamic get defaultThemeValues => WidgetHelper.defaultThemeValues(
         componentName: widget.getComponentName,
         cubit: widget.cubit,
