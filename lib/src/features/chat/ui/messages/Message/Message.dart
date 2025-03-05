@@ -119,22 +119,22 @@ class Message extends MiStatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (resolveParam(profilePhoto) != null)
-            Container(
-              height: 32,
-              width: 32,
-              margin: const EdgeInsets.only(right: 12, bottom: 20),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: resolveColor('white'),
+              Container(
+                height: 32,
+                width: 32,
+                margin: const EdgeInsets.only(right: 12, bottom: 20),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: resolveColor('white'),
+                ),
+                clipBehavior: Clip.antiAliasWithSaveLayer,
+                child: MiNetworkImage.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  // imageUrl: resolveParam(profilePhoto),
+                  imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",
+                ),
               ),
-              clipBehavior: Clip.antiAliasWithSaveLayer,
-              child: MiNetworkImage.internal(
-                cubit: cubit,
-                widgetArgs: widgetArgs,
-                // imageUrl: resolveParam(profilePhoto),
-                imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",
-              ),
-            ),
             Flexible(
               child: Container(
                 alignment: Alignment.centerLeft,
