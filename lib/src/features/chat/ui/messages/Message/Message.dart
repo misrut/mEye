@@ -118,7 +118,7 @@ class Message extends MiStatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // if (resolveParam(profilePhoto) != null)
+            if (resolveParam(profilePhoto) != null)
             Container(
               height: 32,
               width: 32,
