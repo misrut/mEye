@@ -37,6 +37,7 @@ class CategoryMessageBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       index: component['index'],
       text: Param.nullable<String, String>(component['text']),
+      profilePhoto: Param.nullable<String, String>(component['profilePhoto']),
       actions: Param.nullable<List, List>(component['actions']),
       sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
       delay: Param.nullable<int, int>(component['delay']),

@@ -26,6 +26,7 @@ import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/Address
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/messages/ImageUploadMessage/ImageUploadMessageBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
@@ -135,6 +136,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       CollapsibleGroupMessageBuilder.componentName:
           const CollapsibleGroupMessageBuilder(),
       LargeCardChatBuilder.componentName: const LargeCardChatBuilder(),
+      ImageUploadMessageBuilder.componentName:
+          const ImageUploadMessageBuilder(),
     };
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
@@ -165,7 +168,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         messages: [],
         data: Map.from(state.pageArgs)) as T);
     updateData(key: "\${_MESSAGES}", value: [], widgetArgs: {});
-    updateData(key: inactiveIndexKey, value: 0, widgetArgs: {});
+    updateData(key: inactiveIndexKey, value: -1, widgetArgs: {});
     seenOffset = 0;
     // updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
     updateData(key: "\${$textFieldPropsKey}", value: {
@@ -621,7 +624,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   int getInactiveIndex() {
-    return (getData(key: inactiveIndexKey, widgetArgs: {}) ?? 0);
+    return (getData(key: inactiveIndexKey, widgetArgs: {}) ?? -1);
   }
 
   @override

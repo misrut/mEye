@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
@@ -12,6 +13,8 @@ import 'package:misrut_core/src/theme/theme.dart';
 class ChatPageLayout extends PageLayout {
   final Param<Widget, Map> header = const Param('header', requiresBuild: true);
   final Param<Map, Map> progressBarConfig = const Param('progressBarConfig');
+  final Param<Widget, Map> sidebar =
+      const Param('sidebar', requiresBuild: true);
 
   @override
   Param<Color, String> get bgColor =>
@@ -19,6 +22,7 @@ class ChatPageLayout extends PageLayout {
 
   static const String componentName = 'chatPageLayout';
   static const String typeValue = 'chat';
+
   @override
   String get getComponentName => componentName;
 
@@ -34,8 +38,164 @@ class ChatPageLayout extends PageLayout {
   // bool get listenToStateChanges => false;
 
   @override
+  List<double> get visualBreakpoints =>
+      [600, 768];
+
+  @override
+  double getPageBodyWidth(double maxWidth) {
+    double pageBodyWidth = maxWidth;
+    for (int i = visualBreakpoints.length - 1; i >= 0; i--) {
+      double breakpoint = visualBreakpoints[i];
+      if (maxWidth > breakpoint) {
+        pageBodyWidth = breakpoint;
+        break;
+      }
+    }
+    return pageBodyWidth;
+  }
+
+  @override
+  Widget responsiveWrapper(BuildContext context, Widget page) {
+    var resolvedSidebar = resolveParam(sidebar);
+    if (resolvedSidebar == null) {
+      return page;
+    }
+    return ResponsiveBuilder(
+      builder: (context, constraints, layout) {
+        if (layout == LayoutType.compact || layout == LayoutType.medium) {
+          return page;
+        } else {
+          return Row(
+            children: [
+              resolvedSidebar,
+              Flexible(
+                child: page,
+              ),
+            ],
+          );
+        }
+      },
+    );
+  }
+
+  // Widget buildSidebar2(BuildContext context) {
+  //   // var resolvedImageUrl = resolveParam(imageUrl);
+  //   // var resolvedTitle = resolveParam(title);
+  //   // var resolvedTiles = resolveParam(tiles);
+  //   // var resolvedButtons = resolveParam(buttons);
+  //   // var resolvedBottomTile = resolveParam(bottomTile);
+  //   // var resolvedFooter = resolveParam(footer);
+  //   var resolvedImageUrl = null;
+  //   var resolvedTitle = "Test Title";
+  //   var resolvedTiles = resolveComponent(
+  //       resolve(componentConfig.config?['sidebar2']?['tiles']));
+  //   var resolvedButtons =
+  //       resolve(componentConfig.config?['sidebar2']?['buttons']);
+  //   var resolvedBottomTile = null;
+  //   var resolvedFooter = null;
+  //   return Container(
+  //     color: resolveColor('primary98'),
+  //     width: 344,
+  //     height: MediaQuery.of(context).size.height,
+  //     padding: const EdgeInsets.all(16),
+  //     child: SingleChildScrollView(
+  //       child: Column(
+  //         children: [
+  //           Row(
+  //             mainAxisAlignment: MainAxisAlignment.start,
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               const SizedBox(width: 20),
+  //               resolvedImageUrl == null
+  //                   ? const SizedBox.shrink()
+  //                   : SizedBox(
+  //                       height: 52,
+  //                       width: 52,
+  //                       child: MiNetworkImage.internal(
+  //                         imageUrl: resolvedImageUrl,
+  //                       ),
+  //                     ),
+  //               const Spacer(),
+  //               GestureDetector(
+  //                 onTap: () {},
+  //                 child: MiButton.internal(
+  //                   cubit: cubit,
+  //                   widgetArgs: widgetArgs,
+  //                   icon: "material-symbols:left-panel-open-rounded",
+  //                   type: "text",
+  //                   color: "primary",
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //           if (resolvedTiles is Widget) resolvedTiles
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
+  // Widget buildSidebar(BuildContext context) {
+  //   // var resolvedImageUrl = resolveParam(imageUrl);
+  //   // var resolvedTitle = resolveParam(title);
+  //   // var resolvedTiles = resolveParam(tiles);
+  //   // var resolvedButtons = resolveParam(buttons);
+  //   // var resolvedBottomTile = resolveParam(bottomTile);
+  //   // var resolvedFooter = resolveParam(footer);
+  //   var resolvedImageUrl = null;
+  //   var resolvedTitle = "Test Title";
+  //   var resolvedTiles =
+  //       resolveComponent(resolve(componentConfig.config?['sidebar']?['tiles']));
+  //   var resolvedButtons =
+  //       resolve(componentConfig.config?['sidebar']?['buttons']);
+  //   var resolvedBottomTile = null;
+  //   var resolvedFooter = null;
+  //   return Container(
+  //     color: resolveColor('primary98'),
+  //     width: 344,
+  //     height: MediaQuery.of(context).size.height,
+  //     padding: const EdgeInsets.all(16),
+  //     child: SingleChildScrollView(
+  //       child: Column(
+  //         children: [
+  //           Row(
+  //             mainAxisAlignment: MainAxisAlignment.start,
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               const SizedBox(width: 20),
+  //               resolvedImageUrl == null
+  //                   ? const SizedBox.shrink()
+  //                   : SizedBox(
+  //                       height: 52,
+  //                       width: 52,
+  //                       child: MiNetworkImage.internal(
+  //                         imageUrl: resolvedImageUrl,
+  //                       ),
+  //                     ),
+  //               const Spacer(),
+  //               GestureDetector(
+  //                 onTap: () {},
+  //                 child: MiButton.internal(
+  //                   cubit: cubit,
+  //                   widgetArgs: widgetArgs,
+  //                   icon: "material-symbols:left-panel-open-rounded",
+  //                   type: "text",
+  //                   color: "primary",
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //           if (resolvedTiles is Widget) resolvedTiles
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
+  @override
   Widget buildPageLayout(BuildContext context) {
     var header = resolveParam(this.header);
+    var progressBarConfig = resolveParam(this.progressBarConfig);
     return LayoutBuilder(
       builder: (context, constraints) {
         // if ((cubit as ChatCubit).seenOffset != 0) {
@@ -51,24 +211,40 @@ class ChatPageLayout extends PageLayout {
             builder: (context, state) {
               return Column(
                 children: [
-                  if (header is! MiSliverAppBar && header != null) header,
+                  if (header is! MiSliverAppBar && header != null)
+                    Column(
+                      children: [
+                        header,
+                        if (progressBarConfig != null)
+                          buildProgressBar(constraints),
+                      ],
+                    ),
                   Flexible(
-                    child: CustomScrollView(
-                      controller: (cubit as ChatCubit).scrollController,
-                      slivers: [
-                        if (header is MiSliverAppBar) header,
-                        if (resolveParam(progressBarConfig) != null)
-                          SliverToBoxAdapter(
-                            child: buildProgressBar(constraints),
-                          ),
-                        const SliverToBoxAdapter(
-                          child: SizedBox(height: 12),
+                    child: Stack(
+                      children: [
+                        CustomScrollView(
+                          controller: (cubit as ChatCubit).scrollController,
+                          slivers: [
+                            if (header is MiSliverAppBar) header,
+                            if (header is MiSliverAppBar &&
+                                progressBarConfig != null)
+                              SliverToBoxAdapter(
+                                child: buildProgressBar(constraints),
+                              ),
+                            const SliverToBoxAdapter(
+                              child: SizedBox(height: 12),
+                            ),
+                            SliverList(
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) => state.messages[index],
+                                childCount: state.messages.length,
+                              ),
+                            ),
+                          ],
                         ),
-                        SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                            (context, index) => state.messages[index],
-                            childCount: state.messages.length,
-                          ),
+                        Align(
+                          alignment: Alignment.bottomRight,
+                          child: _buildScrollButton(state),
                         ),
                       ],
                     ),

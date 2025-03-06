@@ -73,22 +73,26 @@ abstract class PageLayout extends MiStatelessWidget {
 
   Alignment get pageAlignment => Alignment.topCenter;
 
+  double getPageBodyWidth(double maxWidth) {
+    double pageBodyWidth = maxWidth;
+    for (int i = visualBreakpoints.length - 1; i >= 0; i--) {
+      double breakpoint = visualBreakpoints[i];
+      if (maxWidth > breakpoint) {
+        pageBodyWidth = breakpoint;
+        break;
+      }
+    }
+    return pageBodyWidth;
+  }
+
   Widget responsiveSizedBox({required Widget child}) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        double width = constraints.maxWidth;
-        double breakpointWidth = width;
-        for (int i = visualBreakpoints.length - 1; i >= 0; i--) {
-          double breakpoint = visualBreakpoints[i];
-          if (width > breakpoint) {
-            breakpointWidth = breakpoint;
-            break;
-          }
-        }
+        double pageBodyWidth = getPageBodyWidth(constraints.maxWidth);
         return Align(
           alignment: pageAlignment,
           child: SizedBox(
-            width: breakpointWidth,
+            width: pageBodyWidth,
             child: child,
           ),
         );

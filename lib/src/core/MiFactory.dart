@@ -23,7 +23,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
@@ -55,6 +55,8 @@ import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSh
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
+import 'package:misrut_core/src/features/drawer/MiDrawer.dart';
+import 'package:misrut_core/src/features/drawer/MiSidebar.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -114,7 +116,7 @@ class MiFactory {
     MiNetworkImageBuilder.componentName: MiNetworkImageBuilder(),
     MiRadioBuilder.componentName: MiRadioBuilder(),
     MiSpacingBuilder.componentName: MiSpacingBuilder(),
-    MiImagePickerBuilder.componentName: MiImagePickerBuilder(),
+    // MiImagePickerBuilder.componentName: MiImagePickerBuilder(),
     MiDatePickerBuilder.componentName: MiDatePickerBuilder(),
     MiProgressFormBuilder.componentName: MiProgressFormBuilder(),
     MiSelectFromListButtonBuilder.componentName:
@@ -157,6 +159,9 @@ class MiFactory {
     MapPageLayout.componentName: MapPageLayout.builder,
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
+    MiDrawer.componentName: MiDrawer.builder,
+    MiSidebar.componentName: MiSidebar.builder,
+    MiImagePicker.componentName: MiImagePicker.builder,
     MiLineChart.componentName: MiLineChart.builder,
   };
 

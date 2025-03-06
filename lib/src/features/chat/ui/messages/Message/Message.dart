@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
@@ -8,6 +9,7 @@ import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 class Message extends MiStatelessWidget {
   final int? index;
   final Param<String, String>? text;
+  final Param<String, String>? profilePhoto;
   final Param<List, List>? actions;
   final Param<bool, bool>? sentByClient;
   final Param<int, int>? delay;
@@ -24,6 +26,7 @@ class Message extends MiStatelessWidget {
     required super.height,
     required this.index,
     required this.text,
+    required this.profilePhoto,
     required this.actions,
     required this.sentByClient,
     required this.delay,
@@ -41,6 +44,7 @@ class Message extends MiStatelessWidget {
     super.height,
     this.index,
     this.text,
+    this.profilePhoto,
     this.actions,
     this.sentByClient,
     this.delay,
@@ -79,18 +83,19 @@ class Message extends MiStatelessWidget {
     if (sentByClient) {
       return resolveColor('primaryContainer') ?? Colors.white;
     }
-    return Colors.grey[100] ?? Colors.white;
+    return Colors.white;
   }
 
   Border? messageBorder(bool sentByClient) {
-    if (sentByClient) {
-      return null;
-    }
-    return Border.all(
-      strokeAlign: BorderSide.strokeAlignInside,
-      color: resolveColor('neutral95') ?? Colors.black,
-      width: 1,
-    );
+    return null;
+    // if (sentByClient) {
+    //   return null;
+    // }
+    // return Border.all(
+    //   strokeAlign: BorderSide.strokeAlignInside,
+    //   color: resolveColor('neutral95') ?? Colors.black,
+    //   width: 1,
+    // );
   }
 
   @override
@@ -107,6 +112,44 @@ class Message extends MiStatelessWidget {
       }
     }
     bool active = checkIfActive();
+    if (!resolvedSentByClient) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (resolveParam(profilePhoto) != null)
+              Container(
+                height: 32,
+                width: 32,
+                margin: const EdgeInsets.only(right: 12, bottom: 20),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: resolveColor('white'),
+                ),
+                clipBehavior: Clip.antiAliasWithSaveLayer,
+                child: MiNetworkImage.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  // imageUrl: resolveParam(profilePhoto),
+                  imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",
+                ),
+              ),
+            Flexible(
+              child: Container(
+                alignment: Alignment.centerLeft,
+                padding: messagePadding,
+                child: buildMessage(
+                  context: context,
+                  sentByClient: resolvedSentByClient,
+                  active: active,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
@@ -138,7 +181,7 @@ class Message extends MiStatelessWidget {
               Container(
                 padding: sentByClient
                     ? const EdgeInsets.fromLTRB(14, 10, 14, 14)
-                    : const EdgeInsets.fromLTRB(10, 6, 14, 10),
+                    : const EdgeInsets.fromLTRB(2, 0, 14, 10),
                 decoration: BoxDecoration(
                   color: messageColor(sentByClient),
                   // boxShadow: CustomTheme.shadow100,
@@ -188,7 +231,7 @@ class Message extends MiStatelessWidget {
     return Text(
       resolveParamToString(text) ?? '',
       style: TextStyle(
-        fontSize: 15,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
         color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
       ),

@@ -332,12 +332,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map action,
     required Map data,
     required Map? widgetArgs,
+    bool executeStartAndEnd = true,
   }) async {
-    await onExecuteStart(
-      action: action,
-      data: data,
-      widgetArgs: widgetArgs,
-    );
+    if (executeStartAndEnd) {
+      await onExecuteStart(
+        action: action,
+        data: data,
+        widgetArgs: widgetArgs,
+      );
+    }
     if (actionProcessors[action['actionType']] != null) {
       data = await actionProcessors[action['actionType']]!.execute(
         this,
@@ -354,11 +357,13 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         widgetArgs: widgetArgs,
       );
     }
-    await onExecuteEnd(
-      action: action,
-      data: data,
-      widgetArgs: widgetArgs,
-    );
+    if (executeStartAndEnd) {
+      await onExecuteEnd(
+        action: action,
+        data: data,
+        widgetArgs: widgetArgs,
+      );
+    }
     return data;
   }
 
