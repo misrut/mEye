@@ -25,6 +25,7 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
@@ -161,6 +162,7 @@ class MiFactory {
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
     MiImagePicker.componentName: MiImagePicker.builder,
+    MiLineChart.componentName: MiLineChart.builder,
   };
 
   Widget? build(
