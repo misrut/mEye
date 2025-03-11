@@ -372,8 +372,14 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map data,
     required Map? widgetArgs,
   }) async {
-    if (action['actionType'] == 'apiCall') {
-      if (state.pageState != PageState.loading) {
+    if (state.pageState != PageState.loading) {
+      if (action['actionType'] == 'apiCall') {
+        if (action['showLoader'] != false) {
+          emit(state.copyWith(
+            pageState: PageState.silentLoading,
+          ) as T);
+        }
+      } else if (action['actionType'] == 'captureLocation') {
         if (action['showLoader'] != false) {
           emit(state.copyWith(
             pageState: PageState.silentLoading,
@@ -388,8 +394,12 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map data,
     required Map? widgetArgs,
   }) async {
-    if (action['actionType'] == 'apiCall') {
-      if (state.pageState != PageState.loading) {
+    if (state.pageState != PageState.loading) {
+      if (action['actionType'] == 'apiCall') {
+        emit(state.copyWith(
+          pageState: PageState.silentSuccess,
+        ) as T);
+      } else if (action['actionType'] == 'captureLocation') {
         emit(state.copyWith(
           pageState: PageState.silentSuccess,
         ) as T);
