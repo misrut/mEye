@@ -158,6 +158,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         return;
       }
     }
+    //TODO: Figure out logic to check if loading msg is actually loading msg is always
+    await removeLastLoadingMessage();
     await invokeAction(action: defaultErrorAction, widgetArgs: null);
   }
 
