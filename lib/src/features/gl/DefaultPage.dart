@@ -56,6 +56,26 @@ class _DefaultPageState extends State<DefaultPage> {
   }
 
   @override
+  void initState() {
+    // TODO: implement initState
+    Map pageArgs = widget.pageArgs ?? {};
+    if (cubit == null) {
+      Map appConfig = jsonDecode(jsonEncode(context.read<AppBloc>().state.appConfig ?? {}));
+      String? route = pageArgs['route'];
+      if (route != null) {
+        Map resolvedRoute = resolveRoute(appConfig["routes"], route);
+        Map uiConfig = resolvedRoute['uiConfig'];
+        pageArgs.addAll(resolvedRoute['pathParams']);
+        cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
+        pageArgs["uiConfig"] = uiConfig;
+      } else {
+        cubit = GLCubit(context: context);
+      }
+    }
+    super.initState();
+  }
+
+  @override
   void dispose() {
     super.dispose();
     // cubit?.close();
@@ -67,19 +87,19 @@ class _DefaultPageState extends State<DefaultPage> {
     return BlocBuilder<AppBloc, AppState>(
       builder: (context, state) {
         Map pageArgs = widget.pageArgs ?? {};
-        if (cubit == null) {
-          Map appConfig = jsonDecode(jsonEncode(state.appConfig ?? {}));
-          String? route = pageArgs['route'];
-          if (route != null) {
-            Map resolvedRoute = resolveRoute(appConfig["routes"], route);
-            Map uiConfig = resolvedRoute['uiConfig'];
-            pageArgs.addAll(resolvedRoute['pathParams']);
-            cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
-            pageArgs["uiConfig"] = uiConfig;
-          } else {
-            cubit = GLCubit(context: context);
-          }
-        }
+        // if (cubit == null) {
+        //   Map appConfig = jsonDecode(jsonEncode(state.appConfig ?? {}));
+        //   String? route = pageArgs['route'];
+        //   if (route != null) {
+        //     Map resolvedRoute = resolveRoute(appConfig["routes"], route);
+        //     Map uiConfig = resolvedRoute['uiConfig'];
+        //     pageArgs.addAll(resolvedRoute['pathParams']);
+        //     cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
+        //     pageArgs["uiConfig"] = uiConfig;
+        //   } else {
+        //     cubit = GLCubit(context: context);
+        //   }
+        // }
         return MiPage(
           key: widget.key,
           cubit: cubit!,
