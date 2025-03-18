@@ -16,12 +16,13 @@ class MathAction extends MiAction {
     int operand1 = resolve(action['operand1'], cubit, data, widgetArgs,
             canReturnNull: true) ??
         0;
-    int operand2 = resolve(action['operand1'], cubit, data, widgetArgs);
+    int operand2 = resolve(action['operand2'], cubit, data, widgetArgs, canReturnNull: true) ?? 0;
     switch (action['operation']) {
       case 'increment':
-        cubit.updateData(
+        updateValue(
           key: action['operand1'],
-          value: operand1++,
+          value: ++operand1,
+          data: data,
           widgetArgs: widgetArgs,
         );
     }
