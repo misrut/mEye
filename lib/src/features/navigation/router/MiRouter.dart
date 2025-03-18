@@ -94,7 +94,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString()),
                     pageArgs: args,
                   );
                 },
@@ -108,7 +108,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString()),
                     pageArgs: args,
                   );
                 },
@@ -122,7 +122,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString()),
                     pageArgs: args,
                   );
                 },
