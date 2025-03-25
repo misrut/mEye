@@ -41,7 +41,7 @@ class ImageUploadMessageCard extends MiStatefulWidget {
   final Param<BoxConstraints, BoxConstraints> constraints =
       const Param('constraints');
   final Param<int, int> index = const Param('index');
-  
+
   const ImageUploadMessageCard({
     super.key,
     required super.componentConfig,
@@ -62,7 +62,7 @@ class ImageUploadMessageCard extends MiStatefulWidget {
 class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
     with AutomaticKeepAliveClientMixin {
   List imageMaps = [];
-  
+
   @override
   void initState() {
     super.initState();
@@ -93,7 +93,21 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
       List updatedImageMaps = imageMaps.toList();
       List imagesToUpload = [];
       var resolvedMaxUploadSize = resolveParam(widget.maxUploadSize);
+      var resolvedMaxImages = resolveParam(widget.maxImages);
       for (var xFile in imagePickerResult) {
+        //validate quantity of images
+        if (resolvedMaxImages != null &&
+            updatedImageMaps.length >= resolvedMaxImages) {
+          String errorMessage =
+              'You can upload a maximum of $resolvedMaxImages images!';
+          Future.delayed(const Duration(milliseconds: 200)).then((value) {
+            MiSnackBar.showErrorSnackBar(
+              cubit: cubit!,
+              message: errorMessage,
+            );
+          });
+          continue;
+        }
         // Validate max upload size
         if (resolvedMaxUploadSize != null) {
           double sizeInKb = await (xFile as XFile).length() / 1024;
@@ -234,7 +248,6 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
   List<String> get multipleImagePaths =>
       (resolveParam(widget.imagePath) ?? []).cast<String>();
 
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -249,7 +262,6 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
       child: buildWidget(context),
     );
   }
-
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -645,7 +657,7 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
       ),
     );
   }
-  
+
   @override
   bool get wantKeepAlive => true;
 }
