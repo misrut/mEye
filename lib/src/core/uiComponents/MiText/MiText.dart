@@ -16,6 +16,8 @@ class MiText extends MiStatelessWidget {
   final Param<int, int> maxLines = const Param('maxLines');
   final Param<bool, bool> collapsible = const Param('collapsible');
   final Param<String, String> fontFamily = const Param('fontFamily');
+  final Param<String, String> localFontFamily = const Param('localFontFamily');
+  final Param<double, num> lineHeight = const Param('lineHeight', helper: DoubleHelper.get);
 
   static const String componentName = 'text';
   @override
@@ -45,6 +47,8 @@ class MiText extends MiStatelessWidget {
     int? maxLines,
     bool? collapsible,
     String? fontFamily,
+    String? localFontFamily,
+    num? lineHeight,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -62,6 +66,8 @@ class MiText extends MiStatelessWidget {
               "maxLines": maxLines,
               "collapsible": collapsible,
               "fontFamily": fontFamily,
+              "localFontFamily": localFontFamily,
+              "lineHeight": lineHeight,
             },
           ),
         );
@@ -79,12 +85,15 @@ class MiText extends MiStatelessWidget {
         fontSize: resolveParam(size) ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
         fontWeight: resolveParam(weight),
+        height: resolveParam(lineHeight),
       );
     } else {
       style = TextStyle(
         fontSize: resolveParam(size) ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
         fontWeight: resolveParam(weight),
+        fontFamily: resolveParam(localFontFamily),
+        height: resolveParam(lineHeight),
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';
