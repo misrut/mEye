@@ -26,6 +26,9 @@ class StringManipulatorAction extends MiAction {
               resolve(action['initialString'], cubit, data, widgetArgs),
           seperator: resolve(action['seperator'], cubit, data, widgetArgs),
         ),
+      'trim' => trim(
+        string: resolve(action['string'], cubit, data, widgetArgs),
+      ),
       _ => null
     };
     updateValue(
@@ -63,5 +66,12 @@ class StringManipulatorAction extends MiAction {
       }
     }
     return finalStr;
+  }
+
+  dynamic trim({
+    required String? string,
+  }) {
+    if (string == null) return null;
+    return string.trim();
   }
 }

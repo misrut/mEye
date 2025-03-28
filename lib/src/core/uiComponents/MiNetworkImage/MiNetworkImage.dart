@@ -105,7 +105,7 @@ class MiNetworkImage extends MiStatelessWidget {
                   heightFactor: 0.5,
                   child: Center(
                     child: AspectRatio(
-                      aspectRatio: 1,
+                      aspectRatio: 0.5625,
                       child: CircularProgressIndicator(
                         value: progress.progressPercentage.value,
                         color: resolveColor('accent'),
