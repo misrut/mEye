@@ -171,6 +171,9 @@ class MiLargeCard extends MiStatefulWidgetOld {
 
   Widget? _buildSection(
       BoxConstraints constraints, Map section, Map? widgetArgs) {
+    if (section['component'] != null) {
+      return cubit?.miFactory.build(section, cubit!, widgetArgs);
+    }
     switch (section['sectionType']) {
       case 'button':
         return _buildButtonSection(constraints, section, widgetArgs);
@@ -180,9 +183,6 @@ class MiLargeCard extends MiStatefulWidgetOld {
         return _buildTextMatrixSection(constraints, section, widgetArgs);
       case 'collapsible':
         return _buildCollapsibleSection(constraints, section, widgetArgs);
-    }
-    if (section['component'] != null) {
-      return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
   }

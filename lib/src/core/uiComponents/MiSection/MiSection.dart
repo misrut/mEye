@@ -91,19 +91,40 @@ class MiSection extends MiStatelessWidget {
   }
 
   Widget _buildButtonSection(Map section, Map? widgetArgs) {
-    dynamic line1 = resolve(section['line1'], widgetArgs: widgetArgs);
-    dynamic resolvedLine1;
-    if (line1 is String) {
-      resolvedLine1 = line1;
-    } else if (line1 is Map) {
-      resolvedLine1 = _buildSection(line1, widgetArgs);
+    dynamic line1;
+    var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
+    if (resolvedLine1 != null) {
+      Map? line1Config = IMiWidgetBuilder.applyDefault(
+        item: resolvedLine1,
+        componentName: MiText.componentName,
+        defaults: {
+          'size': 15,
+          'weight': 700,
+        },
+      );
+      if (line1Config != null) {
+        line1 = buildComponent(line1Config, widgetArgs);
+      } else {
+        line1 = _buildSection(resolvedLine1, widgetArgs);
+      }
     }
-    dynamic line2 = resolve(section['line2'], widgetArgs: widgetArgs);
-    dynamic resolvedLine2;
-    if (line2 is String) {
-      resolvedLine2 = line2;
-    } else if (line2 is Map) {
-      resolvedLine2 = _buildSection(line2, widgetArgs);
+    dynamic line2;
+    var resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
+    if (resolvedLine2 != null) {
+      Map? line2Config = IMiWidgetBuilder.applyDefault(
+        item: resolvedLine2,
+        componentName: MiText.componentName,
+        defaults: {
+          'maxLines': 6,
+          'size': 16,
+          'weight': 400,
+        },
+      );
+      if (line2Config != null) {
+        line2 = buildComponent(line2Config, widgetArgs);
+      } else {
+        line2 = _buildSection(resolvedLine2, widgetArgs);
+      }
     }
     var image = resolve(section['image'], widgetArgs: widgetArgs);
     var imageSize = DoubleHelper.get(
@@ -131,30 +152,13 @@ class MiSection extends MiStatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (resolvedLine1 != null && resolvedLine1 is String)
+                if (line1 is Widget)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 2),
-                    child: MiText.internal(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      text: resolvedLine1,
-                      size: 15,
-                      weight: 700,
-                    ),
-                  )
-                else if (resolvedLine1 is Widget)
-                  resolvedLine1,
-                if (resolvedLine2 != null && resolvedLine2 is String)
-                  MiText.internal(
-                    cubit: cubit,
-                    widgetArgs: widgetArgs,
-                    text: resolvedLine2,
-                    maxLines: 6,
-                    size: 16,
-                    weight: 400,
-                  )
-                else if (resolvedLine2 is Widget)
-                  resolvedLine2,
+                    child: line1,
+                  ),
+                if (line2 is Widget)
+                  line2,
               ],
             ),
           ),
