@@ -115,7 +115,11 @@ class MapPageLayout extends PageLayout {
         return Stack(
           children: [
             Padding(
-              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.5),
+              padding: EdgeInsets.only(
+                  bottom:
+                      resolveParam(bottomSheet, widgetArgs: widgetArgs) != null
+                          ? constraints.maxHeight * 0.5
+                          : 0),
               child: Stack(
                 children: [
                   _buildMap(state),
