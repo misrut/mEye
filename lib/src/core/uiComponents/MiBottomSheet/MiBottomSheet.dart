@@ -45,6 +45,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
   @override
   Widget buildStatefulWidget(BuildContext context) {
     Map? resolveOrderData = resolveParam(orderData);
+    String? merchType = context.read<AppBloc>().state.user?['MERCHANT_TYPE'];
     String? currentUserRole = context.read<AppBloc>().state.user?['MERCH_ROLE'];
     String? currentUserId = context.read<AppBloc>().state.user?['USER_ID'];
     String? currentUserType = context.read<AppBloc>().state.user?['USER_TYPE'];
@@ -68,6 +69,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                 currentUserRole: currentUserRole,
                 currentUserId: currentUserId,
                 currentUserType: currentUserType,
+                merchType: merchType,
               ),
             ],
           ),
@@ -81,6 +83,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
     required String? currentUserRole,
     required String? currentUserId,
     required String? currentUserType,
+    required String? merchType,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -114,6 +117,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                 data: data,
                 currentUserRole: currentUserRole,
                 currentUserId: currentUserId,
+                merchType: merchType,
               ),
             ),
             Text(
@@ -644,10 +648,14 @@ class MiButtomSheet extends MiStatefulWidgetOld {
     required Map data,
     required String? currentUserRole,
     required String? currentUserId,
+    required String? merchType,
   }) {
     switch (currentUserRole) {
       case Constants.userRoleOwner:
-        return _buildMarkAsDeliveredButton(data: data);
+      if (merchType != "DELIVERY") {
+          return _buildMarkAsDeliveredButton(data: data);
+        }
+        return const SizedBox.shrink();
       case Constants.userRoleDeliveryBoy:
         if (data["CUST_ORDER_STATUS"] == Constants.orderStatusOutForDelivery &&
             data["DELIVERY_BOY_ID"].toString() == currentUserId) {
