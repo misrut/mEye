@@ -16,6 +16,7 @@ import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
 import 'package:misrut_core/src/core/actions/MathAction.dart';
 import 'package:misrut_core/src/core/actions/NavigationAction.dart';
+import 'package:misrut_core/src/core/actions/OpenCameraAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
 import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
 import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
@@ -148,6 +149,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     AddItemToListAction.actionType: AddItemToListAction(),
     ReadDeviceInfo.actionType: ReadDeviceInfo(),
     MathAction.actionType: MathAction(),
+    OpenCameraAction.actionType: OpenCameraAction(),
   };
 
   void initActionProcessors() {

@@ -62,6 +62,7 @@ dependencies:
   device_info_plus: ^11.2.0
   graphic: ^2.5.0
   flutter_svg: ^2.0.17
+  slider_button: ^2.1.0
 
 dependency_overrides:
   archive: ^3.6.1
