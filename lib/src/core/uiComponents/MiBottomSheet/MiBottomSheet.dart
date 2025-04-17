@@ -286,12 +286,13 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                 icon: Icons.currency_rupee,
               ),
             const SizedBox(height: 12),
-            Divider(
-              thickness: 1,
-              endIndent: 0,
-              height: 0,
-              color: CustomTheme.t1,
-            ),
+            if (data['CUST_ORDER_TOTAL_PRICE'] != null)
+              Divider(
+                thickness: 1,
+                endIndent: 0,
+                height: 0,
+                color: CustomTheme.t1,
+              ),
             const SizedBox(height: 16),
           ],
         );
@@ -664,7 +665,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
   }) {
     switch (currentUserRole) {
       case Constants.userRoleOwner:
-      if (merchType != "DELIVERY") {
+        if (merchType != "DELIVERY") {
           return _buildMarkAsDeliveredButton(data: data);
         }
         return const SizedBox.shrink();
