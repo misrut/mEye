@@ -92,7 +92,7 @@ class MiSliderButton extends MiStatelessWidget {
       return Text(
         buttonText,
         style: TextStyle(
-          color: Colors.white,
+          color: Colors.black,
           fontWeight: FontWeight.bold,
         ),
       );
@@ -132,7 +132,7 @@ class MiSliderButton extends MiStatelessWidget {
         defaults: {
           'size': 18.0,
           'weight': 600,
-          'color': labelStyle ?? 'white',
+          'color': labelStyle ?? 'black',
           'align': 'center',
         },
       );
@@ -175,50 +175,51 @@ class MiSliderButton extends MiStatelessWidget {
     // Fixed button size to avoid type conversion issues
     const double buttonSize = 60.0;
 
-    return Container(
-      padding: resolveParam(padding) ?? EdgeInsets.zero,
-      margin: resolveParam(margin) ?? EdgeInsets.zero,
-      width: resolveParam(width),
-      height: resolveParam(height),
-      alignment: resolveParam(alignment) ?? Alignment.center,
-      child: SliderButton(
-        action: () async {
-          if (action != null) {
-            await cubit?.invokeAction(
-              action: action,
-              widgetArgs: widgetArgs,
-            );
-          }
-
-          return Future<bool?>.value(dismissible);
-        },
-        label: Center(
-          child: labelWidget ??
-              const Text(
-                "Slide to confirm",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 17,
-                ),
-              ),
-        ),
-        icon: buttonChild ??
-            const Icon(
-              Icons.arrow_forward,
-              color: Colors.white,
-              size: 24.0,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          height: resolveParam(height),
+          alignment: resolveParam(alignment) ?? Alignment.center,
+          child: SliderButton(
+            action: () async {
+              if (action != null) {
+                await cubit?.invokeAction(
+                  action: action,
+                  widgetArgs: widgetArgs,
+                );
+              }
+        
+              return Future<bool?>.value(dismissible);
+            },
+            label: Center(
+              child: labelWidget ??
+                  const Text(
+                    "Slide to confirm",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 17,
+                    ),
+                  ),
             ),
-        width: resolveParam(width)?.toDouble() ?? 300,
-        radius: 20, // Fixed radius
-        buttonSize: buttonSize,
-        backgroundColor: backgroundColor,
-        buttonColor: buttonColor,
-        highlightedColor: Colors.white,
-        baseColor: Colors.white,
-        vibrationFlag: vibrationFlag == "true" || vibrationFlag == "1",
-        shimmer: shimmer > 0,
-      ),
+            icon: buttonChild ??
+                const Icon(
+                  Icons.arrow_forward,
+                  color: Colors.white,
+                  size: 24.0,
+                ),
+            width: resolveParam(width)?.toDouble() ?? constraints.maxWidth,
+            radius: 20, // Fixed radius
+            buttonSize: buttonSize,
+            backgroundColor: backgroundColor,
+            buttonColor: buttonColor,
+            highlightedColor: Colors.white,
+            baseColor: Colors.black,
+            vibrationFlag: vibrationFlag == "true" || vibrationFlag == "1",
+            shimmer: shimmer > 0,
+          ),
+        );
+      }
     );
   }
 }
