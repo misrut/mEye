@@ -9,6 +9,7 @@ import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBui
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiShareButton/MiShareButtonBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiButton/MiSliderButton/MiSliderButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButtonMenu/MiButtonMenu.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiDrawerButton/MiDrawerButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCollapsibleCard/MiCollapsibleCardBuilder.dart';
@@ -138,6 +139,7 @@ class MiFactory {
     MiAspectRatioBuilder.componentName: MiAspectRatioBuilder(),
     MiTimePickerBuilder.componentName: MiTimePickerBuilder(),
     MiSliverAppBarBuilder.componentName: MiSliverAppBarBuilder(),
+    MiSliderButtonBuilder.componentName: MiSliderButtonBuilder(),
   };
 
   void addBuilders({
