@@ -233,6 +233,13 @@ class MiButtomSheet extends MiStatefulWidgetOld {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 16),
+                          DottedLine(
+                            direction: Axis.horizontal,
+                            dashColor: CustomTheme.t1,
+                            dashGapLength: 6,
+                            dashLength: 10,
+                          ),
+                          const SizedBox(height: 16),
                           _buildLabelText(text: "Delivery By"),
                           const SizedBox(height: 12),
                           _buildTextAndIcon(
@@ -271,18 +278,21 @@ class MiButtomSheet extends MiStatefulWidgetOld {
             //   orderData: data,
             //   showOrderSummary: true,
             // ),
-            _buildTextIconText(
-              text1: "Total",
-              text2: "${data['CUST_ORDER_TOTAL_PRICE']}",
-              icon: Icons.currency_rupee,
-            ),
+
+            if (data['CUST_ORDER_TOTAL_PRICE'] != null)
+              _buildTextIconText(
+                text1: "Total",
+                text2: "${data['CUST_ORDER_TOTAL_PRICE']}",
+                icon: Icons.currency_rupee,
+              ),
             const SizedBox(height: 12),
-            Divider(
-              thickness: 1,
-              endIndent: 0,
-              height: 0,
-              color: CustomTheme.t1,
-            ),
+            if (data['CUST_ORDER_TOTAL_PRICE'] != null)
+              Divider(
+                thickness: 1,
+                endIndent: 0,
+                height: 0,
+                color: CustomTheme.t1,
+              ),
             const SizedBox(height: 16),
           ],
         );
@@ -307,34 +317,37 @@ class MiButtomSheet extends MiStatefulWidgetOld {
             padding: const EdgeInsets.only(top: 8, bottom: 6),
             child: Row(
               children: [
-                Text(
-                  'Subtotal',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w400,
-                    color: CustomTheme.t1,
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6, right: 4),
-                  child: Text(
-                    '₹',
+                if (orderData['CUST_ORDER_SUBTOTAL'] != null)
+                  Text(
+                    'Subtotal',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 15,
                       fontWeight: FontWeight.w400,
                       color: CustomTheme.t1,
                     ),
                   ),
-                ),
-                Text(
-                  '${orderData['CUST_ORDER_SUBTOTAL'] ?? orderData['CUST_ORDER_TOTAL_PRICE']}',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                    color: CustomTheme.t1,
+                const Spacer(),
+                if (orderData['CUST_ORDER_SUBTOTAL'] != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6, right: 4),
+                    child: Text(
+                      '₹',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: CustomTheme.t1,
+                      ),
+                    ),
                   ),
-                ),
+                if (orderData['CUST_ORDER_SUBTOTAL'] != null)
+                  Text(
+                    '${orderData['CUST_ORDER_SUBTOTAL']}',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      color: CustomTheme.t1,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -652,7 +665,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
   }) {
     switch (currentUserRole) {
       case Constants.userRoleOwner:
-      if (merchType != "DELIVERY") {
+        if (merchType != "DELIVERY") {
           return _buildMarkAsDeliveredButton(data: data);
         }
         return const SizedBox.shrink();
