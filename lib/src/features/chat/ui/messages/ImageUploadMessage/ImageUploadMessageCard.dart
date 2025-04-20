@@ -346,8 +346,21 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
     );
   }
 
+  Color getPreviewColorByExtension(String extension) {
+    switch (extension) {
+      case 'pdf':
+        return Colors.red;
+      case 'csv':
+        return Colors.blue;
+      case 'xlsx':
+        return Colors.green;
+      default:
+        return Colors.grey[800]!;
+    }
+  }
+
   Widget buildImage(Map imageMap) {
-    if (imageMap['extension'] == 'pdf') {
+    if (!['png', 'jpg', 'jpeg'].contains(imageMap['extension'])) {
       return Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
@@ -362,11 +375,11 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: resolveColor('red'),
+                color: getPreviewColorByExtension(imageMap['extension']),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'PDF',
+                imageMap['extension'].toString().toUpperCase(),
                 style: TextStyle(
                   color: resolveColor('t2'),
                   fontWeight: FontWeight.w800,
