@@ -63,6 +63,8 @@ dependencies:
   graphic: ^2.5.0
   flutter_svg: ^2.0.17
   slider_button: ^2.1.0
+  record: ^5.0.1
+  permission_handler: ^11.0.1
 
 dependency_overrides:
   archive: ^3.6.1
