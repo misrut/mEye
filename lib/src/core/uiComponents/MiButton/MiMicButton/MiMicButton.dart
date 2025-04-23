@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -68,7 +69,7 @@ class MiMicButton extends MiStatelessWidget {
         resolveColor(resolveParam(backgroundColor)) ?? Colors.redAccent;
     final recorder = AudioRecorder();
     final overlay = Overlay.of(context);
-    final returnKey = resolveParam(base64ReturnKey);
+    var resolvedBase64ReturnKey;
 
     OverlayEntry? overlayEntry;
 
@@ -111,6 +112,7 @@ class MiMicButton extends MiStatelessWidget {
       onLongPressStart: (_) async {
         if (await Permission.microphone.request().isGranted) {
           final dir = await getTemporaryDirectory();
+          resolvedBase64ReturnKey = resolveParam(base64ReturnKey);
           final filePath =
               "${dir.path}/misrut_recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
 
@@ -139,7 +141,7 @@ class MiMicButton extends MiStatelessWidget {
             widgetArgs: {
               ...widgetArgs ?? {},
               'audioPath': path,
-              returnKey: base64Audio,
+              resolvedBase64ReturnKey: base64Audio,
             },
           );
         }
