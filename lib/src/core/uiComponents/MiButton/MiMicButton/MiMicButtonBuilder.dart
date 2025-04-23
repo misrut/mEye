@@ -33,10 +33,10 @@ class MiMicButtonBuilder extends IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
       backgroundColor: Param(component['backgroundColor']),
-      color: Param(component['buttonColor']),
+      color: Param<Color, String>(component['buttonColor'], cubit.themeRepository.helper.get),
       action: Param.nullable<dynamic, String>(component['actionName']),
-      iconColor: Param(component['iconColor']),
-      base64ReturnKey: Param(component['base64ReturnKey']),
+      iconColor: Param<Color, String>(component['iconColor'], cubit.themeRepository.helper.get),
+      base64ReturnKey: Param<String, String>(component['base64ReturnKey']),
     );
   }
 }

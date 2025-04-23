@@ -14,8 +14,8 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 class MiMicButton extends MiStatelessWidget {
   final Param<dynamic, dynamic>? action;
-  final Param<String, String>? iconColor;
-  final Param<String, String>? backgroundColor;
+  final Param<Color, String>? iconColor;
+  final Param<Color, String>? backgroundColor;
   final Param<String, String>? base64ReturnKey;
 
   const MiMicButton({
@@ -64,9 +64,8 @@ class MiMicButton extends MiStatelessWidget {
   @override
   Widget buildWidget(BuildContext context) {
     final resolvedAction = resolveParam(action);
-    final micIconColor = resolveColor(resolveParam(iconColor)) ?? Colors.white;
-    final micBgColor =
-        resolveColor(resolveParam(backgroundColor)) ?? Colors.redAccent;
+    final micIconColor = resolveParam(iconColor) ?? Colors.white;
+    final micBgColor = resolveParam(backgroundColor) ?? Colors.redAccent;
     final recorder = AudioRecorder();
     final overlay = Overlay.of(context);
     var resolvedBase64ReturnKey;
@@ -137,12 +136,15 @@ class MiMicButton extends MiStatelessWidget {
           final fileBytes = await File(path).readAsBytes();
           final base64Audio = base64Encode(fileBytes);
           await cubit?.invokeAction(
-            action: resolvedAction,
-            widgetArgs: {
-              ...widgetArgs ?? {},
-              'audioPath': path,
-              resolvedBase64ReturnKey: base64Audio,
-            },
+            action: [
+              {
+                "actionType": "updateData",
+                "key": base64ReturnKey,
+                "value": base64Audio
+              },
+              resolvedAction
+            ],
+            widgetArgs: widgetArgs,
           );
         }
       },
