@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
+import 'package:misrut_core/src/core/actions/UpdateTextFieldValueAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -108,6 +109,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   Map<String, MiAction>? getAdditionalChatActionProcessors() {
+    UpdateTextFieldValueAction.actionType;
     return null;
   }
 
