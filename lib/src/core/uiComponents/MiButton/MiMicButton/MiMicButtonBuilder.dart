@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
 import 'MiMicButton.dart';
 
-class MiMicButtonBuilder extends IMiWidgetBuilder {
+@Deprecated(
+    "Use MiMicButton.builder instead. This class will be removed by the end of February 2025")
+class MiMicButtonBuilder implements IMiWidgetBuilder {
   static const String componentName = 'micButton';
 
   const MiMicButtonBuilder();
@@ -21,22 +20,23 @@ class MiMicButtonBuilder extends IMiWidgetBuilder {
     Map widgetArgs,
   ) {
     return MiMicButton(
-      cubit: cubit,
-      widgetArgs: widgetArgs,
-      padding: Param.nullable<EdgeInsets, List>(
-          component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
-          component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
-          component['alignment'], AlignmentHelper.get),
-      height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      backgroundColor: Param(component['backgroundColor']),
-      color: Param<Color, String>(component['buttonColor'], cubit.themeRepository.helper.get),
-      action: Param.nullable<dynamic, String>(component['actionName']),
-      iconColor: Param<Color, String>(component['iconColor'], cubit.themeRepository.helper.get),
-      base64ReturnKey: Param<String, String>(component['base64ReturnKey']),
+      componentConfig: ComponentConfig(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        config: {
+          'padding': component['padding'],
+          'margin': component['margin'],
+          'alignment': component['alignment'],
+          'height': component['height'],
+          'width': component['width'],
+          'backgroundColor': component['backgroundColor'],
+          'color': component['buttonColor'],
+          'action': component['actionName'],
+          'iconColor': component['iconColor'],
+          'base64ReturnKey': component['base64ReturnKey'],
+          'showOverlay': component['showOverlay'],
+        },
+      ),
     );
   }
 }
