@@ -109,7 +109,6 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   }
 
   Map<String, MiAction>? getAdditionalChatActionProcessors() {
-    UpdateTextFieldValueAction.actionType;
     return null;
   }
 

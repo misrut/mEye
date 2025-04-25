@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -11,6 +14,7 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:waveform_flutter/waveform_flutter.dart' as wave;
+import 'package:http/http.dart' as http;
 
 class MiMicButton extends MiStatelessWidget {
   final Param<dynamic, dynamic> action = const Param('action');
@@ -18,6 +22,10 @@ class MiMicButton extends MiStatelessWidget {
   final Param<String, String> backgroundColor = const Param('backgroundColor');
   final Param<String, String> base64ReturnKey = const Param('base64ReturnKey');
   final Param<bool, String> showOverlay = const Param('showOverlay');
+  final Param<String, String> folderPath = const Param("folderPath");
+  final Param<String, String> fileName = const Param("fileName");
+  final Param<bool, bool> public = const Param("public");
+  final Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
 
   static const String componentName = 'miMicButton';
   @override
@@ -66,6 +74,109 @@ class MiMicButton extends MiStatelessWidget {
           ),
         );
 
+  static Future<String> getSignedUrl({
+    required Map? signedUrlApi,
+    required String filePath,
+    required String contentType,
+    required MiCubit cubit,
+    required Map? widgetArgs,
+  }) async {
+    try {
+      var resolvedSignedUrlApi = signedUrlApi;
+      if (resolvedSignedUrlApi != null) {
+        var apiData = resolvedSignedUrlApi['data'] ?? {};
+        String filePathKey = DataUtil.extractKey(
+            key: resolvedSignedUrlApi['filePathKey'] ?? 'FILE_PATH');
+        apiData[filePathKey] = filePath;
+        String contentTypeKey = DataUtil.extractKey(
+            key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
+        apiData[contentTypeKey] = contentType;
+        Map apiCall = {
+          "actionType": "apiCall",
+          "path": resolvedSignedUrlApi['path'],
+          "data": apiData
+        };
+        apiCall['stateKey'] = '\${response}';
+        Map? tempData = {};
+        tempData = await cubit.executeAction(
+          action: apiCall,
+          data: tempData,
+          widgetArgs: {},
+          executeStartAndEnd: false,
+        );
+        var response = tempData['response'];
+        if (response == null) {
+          throw MiException(errorCode: 'UploadFailed');
+        }
+        String resultUrlKey = '\${DATA.URL}';
+        // ignore: use_build_context_synchronously
+        String signedUrl = DataUtil.getValue(
+          key: resultUrlKey,
+          data: response,
+          extraArgs: widgetArgs,
+          context: cubit.context,
+        );
+        return signedUrl;
+      }
+    } catch (_) {
+      rethrow;
+    }
+    throw MiException(errorCode: 'UploadFailed');
+  }
+
+  Future<Map<String, dynamic>> uploadAudioFile({
+    required String localAudioFilePath,
+    required Map signedUrlApi,
+    required String folderPath,
+    required bool isPublic,
+    required MiCubit cubit,
+    Map? widgetArgs,
+  }) async {
+    try {
+      final file = XFile(localAudioFilePath);
+      final bytes = await file.readAsBytes();
+      const contentType =
+          "audio/m4a"; // or audio/mpeg, depending on your format
+
+      // 1. Create a filename
+      final fileName = "${DateTime.now().millisecondsSinceEpoch}.m4a";
+      final fullPath = "$folderPath/$fileName";
+
+      // 2. Prepare signed URL API request
+      final requestData = Map<String, dynamic>.from(signedUrlApi['data'] ?? {});
+      requestData[signedUrlApi['filePathKey'] ?? 'filePath'] = fullPath;
+      requestData[signedUrlApi['contentTypeKey'] ?? 'contentType'] =
+          contentType;
+
+      // 3. Make API call to get signed URL
+      String signedUrl = await ImageUploadUtil.getSignedUrl(
+          signedUrlApi: signedUrlApi,
+          filePath: fullPath,
+          contentType: contentType,
+          cubit: cubit,
+          widgetArgs: widgetArgs);
+
+      // 4. Upload audio file to S3 via PUT
+      await ImageUploadUtil.uploadFileToS3(
+        signedUrl: signedUrl,
+        file: file,
+        public: resolveParam(public) ?? false,
+      );
+
+      // 5. Convert to Base64
+      final base64Audio = base64Encode(bytes);
+
+      return {
+        "filePath": fullPath,
+        "url": signedUrl.split('?').first, // Clean S3 URL without query params
+        "base64": base64Audio,
+      };
+    } catch (e, st) {
+      debugPrint("Audio upload failed: $e\n$st");
+      rethrow;
+    }
+  }
+
   @override
   Widget buildWidget(BuildContext context) {
     final resolvedAction = resolveParam(action);
@@ -77,6 +188,7 @@ class MiMicButton extends MiStatelessWidget {
     final recorder = AudioRecorder();
     final overlay = Overlay.of(context);
     var resolvedBase64ReturnKey;
+    final resolvedfolderPath = resolveParam(folderPath) ?? '';
 
     OverlayEntry? overlayEntry;
 
@@ -123,7 +235,7 @@ class MiMicButton extends MiStatelessWidget {
                               stream: amplitudeStream,
                               barBuilder: (animation, amplitude) =>
                                   wave.WaveFormBar(
-                                maxHeight : 10,
+                                maxHeight: 10,
                                 animation: animation,
                                 amplitude: amplitude,
                                 color: micBgColor,
@@ -180,7 +292,14 @@ class MiMicButton extends MiStatelessWidget {
       },
       onLongPressEnd: (_) async {
         final path = await recorder.stop();
-
+        final result = uploadAudioFile(
+          localAudioFilePath: path!,
+          signedUrlApi: resolveParam(signedUrlApi)!,
+          folderPath: resolvedfolderPath ?? '',
+          isPublic: false,
+          cubit: cubit!,
+          widgetArgs: widgetArgs,
+        );
         hideOverlayUI();
 
         if (path != null && resolvedAction != null) {
@@ -209,28 +328,6 @@ class MiMicButton extends MiStatelessWidget {
         ),
         alignment: Alignment.center,
         child: Icon(Icons.mic, color: micIconColor, size: 32),
-      ),
-    );
-  }
-}
-
-@Deprecated(
-    "Use MiMicButton.builder instead. This class will be removed by the end of February 2025")
-class MiMicButtonBuilder implements IMiWidgetBuilder {
-  static const componentName = 'miMicButton';
-
-  @override
-  Widget build(
-    Map component,
-    MiFactory factory,
-    MiCubit cubit,
-    Map widgetArgs,
-  ) {
-    return MiMicButton(
-      componentConfig: ComponentConfig(
-        config: component,
-        cubit: cubit,
-        widgetArgs: widgetArgs,
       ),
     );
   }

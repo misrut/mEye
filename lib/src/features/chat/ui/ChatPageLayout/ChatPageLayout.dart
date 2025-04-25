@@ -491,7 +491,7 @@ class ChatPageLayout extends PageLayout {
     return Padding(
       padding: const EdgeInsets.fromLTRB(19, 10, 19, 20),
       child: Stack(
-        children: [ 
+        children: [
           Container(
             margin: micMargin ?? const EdgeInsets.only(right: 60),
             decoration: BoxDecoration(
@@ -518,28 +518,28 @@ class ChatPageLayout extends PageLayout {
           ),
           Container(
             alignment: Alignment.centerRight,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () {
-                (cubit as ChatCubit).handleTextInput();
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (micButton != null)
-                    Container(
-                      decoration: BoxDecoration(
-                        color: resolveColor('accent'),
-                        shape: BoxShape.circle,
-                        // boxShadow: customBoxShadow,
-                      ),
-                      height: 50,
-                      width: 50,
-                      alignment: Alignment.centerRight,
-                      child: micButton,
-                    ),
-                  const SizedBox(width: 5),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (micButton != null)
                   Container(
+                    decoration: BoxDecoration(
+                      color: resolveColor('accent'),
+                      shape: BoxShape.circle,
+                      // boxShadow: customBoxShadow,
+                    ),
+                    height: 50,
+                    width: 50,
+                    alignment: Alignment.centerRight,
+                    child: micButton,
+                  ),
+                const SizedBox(width: 5),
+                InkWell(
+                  borderRadius: BorderRadius.circular(30),
+                  onTap: () {
+                    (cubit as ChatCubit).handleTextInput();
+                  },
+                  child: Container(
                     decoration: BoxDecoration(
                       color: resolveColor('accent'),
                       shape: BoxShape.circle,
@@ -553,8 +553,8 @@ class ChatPageLayout extends PageLayout {
                       color: resolveColor('t2'),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
