@@ -27,6 +27,7 @@ import 'package:misrut_core/src/core/actions/StringManipulator.dart';
 import 'package:misrut_core/src/core/actions/TimerActions.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataAction.dart';
 import 'package:misrut_core/src/core/actions/UpdateDataInStorageAction.dart';
+import 'package:misrut_core/src/core/actions/UpdateTextFieldValueAction.dart';
 import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
 import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
@@ -148,6 +149,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     AddItemToListAction.actionType: AddItemToListAction(),
     ReadDeviceInfo.actionType: ReadDeviceInfo(),
     MathAction.actionType: MathAction(),
+    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction()
   };
 
   void initActionProcessors() {
