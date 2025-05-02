@@ -15,6 +15,8 @@ class ChatPageLayout extends PageLayout {
   final Param<Map, Map> progressBarConfig = const Param('progressBarConfig');
   final Param<Widget, Map> sidebar =
       const Param('sidebar', requiresBuild: true);
+  final Param<Widget, Map> micButton =
+      const Param('micButton', requiresBuild: true);
 
   @override
   Param<Color, String> get bgColor =>
@@ -38,8 +40,7 @@ class ChatPageLayout extends PageLayout {
   // bool get listenToStateChanges => false;
 
   @override
-  List<double> get visualBreakpoints =>
-      [600, 768];
+  List<double> get visualBreakpoints => [600, 768];
 
   @override
   double getPageBodyWidth(double maxWidth) {
@@ -480,6 +481,9 @@ class ChatPageLayout extends PageLayout {
   }
 
   Widget _buildMessageSend(ChatState state) {
+    var micButton = resolveParam(this.micButton);
+    var micMargin;
+    if (micButton != null) micMargin = const EdgeInsets.only(right: 110);
     var resolvedLabel = cubit?.getData(
       key: "\${_TEXT_FIELD_PROPS.label}",
       widgetArgs: null,
@@ -489,7 +493,7 @@ class ChatPageLayout extends PageLayout {
       child: Stack(
         children: [
           Container(
-            margin: const EdgeInsets.only(right: 60),
+            margin: micMargin ?? const EdgeInsets.only(right: 60),
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
@@ -512,28 +516,45 @@ class ChatPageLayout extends PageLayout {
               labelBehavior: 'hide',
             ),
           ),
-          const SizedBox(width: 10),
           Container(
             alignment: Alignment.centerRight,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () {
-                (cubit as ChatCubit).handleTextInput();
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  color: resolveColor('accent'),
-                  shape: BoxShape.circle,
-                  // boxShadow: customBoxShadow,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (micButton != null)
+                  Container(
+                    decoration: BoxDecoration(
+                      color: resolveColor('accent'),
+                      shape: BoxShape.circle,
+                      // boxShadow: customBoxShadow,
+                    ),
+                    height: 50,
+                    width: 50,
+                    alignment: Alignment.centerRight,
+                    child: micButton,
+                  ),
+                const SizedBox(width: 5),
+                InkWell(
+                  borderRadius: BorderRadius.circular(30),
+                  onTap: () {
+                    (cubit as ChatCubit).handleTextInput();
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: resolveColor('accent'),
+                      shape: BoxShape.circle,
+                      // boxShadow: customBoxShadow,
+                    ),
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    height: 50,
+                    width: 50,
+                    child: Icon(
+                      Icons.send,
+                      color: resolveColor('t2'),
+                    ),
+                  ),
                 ),
-                clipBehavior: Clip.antiAliasWithSaveLayer,
-                height: 50,
-                width: 50,
-                child: Icon(
-                  Icons.send,
-                  color: resolveColor('t2'),
-                ),
-              ),
+              ],
             ),
           ),
         ],
