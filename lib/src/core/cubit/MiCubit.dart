@@ -150,7 +150,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     AddItemToListAction.actionType: AddItemToListAction(),
     ReadDeviceInfo.actionType: ReadDeviceInfo(),
     MathAction.actionType: MathAction(),
-    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction()
+    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction(),
     ExecuteJsonAction.actionType: ExecuteJsonAction(),
   };
 
