@@ -10,6 +10,7 @@ import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
 import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
 import 'package:misrut_core/src/core/actions/CopyAction.dart';
 import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
+import 'package:misrut_core/src/core/actions/ExecuteJsonAction.dart';
 import 'package:misrut_core/src/core/actions/InitiateIterator.dart';
 import 'package:misrut_core/src/core/actions/IterateListAction.dart';
 import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
@@ -149,7 +150,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     AddItemToListAction.actionType: AddItemToListAction(),
     ReadDeviceInfo.actionType: ReadDeviceInfo(),
     MathAction.actionType: MathAction(),
-    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction()
+    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction(),
+    ExecuteJsonAction.actionType: ExecuteJsonAction(),
   };
 
   void initActionProcessors() {
