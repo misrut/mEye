@@ -19,7 +19,7 @@ class DefaultPageLayout extends PageLayout {
   final Param<bool, bool> canRefresh = const Param('canRefresh');
   final Param<String, String> layoutConfig = const Param('layoutConfig');
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
-  final Param<Map, Map> floatingActionButton =
+  final Param<dynamic, dynamic> floatingActionButton =
       const Param('floatingActionButton');
   final Param<String, String> popRoute = const Param('popRoute');
 
@@ -53,7 +53,7 @@ class DefaultPageLayout extends PageLayout {
     bool? canRefresh,
     String? layoutConfig,
     List<Widget>? buttons,
-    Map? floatingActionButton,
+    dynamic floatingActionButton,
     String? popRoute,
   }) : super(
           componentConfig: ComponentConfig(
@@ -135,28 +135,48 @@ class DefaultPageLayout extends PageLayout {
     required BuildContext context,
     required Widget body,
   }) {
-    Map? floatingActionButton = resolveParam(this.floatingActionButton);
-    dynamic floatingActionButtonAction =
-        resolve(floatingActionButton?['actionName']);
+    dynamic floatingActionButtons = resolveParam(floatingActionButton);
+
+    List floatingActionButtonList = [];
+    if (floatingActionButtons is Map) {
+      floatingActionButtonList.add(floatingActionButtons);
+    } else if (floatingActionButtons is List) {
+      floatingActionButtonList = floatingActionButtons;
+    }
     return Scaffold(
       backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
-      floatingActionButton: floatingActionButton == null
+      floatingActionButton: floatingActionButtons == null
           ? null
-          : FloatingActionButton(
-              onPressed: floatingActionButtonAction == null
-                  ? null
-                  : () {
-                      cubit?.invokeAction(
-                          action: floatingActionButtonAction,
-                          widgetArgs: widgetArgs);
-                    },
-              backgroundColor: resolveColor(
-                  resolve(floatingActionButton['color']) ?? 'primary'),
-              shape: const CircleBorder(),
-              child: Icon(
-                IconDataHelper.get(resolve(floatingActionButton['icon'])),
-                size: resolve(floatingActionButton['size']) ?? 28,
-              ),
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                for (var floatingActionButton in floatingActionButtonList)
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Builder(builder: (context) {
+                      dynamic floatingActionButtonAction =
+                          resolve(floatingActionButton?['actionName']);
+                      return FloatingActionButton(
+                        onPressed: floatingActionButtonAction == null
+                            ? null
+                            : () {
+                                cubit?.invokeAction(
+                                    action: floatingActionButtonAction,
+                                    widgetArgs: widgetArgs);
+                              },
+                        backgroundColor: resolveColor(
+                            resolve(floatingActionButton['color']) ??
+                                'primary'),
+                        shape: const CircleBorder(),
+                        child: Icon(
+                          IconDataHelper.get(
+                              resolve(floatingActionButton['icon'])),
+                          size: resolve(floatingActionButton['size']) ?? 28,
+                        ),
+                      );
+                    }),
+                  ),
+              ],
             ),
       body: body,
     );

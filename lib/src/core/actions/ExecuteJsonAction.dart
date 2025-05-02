@@ -13,11 +13,11 @@ class ExecuteJsonAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    dynamic actionJson = getValue(
-      key: action["json"],
-      cubit: cubit,
-      data: data,
-      widgetArgs: {},
+    dynamic actionJson = resolve(
+      action["json"],
+      cubit,
+      data,
+      widgetArgs,
     );
     data = await cubit.resolveAction(
       action: actionJson,
