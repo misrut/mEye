@@ -272,23 +272,34 @@ class MiMicButton extends MiStatelessWidget {
 
     return GestureDetector(
       onLongPressStart: (_) async {
-        if (await Permission.microphone.request().isGranted) {
-          final dir = await getTemporaryDirectory();
-          resolvedBase64ReturnKey = resolveParam(base64ReturnKey);
-          final filePath =
-              "${dir.path}/misrut_recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
+        final status = await Permission.microphone.status;
+        if (status == PermissionStatus.granted) {
+          if (await Permission.microphone.request().isGranted) {
+            final dir = await getTemporaryDirectory();
+            resolvedBase64ReturnKey = resolveParam(base64ReturnKey);
+            final filePath =
+                "${dir.path}/misrut_recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
 
-          showOverlayUI();
+            showOverlayUI();
 
-          await recorder.start(
-            const RecordConfig(
-              encoder: AudioEncoder.aacLc,
-              bitRate: 128000,
-              sampleRate: 44100,
+            await recorder.start(
+              const RecordConfig(
+                encoder: AudioEncoder.aacLc,
+                bitRate: 128000,
+                sampleRate: 44100,
+              ),
+              path: filePath,
+            );
+          }
+        }
+        else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Please grant microphone permission"),
             ),
-            path: filePath,
           );
         }
+
       },
       onLongPressEnd: (_) async {
         final path = await recorder.stop();
