@@ -291,15 +291,9 @@ class MiMicButton extends MiStatelessWidget {
               path: filePath,
             );
           }
+        } else {
+          await Permission.microphone.request();
         }
-        else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Please grant microphone permission"),
-            ),
-          );
-        }
-
       },
       onLongPressEnd: (_) async {
         final path = await recorder.stop();
