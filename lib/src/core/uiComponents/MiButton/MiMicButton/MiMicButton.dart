@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart' as mi;
+import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -11,25 +12,18 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:vibration/vibration.dart';
 import 'package:waveform_flutter/waveform_flutter.dart' as wave;
-import 'package:http/http.dart' as http;
 
-class MiMicButton extends MiStatelessWidget {
+import '../../../models/MiException.dart';
+
+class MiMicButton extends MiStatefulWidget {
   final Param<dynamic, dynamic> action = const Param('action');
-  final Param<String, String> iconColor = const Param('iconColor');
-  final Param<String, String> backgroundColor = const Param('backgroundColor');
   final Param<String, String> base64ReturnKey = const Param('base64ReturnKey');
   final Param<bool, String> showOverlay = const Param('showOverlay');
   final Param<String, String> folderPath = const Param("folderPath");
   final Param<String, String> fileName = const Param("fileName");
-  final Param<bool, bool> public = const Param("public");
   final Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
-
-  static const String componentName = 'miMicButton';
-  @override
-  String get getComponentName => componentName;
 
   const MiMicButton({
     super.key,
@@ -39,46 +33,33 @@ class MiMicButton extends MiStatelessWidget {
   const MiMicButton.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
-  MiMicButton.internal({
-    super.key,
-    MiCubit? cubit,
-    Map? widgetArgs,
-    String? color,
-    num? width,
-    num? height,
-    List? padding,
-    List? margin,
-    String? alignment,
-    dynamic action,
-    String? iconColor,
-    String? backgroundColor,
-    String? base64ReturnKey,
-    String? showOverlay,
-  }) : super(
-          componentConfig: ComponentConfig(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            config: {
-              'color': color,
-              'width': width,
-              'height': height,
-              'padding': padding,
-              'margin': margin,
-              'alignment': alignment,
-              'action': action,
-              'iconColor': iconColor,
-              'backgroundColor': backgroundColor,
-              'base64ReturnKey': base64ReturnKey,
-              'showOverlay': showOverlay,
-            },
-          ),
-        );
+  static const String componentName = 'miMicButton';
+  @override
+  String get getComponentName => componentName;
+
+  @override
+  State<MiMicButton> createState() => _MiMicButtonState();
+}
+
+class _MiMicButtonState extends MiState<MiMicButton> {
+  Param<bool, bool> public = const Param("public");
+  Param<bool, String> showOverlay = const Param("showOverlay");
+  Param<String, String> folderPath = const Param("folderPath");
+  Param<Color, String> micIconColor = const Param("micIconColor");
+  Param<String, String> fileName = const Param("fileName");
+  Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
+  Param<bool, bool> showMicButtonLoader = const Param("showMicButtonLoader");
+  bool isExpanded = false;
+  @override
+  void initState() {
+    super.initState();
+  }
 
   static Future<String> getSignedUrl({
     required Map? signedUrlApi,
     required String filePath,
     required String contentType,
-    required MiCubit cubit,
+    required mi.MiCubit cubit,
     required Map? widgetArgs,
   }) async {
     try {
@@ -129,7 +110,7 @@ class MiMicButton extends MiStatelessWidget {
     required Map signedUrlApi,
     required String folderPath,
     required bool isPublic,
-    required MiCubit cubit,
+    required mi.MiCubit cubit,
     Map? widgetArgs,
   }) async {
     try {
@@ -179,82 +160,38 @@ class MiMicButton extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    final resolvedAction = resolveParam(action);
-    final actionKey = getRawValue(action);
-    final micIconColor = resolveColor(resolveParam(iconColor)) ?? Colors.white;
-    final micBgColor =
-        resolveColor(resolveParam(backgroundColor)) ?? Colors.redAccent;
-    final shouldShowOverlay = resolveParam(showOverlay) ?? false;
     final recorder = AudioRecorder();
     final overlay = Overlay.of(context);
-    var resolvedBase64ReturnKey;
-    final resolvedfolderPath = resolveParam(folderPath) ?? '';
 
     OverlayEntry? overlayEntry;
 
-    void showOverlayUI() {
-      if (!shouldShowOverlay) return;
+    void showOverlayUI(Widget content) {
+      if (resolveParam(showOverlay) == false) return;
 
       // Create a stream of random amplitude values
       final Stream<wave.Amplitude> amplitudeStream =
           wave.createRandomAmplitudeStream();
 
       overlayEntry = OverlayEntry(
-        builder: (context) => Positioned.fill(
+        builder: (context) => Positioned(
           child: Scaffold(
-            body: Container(
-              color: Colors.black.withOpacity(0.6),
-              child: Center(
-                child: Container(
-                  height: 450,
-                  width: 450,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 10,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                          height: 200,
-                          width: 200,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                          ),
-                          child: Center(
-                            child: wave.AnimatedWaveList(
-                              stream: amplitudeStream,
-                              barBuilder: (animation, amplitude) =>
-                                  wave.WaveFormBar(
-                                maxHeight: 10,
-                                animation: animation,
-                                amplitude: amplitude,
-                                color: micBgColor,
-                              ),
-                            ),
-                          )),
-                      const SizedBox(height: 12),
-                      const Text(
-                        "Listening...",
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.black87,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            backgroundColor: Colors.transparent,
+            body: Column(
+              children: [
+                const Spacer(),
+                Container(
+                    height: 50,
+                    width: 400,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      color: Colors.white,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(40, 0, 60, 0),
+                      child: Center(child: content),
+                    )),
+                const SizedBox(height: 85),
+              ],
             ),
           ),
         ),
@@ -270,17 +207,59 @@ class MiMicButton extends MiStatelessWidget {
       }
     }
 
+    // Widget for the "Listening..." state with waveform
+    Widget buildListeningWidget() {
+      final Stream<wave.Amplitude> amplitudeStream =
+          wave.createRandomAmplitudeStream();
+      return Center(
+        child: wave.AnimatedWaveList(
+          stream: amplitudeStream,
+          barBuilder: (animation, amplitude) => wave.WaveFormBar(
+            maxHeight: 3,
+            animation: animation,
+            amplitude: amplitude,
+            color: resolveColor('accent') ?? Colors.red,
+          ),
+        ),
+      );
+    }
+
+    // Widget for the "Uploading..." state with a loader
+    Widget buildLoadingWidget() {
+      return Center(
+          child: CircularProgressIndicator(
+        color: resolveColor('accent') ?? Colors.red,
+        strokeWidth: 2,
+      ));
+    }
+
     return GestureDetector(
+      onTap: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              "Hold the button to record, release to send",
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            backgroundColor: Colors.black87,
+            duration: Duration(seconds: 2),
+          ),
+        );
+      },
       onLongPressStart: (_) async {
+        Vibration.vibrate(amplitude: 128);
         final status = await Permission.microphone.status;
         if (status == PermissionStatus.granted) {
           if (await Permission.microphone.request().isGranted) {
             final dir = await getTemporaryDirectory();
-            resolvedBase64ReturnKey = resolveParam(base64ReturnKey);
             final filePath =
                 "${dir.path}/misrut_recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
 
-            showOverlayUI();
+            showOverlayUI(buildListeningWidget());
 
             await recorder.start(
               const RecordConfig(
@@ -296,43 +275,49 @@ class MiMicButton extends MiStatelessWidget {
         }
       },
       onLongPressEnd: (_) async {
+        Vibration.cancel();
         final path = await recorder.stop();
-        final result = uploadAudioFile(
+        uploadAudioFile(
           localAudioFilePath: path!,
           signedUrlApi: resolveParam(signedUrlApi)!,
-          folderPath: resolvedfolderPath ?? '',
-          isPublic: false,
+          folderPath: resolveParam(folderPath) ?? '',
+          isPublic: resolveParam(public) ?? false,
           cubit: cubit!,
           widgetArgs: widgetArgs,
         );
         hideOverlayUI();
 
-        if (path != null && resolvedAction != null) {
+        if (resolveParam(widget.action) != null) {
           final fileBytes = await File(path).readAsBytes();
           final base64Audio = base64Encode(fileBytes);
+          //showloader
+          showOverlayUI(buildLoadingWidget());
           await cubit?.invokeAction(
             action: [
               {
                 "actionType": "updateData",
-                "key": getRawValue(base64ReturnKey),
+                "key": getRawValue(widget.base64ReturnKey),
                 "value": base64Audio
               },
-              resolvedAction
+              resolveParam(widget.action)
             ],
             widgetArgs: widgetArgs,
           );
+          hideOverlayUI();
+          //endloader
         }
       },
-      child: Container(
-        width: resolveParam(width)?.toDouble() ?? 64,
-        height: resolveParam(height)?.toDouble() ?? 64,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        width: 50,
+        height: 50,
         decoration: BoxDecoration(
-          backgroundBlendMode: BlendMode.darken,
-          color: micBgColor,
+          color: resolveColor('accent') ?? Colors.red,
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,
-        child: Icon(Icons.mic, color: micIconColor, size: 32),
+        child: Icon(Icons.mic, color: resolveColor('white'), size: 32),
       ),
     );
   }
