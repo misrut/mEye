@@ -63,7 +63,7 @@ dependencies:
   graphic: ^2.5.0
   flutter_svg: ^2.0.17
   slider_button: ^2.1.0
-  record: ^5.0.1
+  record: ^6.0.0
   permission_handler: ^11.0.1
   waveform_flutter: ^1.2.0
 
