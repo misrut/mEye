@@ -32,12 +32,12 @@ class ThemeRepository {
   }
 
   Map? getComponentTheme({required String componentName}) {
-    return _currentThemeData['components'][componentName];
+    return _currentThemeData['components']?[componentName];
   }
 
   E? getDefaultFromComponentTheme<T, E>(
       {required Param<T, E> param, required String componentName}) {
-    return _currentThemeData['components'][componentName][param.key];
+    return _currentThemeData['components']?[componentName]?[param.key];
   }
 
   Future<Map?> getTheme() async {

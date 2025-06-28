@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/FontWeight.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -10,10 +11,20 @@ class MiHeader extends MiStatelessWidget {
   final Param<Widget, Map> leading =
       const Param('leading', requiresBuild: true);
   final Param<String, String> title = const Param('title');
-  final Param<List, List> actions = const Param('actions',requiresBuild: true);
+  final Param<List, List> actions = const Param('actions', requiresBuild: true);
   final Param<Widget, Map> searchBar =
       const Param('searchBar', requiresBuild: true);
   final Param<String, String> popRoute = const Param('popRoute');
+  final Param<int, num> titleSize = const Param('titleSize', defaultValue: 24);
+  final Param<FontWeight, int> titleWeight = const Param(
+    'titleWeight',
+    helper: FontWeightHelper.get,
+    defaultValue: 800,
+  );
+  final Param<Color, String> titleColor = const Param(
+    'titleColor',
+    defaultValue: 'black',
+  );
 
   static const String componentName = 'header';
   @override
@@ -75,10 +86,10 @@ class MiHeader extends MiStatelessWidget {
             componentConfig: componentConfig.copyWith(
               config: {
                 'text': resolveParam(title),
-                'margin': const [20, 0],
-                'size': 24,
-                'weight': 800,
-                'color': 't1',
+                'margin': [20, 0],
+                'size': resolveParam(titleSize),
+                'weight': resolveParam(titleWeight),
+                'color': resolveParam(titleColor),
               },
             ),
           )
