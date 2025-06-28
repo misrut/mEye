@@ -17,7 +17,11 @@ class MiText extends MiStatelessWidget {
   final Param<bool, bool> collapsible = const Param('collapsible');
   final Param<String, String> fontFamily = const Param('fontFamily');
   final Param<String, String> localFontFamily = const Param('localFontFamily');
-  final Param<double, num> lineHeight = const Param('lineHeight', helper: DoubleHelper.get);
+  final Param<double, num> lineHeight =
+      const Param('lineHeight', helper: DoubleHelper.get);
+  final Param<double, num> letterSpacing =
+      const Param('letterSpacing', helper: DoubleHelper.get);
+  final Param<String, String> customStyle = const Param('style');
 
   static const String componentName = 'text';
   @override
@@ -49,6 +53,8 @@ class MiText extends MiStatelessWidget {
     String? fontFamily,
     String? localFontFamily,
     num? lineHeight,
+    String? style,
+    num? letterSpacing,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -68,32 +74,53 @@ class MiText extends MiStatelessWidget {
               "fontFamily": fontFamily,
               "localFontFamily": localFontFamily,
               "lineHeight": lineHeight,
+              "style": style,
+              "letterSpacing": letterSpacing,
             },
           ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
+    Map<String, dynamic>? baseStyleProperties = cubit?.themeRepository.themeData['textStyles'];
+    TextStyle style;
     if (resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
-    TextStyle style;
-    var fontFamily = resolveParam(this.fontFamily);
-    if (fontFamily != null) {
+    var resolvedStyle = resolveParam(customStyle);
+    if (resolvedStyle != null && baseStyleProperties != null && baseStyleProperties.containsKey(resolvedStyle)) {
+      baseStyleProperties = baseStyleProperties[resolvedStyle];
+    }
+    double? resolvedFontSize = resolveParam(size) ??
+        (baseStyleProperties?['fontSize'] as num?)?.toDouble();
+    FontWeight? resolvedWeight = resolveParam(weight) ??
+        FontWeightHelper.get(baseStyleProperties?['fontWeight']);
+    String? resolvedFontFamily = resolveParam(fontFamily) ??
+        (baseStyleProperties?['fontFamily'] as String?);
+    String? resolvedLocalFontFamily = resolveParam(localFontFamily) ??
+        (baseStyleProperties?['localFontFamily'] as String?);
+    double? resolvedLineHeight = resolveParam(lineHeight) ??
+        (baseStyleProperties?['lineHeight'] as num?)?.toDouble();
+    double? resolvedLetterSpacing = resolveParam(letterSpacing) ??
+        (baseStyleProperties?['letterSpacing'] as num?)?.toDouble();
+
+    if (resolvedFontFamily != null) {
       style = GoogleFonts.getFont(
-        fontFamily,
-        fontSize: resolveParam(size) ?? 16,
+        resolvedFontFamily,
+        fontSize: resolvedFontSize ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
-        fontWeight: resolveParam(weight),
-        height: resolveParam(lineHeight),
+        fontWeight: resolvedWeight,
+        height: resolvedLineHeight,
+        letterSpacing: resolvedLetterSpacing,
       );
     } else {
       style = TextStyle(
-        fontSize: resolveParam(size) ?? 16,
+        fontSize: resolvedFontSize ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
-        fontWeight: resolveParam(weight),
-        fontFamily: resolveParam(localFontFamily),
-        height: resolveParam(lineHeight),
+        fontWeight: resolvedWeight,
+        fontFamily: resolvedLocalFontFamily,
+        height: resolvedLineHeight,
+        letterSpacing: resolvedLetterSpacing,
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';
