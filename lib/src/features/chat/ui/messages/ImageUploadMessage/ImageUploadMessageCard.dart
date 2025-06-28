@@ -260,6 +260,7 @@ class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
       width: widget.width,
       height: widget.height,
       child: buildWidget(context),
+      componentName: widget.getComponentName,
     );
   }
 

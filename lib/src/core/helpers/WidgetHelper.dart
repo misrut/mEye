@@ -17,7 +17,8 @@ class WidgetHelper {
     required String componentName,
     MiCubit? cubit,
   }) {
-    return cubit?.themeRepository.themeData[componentName];
+    return cubit?.themeRepository
+        .getComponentTheme(componentName: componentName);
   }
 
   static dynamic Function(String key) _getValueFunction({
@@ -99,6 +100,7 @@ class WidgetHelper {
     required ComponentConfig componentConfig,
     Map? widgetArgs,
     bool root = false,
+    required String componentName,
   }) {
     String key = param.key;
     dynamic value = componentConfig.config?[key];
@@ -108,11 +110,22 @@ class WidgetHelper {
       widgetArgs: widgetArgs,
       root: root,
     );
-    value ??= param.defaultValue;
+    // if value is null, use default value
+    if (value == null) {
+      E? defaultValue;
+      if (componentConfig.cubit != null) {
+        defaultValue = componentConfig.cubit!.themeRepository
+            .getDefaultFromComponentTheme(
+                param: param, componentName: componentName);
+      }
+      defaultValue ??= param.defaultValue;
+      value = defaultValue;
+    }
+    // if value is not of type E, use helper to convert it
     if (param.helper != null && value is E) {
       return param.helper!(value);
     }
-    if (T == Color  && value is String) {
+    if (T == Color && value is String) {
       return (resolveColor(color: value, cubit: componentConfig.cubit) as T?);
     }
     if (param.requiresBuild) {
@@ -130,6 +143,7 @@ class WidgetHelper {
     required ComponentConfig componentConfig,
     Map? widgetArgs,
     bool root = false,
+    required String componentName,
   }) {
     Param<dynamic, dynamic> textParam = Param(param.key);
     dynamic value = resolveParam(
@@ -137,6 +151,7 @@ class WidgetHelper {
       componentConfig: componentConfig,
       widgetArgs: widgetArgs,
       root: root,
+      componentName: componentName,
     );
     return value?.toString();
   }
@@ -151,15 +166,24 @@ class WidgetHelper {
     required Param<double, num> width,
     required Widget child,
     bool listenToStateChanges = true,
+    required String componentName,
   }) {
-    var resolvedMargin =
-        resolveParam(param: margin, componentConfig: componentConfig);
-    var resolvedAlignment =
-        resolveParam(param: alignment, componentConfig: componentConfig);
-    var resolvedHeight =
-        resolveParam(param: height, componentConfig: componentConfig);
-    var resolvedWidth =
-        resolveParam(param: width, componentConfig: componentConfig);
+    var resolvedMargin = resolveParam(
+        param: margin,
+        componentConfig: componentConfig,
+        componentName: componentName);
+    var resolvedAlignment = resolveParam(
+        param: alignment,
+        componentConfig: componentConfig,
+        componentName: componentName);
+    var resolvedHeight = resolveParam(
+        param: height,
+        componentConfig: componentConfig,
+        componentName: componentName);
+    var resolvedWidth = resolveParam(
+        param: width,
+        componentConfig: componentConfig,
+        componentName: componentName);
     return Padding(
       padding: resolvedMargin ?? EdgeInsets.zero,
       child: SizedBox(
