@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/ColorHelper.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/features/theme/ITheme.dart';
 
 class ThemeRepository {
@@ -28,6 +29,15 @@ class ThemeRepository {
       helper = ColorHelper(themeData: _currentThemeData['colors']);
     }
     _controller.sink.add(data);
+  }
+
+  Map? getComponentTheme({required String componentName}) {
+    return _currentThemeData['components'][componentName];
+  }
+
+  E? getDefaultFromComponentTheme<T, E>(
+      {required Param<T, E> param, required String componentName}) {
+    return _currentThemeData['components'][componentName][param.key];
   }
 
   Future<Map?> getTheme() async {
