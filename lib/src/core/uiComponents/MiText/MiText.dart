@@ -101,7 +101,7 @@ class MiText extends MiStatelessWidget {
     );
     FontWeight? resolvedWeight = resolveParam(
       weight,
-      priorityDefaultValue: baseStyleProperties?['fontWeight'],
+      priorityDefaultValue: baseStyleProperties?['fontWeight'] as int?,
     );
     String? resolvedFontFamily = resolveParam(
       fontFamily,
