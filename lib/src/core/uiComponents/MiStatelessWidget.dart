@@ -66,6 +66,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
     Param<T, E> param, {
     Map? widgetArgs,
     bool root = false,
+    E? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParam(
         param: param,
@@ -73,12 +74,14 @@ abstract class MiStatelessWidget extends StatelessWidget {
         widgetArgs: widgetArgs ?? this.widgetArgs,
         root: root,
         componentName: getComponentName,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
   String? resolveParamToString(
     Param param, {
     bool root = false,
     Map? widgetArgs,
+    String? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParamToString(
         param: param,
@@ -86,6 +89,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
         widgetArgs: widgetArgs ?? this.widgetArgs,
         root: root,
         componentName: getComponentName,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
   Widget? buildComponent(
