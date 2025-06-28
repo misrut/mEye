@@ -21,7 +21,7 @@ class MiText extends MiStatelessWidget {
       const Param('lineHeight', helper: DoubleHelper.get);
   final Param<double, num> letterSpacing =
       const Param('letterSpacing', helper: DoubleHelper.get);
-  final Param<String, String> customStyle = const Param('style');
+  final Param<String, String> style = const Param('style');
 
   static const String componentName = 'text';
   @override
@@ -82,30 +82,49 @@ class MiText extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    Map<String, dynamic>? baseStyleProperties = cubit?.themeRepository.themeData['textStyles'];
-    TextStyle style;
+    Map<String, dynamic>? baseStyleProperties =
+        cubit?.themeRepository.themeData['textStyles'];
+    TextStyle textStyle;
     if (resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
-    var resolvedStyle = resolveParam(customStyle);
-    if (resolvedStyle != null && baseStyleProperties != null && baseStyleProperties.containsKey(resolvedStyle)) {
+    var resolvedStyle = resolveParam(style);
+    if (resolvedStyle != null &&
+        baseStyleProperties != null &&
+        baseStyleProperties.containsKey(resolvedStyle)) {
       baseStyleProperties = baseStyleProperties[resolvedStyle];
     }
-    double? resolvedFontSize = resolveParam(size) ??
-        (baseStyleProperties?['fontSize'] as num?)?.toDouble();
-    FontWeight? resolvedWeight = resolveParam(weight) ??
-        FontWeightHelper.get(baseStyleProperties?['fontWeight']);
-    String? resolvedFontFamily = resolveParam(fontFamily) ??
-        (baseStyleProperties?['fontFamily'] as String?);
-    String? resolvedLocalFontFamily = resolveParam(localFontFamily) ??
-        (baseStyleProperties?['localFontFamily'] as String?);
-    double? resolvedLineHeight = resolveParam(lineHeight) ??
-        (baseStyleProperties?['lineHeight'] as num?)?.toDouble();
-    double? resolvedLetterSpacing = resolveParam(letterSpacing) ??
-        (baseStyleProperties?['letterSpacing'] as num?)?.toDouble();
+    double? resolvedFontSize = resolveParam(
+      size,
+      priorityDefaultValue:
+          (baseStyleProperties?['fontSize'] as num?)?.toDouble(),
+    );
+    FontWeight? resolvedWeight = resolveParam(
+      weight,
+      priorityDefaultValue: baseStyleProperties?['fontWeight'],
+    );
+    String? resolvedFontFamily = resolveParam(
+      fontFamily,
+      priorityDefaultValue: (baseStyleProperties?['fontFamily'] as String?),
+    );
+    String? resolvedLocalFontFamily = resolveParam(
+      localFontFamily,
+      priorityDefaultValue:
+          (baseStyleProperties?['localFontFamily'] as String?),
+    );
+    double? resolvedLineHeight = resolveParam(
+      lineHeight,
+      priorityDefaultValue:
+          (baseStyleProperties?['lineHeight'] as num?)?.toDouble(),
+    );
+    double? resolvedLetterSpacing = resolveParam(
+      letterSpacing,
+      priorityDefaultValue:
+          (baseStyleProperties?['letterSpacing'] as num?)?.toDouble(),
+    );
 
     if (resolvedFontFamily != null) {
-      style = GoogleFonts.getFont(
+      textStyle = GoogleFonts.getFont(
         resolvedFontFamily,
         fontSize: resolvedFontSize ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
@@ -114,7 +133,7 @@ class MiText extends MiStatelessWidget {
         letterSpacing: resolvedLetterSpacing,
       );
     } else {
-      style = TextStyle(
+      textStyle = TextStyle(
         fontSize: resolvedFontSize ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
         fontWeight: resolvedWeight,
@@ -127,7 +146,7 @@ class MiText extends MiStatelessWidget {
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
             resolvedText,
-            style: style,
+            style: textStyle,
             maxLines: resolveParam(maxLines),
             overflow: TextOverflow.ellipsis,
           )
@@ -138,7 +157,7 @@ class MiText extends MiStatelessWidget {
             trimMode: TrimMode.Line,
             trimCollapsedText: 'show more',
             trimExpandedText: ' show less',
-            style: style,
+            style: textStyle,
           );
   }
 }

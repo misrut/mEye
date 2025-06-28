@@ -101,6 +101,7 @@ class WidgetHelper {
     Map? widgetArgs,
     bool root = false,
     required String componentName,
+    E? priorityDefaultValue,
   }) {
     String key = param.key;
     dynamic value = componentConfig.config?[key];
@@ -113,11 +114,12 @@ class WidgetHelper {
     // if value is null, use default value
     if (value == null) {
       E? defaultValue;
-      if (componentConfig.cubit != null) {
-        defaultValue = componentConfig.cubit!.themeRepository
-            .getDefaultFromComponentTheme(
-                param: param, componentName: componentName);
+      if (priorityDefaultValue != null) {
+        defaultValue = priorityDefaultValue;
       }
+      defaultValue ??= componentConfig.cubit?.themeRepository
+          .getDefaultFromComponentTheme(
+              param: param, componentName: componentName);
       defaultValue ??= param.defaultValue;
       value = defaultValue;
     }
@@ -144,6 +146,7 @@ class WidgetHelper {
     Map? widgetArgs,
     bool root = false,
     required String componentName,
+    required String? priorityDefaultValue,
   }) {
     Param<dynamic, dynamic> textParam = Param(param.key);
     dynamic value = resolveParam(
@@ -152,6 +155,7 @@ class WidgetHelper {
       widgetArgs: widgetArgs,
       root: root,
       componentName: componentName,
+      priorityDefaultValue: priorityDefaultValue,
     );
     return value?.toString();
   }
