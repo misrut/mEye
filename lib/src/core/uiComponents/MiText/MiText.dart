@@ -22,6 +22,7 @@ class MiText extends MiStatelessWidget {
   final Param<double, num> letterSpacing =
       const Param('letterSpacing', helper: DoubleHelper.get);
   final Param<String, String> style = const Param('style');
+  final Param<String, String> casing = const Param('casing');
 
   static const String componentName = 'text';
   @override
@@ -54,6 +55,7 @@ class MiText extends MiStatelessWidget {
     String? localFontFamily,
     num? lineHeight,
     String? style,
+    String? casing,
     num? letterSpacing,
   }) : super(
           componentConfig: ComponentConfig(
@@ -75,6 +77,7 @@ class MiText extends MiStatelessWidget {
               "localFontFamily": localFontFamily,
               "lineHeight": lineHeight,
               "style": style,
+              "casing": casing,
               "letterSpacing": letterSpacing,
             },
           ),
@@ -122,7 +125,6 @@ class MiText extends MiStatelessWidget {
       priorityDefaultValue:
           (baseStyleProperties?['letterSpacing'] as num?)?.toDouble(),
     );
-
     if (resolvedFontFamily != null) {
       textStyle = GoogleFonts.getFont(
         resolvedFontFamily,
@@ -143,6 +145,14 @@ class MiText extends MiStatelessWidget {
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';
+    String? resolvedCasing = resolveParam(casing);
+    if (resolvedCasing != null) {
+      if (resolvedCasing == 'uppercase') {
+        resolvedText = resolvedText.toUpperCase();
+      } else if (resolvedCasing == 'lowercase') {
+        resolvedText = resolvedText.toLowerCase();
+      }
+    }
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
             resolvedText,
