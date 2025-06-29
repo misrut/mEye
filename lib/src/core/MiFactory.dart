@@ -22,24 +22,29 @@ import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuild
 import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCardBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardList.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
+import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSectionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSlider/MiSliderBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListViewBuilder.dart';
@@ -92,17 +97,17 @@ class MiFactory {
     // CardWithBgPageLayoutBuilder.componentName: CardWithBgPageLayoutBuilder(),
     // MapPageLayoutBuilder.componentName: MapPageLayoutBuilder(),
     // MiColumnBuilder.componentName: MiColumnBuilder(),
-    MiRowBuilder.componentName: MiRowBuilder(),
+    // MiRowBuilder.componentName: MiRowBuilder(),
     // MiHeaderBuilder.componentName: MiHeaderBuilder(),
-    MiListViewBuilder.componentName: MiListViewBuilder(),
+    // MiListViewBuilder.componentName: MiListViewBuilder(),
     IMiBottomSheetBuilder.componentName: IMiBottomSheetBuilder(),
     MiListBottomSheetBuilder.componentName: MiListBottomSheetBuilder(),
     MiDefaultBottomSheetBuilder.componentName: MiDefaultBottomSheetBuilder(),
     MiSelectFromListBottomSheetBuilder.componentName:
         MiSelectFromListBottomSheetBuilder(),
-    MiGroupCardBuilder.componentName: MiGroupCardBuilder(),
-    MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
-    MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
+    // MiGroupCardBuilder.componentName: MiGroupCardBuilder(),
+    // MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
+    // MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
     MiButtonBuilder.componentName: MiButtonBuilder(),
     // MiText.componentName: MiText(),
     // MiIconBuilder.componentName: MiIconBuilder(),
@@ -168,6 +173,10 @@ class MiFactory {
     MiImagePicker.componentName: MiImagePicker.builder,
     MiLineChart.componentName: MiLineChart.builder,
     MiMicButton.componentName: MiMicButton.builder,
+    MiRow.componentName: MiRow.builder,
+    MiGroupCard.componentName: MiGroupCard.builder,
+    MiListView.componentName: MiListView.builder,
+    MiGroupCardList.componentName: MiGroupCardList.builder,
   };
 
   Widget? build(

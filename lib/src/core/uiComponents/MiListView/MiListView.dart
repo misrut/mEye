@@ -1,44 +1,47 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+// Step 1.1: Update imports to use new base classes and models
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
+// The MiListView class is updated to extend MiStatelessWidget.
 class MiListView extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<bool, bool>? searchable;
-  final Param<double, num>? spacing;
-  final Param<Map, Map>? childComponent;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+  // Step 1.2: Update class properties to the new non-nullable Param pattern.
+  final Param<List, String> listKey = const Param('listKey');
+  final Param<bool, bool> searchable = const Param('searchable');
+  final Param<double, num> spacing = const Param('spacing', defaultValue: 20.0 );
+  final Param<Map, Map> childComponent = const Param('childComponent');
+  final Param<String, String> emptyDisplayText =
+      const Param('emptyDisplayText', defaultValue: 'No Data');
+  final Param<String, String> layoutConfig =
+      const Param('layoutConfig', defaultValue: '3-1');
 
+  // Step 1.3: Add static componentName and its getter.
+  static const String componentName = 'listView';
+
+  @override
+  String get getComponentName => componentName;
+
+  // Step 1.4: Update the main constructor to accept ComponentConfig.
   const MiListView({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.listKey,
-    required this.searchable,
-    required this.spacing,
-    required this.childComponent,
-    required this.emptyDisplayText,
-    required this.layoutConfig,
+    required super.componentConfig,
   });
 
+  // Add the static builder constructor for MiFactory registration.
+  const MiListView.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
+
+  // Step 1.5: Update the internal constructor to use the new ComponentConfig pattern.
   MiListView.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -51,33 +54,43 @@ class MiListView extends MiStatelessWidget {
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        searchable = Param(searchable),
-        spacing = Param(spacing, DoubleHelper.get),
-        childComponent = Param(childComponent),
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
-        super(
-            color: Param(color, cubit?.themeRepository.helper.get),
-            width: Param(width, DoubleHelper.get),
-            height: Param(height, DoubleHelper.get),
-            padding: Param(padding, EdgeInsetsHelper.get),
-            margin: Param(margin, EdgeInsetsHelper.get),
-            alignment: Param(alignment, AlignmentHelper.get));
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              'color': color,
+              'width': width,
+              'height': height,
+              'padding': padding,
+              'margin': margin,
+              'alignment': alignment,
+              'listKey': listKey,
+              'searchable': searchable,
+              'spacing': spacing,
+              'childComponent': childComponent,
+              'emptyDisplayText': emptyDisplayText,
+              'layoutConfig': layoutConfig,
+            },
+          ),
+        );
 
+  // Step 1.6: Update the buildWidget method.
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null) {
+    // The check for the required 'listKey' is updated to use resolveParam.
+    if (resolveParam(listKey) == null) {
       return const SizedBox.shrink();
     }
     return StreamBuilder(
-      stream: cubit?.stream,
+      // The cubit is now accessed from the componentConfig.
+      stream: componentConfig.cubit?.stream,
       builder: (context, snapshot) {
-        var resolvedList = resolveParam(listKey) ?? [];
+        final resolvedList = resolveParam(listKey) ?? [];
         if (resolvedList.isEmpty) {
           return Center(
             child: Text(
-              resolveParam(emptyDisplayText) ?? 'No items',
+              resolveParam(emptyDisplayText)!,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -87,10 +100,11 @@ class MiListView extends MiStatelessWidget {
         }
         return ResponsiveBuilder(
           builder: (context, constraints, layout) {
-            var resolvedLayoutConfig = resolveParam(layoutConfig) ?? '3-1';
-            int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
-                    resolvedLayoutConfig, layout)[layout] ??
+            final resolvedLayoutConfig = resolveParam(layoutConfig);
+            final int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
+                    resolvedLayoutConfig!, layout)[layout] ??
                 1;
+
             if (crossAxisCount == 1) {
               return ListView.builder(
                 shrinkWrap: true,
@@ -106,8 +120,7 @@ class MiListView extends MiStatelessWidget {
               physics: const ClampingScrollPhysics(),
               itemCount: resolvedList.length,
               crossAxisCount: crossAxisCount,
-              // mainAxisSpacing: resolveParam(spacing) ?? 16,
-              crossAxisSpacing: resolveParam(spacing) ?? 20,
+              crossAxisSpacing: resolveParam(spacing)!,
               builder: (context, index) {
                 return itemBuilder(context, index, resolvedList);
               },
@@ -118,18 +131,23 @@ class MiListView extends MiStatelessWidget {
     );
   }
 
+  // The helper itemBuilder is updated to get its data from the componentConfig.
   Widget itemBuilder(BuildContext context, int index, List resolvedList) {
     if (resolveParam(searchable) == true &&
         resolvedList[index]?['match'] == false) {
       return const SizedBox.shrink();
     }
-    var resolvedSpacing = resolveParam(spacing) ?? 20;
-    Map newWidgetArgs =
-        DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
-    Widget resolvedChildComponent = buildComponent(
+    final resolvedSpacing = resolveParam(spacing)!;
+
+    // widgetArgs and the raw listKey string are retrieved from the new sources.
+    final Map newWidgetArgs = DataUtil.updateWidgetArgs(
+        componentConfig.widgetArgs, [getRawValue(listKey)!, '\${[$index]}']);
+
+    final Widget resolvedChildComponent = buildComponent(
             resolveParam(childComponent, widgetArgs: newWidgetArgs) ?? {},
             newWidgetArgs) ??
         const SizedBox.shrink();
+
     return Padding(
       padding: EdgeInsets.only(bottom: resolvedSpacing),
       child: resolvedChildComponent,
