@@ -14,7 +14,8 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 // The MiRow class is updated to extend MiStatelessWidget.
 class MiRow extends MiStatelessWidget {
   // Step 1.2: Update class properties to the new non-nullable Param pattern.
-  final Param<List, List> children = const Param('children');
+  final Param<List, List> children =
+      const Param('children', requiresBuild: true);
   final Param<dynamic, String> mainAxisAlignment =
       const Param('mainAxisAlignment', defaultValue: 'start');
   final Param<dynamic, String> crossAxisAlignment =
@@ -27,7 +28,7 @@ class MiRow extends MiStatelessWidget {
       const Param('spacing', defaultValue: 0.0, helper: DoubleHelper.get);
   final Param<double, num> runSpacing =
       const Param('runSpacing', defaultValue: 0.0);
-  final Param<bool, bool> wrap = const Param('wrap');
+  final Param<bool, bool> wrap = const Param('wrap', defaultValue: false);
   final Param<bool, bool> flexibleChildren = const Param('flexibleChildren');
 
   // Step 1.3: Add static componentName and its getter.

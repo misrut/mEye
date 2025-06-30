@@ -40,6 +40,7 @@ import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListBui
 import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSectionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
@@ -179,6 +180,7 @@ class MiFactory {
     MiListView.componentName: MiListView.builder,
     MiGroupCardList.componentName: MiGroupCardList.builder,
     MiSmallCard.componentName: MiSmallCard.builder,
+    MiScrollableRow.componentName: MiScrollableRow.builder,
   };
 
   Widget? build(
