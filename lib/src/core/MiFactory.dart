@@ -29,6 +29,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardLis
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
@@ -177,6 +178,7 @@ class MiFactory {
     MiGroupCard.componentName: MiGroupCard.builder,
     MiListView.componentName: MiListView.builder,
     MiGroupCardList.componentName: MiGroupCardList.builder,
+    MiSmallCard.componentName: MiSmallCard.builder,
   };
 
   Widget? build(
