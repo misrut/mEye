@@ -73,6 +73,7 @@ class MiSmallCard extends MiStatelessWidget {
             'children': newLine,
             'spacing': 12,
             'runSpacing': 2,
+            'maxLines': 2,
           },
         ),
       );
@@ -120,8 +121,7 @@ class MiSmallCard extends MiStatelessWidget {
             line: resolveParam(line3), lineDefault: _line3TextDefault);
         Widget? resolvedLine4 = processLine(
             line: resolveParam(line4), lineDefault: _line4TextDefault);
-        Widget? resolvedButton1 = processLine(
-            line: resolveParam(button1), lineDefault: _line1TextDefault);
+        Widget? resolvedButton1 = resolveParam(button1);
         Widget? resolvedButton2 = resolveParam(button2);
         List resolvedImage = [];
         if (resolveParam(image) is List) {
