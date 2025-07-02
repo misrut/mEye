@@ -73,7 +73,6 @@ class MiSmallCard extends MiStatelessWidget {
             'children': newLine,
             'spacing': 12,
             'runSpacing': 2,
-            'maxLines': 2,
           },
         ),
       );
