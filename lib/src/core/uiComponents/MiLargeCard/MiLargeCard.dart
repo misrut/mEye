@@ -113,26 +113,27 @@ class MiLargeCard extends MiStatefulWidgetOld {
 
             child: Column(
               children: [
-                Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color:
-                        resolveParam(cardHeaderColor) ?? resolveColor('white'),
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      topRight: Radius.circular(12),
+                if (resolveParam(headerSection) != null)
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: resolveParam(cardHeaderColor) ??
+                          resolveColor('white'),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          ..._resolvedHeaderSection(
+                              constraints, resolveParam(headerSection))
+                        ],
+                      ),
                     ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      children: [
-                        ..._resolvedHeaderSection(
-                            constraints, resolveParam(headerSection))
-                      ],
-                    ),
-                  ),
-                ),
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(
