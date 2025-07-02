@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -12,7 +13,8 @@ class MiButton extends MiStatelessWidget {
   final Param<dynamic, dynamic> label = const Param('label');
   final Param<dynamic, dynamic> icon = const Param('icon');
   final Param<String, String> type = const Param('type');
-  final Param<double, num> borderRadius = const Param('borderRadius');
+  final Param<double, num> borderRadius =
+      const Param('borderRadius', helper: DoubleHelper.get);
   final Param<bool, bool> large = const Param('large');
   final Param<Color, String> borderColor = const Param('borderColor');
   static const String componentName = 'button';
@@ -43,8 +45,8 @@ class MiButton extends MiStatelessWidget {
     String? type,
     double? borderRadius,
     bool? large,
-
-    String? borderColor,  }) : super(
+    String? borderColor,
+  }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
             widgetArgs: widgetArgs,
@@ -136,13 +138,15 @@ class MiButton extends MiStatelessWidget {
             },
       child: Container(
         decoration: BoxDecoration(
-          color: resolveColor(getSurfaceColor(color: resolvedColor, type: resolvedType)),
+          color: resolveColor(
+              getSurfaceColor(color: resolvedColor, type: resolvedType)),
           borderRadius: BorderRadius.circular(resolveParam(borderRadius) ??
               getBorderRadius(large: resolvedLarge) ??
               80),
           border: Border.all(
             color: resolveParam(borderColor) ??
-                resolveColor(getBorderColor(color: resolvedColor, type: resolvedType)) ??
+                resolveColor(
+                    getBorderColor(color: resolvedColor, type: resolvedType)) ??
                 Colors.transparent,
           ),
         ),
