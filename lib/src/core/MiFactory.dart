@@ -7,6 +7,7 @@ import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.da
 import 'package:misrut_core/src/core/uiComponents/MiAspectRatio/MiAspectRatioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiMicButton/MiMicButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiMicButton/MiMicButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
@@ -110,7 +111,7 @@ class MiFactory {
     // MiGroupCardBuilder.componentName: MiGroupCardBuilder(),
     // MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
     // MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
-    MiButtonBuilder.componentName: MiButtonBuilder(),
+    // MiButtonBuilder.componentName: MiButtonBuilder(),
     // MiText.componentName: MiText(),
     // MiIconBuilder.componentName: MiIconBuilder(),
     MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
@@ -181,6 +182,7 @@ class MiFactory {
     MiGroupCardList.componentName: MiGroupCardList.builder,
     MiSmallCard.componentName: MiSmallCard.builder,
     MiScrollableRow.componentName: MiScrollableRow.builder,
+    MiButton.componentName: MiButton.builder,
   };
 
   Widget? build(
