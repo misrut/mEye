@@ -60,6 +60,12 @@ class TextHelper {
     return themeRepository.themeData['textStyles'][style]['localFontFamily'];
   }
 
+  static num? getLineHeightFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['lineHeight'];
+  }
+
   static String? getFontFamilyFromStyle(String? style, MiCubit? cubit) {
     if (style == null || cubit == null) return null;
     var themeRepository = cubit.themeRepository;
