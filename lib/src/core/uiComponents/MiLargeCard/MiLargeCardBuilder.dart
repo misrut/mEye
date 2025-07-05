@@ -6,7 +6,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-import 'MiLargeCard.dart';
+import 'MiLargeCardOld.dart';
 
 class MiLargeCardBuilder implements IMiWidgetBuilder {
   static const componentName = 'largeCard';
@@ -20,7 +20,7 @@ class MiLargeCardBuilder implements IMiWidgetBuilder {
     MiCubit cubit,
     Map widgetArgs,
   ) {
-    return MiLargeCard(
+    return MiLargeCardOld(
       cubit: cubit,
       widgetArgs: widgetArgs,
       color: Param.nullable<Color, String>(

@@ -10,7 +10,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-class MiLargeCard extends MiStatefulWidgetOld {
+class MiLargeCardOld extends MiStatefulWidgetOld {
   final Param<String, String>? highlightLine1;
   final Param<String, String>? highlightLine2;
   final Param<List, List>? sections;
@@ -26,7 +26,7 @@ class MiLargeCard extends MiStatefulWidgetOld {
   final Param<List, List>? headerSection;
   final Param<Color, String>? cardHeaderColor;
 
-  const MiLargeCard(
+  const MiLargeCardOld(
       {super.key,
       required super.cubit,
       required super.widgetArgs,
