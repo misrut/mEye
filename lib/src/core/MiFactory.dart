@@ -7,6 +7,7 @@ import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.da
 import 'package:misrut_core/src/core/uiComponents/MiAspectRatio/MiAspectRatioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiMicButton/MiMicButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiMicButton/MiMicButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
@@ -29,6 +30,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardLis
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
@@ -39,6 +41,7 @@ import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListBui
 import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRowBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSectionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
@@ -108,7 +111,7 @@ class MiFactory {
     // MiGroupCardBuilder.componentName: MiGroupCardBuilder(),
     // MiGroupCardListBuilder.componentName: MiGroupCardListBuilder(),
     // MiSmallCardBuilder.componentName: MiSmallCardBuilder(),
-    MiButtonBuilder.componentName: MiButtonBuilder(),
+    // MiButtonBuilder.componentName: MiButtonBuilder(),
     // MiText.componentName: MiText(),
     // MiIconBuilder.componentName: MiIconBuilder(),
     MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
@@ -177,6 +180,9 @@ class MiFactory {
     MiGroupCard.componentName: MiGroupCard.builder,
     MiListView.componentName: MiListView.builder,
     MiGroupCardList.componentName: MiGroupCardList.builder,
+    MiSmallCard.componentName: MiSmallCard.builder,
+    MiScrollableRow.componentName: MiScrollableRow.builder,
+    MiButton.componentName: MiButton.builder,
   };
 
   Widget? build(

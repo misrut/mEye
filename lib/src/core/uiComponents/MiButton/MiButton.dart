@@ -1,72 +1,71 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 class MiButton extends MiStatelessWidget {
-  final Param<dynamic, dynamic>? action;
-  final Param<dynamic, dynamic>? label;
-  final Param<dynamic, dynamic>? icon;
-  final Param<String, String>? type;
-  final Param<double, num>? borderRadius;
-  final Param<bool, bool>? large;
-  final Param<Color, String>? borderColor;
+  final Param<dynamic, dynamic> action = const Param('actionName');
+  final Param<dynamic, dynamic> label = const Param('label');
+  final Param<dynamic, dynamic> icon = const Param('icon');
+  final Param<String, String> type = const Param('type');
+  final Param<double, num> borderRadius =
+      const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<bool, bool> large = const Param('large');
+  final Param<Color, String> borderColor = const Param('borderColor');
+  static const String componentName = 'button';
+  @override
+  String get getComponentName => componentName;
 
   const MiButton({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.action,
-    required this.label,
-    required this.icon,
-    required this.type,
-    required this.borderRadius,
-    required this.large,
-    required this.borderColor,
+    required super.componentConfig,
   });
+
+  const MiButton.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiButton.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
     List? padding,
     List? margin,
     String? alignment,
-    dynamic action,
+    dynamic actionName,
     dynamic label,
     dynamic icon,
     String? type,
     double? borderRadius,
     bool? large,
     String? borderColor,
-  })  : action = Param(action),
-        label = Param(label),
-        icon = Param(icon),
-        type = Param(type),
-        borderRadius = Param(borderRadius),
-        large = Param(large),
-        borderColor = Param(borderColor),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "actionName": actionName,
+              "label": label,
+              "icon": icon,
+              "type": type,
+              "borderRadius": borderRadius,
+              "large": large,
+              "borderColor": borderColor,
+            },
+          ),
         );
 
   Widget? getBody({
@@ -122,46 +121,48 @@ class MiButton extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    var action = resolveParam(this.action);
-    var label = resolveParam(this.label);
-    var icon = resolveParam(this.icon);
-    var type = resolveParam(this.type) ?? "filled";
-    var large = resolveParam(this.large) ?? false;
-    var color = resolve(this.color?.value);
+    var resolvedAction = resolveParam(action);
+    var resolvedLabel = resolveParam(label);
+    var resolvedIcon = resolveParam(icon);
+    var resolvedType = resolveParam(type) ?? "filled";
+    var resolvedLarge = resolveParam(large) ?? false;
+    var resolvedColor = getRawValue(color);
     return GestureDetector(
-      onTap: action == null
+      onTap: resolvedAction == null
           ? null
           : () {
               cubit?.invokeAction(
-                action: action,
+                action: resolvedAction,
                 widgetArgs: widgetArgs,
               );
             },
       child: Container(
         decoration: BoxDecoration(
-          color: resolveColor(getSurfaceColor(color: color, type: type)),
+          color: resolveColor(
+              getSurfaceColor(color: resolvedColor, type: resolvedType)),
           borderRadius: BorderRadius.circular(resolveParam(borderRadius) ??
-              getBorderRadius(large: large) ??
+              getBorderRadius(large: resolvedLarge) ??
               80),
           border: Border.all(
             color: resolveParam(borderColor) ??
-                resolveColor(getBorderColor(color: color, type: type)) ??
+                resolveColor(
+                    getBorderColor(color: resolvedColor, type: resolvedType)) ??
                 Colors.transparent,
           ),
         ),
         padding: resolveParam(padding) ??
             EdgeInsetsHelper.get(getPadding(
-              label: label,
-              icon: icon,
-              large: large,
-              type: type,
+              label: resolvedLabel,
+              icon: resolvedIcon,
+              large: resolvedLarge,
+              type: resolvedType,
             )),
         child: getBody(
-          label: label,
-          icon: icon,
-          large: large,
-          type: type,
-          color: color,
+          label: resolvedLabel,
+          icon: resolvedIcon,
+          large: resolvedLarge,
+          type: resolvedType,
+          color: resolvedColor,
         ),
       ),
     );

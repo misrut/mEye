@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports for the new pattern
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/FontWeight.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
@@ -16,14 +19,21 @@ class MiGroupCard extends MiStatelessWidget {
   final Param<double, num> spacing = const Param('spacing');
   final Param<bool, bool> searchable = const Param('searchable');
   final Param<String, String> title = const Param('title');
-  final Param<String, String> titleColor = const Param('titleColor');
-  final Param<double, num> titleSize = const Param('titleSize');
+  final Param<String, String> titleColor =
+      const Param('titleColor', defaultValue: 't1');
+  final Param<double, num> titleSize =
+      const Param('titleSize', defaultValue: 24, helper: DoubleHelper.get);
   final Param<List, List> buttons = const Param('buttons');
   final Param<Map, Map> childComponent = const Param('childComponent');
   final Param<String, String> emptyDisplayText =
       const Param('emptyDisplayText');
   final Param<String, String> layoutConfig = const Param('layoutConfig');
-
+  final Param<String, String> titleStyle = const Param('titleStyle');
+  final Param<int, int> titleWeight = const Param(
+    'titleWeight',
+    defaultValue: 800,
+  );
+  final Param<String, String> titleCasing = const Param('titleCasing');
   // Step 1.3: Add static componentName and its getter.
   static const String componentName = 'groupCard';
 
@@ -94,8 +104,6 @@ class MiGroupCard extends MiStatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final resolvedTitleSize = resolveParam(titleSize) ?? 24;
-
     return Column(
       children: [
         Padding(
@@ -105,14 +113,19 @@ class MiGroupCard extends MiStatelessWidget {
             children: [
               Expanded(
                 child: MiText.internal(
-                  cubit: componentConfig.cubit,
-                  widgetArgs: componentConfig.widgetArgs,
-                  text: resolveParam(title),
-                  color: resolveParam(titleColor) ?? 't1',
-                  size: resolvedTitleSize,
-                  weight: 800,
-                  maxLines: 2,
-                ),
+                    cubit: componentConfig.cubit,
+                    widgetArgs: componentConfig.widgetArgs,
+                    text: resolveParam(title),
+                    color: resolveParam(titleColor),
+                    size: resolveParam(titleSize,
+                        priorityDefaultValue: TextHelper.getSizeFromStyle(
+                            resolveParam(titleStyle), componentConfig.cubit)),
+                    weight: resolveParam(titleWeight,
+                        priorityDefaultValue: TextHelper.getWeightFromStyle(
+                            resolveParam(titleStyle), componentConfig.cubit)),
+                    maxLines: 2,
+                    style: resolveParam(titleStyle),
+                    casing: resolveParam(titleCasing)),
               ),
               // Assuming MiRow is refactored, it's called via its internal constructor,
               // passing resolved or new values into a new ComponentConfig.

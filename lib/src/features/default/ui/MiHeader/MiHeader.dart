@@ -26,6 +26,7 @@ class MiHeader extends MiStatelessWidget {
     defaultValue: 'black',
   );
   final Param<String, String> titleStyle = const Param('titleStyle');
+  final Param<String, String> titleCasing = const Param('titleCasing');
 
   static const String componentName = 'header';
   @override
@@ -92,6 +93,7 @@ class MiHeader extends MiStatelessWidget {
                 'weight': resolveParam(titleWeight),
                 'color': resolveParam(titleColor),
                 'style': resolveParam(titleStyle),
+                'casing': resolveParam(titleCasing),
               },
             ),
           )

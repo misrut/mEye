@@ -23,30 +23,33 @@ class MiLargeCard extends MiStatefulWidgetOld {
   final Param? printAction;
   final Param? uniqueId;
   final Param<String, String>? collapsibleText;
+  final Param<List, List>? headerSection;
+  final Param<Color, String>? cardHeaderColor;
 
-  const MiLargeCard({
-    super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.highlightLine1,
-    required this.highlightLine2,
-    required this.sections,
-    required this.action,
-    required this.borderRadius,
-    required this.borderWidth,
-    required this.borderColor,
-    required this.print,
-    required this.collapsible,
-    required this.printAction,
-    required this.uniqueId,
-    required this.collapsibleText,
-  });
+  const MiLargeCard(
+      {super.key,
+      required super.cubit,
+      required super.widgetArgs,
+      required super.padding,
+      required super.margin,
+      required super.alignment,
+      required super.color,
+      required super.width,
+      required super.height,
+      required this.highlightLine1,
+      required this.highlightLine2,
+      required this.sections,
+      required this.action,
+      required this.borderRadius,
+      required this.borderWidth,
+      required this.borderColor,
+      required this.print,
+      required this.collapsible,
+      required this.printAction,
+      required this.uniqueId,
+      required this.collapsibleText,
+      required this.headerSection,
+      required this.cardHeaderColor});
 
   @override
   String get componentName => 'largeCard';
@@ -107,39 +110,67 @@ class MiLargeCard extends MiStatefulWidgetOld {
                 ),
               ],
             ),
-            padding: const EdgeInsets.all(12),
+
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (resolveParam(highlightLine1) != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.builder(ComponentConfig(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      config: {
-                        'text': resolveParam(highlightLine1),
-                        'size': 16,
-                        'weight': 700,
-                      },
-                    )),
+                if (resolveParam(headerSection) != null)
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: resolveParam(cardHeaderColor) ??
+                          resolveColor('white'),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          ..._resolvedHeaderSection(
+                              constraints, resolveParam(headerSection))
+                        ],
+                      ),
+                    ),
                   ),
-                if (resolveParam(highlightLine2) != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.builder(ComponentConfig(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      config: {
-                        'text': resolveParam(highlightLine2),
-                        'weight': 600,
-                        'size': 14,
-                      },
-                    )),
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (resolveParam(highlightLine1) != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: MiText.builder(ComponentConfig(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            config: {
+                              'text': resolveParam(highlightLine1),
+                              'size': 16,
+                              'weight': 700,
+                            },
+                          )),
+                        ),
+                      if (resolveParam(highlightLine2) != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: MiText.builder(ComponentConfig(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            config: {
+                              'text': resolveParam(highlightLine2),
+                              'weight': 600,
+                              'size': 14,
+                            },
+                          )),
+                        ),
+                      ..._resolvedSections(constraints, resolveParam(sections)),
+                      const SizedBox(height: 8),
+                      _buildShowHideSummary(resolvedPrint),
+                    ],
                   ),
-                ..._resolvedSections(constraints, resolveParam(sections)),
-                const SizedBox(height: 8),
-                _buildShowHideSummary(resolvedPrint),
+                ),
               ],
             ),
           ),
@@ -734,5 +765,28 @@ class MiLargeCard extends MiStatefulWidgetOld {
           )
       ],
     );
+  }
+
+  List<Widget> _resolvedHeaderSection(
+      BoxConstraints constraints, List? headerSection) {
+    if (headerSection == null) {
+      return [];
+    }
+    List<Widget?> finalheaderSection = [];
+    for (var section in headerSection) {
+      Map? sectionMap = resolve(section);
+      if (sectionMap != null) {
+        if (get(collapsed)) {
+          if ((sectionMap['pin'] ?? true) == true) {
+            finalheaderSection
+                .add(_buildSection(constraints, sectionMap, widgetArgs));
+          }
+        } else {
+          finalheaderSection
+              .add(_buildSection(constraints, sectionMap, widgetArgs));
+        }
+      }
+    }
+    return finalheaderSection.whereType<Widget>().toList();
   }
 }

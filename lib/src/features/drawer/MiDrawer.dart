@@ -14,6 +14,7 @@ class MiDrawer extends MiStatelessWidget {
   final Param<Map, Map> bottomTile = const Param('bottomTile');
   final Param<Map, Map> footer = const Param('footer');
   final Param<Color, String> highlightColor = const Param('highlightColor');
+  final Param<Color, String> buttonTextColor = const Param('buttonTextColor');
 
   static const String componentName = 'drawer';
 
@@ -167,7 +168,8 @@ class MiDrawer extends MiStatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: (highlight)
-                        ? resolveParam(highlightColor) ?? resolveColor('secondaryContainer')
+                        ? resolveParam(highlightColor) ??
+                            resolveColor('secondaryContainer')
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(50),
                   ),
@@ -184,7 +186,8 @@ class MiDrawer extends MiStatelessWidget {
                             cubit: cubit,
                             config: {
                               "icon": resolvedTile['icon'],
-                              "color": 'primary',
+                              "color":
+                                  getRawValue(buttonTextColor) ?? 'primary',
                               "size": 24,
                             },
                           )),
@@ -193,7 +196,8 @@ class MiDrawer extends MiStatelessWidget {
                         child: Text(
                           resolvedTile['label'],
                           style: TextStyle(
-                            color: resolveColor('primary'),
+                            color: resolveParam(buttonTextColor) ??
+                                resolveColor('primary'),
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
