@@ -100,11 +100,11 @@ class MiText extends MiStatelessWidget {
     double? resolvedFontSize = resolveParam(
       size,
       priorityDefaultValue:
-          (baseStyleProperties?['fontSize'] as num?)?.toDouble(),
+          (baseStyleProperties?['size'] as num?)?.toDouble(),
     );
     FontWeight? resolvedWeight = resolveParam(
       weight,
-      priorityDefaultValue: baseStyleProperties?['fontWeight'] as int?,
+      priorityDefaultValue: baseStyleProperties?['weight'] as int?,
     );
     String? resolvedFontFamily = resolveParam(
       fontFamily,
