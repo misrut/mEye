@@ -27,6 +27,7 @@ import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardLis
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
+import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
@@ -134,7 +135,7 @@ class MiFactory {
     MiImageCarouselBuilder.componentName: MiImageCarouselBuilder(),
     MiProgressBarBuilder.componentName: MiProgressBarBuilder(),
     MiFlexibleBuilder.componentName: MiFlexibleBuilder(),
-    MiLargeCardBuilder.componentName: MiLargeCardBuilder(),
+    // MiLargeCardBuilder.componentName: MiLargeCardBuilder(),
     MiSliderBuilder.componentName: MiSliderBuilder(),
     MiContainerBuilder.componentName: MiContainerBuilder(),
     MiSectionBuilder.componentName: MiSectionBuilder(),
@@ -175,6 +176,7 @@ class MiFactory {
     MiSmallCard.componentName: MiSmallCard.builder,
     MiScrollableRow.componentName: MiScrollableRow.builder,
     MiButton.componentName: MiButton.builder,
+    MiLargeCard.componentName: MiLargeCard.builder,
   };
 
   Widget? build(
