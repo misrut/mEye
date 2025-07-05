@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/FontWeight.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
@@ -116,8 +117,12 @@ class MiGroupCard extends MiStatelessWidget {
                     widgetArgs: componentConfig.widgetArgs,
                     text: resolveParam(title),
                     color: resolveParam(titleColor),
-                    size: resolveParam(titleSize),
-                    weight: resolveParam(titleWeight),
+                    size: resolveParam(titleSize,
+                        priorityDefaultValue: TextHelper.getSizeFromStyle(
+                            resolveParam(titleStyle), componentConfig.cubit)),
+                    weight: resolveParam(titleWeight,
+                        priorityDefaultValue: TextHelper.getWeightFromStyle(
+                            resolveParam(titleStyle), componentConfig.cubit)),
                     maxLines: 2,
                     style: resolveParam(titleStyle),
                     casing: resolveParam(titleCasing)),

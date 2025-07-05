@@ -188,7 +188,7 @@ class MiSmallCard extends MiStatelessWidget {
                           ),
                         ),
                       ),
-                    Flexible(
+                    Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Column(
