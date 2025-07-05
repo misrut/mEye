@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/FontWeight.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -10,7 +11,8 @@ import 'package:readmore/readmore.dart';
 
 class MiText extends MiStatelessWidget {
   final Param<String, String> text = const Param('text');
-  final Param<double, num> size = const Param('size', helper: DoubleHelper.get);
+  final Param<double, num> size =
+      const Param('size', helper: DoubleHelper.get, defaultValue: 16);
   final Param<FontWeight, int> weight =
       const Param('weight', helper: FontWeightHelper.get);
   final Param<int, int> maxLines = const Param('maxLines');
@@ -85,45 +87,40 @@ class MiText extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    Map<String, dynamic>? baseStyleProperties =
-        cubit?.themeRepository.themeData['textStyles'];
     TextStyle textStyle;
     if (resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
     var resolvedStyle = resolveParam(style);
-    if (resolvedStyle != null &&
-        baseStyleProperties != null &&
-        baseStyleProperties.containsKey(resolvedStyle)) {
-      baseStyleProperties = baseStyleProperties[resolvedStyle];
-    }
     double? resolvedFontSize = resolveParam(
       size,
       priorityDefaultValue:
-          (baseStyleProperties?['fontSize'] as num?)?.toDouble(),
+          TextHelper.getSizeFromStyle(resolvedStyle, componentConfig.cubit),
     );
     FontWeight? resolvedWeight = resolveParam(
       weight,
-      priorityDefaultValue: baseStyleProperties?['fontWeight'] as int?,
+      priorityDefaultValue:
+          TextHelper.getWeightFromStyle(resolvedStyle, componentConfig.cubit),
     );
     String? resolvedFontFamily = resolveParam(
       fontFamily,
-      priorityDefaultValue: (baseStyleProperties?['fontFamily'] as String?),
+      priorityDefaultValue: TextHelper.getFontFamilyFromStyle(
+          resolvedStyle, componentConfig.cubit),
     );
     String? resolvedLocalFontFamily = resolveParam(
       localFontFamily,
-      priorityDefaultValue:
-          (baseStyleProperties?['localFontFamily'] as String?),
+      priorityDefaultValue: TextHelper.getLocalFontFamilyFromStyle(
+          resolvedStyle, componentConfig.cubit),
     );
     double? resolvedLineHeight = resolveParam(
       lineHeight,
-      priorityDefaultValue:
-          (baseStyleProperties?['lineHeight'] as num?)?.toDouble(),
+      priorityDefaultValue: TextHelper.getLineHeightFromStyle(
+          resolvedStyle, componentConfig.cubit),
     );
     double? resolvedLetterSpacing = resolveParam(
       letterSpacing,
-      priorityDefaultValue:
-          (baseStyleProperties?['letterSpacing'] as num?)?.toDouble(),
+      priorityDefaultValue: TextHelper.getLetterSpacingFromStyle(
+          resolvedStyle, componentConfig.cubit),
     );
     if (resolvedFontFamily != null) {
       textStyle = GoogleFonts.getFont(
@@ -136,7 +133,7 @@ class MiText extends MiStatelessWidget {
       );
     } else {
       textStyle = TextStyle(
-        fontSize: resolvedFontSize ?? 16,
+        fontSize: resolvedFontSize,
         color: resolveParam(color) ?? resolveColor('t1'),
         fontWeight: resolvedWeight,
         fontFamily: resolvedLocalFontFamily,
