@@ -50,6 +50,7 @@ class MiLargeCard extends MiStatelessWidget {
     }
     return LayoutBuilder(
       builder: (context, constraints) {
+        debugPrint("constraints.maxWidth: ${constraints.maxWidth}");
         return Container(
           width: constraints.maxWidth,
           decoration: BoxDecoration(
@@ -144,6 +145,7 @@ class MiLargeCard extends MiStatelessWidget {
   }
 
   List<Widget> _resolvedSections(BoxConstraints constraints, List? sections) {
+    debugPrint("constraints.maxWidth: ${constraints.maxWidth}");
     if (sections == null) {
       return [];
     }

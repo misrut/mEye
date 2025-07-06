@@ -12,12 +12,10 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 class MiRow extends MiStatelessWidget {
   final Param<List, List> children =
       const Param('children', requiresBuild: true);
-  final Param<dynamic, String> mainAxisAlignment = const Param(
-      'mainAxisAlignment',
-      defaultValue: 'start');
-  final Param<dynamic, String> crossAxisAlignment = const Param(
-      'crossAxisAlignment',
-      defaultValue: 'center');
+  final Param<dynamic, String> mainAxisAlignment =
+      const Param('mainAxisAlignment', defaultValue: 'start');
+  final Param<dynamic, String> crossAxisAlignment =
+      const Param('crossAxisAlignment', defaultValue: 'center');
   final Param<WrapAlignment, String> runAxisAlignment = const Param(
       'runAxisAlignment',
       defaultValue: 'start',
@@ -120,14 +118,18 @@ class MiRow extends MiStatelessWidget {
       stream: cubit?.stream,
       builder: (context, snapshot) {
         if (resolveParam(wrap) == false) {
+          MainAxisAlignment resolvedMainAxisAlignment =
+              MainAxisAlignmentHelper.get(
+                      resolveParam(mainAxisAlignment) as String) ??
+                  MainAxisAlignment.start;
           return Row(
-            mainAxisAlignment: MainAxisAlignmentHelper.get(
-                    resolveParam(mainAxisAlignment) as String) ??
-                MainAxisAlignment.start,
+            mainAxisAlignment: resolvedMainAxisAlignment,
             crossAxisAlignment: CrossAxisAlignmentHelper.get(
                     resolveParam(crossAxisAlignment) as String) ??
                 CrossAxisAlignment.center,
-            mainAxisSize: resolveParam(flexibleChildren) == true
+            mainAxisSize: (resolvedMainAxisAlignment ==
+                        MainAxisAlignment.spaceBetween) ||
+                    (resolveParam(flexibleChildren) == true)
                 ? MainAxisSize.max
                 : MainAxisSize.min,
             children: processChildren(

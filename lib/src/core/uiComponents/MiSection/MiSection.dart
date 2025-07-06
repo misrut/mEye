@@ -3,8 +3,10 @@ import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
@@ -65,11 +67,58 @@ class MiSection extends MiStatelessWidget {
         return _buildTextMatrixSection(section, widgetArgs);
       case 'collapsible':
         return _buildCollapsibleSection(section, widgetArgs);
+      case 'iconAndText':
+        return _buildIconAndTextSection(section, widgetArgs);
     }
     if (section['component'] != null) {
       return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
+  }
+
+  Widget _buildIconAndTextSection(Map section, Map? widgetArgs) {
+    Widget? iconAndText;
+    Widget? icon;
+    Widget? text;
+    Widget? spacing;
+    var resolvedSpacing = resolve(section['spacing'], widgetArgs: widgetArgs);
+    var resolvedIcon = resolve(section['icon'], widgetArgs: widgetArgs);
+    if (resolvedIcon is String) {
+      icon = MiIcon.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        icon: resolvedIcon,
+      );
+    } else {
+      icon = cubit?.miFactory.build(resolvedIcon, cubit!, widgetArgs);
+    }
+    var resolvedText = resolve(section['text'], widgetArgs: widgetArgs);
+    if (resolvedText is String) {
+      text = MiText.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        text: resolvedText,
+        style: section['textStyle'],
+      );
+    } else {
+      text = cubit?.miFactory.build(resolvedText, cubit!, widgetArgs);
+    }
+    if (resolvedSpacing != null) {
+      spacing = SizedBox(width: resolvedSpacing.toDouble());
+    } else if (resolvedIcon != null && resolvedText != null) {
+      spacing = const SizedBox(width: 4);
+    }
+    iconAndText = Row(
+      children: [
+        icon ?? const SizedBox.shrink(),
+        if (spacing != null) spacing,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 200),
+          child: text ?? const SizedBox.shrink(),
+        ),
+      ],
+    );
+    return iconAndText;
   }
 
   Widget _buildLineSection(Map section, Map? widgetArgs) {
@@ -157,8 +206,7 @@ class MiSection extends MiStatelessWidget {
                     padding: const EdgeInsets.only(bottom: 2),
                     child: line1,
                   ),
-                if (line2 is Widget)
-                  line2,
+                if (line2 is Widget) line2,
               ],
             ),
           ),
@@ -294,8 +342,14 @@ class MiSection extends MiStatelessWidget {
         };
       } else if (item is Map) {
         itemMap = item;
-        itemMap['size'] = item['size'] ?? section['size'] ?? 16;
-        itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
+        itemMap['size'] = item['size'] ??
+            TextHelper.getSizeFromStyle(item['style'], cubit) ??
+            section['size'] ??
+            16;
+        itemMap['weight'] = item['weight'] ??
+            TextHelper.getWeightFromStyle(item['style'], cubit) ??
+            section['weight'] ??
+            400;
         itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
       }
       Widget? itemWidget = cubit?.miFactory.build(itemMap, cubit!, widgetArgs);
