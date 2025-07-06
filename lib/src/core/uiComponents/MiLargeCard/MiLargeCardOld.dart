@@ -52,7 +52,7 @@ class MiLargeCardOld extends MiStatefulWidgetOld {
       required this.cardHeaderColor});
 
   @override
-  String get componentName => 'largeCard';
+  String get componentName => 'largeCardOld';
 
   @override
   String get uniqueKey =>

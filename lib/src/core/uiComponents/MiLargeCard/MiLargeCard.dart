@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -18,6 +20,14 @@ class MiLargeCard extends MiStatelessWidget {
   final Param<String, String> collapsibleText = const Param('collapsibleText');
   final Param<List, List> headerSection = const Param('headerSection');
   final Param<Color, String> cardHeaderColor = const Param('cardHeaderColor');
+  final Param<dynamic, String> headerMainAxisAlignment = const Param(
+      'headerMainAxisAlignment',
+      defaultValue: 'start',
+      helper: MainAxisAlignmentHelper.get);
+  final Param<dynamic, String> headerCrossAxisAlignment = const Param(
+      'headerCrossAxisAlignment',
+      defaultValue: 'center',
+      helper: CrossAxisAlignmentHelper.get);
 
   const MiLargeCard({
     super.key,
@@ -78,6 +88,9 @@ class MiLargeCard extends MiStatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(10),
                     child: Row(
+                      mainAxisAlignment: resolveParam(headerMainAxisAlignment),
+                      crossAxisAlignment:
+                          resolveParam(headerCrossAxisAlignment),
                       children: [
                         ..._resolvedHeaderSection(
                             constraints, resolveParam(headerSection))
@@ -85,41 +98,44 @@ class MiLargeCard extends MiStatelessWidget {
                     ),
                   ),
                 ),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (resolveParam(highlightLine1) != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: MiText.builder(ComponentConfig(
-                          cubit: cubit,
-                          widgetArgs: widgetArgs,
-                          config: {
-                            'text': resolveParam(highlightLine1),
-                            'size': 16,
-                            'weight': 700,
-                          },
-                        )),
-                      ),
-                    if (resolveParam(highlightLine2) != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: MiText.builder(ComponentConfig(
-                          cubit: cubit,
-                          widgetArgs: widgetArgs,
-                          config: {
-                            'text': resolveParam(highlightLine2),
-                            'weight': 600,
-                            'size': 14,
-                          },
-                        )),
-                      ),
-                    ..._resolvedSections(constraints, resolveParam(sections)),
-                  ],
+              if (resolveParam(highlightLine1) != null ||
+                  resolveParam(highlightLine2) != null ||
+                  resolveParam(sections) != null)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (resolveParam(highlightLine1) != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: MiText.builder(ComponentConfig(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            config: {
+                              'text': resolveParam(highlightLine1),
+                              'size': 16,
+                              'weight': 700,
+                            },
+                          )),
+                        ),
+                      if (resolveParam(highlightLine2) != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: MiText.builder(ComponentConfig(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            config: {
+                              'text': resolveParam(highlightLine2),
+                              'weight': 600,
+                              'size': 14,
+                            },
+                          )),
+                        ),
+                      ..._resolvedSections(constraints, resolveParam(sections)),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
         );

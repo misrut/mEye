@@ -69,6 +69,8 @@ class IconDataHelper {
       "chat" => Icons.chat,
       "mic" => Icons.mic,
       "analytics" => Icons.analytics,
+      "print" => Icons.print,
+      "clock" => Icons.access_time,
       _ => null,
     };
   }
