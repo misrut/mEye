@@ -14,6 +14,7 @@ import 'package:misrut_core/src/core/uiComponents/MiButton/MiShareButton/MiShare
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiSliderButton/MiSliderButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButtonMenu/MiButtonMenu.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiDrawerButton/MiDrawerButtonBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiChip/MiChip.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCollapsibleCard/MiCollapsibleCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
@@ -177,6 +178,7 @@ class MiFactory {
     MiScrollableRow.componentName: MiScrollableRow.builder,
     MiButton.componentName: MiButton.builder,
     MiLargeCard.componentName: MiLargeCard.builder,
+    MiChip.componentName: MiChip.builder,
   };
 
   Widget? build(
