@@ -21,7 +21,7 @@ class MiRow extends MiStatelessWidget {
       defaultValue: 'start',
       helper: WrapAlignmentHelper.get);
   final Param<double, num> spacing =
-      const Param('spacing', defaultValue: 20, helper: DoubleHelper.get);
+      const Param('spacing', defaultValue: 0, helper: DoubleHelper.get);
   final Param<double, num> runSpacing =
       const Param('runSpacing', defaultValue: 20, helper: DoubleHelper.get);
   final Param<bool, bool> wrap = const Param('wrap', defaultValue: false);
