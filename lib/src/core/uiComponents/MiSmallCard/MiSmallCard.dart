@@ -17,7 +17,7 @@ class MiSmallCard extends MiStatelessWidget {
       const Param('button1', requiresBuild: true);
   final Param<Widget, Map> button2 =
       const Param('button2', requiresBuild: true);
-  final Param<dynamic, dynamic> action = const Param('action');
+  final Param<dynamic, dynamic> action = const Param('actionName');
   final Param<dynamic, dynamic> image = const Param('image');
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
@@ -38,7 +38,7 @@ class MiSmallCard extends MiStatelessWidget {
   const MiSmallCard.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
-  Widget? processLine({
+Widget? processLine({
     required dynamic line,
     required Map lineDefault,
   }) {
@@ -67,6 +67,7 @@ class MiSmallCard extends MiStatelessWidget {
           .map((e) => buildComponent(e, widgetArgs))
           .whereType<Widget>()
           .toList();
+      newLine = newLine.map((e) => Flexible(child: e)).toList();
       return MiRow.builder(
         componentConfig.copyWith(
           config: {
@@ -139,10 +140,11 @@ class MiSmallCard extends MiStatelessWidget {
         // }
         return LayoutBuilder(
           builder: (context, constraints) {
+            var resolvedAction = resolveParam(action);
             return GestureDetector(
               onTap: () {
                 cubit?.invokeAction(
-                  action: resolveParam(action),
+                  action: resolvedAction,
                   widgetArgs: widgetArgs,
                 );
               },

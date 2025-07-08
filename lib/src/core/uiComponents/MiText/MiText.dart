@@ -15,7 +15,7 @@ class MiText extends MiStatelessWidget {
       const Param('size', helper: DoubleHelper.get, defaultValue: 16);
   final Param<FontWeight, int> weight =
       const Param('weight', helper: FontWeightHelper.get);
-  final Param<int, int> maxLines = const Param('maxLines', defaultValue: 3);
+  final Param<int, int> maxLines = const Param('maxLines');
   final Param<bool, bool> collapsible = const Param('collapsible');
   final Param<String, String> fontFamily = const Param('fontFamily');
   final Param<String, String> localFontFamily = const Param('localFontFamily');
@@ -150,7 +150,7 @@ class MiText extends MiStatelessWidget {
         resolvedText = resolvedText.toLowerCase();
       }
     }
-    int resolvedMaxLines = resolveParam(maxLines) ?? 1;
+    int? resolvedMaxLines = resolveParam(maxLines);
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
             resolvedText,
@@ -160,7 +160,7 @@ class MiText extends MiStatelessWidget {
           )
         : ReadMoreText(
             resolvedText,
-            trimLines: resolvedMaxLines,
+            trimLines: resolvedMaxLines ?? 1,
             colorClickableText: resolveColor('accent'),
             trimMode: TrimMode.Line,
             trimCollapsedText: 'show more',
