@@ -99,9 +99,9 @@ class MiGroupCard extends MiStatelessWidget {
   @override
   Widget buildWidget(BuildContext context) {
     // Check for the presence of the essential 'listKey' parameter.
-    if (resolveParam(listKey) == null) {
-      return const SizedBox.shrink();
-    }
+    // if (resolveParam(listKey) == null) {
+    //   return const SizedBox.shrink();
+    // }
 
     return Column(
       children: [

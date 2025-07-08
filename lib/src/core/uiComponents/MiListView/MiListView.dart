@@ -14,7 +14,7 @@ class MiListView extends MiStatelessWidget {
   // Step 1.2: Update class properties to the new non-nullable Param pattern.
   final Param<List, String> listKey = const Param('listKey');
   final Param<bool, bool> searchable = const Param('searchable');
-  final Param<double, num> spacing = const Param('spacing', defaultValue: 20.0 );
+  final Param<double, num> spacing = const Param('spacing', defaultValue: 20.0);
   final Param<Map, Map> childComponent = const Param('childComponent');
   final Param<String, String> emptyDisplayText =
       const Param('emptyDisplayText', defaultValue: 'No Data');
@@ -79,9 +79,9 @@ class MiListView extends MiStatelessWidget {
   @override
   Widget buildWidget(BuildContext context) {
     // The check for the required 'listKey' is updated to use resolveParam.
-    if (resolveParam(listKey) == null) {
-      return const SizedBox.shrink();
-    }
+    // if (resolveParam(listKey) == null) {
+    //   return const SizedBox.shrink();
+    // }
     return StreamBuilder(
       // The cubit is now accessed from the componentConfig.
       stream: componentConfig.cubit?.stream,
