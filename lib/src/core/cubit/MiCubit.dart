@@ -88,6 +88,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
   late StreamSubscription<MiNotification> _notificationSubscription;
 
+  Map<String, TextEditingController> textFieldControllers = {};
+
   MiCubit(
     T initialState, {
     required this.context,

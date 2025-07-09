@@ -26,6 +26,12 @@ class UpdateTextFieldValueAction extends MiAction {
       cubit.chatController.text = value?.toString() ?? '';
     }
 
+    if (action['controllerKey'] != null) {
+      // Set text value directly on the controller
+      cubit.textFieldControllers[action['controllerKey']]?.text =
+          value?.toString() ?? '';
+    }
+
     return data;
   }
 }

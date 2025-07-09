@@ -10,6 +10,7 @@ class ChatBottomBar extends MiStatelessWidget {
       const Param('micButton', requiresBuild: true);
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
   final Param<String, String> label = const Param('label');
+  final Param<String, String> controllerKey = const Param('controllerKey');
 
   static const String componentName = 'chatBottomBar';
 
@@ -51,6 +52,7 @@ class ChatBottomBar extends MiStatelessWidget {
             borderRadius: 8,
             fillColor: 'white',
             value: '\${FQ}',
+            controller: cubit?.textFieldControllers[resolveParam(controllerKey)],
             // controller: (cubit as ChatCubit).chatController,
             // focusNode: (cubit as ChatCubit).focusNode,
             label: resolvedLabel,
