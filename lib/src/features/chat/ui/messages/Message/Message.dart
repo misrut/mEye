@@ -81,7 +81,7 @@ class Message extends MiStatelessWidget {
 
   Color messageColor(bool sentByClient) {
     if (sentByClient) {
-      return resolveColor('primaryContainer') ?? Colors.white;
+      return resolveColor('primary') ?? Colors.white;
     }
     return Colors.white;
   }
