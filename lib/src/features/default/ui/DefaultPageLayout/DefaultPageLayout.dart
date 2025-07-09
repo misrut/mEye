@@ -22,6 +22,8 @@ class DefaultPageLayout extends PageLayout {
   final Param<dynamic, dynamic> floatingActionButton =
       const Param('floatingActionButton');
   final Param<String, String> popRoute = const Param('popRoute');
+  final Param<Widget, Map> bottomBar =
+      const Param('bottomBar', requiresBuild: true);
 
   static const String componentName = 'defaultPageLayout';
   static const String typeValue = 'default';
@@ -97,12 +99,13 @@ class DefaultPageLayout extends PageLayout {
   @override
   Widget buildPageLayout(BuildContext context) {
     if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
-      return WillPopScope(
-        onWillPop: () async {
-          if (resolveParam(popRoute) != null) {
-            GoRouter.of(context).go(resolveParam(popRoute!)!);
+      return PopScope(
+        onPopInvokedWithResult: (bool didPop, dynamic result) {
+          if (didPop) {
+            if (resolveParam(popRoute) != null) {
+              GoRouter.of(context).go(resolveParam(popRoute) ?? '');
+            }
           }
-          return true;
         },
         child: scaffoldWrapper(
           context: context,
@@ -179,7 +182,13 @@ class DefaultPageLayout extends PageLayout {
               ],
             ),
       body: body,
+      bottomNavigationBar: _buildBottomBar(),
     );
+  }
+
+  Widget? _buildBottomBar() {
+    if (resolveParam(bottomBar) == null) return null;
+    return resolveParam(bottomBar);
   }
 
   Widget getPage() {
