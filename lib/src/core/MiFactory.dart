@@ -29,7 +29,6 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCard.dart';
-import 'package:misrut_core/src/core/uiComponents/MiLargeCard/MiLargeCardBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
@@ -49,6 +48,7 @@ import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.d
 import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
@@ -57,6 +57,7 @@ import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
+import 'package:misrut_core/src/features/chat/ui/ChatBottomBar/ChatBottomBar.dart';
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
@@ -108,7 +109,7 @@ class MiFactory {
     // MiButtonBuilder.componentName: MiButtonBuilder(),
     // MiText.componentName: MiText(),
     // MiIconBuilder.componentName: MiIconBuilder(),
-    MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
+    // MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
     MiSearchFieldBuilder.componentName: MiSearchFieldBuilder(),
     MiDropdownBuilder.componentName: MiDropdownBuilder(),
     MiCheckboxBuilder.componentName: MiCheckboxBuilder(),
@@ -179,6 +180,8 @@ class MiFactory {
     MiButton.componentName: MiButton.builder,
     MiLargeCard.componentName: MiLargeCard.builder,
     MiChip.componentName: MiChip.builder,
+    ChatBottomBar.componentName: ChatBottomBar.builder,
+    MiTextFormField.componentName: MiTextFormField.builder,
   };
 
   Widget? build(
