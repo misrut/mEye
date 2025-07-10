@@ -222,7 +222,7 @@ class MiButton extends MiStatelessWidget {
     required String type,
   }) {
     return switch (type) {
-      'filled' => 'primary',
+      'filled' => color ?? 'primary',
       'outlined' => color ?? 'accent',
       'text' => 'transparent',
       'elevated' => 'transparent',
