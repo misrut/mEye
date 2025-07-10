@@ -4,6 +4,7 @@ import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithB
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/MiAspectRatio/MiAspectRatioBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiBottomCard/MiBottomCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
@@ -37,6 +38,7 @@ import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListBui
 import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
+import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchField.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSection.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
@@ -61,6 +63,7 @@ import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPag
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
 import 'package:misrut_core/src/features/drawer/MiDrawer.dart';
 import 'package:misrut_core/src/features/drawer/MiSidebar.dart';
+import 'package:misrut_core/src/features/ordering/ui/OrderingPageLayout.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -108,7 +111,7 @@ class MiFactory {
     // MiText.componentName: MiText(),
     // MiIconBuilder.componentName: MiIconBuilder(),
     // MiTextFormFieldBuilder.componentName: MiTextFormFieldBuilder(),
-    MiSearchFieldBuilder.componentName: MiSearchFieldBuilder(),
+    // MiSearchFieldBuilder.componentName: MiSearchFieldBuilder(),
     MiDropdownBuilder.componentName: MiDropdownBuilder(),
     MiCheckboxBuilder.componentName: MiCheckboxBuilder(),
     MiToggleSwitchBuilder.componentName: MiToggleSwitchBuilder(),
@@ -164,6 +167,7 @@ class MiFactory {
     MapPageLayout.componentName: MapPageLayout.builder,
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
+    OrderingPageLayout.componentName: OrderingPageLayout.builder,
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
     MiImagePicker.componentName: MiImagePicker.builder,
@@ -182,6 +186,8 @@ class MiFactory {
     MiChip.componentName: MiChip.builder,
     ChatBottomBar.componentName: ChatBottomBar.builder,
     MiTextFormField.componentName: MiTextFormField.builder,
+    MiSearchField.componentName: MiSearchField.builder,
+    MiBottomCard.componentName: MiBottomCard.builder,
   };
 
   Widget? build(
