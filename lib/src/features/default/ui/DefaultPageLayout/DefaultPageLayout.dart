@@ -98,40 +98,46 @@ class DefaultPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
-    if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
-      return PopScope(
-        onPopInvokedWithResult: (bool didPop, dynamic result) {
-          if (didPop) {
-            if (resolveParam(popRoute) != null) {
-              GoRouter.of(context).go(resolveParam(popRoute) ?? '');
-            }
-          }
+    // Return early for web, since responsiveWrapper handles its scaffold
+    if (kIsWeb) {
+      return getPage();
+    }
+
+    // For mobile, determine the body widget based on canRefresh
+    final Widget bodyContent;
+    if (resolveParam(canRefresh) ?? false) {
+      bodyContent = LiquidPullToRefresh(
+        onRefresh: () async {
+          cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
         },
-        child: scaffoldWrapper(
-          context: context,
-          body: LiquidPullToRefresh(
-            onRefresh: () async {
-              cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
-            },
-            color: resolveColor('accent'),
-            backgroundColor: resolveColor('white'),
-            showChildOpacityTransition: false,
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(
-                  parent: AlwaysScrollableScrollPhysics()),
-              child: getPage(),
-            ),
-          ),
+        color: resolveColor('accent'),
+        backgroundColor: resolveColor('white'),
+        showChildOpacityTransition: false,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics()),
+          child: getPage(),
         ),
       );
-    }
-    if (!kIsWeb) {
-      return SingleChildScrollView(
+    } else {
+      bodyContent = SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: getPage(),
       );
     }
-    return getPage();
+
+    // Now, wrap the determined body in the Scaffold for ALL mobile cases
+    return PopScope(
+      onPopInvokedWithResult: (bool didPop, dynamic result) {
+        if (didPop && resolveParam(popRoute) != null) {
+          GoRouter.of(context).go(resolveParam(popRoute)!);
+        }
+      },
+      child: scaffoldWrapper(
+        context: context,
+        body: bodyContent,
+      ),
+    );
   }
 
   Widget scaffoldWrapper({
@@ -147,6 +153,7 @@ class DefaultPageLayout extends PageLayout {
       floatingActionButtonList = floatingActionButtons;
     }
     return Scaffold(
+      key: Key(getRawValue(this.body).hashCode.toString()),
       backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
       floatingActionButton: floatingActionButtons == null
           ? null
@@ -160,6 +167,7 @@ class DefaultPageLayout extends PageLayout {
                       dynamic floatingActionButtonAction =
                           resolve(floatingActionButton?['actionName']);
                       return FloatingActionButton(
+                        heroTag: UniqueKey(),
                         onPressed: floatingActionButtonAction == null
                             ? null
                             : () {
