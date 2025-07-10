@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -12,8 +13,8 @@ class MiLargeCard extends MiStatelessWidget {
   final Param<String, String> highlightLine2 = const Param('highlightLine2');
   final Param<List, List> sections = const Param('sections');
   final Param<dynamic, dynamic> action = const Param('action');
-  final Param<double, num> borderRadius = const Param('borderRadius');
-  final Param<double, num> borderWidth = const Param('borderWidth');
+  final Param<double, num> borderRadius = const Param('borderRadius', defaultValue: 16, helper: DoubleHelper.get);
+  final Param<double, num> borderWidth = const Param('borderWidth', defaultValue: 0, helper: DoubleHelper.get);
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<bool, bool> print = const Param('print');
   final Param<dynamic, dynamic> printAction = const Param('printAction');
@@ -42,102 +43,115 @@ class MiLargeCard extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    var resolvedBorderRadius = resolveParam(borderRadius) ?? 16;
+    var resolvedAction = resolveParam(action);
+    var resolvedBorderRadius = resolveParam(borderRadius)!;
     var resolvedBorderColor = resolveParam(borderColor);
-    var resolvedBorderWidth = resolveParam(borderWidth) ?? 0;
+    var resolvedBorderWidth = resolveParam(borderWidth)!;
     if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
       resolvedBorderColor = resolveColor('primary');
     }
     return LayoutBuilder(
       builder: (context, constraints) {
         debugPrint("constraints.maxWidth: ${constraints.maxWidth}");
-        return Container(
-          width: constraints.maxWidth,
-          decoration: BoxDecoration(
-            color: resolveParam(color) ?? resolveColor('white'),
-            borderRadius: BorderRadius.circular(resolvedBorderRadius),
-            border: resolvedBorderColor != null || resolvedBorderWidth > 0
-                ? Border.all(
-                    color: resolvedBorderColor ??
-                        resolveColor('primary') ??
-                        Colors.black,
-                    width: resolvedBorderWidth,
-                  )
-                : null,
-            boxShadow: [
-              BoxShadow(
-                color:
-                    resolveColor('cardShadow') ?? Colors.black.withOpacity(0.1),
-                blurRadius: 8,
-                offset: const Offset(1, 1),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              if (resolveParam(headerSection) != null)
-                Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color:
-                        resolveParam(cardHeaderColor) ?? resolveColor('white'),
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      topRight: Radius.circular(12),
+        return GestureDetector(
+          onTap: resolvedAction == null
+              ? null
+              : () {
+                  cubit?.invokeAction(
+                    action: resolvedAction,
+                    widgetArgs: widgetArgs,
+                  );
+                },
+          child: Container(
+            width: constraints.maxWidth,
+            decoration: BoxDecoration(
+              color: resolveParam(color) ?? resolveColor('white'),
+              borderRadius: BorderRadius.circular(resolvedBorderRadius),
+              border: resolvedBorderColor != null || resolvedBorderWidth > 0
+                  ? Border.all(
+                      color: resolvedBorderColor ??
+                          resolveColor('primary') ??
+                          Colors.black,
+                      width: resolvedBorderWidth,
+                    )
+                  : null,
+              boxShadow: [
+                BoxShadow(
+                  color: resolveColor('cardShadow') ??
+                      Colors.black.withOpacity(0.1),
+                  blurRadius: 8,
+                  offset: const Offset(1, 1),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                if (resolveParam(headerSection) != null)
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: resolveParam(cardHeaderColor) ??
+                          resolveColor('white'),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        mainAxisAlignment:
+                            resolveParam(headerMainAxisAlignment),
+                        crossAxisAlignment:
+                            resolveParam(headerCrossAxisAlignment),
+                        children: [
+                          ..._resolvedHeaderSection(
+                              constraints, resolveParam(headerSection))
+                        ],
+                      ),
                     ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      mainAxisAlignment: resolveParam(headerMainAxisAlignment),
-                      crossAxisAlignment:
-                          resolveParam(headerCrossAxisAlignment),
+                if (resolveParam(highlightLine1) != null ||
+                    resolveParam(highlightLine2) != null ||
+                    resolveParam(sections) != null)
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ..._resolvedHeaderSection(
-                            constraints, resolveParam(headerSection))
+                        if (resolveParam(highlightLine1) != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: MiText.builder(ComponentConfig(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              config: {
+                                'text': resolveParam(highlightLine1),
+                                'size': 16,
+                                'weight': 700,
+                              },
+                            )),
+                          ),
+                        if (resolveParam(highlightLine2) != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: MiText.builder(ComponentConfig(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              config: {
+                                'text': resolveParam(highlightLine2),
+                                'weight': 600,
+                                'size': 14,
+                              },
+                            )),
+                          ),
+                        ..._resolvedSections(
+                            constraints, resolveParam(sections)),
                       ],
                     ),
                   ),
-                ),
-              if (resolveParam(highlightLine1) != null ||
-                  resolveParam(highlightLine2) != null ||
-                  resolveParam(sections) != null)
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (resolveParam(highlightLine1) != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: MiText.builder(ComponentConfig(
-                            cubit: cubit,
-                            widgetArgs: widgetArgs,
-                            config: {
-                              'text': resolveParam(highlightLine1),
-                              'size': 16,
-                              'weight': 700,
-                            },
-                          )),
-                        ),
-                      if (resolveParam(highlightLine2) != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: MiText.builder(ComponentConfig(
-                            cubit: cubit,
-                            widgetArgs: widgetArgs,
-                            config: {
-                              'text': resolveParam(highlightLine2),
-                              'weight': 600,
-                              'size': 14,
-                            },
-                          )),
-                        ),
-                      ..._resolvedSections(constraints, resolveParam(sections)),
-                    ],
-                  ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
