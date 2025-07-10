@@ -22,7 +22,7 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
   final Param<double, num> borderWidth =
-      const Param('borderWidth', helper: DoubleHelper.get);
+      const Param('borderWidth', helper: DoubleHelper.get, defaultValue: 0.5);
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<Color, String> focusBorderColor = const Param('focusBorderColor');
   final Param<bool, bool> isRequired = const Param('isRequired');
@@ -36,6 +36,7 @@ class MiTextFormField extends MiStatelessWidget {
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;
+  final Param<String, String> controllerKey = const Param('controllerKey');
   final FocusNode? focusNode;
 
   static String get componentName => 'textField';
@@ -186,6 +187,10 @@ class MiTextFormField extends MiStatelessWidget {
         Colors.black;
     Color? resolvedFillColor = resolveParam(fillColor);
     var resolvedOnChangedAction = resolveParam(onChangedAction);
+    cubit?.registerTextFieldController(
+      key: getRawValue(value),
+      widgetArgs: widgetArgs,
+    );
     // TODO: Resolve bug
     // if (resolveParamToString(value) == null && value?.value != null) {
     //   cubit?.updateData(
@@ -194,7 +199,6 @@ class MiTextFormField extends MiStatelessWidget {
     //     widgetArgs: widgetArgs,
     //   );
     // }
-    var resolvedInitialValue = resolveParamToString(value);
     var resolvedEnabled = resolveParam(enabled) ?? true;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,9 +234,10 @@ class MiTextFormField extends MiStatelessWidget {
           ),
         TextFormField(
           key: Key("textFormField${resolveParam(label).hashCode}"),
-          controller: controller,
+          controller:
+              controller ?? cubit?.textFieldControllers[getRawValue(value)],
           enabled: resolvedEnabled,
-          initialValue: resolvedInitialValue,
+          // initialValue: resolvedInitialValue,
           cursorColor: resolveColor('accent'),
           keyboardType: resolveParam(keyboardType),
           maxLines: resolveParam(maxLines) ?? 1,
@@ -326,7 +331,7 @@ class MiTextFormField extends MiStatelessWidget {
               borderRadius: BorderRadius.circular(resolvedBorderRadius),
               borderSide: BorderSide(
                 color: resolvedBorderColor,
-                width: 1,
+                width: resolvedBorderWidth,
               ),
             ),
             focusedBorder: OutlineInputBorder(

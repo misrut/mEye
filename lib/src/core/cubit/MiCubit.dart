@@ -117,6 +117,20 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
   }
 
+  void registerTextFieldController({
+    required String? key,
+    required Map? widgetArgs,
+  }) {
+    if (key == null) {
+      return;
+    }
+    if (textFieldControllers.containsKey(key)) {
+      return;
+    }
+    textFieldControllers[key] = TextEditingController(
+        text: getData(key: key, widgetArgs: widgetArgs)?.toString());
+  }
+
   final Map<String, MiAction> defaultActionProcessors = const {
     ApiCallAction.actionType: ApiCallAction(),
     NavigationAction.actionType: NavigationAction(),
