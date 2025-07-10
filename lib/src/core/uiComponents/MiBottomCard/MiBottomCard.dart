@@ -1,47 +1,43 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class MiBottomCard extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<bool, bool>? searchable;
-  final Param<double, num>? spacing;
-  final Param<Map, Map>? childComponent;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+  final Param<List, String> listKey = const Param('listKey');
+  final Param<bool, bool> searchable = const Param('searchable');
+  final Param<double, num> spacing = const Param('spacing', helper: DoubleHelper.get);
+  final Param<Map, Map> childComponent = const Param('childComponent');
+  final Param<String, String> emptyDisplayText = const Param('emptyDisplayText');
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
   static final DraggableScrollableController _scrollController =
       DraggableScrollableController();
 
   const MiBottomCard({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.listKey,
-    required this.searchable,
-    required this.spacing,
-    required this.childComponent,
-    required this.emptyDisplayText,
-    required this.layoutConfig,
+    required super.componentConfig,
   });
+
+  static const String componentName = 'bottomCard';
+  @override
+  String get getComponentName => componentName;
+
+  const MiBottomCard.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiBottomCard.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -54,19 +50,26 @@ class MiBottomCard extends MiStatelessWidget {
     Map? childComponent,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        searchable = Param(searchable),
-        spacing = Param(spacing, DoubleHelper.get),
-        childComponent = Param(childComponent),
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
-        super(
-            color: Param(color, cubit?.themeRepository.helper.get),
-            width: Param(width, DoubleHelper.get),
-            height: Param(height, DoubleHelper.get),
-            padding: Param(padding, EdgeInsetsHelper.get),
-            margin: Param(margin, EdgeInsetsHelper.get),
-            alignment: Param(alignment, AlignmentHelper.get));
+  })  : super(
+    componentConfig: ComponentConfig(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      config: {
+        "color": color,
+        "width": width,
+        "height": height,
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "listKey": listKey,
+        "searchable": searchable,
+        "spacing": spacing,
+        "childComponent": childComponent,
+        "emptyDisplayText": emptyDisplayText,
+        "layoutConfig": layoutConfig,
+      },
+    ),
+  );
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -166,7 +169,7 @@ class MiBottomCard extends MiStatelessWidget {
     }
     var resolvedSpacing = resolveParam(spacing) ?? 20;
     Map newWidgetArgs =
-        DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
+        DataUtil.updateWidgetArgs(widgetArgs, [getRawValue(listKey) ?? '', '\${[$index]}']);
     Widget resolvedChildComponent = buildComponent(
             resolveParam(childComponent, widgetArgs: newWidgetArgs) ?? {},
             newWidgetArgs) ??

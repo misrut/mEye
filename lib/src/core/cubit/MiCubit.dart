@@ -447,6 +447,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     );
   }
 
+  dynamic getDataFromCubitConfig({required String key, required Map? widgetArgs}) {
+    return DataUtil.getValue(
+      key: key,
+      data: state.uiConfig['cubitConfig'],
+      extraArgs: widgetArgs,
+      context: context,
+    );
+  }
+
   void updateData({
     required String key,
     required dynamic value,

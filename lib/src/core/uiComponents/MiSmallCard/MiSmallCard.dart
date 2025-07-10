@@ -38,6 +38,41 @@ class MiSmallCard extends MiStatelessWidget {
   const MiSmallCard.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
+  MiSmallCard.internal({
+    super.key,
+    MiCubit? cubit,
+    Map? widgetArgs,
+    dynamic line1,
+    dynamic line2,
+    dynamic line3,
+    dynamic line4,
+    dynamic button1,
+    dynamic button2,
+    dynamic action,
+    String? image,
+    double? borderRadius,
+    double? borderWidth,
+    String? borderColor,
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              'line1': line1,
+              'line2': line2,
+              'line3': line3,
+              'line4': line4,
+              'button1': button1,
+              'button2': button2,
+              'action': action,
+              'image': image,
+              'borderRadius': borderRadius,
+              'borderWidth': borderWidth,
+              'borderColor': borderColor,
+            },
+          ),
+        );
+
 Widget? processLine({
     required dynamic line,
     required Map lineDefault,

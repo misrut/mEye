@@ -65,7 +65,7 @@ class MiTextFormField extends MiStatelessWidget {
     String? alignment,
     String? label,
     String? labelBehavior,
-    double? fontSize,
+    num? fontSize,
     String? value,
     String? valueType,
     String? keyboardType,

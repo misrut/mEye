@@ -7,6 +7,7 @@ import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.da
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
+import 'package:misrut_core/src/features/ordering/ui/OrderingPageLayout.dart';
 
 abstract class PageLayout extends MiStatelessWidget {
   final Param<Color, String> bgColor = const Param('bgColor');
@@ -31,6 +32,8 @@ abstract class PageLayout extends MiStatelessWidget {
         MapPageLayout.builder(componentConfig, key: key),
       ChatPageLayout.typeValue =>
         ChatPageLayout.builder(componentConfig, key: key),
+      OrderingPageLayout.typeValue =>
+        OrderingPageLayout.builder(componentConfig, key: key),
       _ => throw MiException(errorCode: 'Invalid Type'),
       // case ChatPageLayoutBuilder.typeValue:
       //   component['component'] = ChatPageLayoutBuilder.componentName;
