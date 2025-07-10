@@ -1,36 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/TextHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiSection extends MiStatelessWidget {
-  final Param<Map, Map>? sectionConfig;
+  final Param<Map, Map> sectionConfig = const Param('sectionConfig');
 
   const MiSection({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.sectionConfig,
+    required super.componentConfig,
   });
+
+  static const String componentName = 'section';
+
+  @override
+  String get getComponentName => componentName;
+
+  const MiSection.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiSection.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -38,19 +37,25 @@ class MiSection extends MiStatelessWidget {
     List? margin,
     String? alignment,
     Map? sectionConfig,
-  })  : sectionConfig = Param(sectionConfig),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "sectionConfig": sectionConfig,
+            },
+          ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    var resolvedSectionConfig = resolveParam(sectionConfig);
+    var resolvedSectionConfig = componentConfig.config;
     return _buildSection(resolvedSectionConfig ?? {}, widgetArgs) ??
         const SizedBox.shrink();
   }
@@ -77,7 +82,6 @@ class MiSection extends MiStatelessWidget {
   }
 
   Widget _buildIconAndTextSection(Map section, Map? widgetArgs) {
-    Widget? iconAndText;
     Widget? icon;
     Widget? text;
     Widget? spacing;
@@ -108,17 +112,14 @@ class MiSection extends MiStatelessWidget {
     } else if (resolvedIcon != null && resolvedText != null) {
       spacing = const SizedBox(width: 4);
     }
-    iconAndText = Row(
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         icon ?? const SizedBox.shrink(),
         if (spacing != null) spacing,
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 200),
-          child: text ?? const SizedBox.shrink(),
-        ),
+        Flexible(child: text ?? const SizedBox.shrink()),
       ],
     );
-    return iconAndText;
   }
 
   Widget _buildLineSection(Map section, Map? widgetArgs) {
