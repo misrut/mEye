@@ -81,7 +81,7 @@ class MiRow extends MiStatelessWidget {
           ),
         );
 
-  List<Widget>? processChildren(List? children, double? spacing) {
+  List<Widget>? processChildrenOld(List? children, double? spacing) {
     List<Widget> paddedChildren = [];
     if (children != null) {
       for (int i = 0; i < children.length - 1; i++) {
@@ -112,6 +112,52 @@ class MiRow extends MiStatelessWidget {
     return paddedChildren;
   }
 
+  Widget? processChild(dynamic child, double? spacing) {
+    Widget? resolvedChild = buildComponent(child);
+    if (resolvedChild != null) {
+      if (child['flexible'] == true || resolveParam(flexibleChildren) == true) {
+        return Flexible(
+          flex: child['flex'] ?? 1,
+          child: Padding(
+            padding: EdgeInsets.only(right: spacing ?? 16),
+            child: resolvedChild,
+          ),
+        );
+      } else if (child['expanded'] == true) {
+        return Expanded(
+          flex: child['flex'] ?? 1,
+          child: Padding(
+            padding: EdgeInsets.only(right: spacing ?? 16),
+            child: resolvedChild,
+          ),
+        );
+      } else {
+        return Padding(
+          padding: EdgeInsets.only(right: spacing ?? 16),
+          child: resolvedChild,
+        );
+      }
+    }
+    return const SizedBox.shrink();
+  }
+
+  List<Widget>? processChildren(List? children, double? spacing) {
+    List<Widget> paddedChildren = [];
+    if (children != null) {
+      for (int i = 0; i < children.length - 1; i++) {
+        Widget? processedChild = processChild(resolve(children[i]), spacing);
+        if (processedChild != null) {
+          paddedChildren.add(processedChild);
+        }
+      }
+      Widget? processedChild = processChild(resolve(children.last), 0);
+      if (processedChild != null) {
+        paddedChildren.add(processedChild);
+      }
+    }
+    return paddedChildren;
+  }
+
   @override
   Widget buildWidget(BuildContext context) {
     return StreamBuilder(
@@ -127,13 +173,14 @@ class MiRow extends MiStatelessWidget {
             crossAxisAlignment: CrossAxisAlignmentHelper.get(
                     resolveParam(crossAxisAlignment) as String) ??
                 CrossAxisAlignment.center,
-            mainAxisSize: (resolvedMainAxisAlignment ==
-                        MainAxisAlignment.spaceBetween) ||
-                    (resolveParam(flexibleChildren) == true)
-                ? MainAxisSize.max
-                : MainAxisSize.min,
+            mainAxisSize:
+                (resolvedMainAxisAlignment == MainAxisAlignment.spaceBetween) ||
+                        (resolveParam(flexibleChildren) == true)
+                    ? MainAxisSize.max
+                    : MainAxisSize.min,
             children: processChildren(
-                    resolveParam(children), resolveParam(spacing)) ??
+                    resolve(getRawValue(children)),
+                    resolveParam(spacing)) ??
                 [],
           );
         }

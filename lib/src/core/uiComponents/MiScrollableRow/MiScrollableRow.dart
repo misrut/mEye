@@ -74,31 +74,14 @@ class MiScrollableRow extends MiRow {
   // Step 3: Override the buildWidget method to add scrolling functionality.
   @override
   Widget buildWidget(BuildContext context) {
-    // We still use a StreamBuilder to react to state changes, inherited from MiStatelessWidget.
+    // Use a StreamBuilder to react to state changes, inherited from MiStatelessWidget.
     return StreamBuilder(
       stream: componentConfig.cubit?.stream,
       builder: (context, snapshot) {
-        // Resolve parameters using the `resolveParam` method inherited from MiStatelessWidget.
-        // These parameters are defined in the parent MiRow class.
-        final resolvedChildren = resolveParam(children);
-
         // Build the inner Row widget using the same logic as MiRow.
-        // The `processChildren` helper method is also inherited from MiRow.
-        final rowWidget = Row(
-          mainAxisAlignment: MainAxisAlignmentHelper.get(
-                  resolveParam(mainAxisAlignment) as String) ??
-              MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignmentHelper.get(
-                  resolveParam(crossAxisAlignment) as String) ??
-              CrossAxisAlignment.center,
-          mainAxisSize: resolveParam(flexibleChildren) == true
-              ? MainAxisSize.max
-              : MainAxisSize.min,
-          children:
-              processChildren(resolvedChildren, resolveParam(spacing)) ?? [],
-        );
+        final rowWidget = super.buildWidget(context);
 
-        // Step 4: Wrap the Row in a SingleChildScrollView.
+        // Wrap the Row in a SingleChildScrollView.
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: rowWidget,
