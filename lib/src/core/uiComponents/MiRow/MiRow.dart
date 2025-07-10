@@ -113,29 +113,45 @@ class MiRow extends MiStatelessWidget {
   }
 
   Widget? processChild(dynamic child, double? spacing) {
-    Widget? resolvedChild = buildComponent(child);
-    if (resolvedChild != null) {
-      if (child['flexible'] == true || resolveParam(flexibleChildren) == true) {
+    if (child is Widget) {
+      if (resolveParam(flexibleChildren) == true) {
         return Flexible(
-          flex: child['flex'] ?? 1,
           child: Padding(
-            padding: EdgeInsets.only(right: spacing ?? 16),
-            child: resolvedChild,
+            padding: EdgeInsets.only(right: spacing ?? 0),
+            child: child,
           ),
         );
-      } else if (child['expanded'] == true) {
-        return Expanded(
-          flex: child['flex'] ?? 1,
-          child: Padding(
-            padding: EdgeInsets.only(right: spacing ?? 16),
+      }
+      return Padding(
+        padding: EdgeInsets.only(right: spacing ?? 0),
+        child: child,
+      );
+    } else {
+      Widget? resolvedChild = buildComponent(child);
+      if (resolvedChild != null) {
+        if (child['flexible'] == true ||
+            resolveParam(flexibleChildren) == true) {
+          return Flexible(
+            flex: child['flex'] ?? 1,
+            child: Padding(
+              padding: EdgeInsets.only(right: spacing ?? 0),
+              child: resolvedChild,
+            ),
+          );
+        } else if (child['expanded'] == true) {
+          return Expanded(
+            flex: child['flex'] ?? 1,
+            child: Padding(
+              padding: EdgeInsets.only(right: spacing ?? 0),
+              child: resolvedChild,
+            ),
+          );
+        } else {
+          return Padding(
+            padding: EdgeInsets.only(right: spacing ?? 0),
             child: resolvedChild,
-          ),
-        );
-      } else {
-        return Padding(
-          padding: EdgeInsets.only(right: spacing ?? 16),
-          child: resolvedChild,
-        );
+          );
+        }
       }
     }
     return const SizedBox.shrink();
@@ -179,8 +195,7 @@ class MiRow extends MiStatelessWidget {
                     ? MainAxisSize.max
                     : MainAxisSize.min,
             children: processChildren(
-                    resolve(getRawValue(children)),
-                    resolveParam(spacing)) ??
+                    resolve(getRawValue(children)), resolveParam(spacing)) ??
                 [],
           );
         }

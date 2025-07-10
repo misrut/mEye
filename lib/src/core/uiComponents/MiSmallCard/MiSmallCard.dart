@@ -63,15 +63,16 @@ Widget? processLine({
               line
         ];
       }
-      newLine = newLine
-          .map((e) => buildComponent(e, widgetArgs))
-          .whereType<Widget>()
-          .toList();
-      newLine = newLine.map((e) => Flexible(child: e)).toList();
+      // newLine = newLine
+      //     .map((e) => buildComponent(e, widgetArgs))
+      //     .whereType<Widget>()
+      //     .toList();
+      // newLine = newLine.map((e) => Flexible(child: e)).toList();
       return MiRow.builder(
         componentConfig.copyWith(
           config: {
             'children': newLine,
+            'flexibleChildren': true,
             'spacing': 12,
             'runSpacing': 2,
           },
