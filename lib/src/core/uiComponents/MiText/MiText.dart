@@ -122,6 +122,9 @@ class MiText extends MiStatelessWidget {
       priorityDefaultValue: TextHelper.getLetterSpacingFromStyle(
           resolvedStyle, componentConfig.cubit),
     );
+    if (resolvedLocalFontFamily == 'Manrope') {
+      resolvedLetterSpacing = 0.8;
+    }
     if (resolvedFontFamily != null) {
       textStyle = GoogleFonts.getFont(
         resolvedFontFamily,
