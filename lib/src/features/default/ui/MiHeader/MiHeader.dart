@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/FontWeight.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:go_router/go_router.dart';
@@ -39,6 +40,37 @@ class MiHeader extends MiStatelessWidget {
 
   const MiHeader.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
+
+  MiHeader.internal({
+    super.key,
+    MiCubit? cubit,
+    Map? widgetArgs,
+    String? title,
+    List? actions,
+    dynamic leading,
+    String? popRoute,
+    int? titleSize,
+    FontWeight? titleWeight,
+    Color? titleColor,
+    String? titleStyle,
+    String? titleCasing,
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              'title': title,
+              'actions': actions,
+              'leading': leading,
+              'popRoute': popRoute,
+              'titleSize': titleSize,
+              'titleWeight': titleWeight,
+              'titleColor': titleColor,
+              'titleStyle': titleStyle,
+              'titleCasing': titleCasing,
+            },
+          ),
+        );
 
   @override
   Widget buildWidget(BuildContext context) {
