@@ -114,6 +114,7 @@ class OrderingPageLayout extends PageLayout {
 
     return Scaffold(
       backgroundColor: Colors.white,
+      // bottomSheet: _buildOrderSummary(),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SizedBox(
@@ -122,72 +123,81 @@ class OrderingPageLayout extends PageLayout {
             child: BlocBuilder<OrderingCubit, MiState>(
               bloc: cubit as OrderingCubit,
               builder: (context, state) {
-                return SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      MiHeader.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        actions: const [],
-                        leading: const {
-                          "component": "backButton",
-                        },
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                return Stack(
+                  children: [
+                    SizedBox(
+                      height: constraints.maxHeight,
+                      width: constraints.maxWidth,
+                      child: SingleChildScrollView(
                         child: Column(
                           children: [
-                            MiSearchField.internal(
+                            MiHeader.internal(
                               cubit: cubit,
                               widgetArgs: widgetArgs,
-                              label: "Search for item. eg Pizza",
-                              labelBehavior: "hide",
-                              props: const [
-                                "ITEM_NAME",
-                                "ITEM_CODE",
-                                "ITEM_DESC"
-                              ],
-                              listKey: "\${itemResponse.DATA.ITEMS}",
-                              nestedListKey: "\${ITEMS}",
-                              nestedProps: const [
-                                "ITEM_NAME",
-                                "ITEM_CODE",
-                                "ITEM_DESC"
-                              ],
-                            ),
-                            const SizedBox(height: 24),
-                            MiListView.internal(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              listKey: "\${itemResponse.DATA.ITEMS}",
-                              searchable: true,
-                              childComponent: const {
-                                "component": "groupCard",
-                                "listKey": "\${ITEMS}",
-                                "title": "\${CAT_NAME}",
-                                "titleSize": 20,
-                                "searchable": true,
-                                "childComponent": {
-                                  "component": "smallCard",
-                                  "line1": "\${ITEM_NAME}",
-                                  "line2": "\${ITEM_DESC}",
-                                  "image": "\${ITEM_PHOTO_PATH}",
-                                  "button1": {
-                                    "component": "quantityButton",
-                                    "quantityKey": "\${quantityKey}",
-                                    "onIncrement": "increment",
-                                    "onDecrement": "decrement",
-                                  },
-                                },
+                              actions: const [],
+                              leading: const {
+                                "component": "backButton",
                               },
-                              layoutConfig: "1",
                             ),
-                            // _buildOrderSummary(),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                              child: Column(
+                                children: [
+                                  MiSearchField.internal(
+                                    cubit: cubit,
+                                    widgetArgs: widgetArgs,
+                                    label: "Search for item. eg Pizza",
+                                    labelBehavior: "hide",
+                                    props: const [
+                                      "ITEM_NAME",
+                                      "ITEM_CODE",
+                                      "ITEM_DESC"
+                                    ],
+                                    listKey: "\${itemResponse.DATA.ITEMS}",
+                                    nestedListKey: "\${ITEMS}",
+                                    nestedProps: const [
+                                      "ITEM_NAME",
+                                      "ITEM_CODE",
+                                      "ITEM_DESC"
+                                    ],
+                                  ),
+                                  const SizedBox(height: 24),
+                                  MiListView.internal(
+                                    cubit: cubit,
+                                    widgetArgs: widgetArgs,
+                                    listKey: "\${itemResponse.DATA.ITEMS}",
+                                    searchable: true,
+                                    childComponent: const {
+                                      "component": "groupCard",
+                                      "listKey": "\${ITEMS}",
+                                      "title": "\${CAT_NAME}",
+                                      "titleSize": 20,
+                                      "searchable": true,
+                                      "childComponent": {
+                                        "component": "smallCard",
+                                        "line1": "\${ITEM_NAME}",
+                                        "line2": "\${ITEM_DESC}",
+                                        "image": "\${ITEM_PHOTO_PATH}",
+                                        "button1": {
+                                          "component": "quantityButton",
+                                          "quantityKey": "\${quantityKey}",
+                                          "onIncrement": "increment",
+                                          "onDecrement": "decrement",
+                                        },
+                                      },
+                                    },
+                                    layoutConfig: "1",
+                                  ),
+                                  // _buildOrderSummary(),
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    _buildOrderSummary(),
+                  ],
                 );
               },
             ),
@@ -248,10 +258,12 @@ class OrderingPageLayout extends PageLayout {
     return MiBottomCard.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      listKey: "\${itemResponse.DATA.ITEMS}",
-      searchable: true,
-      childComponent: {},
-      layoutConfig: "1",
+      childComponent: const {
+        "component": "text",
+        "text": "Order Summary",
+        "style": "headlineMedium",
+        "color": "brandPink",
+      },
     );
   }
 }
