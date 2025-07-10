@@ -93,7 +93,7 @@ class MiButton extends MiStatelessWidget {
       item: icon,
       componentName: MiIcon.componentName,
       defaults: {
-        'size': getIconSize(label: label, type: type),
+        'size': getIconSize(label: label, type: type, large: large),
         'color': getOnSurfaceColor(color: color, type: type),
       },
     );
@@ -194,6 +194,9 @@ class MiButton extends MiStatelessWidget {
       if (type == 'text') {
         return [4];
       } else {
+        if (large == true) {
+          return [14];
+        }
         return [8];
       }
     }
@@ -219,7 +222,7 @@ class MiButton extends MiStatelessWidget {
     required String type,
   }) {
     return switch (type) {
-      'filled' => 'transparent',
+      'filled' => 'primary',
       'outlined' => color ?? 'accent',
       'text' => 'transparent',
       'elevated' => 'transparent',
@@ -254,12 +257,16 @@ class MiButton extends MiStatelessWidget {
   double? getIconSize({
     required dynamic label,
     required String type,
+    required bool large,
   }) {
     if (label == null) {
       if (type == 'text') {
         return 28;
       }
       return 24;
+    }
+    if (large == true) {
+      return 20;
     }
     return 18;
   }
