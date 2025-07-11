@@ -4,8 +4,10 @@ import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchField.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
@@ -171,9 +173,12 @@ class OrderingPageLayout extends PageLayout {
                         ),
                       ),
                     ),
-                    _buildOrderSummary(
-                        resolvedPageConfig['orderSummaryConfig']['body'],
-                        resolvedPageConfig['completeAction']),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: _buildOrderSummary(
+                          resolvedPageConfig['orderSummaryConfig']['body'],
+                          resolvedPageConfig['completeAction']),
+                    ),
                   ],
                 );
               },
@@ -206,44 +211,120 @@ class OrderingPageLayout extends PageLayout {
   // }
 
   Widget _buildOrderSummary(Map body, dynamic actionName) {
-    return DraggableScrollableSheet(
-      // controller: (cubit as OrderingCubit?)?.scrollController,
-      minChildSize: 0.2,
-      initialChildSize: 0.3,
-      maxChildSize: 0.45,
-      snap: false,
-      builder: (BuildContext context, ScrollController scrollController) {
-        return Container(
-          decoration: BoxDecoration(
-            color: resolveColor('surface'),
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(27),
-            ),
-            border: Border.all(
-              color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
-            ),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: SingleChildScrollView(
-            controller: scrollController,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                buildComponent(body) ?? const SizedBox.shrink(),
-                MiButton.internal(
-                  cubit: cubit,
-                  widgetArgs: widgetArgs,
-                  label: "Place Order",
-                  large: true,
-                  actionName: actionName,
-                  type: "filled",
-                  color: "brandPink",
+    return Container(
+      decoration: BoxDecoration(
+        color: resolveColor('surface'),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(27),
+        ),
+        border: Border.all(
+          color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
+        ),
+      ),
+      child: SingleChildScrollView(
+        // controller: scrollController,
+        child: Column(
+          children: [
+            Container(
+              height: 40,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: resolveColor('primary98'),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  topRight: Radius.circular(12),
                 ),
-              ],
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    MiIcon.internal(
+                      cubit: cubit,
+                      widgetArgs: widgetArgs,
+                      icon: "receipt_long_rounded",
+                      size: 20,
+                    ),
+                    const SizedBox(width: 4),
+                    MiText.internal(
+                      cubit: cubit,
+                      widgetArgs: widgetArgs,
+                      text: "Order Summary",
+                      style: "titleSmall",
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () {
+                        cubit?.invokeAction(action: [
+                          {
+                            "condition": [
+                              "isNotEmpty",
+                              "\${SELECTED_ITEMS}"
+                            ],
+                            "true": [
+                              {
+                                "actionType": "apiCall",
+                                "path": "/gl",
+                                "stateKey": "\${invoiceHTML}",
+                                "innerKey": "\${DATA}",
+                                "apiWorkflow": "order",
+                                "apiAction": "getKOTHTML",
+                                "data": {
+                                  "ORDER_ID": "\${orderCreateResponse.CUST_ORDER_ID}"
+                                }
+                              },
+                              {
+                                "actionType": "openWebView",
+                                "html": "\${invoiceHTML}"
+                              }
+                            ],
+                            "false": {
+                              "actionType": "showPopup",
+                              "popup": {
+                                "title": "Empty Order",
+                                "bodyText":
+                                    "Please add items to the order before printing the KOT.",
+                                "cancelButtonLabel": "Ok!",
+                                "cancelButtonColor": "green"
+                              }
+                            }
+                          }
+                        ], widgetArgs: widgetArgs);
+                      },
+                      child: MiIcon.internal(
+                        cubit: cubit,
+                        widgetArgs: widgetArgs,
+                        icon: "print",
+                        size: 20,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        );
-      },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  buildComponent(body) ?? const SizedBox.shrink(),
+                  MiButton.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    label: "Place Order",
+                    large: true,
+                    actionName: actionName,
+                    type: "filled",
+                    color: "brandPink",
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -11,6 +11,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
   void init() async {
     emit(state.copyWith(
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
+    await invokeAction(action: 'init', widgetArgs: null);
     List<Map> items = [];
     List<Map>? itemList =
         (getData(key: "\${itemList}", widgetArgs: null) as List?)?.cast<Map>();
