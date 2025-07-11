@@ -159,7 +159,7 @@ class OrderingPageLayout extends PageLayout {
                                               "\${ITEM_QTY}",
                                               1
                                             ],
-                                            "true": "selectItem",
+                                            "true": ["selectItem", "save"],
                                           },
                                         },
                                       },
@@ -187,98 +187,23 @@ class OrderingPageLayout extends PageLayout {
     );
   }
 
-  Widget _buildCategoryHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: MiText.internal(
-        cubit: cubit,
-        widgetArgs: widgetArgs,
-        text: "CATEGORY",
-        style: "headlineMedium",
-        color: "brandPink",
-      ),
-    );
-  }
-
-  // final Map itemJsonConfig = {
-  //   "itemNameKey" : "ITEM_NAME",
-  //   "itemPriceKey" : "ITEM_PRICE",
-  //   "itemDescriptionKey" : "ITEM_DESCRIPTION",
-  //   "itemImageKey" : "ITEM_IMAGE",
-  //
-  // };
-
-  Widget _buildMenuItem(String itemName, String itemPrice) {
-    return MiSmallCard.internal(
+  Widget _buildOrderSummary(Map body, dynamic actionName) {
+    return MiBottomCard.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      line1: "Item 1",
-      line2: "Item Description",
-      button1: const {
-        "component": "button",
-        "type": "outlined",
-        "color": "brandPink",
-        "label": "Add",
-        "icon": "add",
-        "actionName": "add"
-      },
-      action: const {
-        "actionType": "navigate",
-        "navigationType": "push",
-        "pageName": "productDetails",
-        "pageArgs": {"productId": "123"}
-      },
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: "surfaceContainerHigh",
-    );
-  }
-
-  Widget _buildOrderSummary() {
-    Map body = {
-      "component": "text",
-      "text": "Order Summary",
-      "style": "headlineMedium",
-      "color": "brandPink",
-    };
-    return DraggableScrollableSheet(
-      controller: (cubit as OrderingCubit?)?.scrollController,
-      minChildSize: 0.2,
-      initialChildSize: 0.3,
-      maxChildSize: 0.45,
-      snap: false,
-      builder: (BuildContext context, ScrollController scrollController) {
-        return Container(
-          decoration: BoxDecoration(
-            color: resolveColor('surface'),
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(27),
-            ),
-            border: Border.all(
-              color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
-            ),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: SingleChildScrollView(
-            controller: scrollController,
-            child: Column(
-              children: [
-                Container(
-                  color: Colors.yellow,
-                  height: 600,
-                  width: double.infinity,
-                  child: MiText.internal(
-                    cubit: cubit,
-                    widgetArgs: widgetArgs,
-                    text: "Order Summary",
-                    style: "headlineMedium",
-                    color: "brandPink",
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+      childComponent: {
+        "component": "column",
+        "children": [
+          body,
+          {
+            "component": "button",
+            "label": "Place Order",
+            "large": true,
+            "actionName": actionName,
+            "type": "filled",
+            "color": "brandPink",
+          }
+        ]
       },
     );
   }

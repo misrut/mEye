@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class OrderingCubit <T extends MiState> extends MiCubit<T> {
-  final DraggableScrollableController scrollController = DraggableScrollableController();
-
-  OrderingCubit({required super.context, T? initialState}) : super(initialState ?? (MiState.init() as T));
+class OrderingCubit<T extends MiState> extends MiCubit<T> {
+  OrderingCubit({required super.context, T? initialState})
+      : super(initialState ?? (MiState.init() as T));
 
   @override
   void init() async {
@@ -126,14 +124,22 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
                 [])
             .cast<Map>()
             .toList();
-    List list = items.where((element) => element['selected'] == true).toList();
+    // List list = items.where((element) => element['selected'] == true).toList();
+    List selectedItems = [];
+    for (var item in items) {
+      for (var subItem in item['ITEMS']) {
+        if (subItem['selected'] == true) {
+          selectedItems.add(subItem);
+        }
+      }
+    }
     String? selectedItemsKey = getDataFromCubitConfig(key: "\${selectedItems}", widgetArgs: null);
     if (selectedItemsKey != null) {
-      DataUtil.updateValue(key: selectedItemsKey, value: list, data: data, extraArgs: null);
+      DataUtil.updateValue(key: selectedItemsKey, value: selectedItems, data: data, extraArgs: null);
     }
     Map? saveApiCall = getDataFromCubitConfig(key: "\${pageSaveApi}", widgetArgs: null);
     if (saveApiCall != null) {
-      saveApiCall['data']['ITEMS'] = list;
+      saveApiCall['data']['ITEMS'] = selectedItems;
       await invokeAction(action: saveApiCall, widgetArgs: null);
     }
   }
