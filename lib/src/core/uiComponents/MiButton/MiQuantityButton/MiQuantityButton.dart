@@ -4,8 +4,8 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 class MiQuantityButton extends MiStatelessWidget {
   final Param<String, String>? quantityKey;
-  final Param<String, String>? onIncrement;
-  final Param<String, String>? onDecrement;
+  final Param<dynamic, dynamic>? onIncrement;
+  final Param<dynamic, dynamic>? onDecrement;
 
   const MiQuantityButton({
     super.key,

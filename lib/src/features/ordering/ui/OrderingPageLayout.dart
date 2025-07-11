@@ -74,44 +74,7 @@ class OrderingPageLayout extends PageLayout {
 
   @override
   Widget buildPageLayout(BuildContext context) {
-    const data = [
-      {
-        "categoryName": "CATEGORY 1",
-        "items": [
-          {"name": "Item 1", "price": "900"},
-          {"name": "Item 2", "price": "850"},
-          {"name": "Item 3", "price": "920"}
-        ]
-      },
-      {
-        "categoryName": "CATEGORY 2",
-        "items": [
-          {"name": "Item 4", "price": "700"},
-          {"name": "Item 5", "price": "750"}
-        ]
-      }
-    ];
-
-    const pageConfig = {
-      "searchable": true,
-      "searchFieldConfig": {
-        "label": "Search for item. eg Pizza",
-        "labelBehaviour": "hide",
-        "props": ["ITEM_NAME", "ITEM_CODE", "ITEM_DESC"]
-      },
-      "itemListKey": "\${ITEMS}",
-      "itemNameKey": "\${ITEM_NAME}",
-      "categoryNameKey": "\${CAT_NAME}",
-      "itemDescription": "\${ITEM_DESC}",
-      "itemImageKey": "\${ITEM_PHOTO_PATH}",
-      "selectedItemsKey": "\${SELECTED_ITEMS}",
-      "orderSummaryConfig": {
-        "emptyDisplayText": "No items added to the order",
-        "body": {}
-      },
-      "completeAction": {}
-    };
-
+    dynamic resolvedPageConfig = resolveParam(pageConfig);
     return Scaffold(
       backgroundColor: Colors.white,
       // bottomSheet: _buildOrderSummary(),
@@ -140,7 +103,8 @@ class OrderingPageLayout extends PageLayout {
                               },
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20.0),
                               child: Column(
                                 children: [
                                   MiSearchField.internal(
@@ -180,9 +144,23 @@ class OrderingPageLayout extends PageLayout {
                                         "image": "\${ITEM_PHOTO_PATH}",
                                         "button1": {
                                           "component": "quantityButton",
-                                          "quantityKey": "\${quantityKey}",
-                                          "onIncrement": "increment",
-                                          "onDecrement": "decrement",
+                                          "quantityKey": "\${ITEM_QTY}",
+                                          "onIncrement": {
+                                            "condition": [
+                                              "notEqualsTo",
+                                              "\${selected}",
+                                              true
+                                            ],
+                                            "true": ["selectItem", "save"],
+                                          },
+                                          "onDecrement": {
+                                            "condition": [
+                                              "equalsTo",
+                                              "\${ITEM_QTY}",
+                                              1
+                                            ],
+                                            "true": "selectItem",
+                                          },
                                         },
                                       },
                                     },
@@ -196,7 +174,9 @@ class OrderingPageLayout extends PageLayout {
                         ),
                       ),
                     ),
-                    _buildOrderSummary(),
+                    _buildOrderSummary(
+                        resolvedPageConfig['orderSummaryConfig']['body'],
+                        resolvedPageConfig['completeAction']),
                   ],
                 );
               },
@@ -207,62 +187,23 @@ class OrderingPageLayout extends PageLayout {
     );
   }
 
-  Widget _buildCategoryHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: MiText.internal(
-        cubit: cubit,
-        widgetArgs: widgetArgs,
-        text: "CATEGORY",
-        style: "headlineMedium",
-        color: "brandPink",
-      ),
-    );
-  }
-
-  // final Map itemJsonConfig = {
-  //   "itemNameKey" : "ITEM_NAME",
-  //   "itemPriceKey" : "ITEM_PRICE",
-  //   "itemDescriptionKey" : "ITEM_DESCRIPTION",
-  //   "itemImageKey" : "ITEM_IMAGE",
-  //
-  // };
-
-  Widget _buildMenuItem(String itemName, String itemPrice) {
-    return MiSmallCard.internal(
-      cubit: cubit,
-      widgetArgs: widgetArgs,
-      line1: "Item 1",
-      line2: "Item Description",
-      button1: const {
-        "component": "button",
-        "type": "outlined",
-        "color": "brandPink",
-        "label": "Add",
-        "icon": "add",
-        "actionName": "add"
-      },
-      action: const {
-        "actionType": "navigate",
-        "navigationType": "push",
-        "pageName": "productDetails",
-        "pageArgs": {"productId": "123"}
-      },
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: "surfaceContainerHigh",
-    );
-  }
-
-  Widget _buildOrderSummary() {
+  Widget _buildOrderSummary(Map body, dynamic actionName) {
     return MiBottomCard.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      childComponent: const {
-        "component": "text",
-        "text": "Order Summary",
-        "style": "headlineMedium",
-        "color": "brandPink",
+      childComponent: {
+        "component": "column",
+        "children": [
+          body,
+          {
+            "component": "button",
+            "label": "Place Order",
+            "large": true,
+            "actionName": actionName,
+            "type": "filled",
+            "color": "brandPink",
+          }
+        ]
       },
     );
   }

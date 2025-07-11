@@ -3,8 +3,9 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class OrderingCubit <T extends MiState> extends MiCubit<T> {
-  OrderingCubit({required super.context, T? initialState}) : super(initialState ?? (MiState.init() as T));
+class OrderingCubit<T extends MiState> extends MiCubit<T> {
+  OrderingCubit({required super.context, T? initialState})
+      : super(initialState ?? (MiState.init() as T));
 
   @override
   void init() async {
@@ -14,7 +15,8 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
     List<Map>? itemList =
         (getData(key: "\${itemList}", widgetArgs: null) as List?)?.cast<Map>();
     if (itemList == null) {
-      Map apiCall = getDataFromCubitConfig(key: "\${pageItemsApi}", widgetArgs: null);
+      Map apiCall =
+          getDataFromCubitConfig(key: "\${pageItemsApi}", widgetArgs: null);
       apiCall['stateKey'] = '\${itemResponse}';
       await invokeAction(action: apiCall, widgetArgs: null);
       items = ((getData(key: "\${itemResponse.DATA.ITEMS}", widgetArgs: null)
@@ -26,7 +28,7 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
       items = itemList;
       updateData(key: "\${itemResponse}", value: {}, widgetArgs: null);
     }
-    String itemId = getData(key: "\${pageItemsId}", widgetArgs: null);
+    String itemId = getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null);
     if (items.isNotEmpty) {
       if (!items.first.containsKey(itemId)) {
         if ((items.first['ITEMS'] is List) &&
@@ -43,7 +45,7 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
         }
       }
     }
-    String? qtyKey = getData(key: "\${pageItemsQuantity}", widgetArgs: null);
+    String? qtyKey = getDataFromCubitConfig(key: "\${pageItemsQuantity}", widgetArgs: null);
     if (qtyKey != null) {
       qtyKey = DataUtil.extractKey(key: qtyKey);
     }
@@ -80,7 +82,7 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
     required Map? widgetArgs,
   }) async {
     if (action['actionType'] == 'save') {
-      await save();
+      await save(data: data, widgetArgs: widgetArgs);
     } else if (action['actionType'] == 'selectItem') {
       DataUtil.updateValue(
         key: "\${selected}",
@@ -116,20 +118,21 @@ class OrderingCubit <T extends MiState> extends MiCubit<T> {
     return data;
   }
 
-  Future<void> save() async {
+  Future<void> save({required Map data, required Map? widgetArgs}) async {
     List<Map> items =
         ((getData(key: "\${itemResponse.ITEMS}", widgetArgs: null) as List?) ??
                 [])
             .cast<Map>()
             .toList();
     List list = items.where((element) => element['selected'] == true).toList();
-    Map? saveApiCall = getData(key: "\${pageSaveApi}", widgetArgs: null);
+    String? selectedItemsKey = getDataFromCubitConfig(key: "\${selectedItems}", widgetArgs: null);
+    if (selectedItemsKey != null) {
+      DataUtil.updateValue(key: selectedItemsKey, value: list, data: data, extraArgs: null);
+    }
+    Map? saveApiCall = getDataFromCubitConfig(key: "\${pageSaveApi}", widgetArgs: null);
     if (saveApiCall != null) {
       saveApiCall['data']['ITEMS'] = list;
       await invokeAction(action: saveApiCall, widgetArgs: null);
-    }
-    if (context.mounted) {
-      GoRouter.of(context).pop(list);
     }
   }
 

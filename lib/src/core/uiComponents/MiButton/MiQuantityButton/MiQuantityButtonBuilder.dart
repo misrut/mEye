@@ -35,8 +35,8 @@ class MiQuantityButtonBuilder implements IMiWidgetBuilder {
       height:
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       quantityKey: Param.nullable<String, String>(component['quantityKey']),
-      onIncrement: Param.nullable<String, String>(component['onIncrement']),
-      onDecrement: Param.nullable<String, String>(component['onDecrement']),
+      onIncrement: Param.nullable<dynamic, dynamic>(component['onIncrement']),
+      onDecrement: Param.nullable<dynamic, dynamic>(component['onDecrement']),
     );
   }
 }
