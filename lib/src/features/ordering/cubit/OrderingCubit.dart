@@ -1,11 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class OrderingCubit<T extends MiState> extends MiCubit<T> {
-  OrderingCubit({required super.context, T? initialState})
-      : super(initialState ?? (MiState.init() as T));
+class OrderingCubit <T extends MiState> extends MiCubit<T> {
+  final DraggableScrollableController scrollController = DraggableScrollableController();
+
+  OrderingCubit({required super.context, T? initialState}) : super(initialState ?? (MiState.init() as T));
 
   @override
   void init() async {
