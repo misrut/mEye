@@ -3,12 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiBottomCard/MiBottomCard.dart';
-import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
+import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchField.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCard.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
@@ -187,23 +184,65 @@ class OrderingPageLayout extends PageLayout {
     );
   }
 
+  // Widget _buildOrderSummary(Map body, dynamic actionName) {
+  //   return MiBottomCard.internal(
+  //     cubit: cubit,
+  //     widgetArgs: widgetArgs,
+  //     childComponent: {
+  //       "component": "column",
+  //       "children": [
+  //         body,
+  //         {
+  //           "component": "button",
+  //           "label": "Place Order",
+  //           "large": true,
+  //           "actionName": actionName,
+  //           "type": "filled",
+  //           "color": "brandPink",
+  //         }
+  //       ]
+  //     },
+  //   );
+  // }
+
   Widget _buildOrderSummary(Map body, dynamic actionName) {
-    return MiBottomCard.internal(
-      cubit: cubit,
-      widgetArgs: widgetArgs,
-      childComponent: {
-        "component": "column",
-        "children": [
-          body,
-          {
-            "component": "button",
-            "label": "Place Order",
-            "large": true,
-            "actionName": actionName,
-            "type": "filled",
-            "color": "brandPink",
-          }
-        ]
+    return DraggableScrollableSheet(
+      // controller: (cubit as OrderingCubit?)?.scrollController,
+      minChildSize: 0.2,
+      initialChildSize: 0.3,
+      maxChildSize: 0.45,
+      snap: false,
+      builder: (BuildContext context, ScrollController scrollController) {
+        return Container(
+          decoration: BoxDecoration(
+            color: resolveColor('surface'),
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(27),
+            ),
+            border: Border.all(
+              color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
+            ),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: SingleChildScrollView(
+            controller: scrollController,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                buildComponent(body) ?? const SizedBox.shrink(),
+                MiButton.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  label: "Place Order",
+                  large: true,
+                  actionName: actionName,
+                  type: "filled",
+                  color: "brandPink",
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
