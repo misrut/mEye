@@ -1,4 +1,3 @@
-import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
@@ -29,7 +28,8 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
       items = itemList;
       updateData(key: "\${itemResponse}", value: {}, widgetArgs: null);
     }
-    String itemId = getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null);
+    String itemId =
+        getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null);
     if (items.isNotEmpty) {
       if (!items.first.containsKey(itemId)) {
         if ((items.first['ITEMS'] is List) &&
@@ -46,7 +46,8 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
         }
       }
     }
-    String? qtyKey = getDataFromCubitConfig(key: "\${pageItemsQuantity}", widgetArgs: null);
+    String? qtyKey =
+        getDataFromCubitConfig(key: "\${pageItemsQuantity}", widgetArgs: null);
     if (qtyKey != null) {
       qtyKey = DataUtil.extractKey(key: qtyKey);
     }
@@ -115,7 +116,32 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
         data: data,
         extraArgs: null,
       );
+    } else if (action['actionType'] == 'updateOrderMerchant') {
+      data = await resolveAction(
+        action: {
+          "actionType": "updateData",
+          "key": "\${cartBaseData.ITEMS}",
+          "value": "\${SELECTED_ITEMS}"
+        },
+        data: data,
+        widgetArgs: null,
+      );
+      resolveAction(
+        action: [
+          {
+            "actionType": "apiCall",
+            "path": "/gl",
+            "apiWorkflow": "order",
+            "apiAction": "updateMerchant",
+            "data": "\${cartBaseData}"
+          }
+        ],
+        data: data,
+        widgetArgs: null,
+      );
+      return data;
     }
+
     return data;
   }
 
@@ -134,11 +160,17 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
         }
       }
     }
-    String? selectedItemsKey = getDataFromCubitConfig(key: "\${selectedItems}", widgetArgs: null);
+    String? selectedItemsKey =
+        getDataFromCubitConfig(key: "\${selectedItems}", widgetArgs: null);
     if (selectedItemsKey != null) {
-      DataUtil.updateValue(key: selectedItemsKey, value: selectedItems, data: data, extraArgs: null);
+      DataUtil.updateValue(
+          key: selectedItemsKey,
+          value: selectedItems,
+          data: data,
+          extraArgs: null);
     }
-    Map? saveApiCall = getDataFromCubitConfig(key: "\${pageSaveApi}", widgetArgs: null);
+    Map? saveApiCall =
+        getDataFromCubitConfig(key: "\${pageSaveApi}", widgetArgs: null);
     if (saveApiCall != null) {
       saveApiCall['data']['ITEMS'] = selectedItems;
       await invokeAction(action: saveApiCall, widgetArgs: null);

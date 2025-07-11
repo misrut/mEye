@@ -150,7 +150,11 @@ class OrderingPageLayout extends PageLayout {
                                               "\${selected}",
                                               true
                                             ],
-                                            "true": ["selectItem", "save"],
+                                            "true": [
+                                              "selectItem",
+                                              "save",
+                                              "updateOrderMerchant"
+                                            ],
                                           },
                                           "onDecrement": {
                                             "condition": [
@@ -158,7 +162,11 @@ class OrderingPageLayout extends PageLayout {
                                               "\${ITEM_QTY}",
                                               1
                                             ],
-                                            "true": ["selectItem", "save"],
+                                            "true": [
+                                              "selectItem",
+                                              "save",
+                                              "updateOrderMerchant"
+                                            ],
                                           },
                                         },
                                       },
@@ -188,28 +196,7 @@ class OrderingPageLayout extends PageLayout {
       ),
     );
   }
-
-  // Widget _buildOrderSummary(Map body, dynamic actionName) {
-  //   return MiBottomCard.internal(
-  //     cubit: cubit,
-  //     widgetArgs: widgetArgs,
-  //     childComponent: {
-  //       "component": "column",
-  //       "children": [
-  //         body,
-  //         {
-  //           "component": "button",
-  //           "label": "Place Order",
-  //           "large": true,
-  //           "actionName": actionName,
-  //           "type": "filled",
-  //           "color": "brandPink",
-  //         }
-  //       ]
-  //     },
-  //   );
-  // }
-
+  
   Widget _buildOrderSummary(Map body, dynamic actionName) {
     return Container(
       decoration: BoxDecoration(
@@ -253,51 +240,65 @@ class OrderingPageLayout extends PageLayout {
                       style: "titleSmall",
                     ),
                     const Spacer(),
-                    GestureDetector(
-                      onTap: () {
-                        cubit?.invokeAction(action: [
-                          {
-                            "condition": [
-                              "isNotEmpty",
-                              "\${SELECTED_ITEMS}"
-                            ],
-                            "true": [
-                              {
-                                "actionType": "apiCall",
-                                "path": "/gl",
-                                "stateKey": "\${invoiceHTML}",
-                                "innerKey": "\${DATA}",
-                                "apiWorkflow": "order",
-                                "apiAction": "getKOTHTML",
-                                "data": {
-                                  "ORDER_ID": "\${orderCreateResponse.CUST_ORDER_ID}"
+                    if (cubit?.getData(
+                            key: "\${cartBaseData.ITEMS.length}", widgetArgs: widgetArgs) >
+                        0)
+                      GestureDetector(
+                        onTap: () {
+                          cubit?.invokeAction(action: [
+                            {
+                              "condition": [
+                                "isNotEmpty",
+                                "\${cartBaseData.ITEMS}"
+                              ],
+                              "true": [
+                                {
+                                  "actionType": "apiCall",
+                                  "path": "/gl",
+                                  "stateKey": "\${invoiceHTML}",
+                                  "innerKey": "\${DATA}",
+                                  "apiWorkflow": "order",
+                                  "apiAction": "getKOTHTML",
+                                  "data": {
+                                    "ORDER_ID": "\${cartBaseData.CUST_ORDER_ID}"
+                                  }
+                                },
+                                {
+                                  "actionType": "openWebView",
+                                  "html": "\${invoiceHTML}"
                                 }
-                              },
-                              {
-                                "actionType": "openWebView",
-                                "html": "\${invoiceHTML}"
-                              }
-                            ],
-                            "false": {
-                              "actionType": "showPopup",
-                              "popup": {
-                                "title": "Empty Order",
-                                "bodyText":
-                                    "Please add items to the order before printing the KOT.",
-                                "cancelButtonLabel": "Ok!",
-                                "cancelButtonColor": "green"
+                              ],
+                              "false": {
+                                "actionType": "showPopup",
+                                "popup": {
+                                  "title": "Empty Order",
+                                  "bodyText":
+                                      "Please add items to the order before printing the KOT.",
+                                  "cancelButtonLabel": "Ok!",
+                                  "cancelButtonColor": "green"
+                                }
                               }
                             }
-                          }
-                        ], widgetArgs: widgetArgs);
-                      },
-                      child: MiIcon.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        icon: "print",
-                        size: 20,
+                          ], widgetArgs: widgetArgs);
+                        },
+                        child: Row(
+                          children: [
+                            MiText.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              text: "Print KOT",
+                              style: "titleSmall",
+                            ),
+                            const SizedBox(width: 4),
+                            MiIcon.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              icon: "print",
+                              size: 20,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -312,7 +313,7 @@ class OrderingPageLayout extends PageLayout {
                   MiButton.internal(
                     cubit: cubit,
                     widgetArgs: widgetArgs,
-                    label: "Place Order",
+                    label: "Continue",
                     large: true,
                     actionName: actionName,
                     type: "filled",
