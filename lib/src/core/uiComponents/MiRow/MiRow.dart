@@ -159,7 +159,7 @@ class MiRow extends MiStatelessWidget {
 
   List<Widget>? processChildren(List? children, double? spacing) {
     List<Widget> paddedChildren = [];
-    if (children != null) {
+    if (children != null && children.isNotEmpty) {
       for (int i = 0; i < children.length - 1; i++) {
         Widget? processedChild = processChild(resolve(children[i]), spacing);
         if (processedChild != null) {
@@ -176,42 +176,36 @@ class MiRow extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return StreamBuilder(
-      stream: cubit?.stream,
-      builder: (context, snapshot) {
-        if (resolveParam(wrap) == false) {
-          MainAxisAlignment resolvedMainAxisAlignment =
-              MainAxisAlignmentHelper.get(
-                      resolveParam(mainAxisAlignment) as String) ??
-                  MainAxisAlignment.start;
-          return Row(
-            mainAxisAlignment: resolvedMainAxisAlignment,
-            crossAxisAlignment: CrossAxisAlignmentHelper.get(
-                    resolveParam(crossAxisAlignment) as String) ??
-                CrossAxisAlignment.center,
-            mainAxisSize:
-                (resolvedMainAxisAlignment == MainAxisAlignment.spaceBetween) ||
-                        (resolveParam(flexibleChildren) == true)
-                    ? MainAxisSize.max
-                    : MainAxisSize.min,
-            children: processChildren(
-                    resolve(getRawValue(children)), resolveParam(spacing)) ??
-                [],
-          );
-        }
-        return Wrap(
-          alignment: WrapAlignmentHelper.get(
-                  resolveParam(mainAxisAlignment) as String) ??
+    if (resolveParam(wrap) == false) {
+      MainAxisAlignment resolvedMainAxisAlignment = MainAxisAlignmentHelper.get(
+              resolveParam(mainAxisAlignment) as String) ??
+          MainAxisAlignment.start;
+      return Row(
+        mainAxisAlignment: resolvedMainAxisAlignment,
+        crossAxisAlignment: CrossAxisAlignmentHelper.get(
+                resolveParam(crossAxisAlignment) as String) ??
+            CrossAxisAlignment.center,
+        mainAxisSize:
+            (resolvedMainAxisAlignment == MainAxisAlignment.spaceBetween) ||
+                    (resolveParam(flexibleChildren) == true)
+                ? MainAxisSize.max
+                : MainAxisSize.min,
+        children: processChildren(
+                resolve(getRawValue(children)), resolveParam(spacing)) ??
+            [],
+      );
+    }
+    return Wrap(
+      alignment:
+          WrapAlignmentHelper.get(resolveParam(mainAxisAlignment) as String) ??
               WrapAlignment.start,
-          crossAxisAlignment: WrapCrossAlignmentHelper.get(
-                  resolveParam(crossAxisAlignment) as String) ??
-              WrapCrossAlignment.center,
-          runAlignment: resolveParam(runAxisAlignment) ?? WrapAlignment.start,
-          spacing: resolveParam(spacing) ?? 20,
-          runSpacing: resolveParam(runSpacing) ?? 20,
-          children: resolveParam(children)?.whereType<Widget>().toList() ?? [],
-        );
-      },
+      crossAxisAlignment: WrapCrossAlignmentHelper.get(
+              resolveParam(crossAxisAlignment) as String) ??
+          WrapCrossAlignment.center,
+      runAlignment: resolveParam(runAxisAlignment) ?? WrapAlignment.start,
+      spacing: resolveParam(spacing) ?? 20,
+      runSpacing: resolveParam(runSpacing) ?? 20,
+      children: resolveParam(children)?.whereType<Widget>().toList() ?? [],
     );
   }
 }

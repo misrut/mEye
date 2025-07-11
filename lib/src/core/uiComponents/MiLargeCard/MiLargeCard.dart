@@ -13,8 +13,10 @@ class MiLargeCard extends MiStatelessWidget {
   final Param<String, String> highlightLine2 = const Param('highlightLine2');
   final Param<List, List> sections = const Param('sections');
   final Param<dynamic, dynamic> action = const Param('action');
-  final Param<double, num> borderRadius = const Param('borderRadius', defaultValue: 16, helper: DoubleHelper.get);
-  final Param<double, num> borderWidth = const Param('borderWidth', defaultValue: 0, helper: DoubleHelper.get);
+  final Param<double, num> borderRadius =
+      const Param('borderRadius', defaultValue: 16, helper: DoubleHelper.get);
+  final Param<double, num> borderWidth =
+      const Param('borderWidth', defaultValue: 0, helper: DoubleHelper.get);
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<bool, bool> print = const Param('print');
   final Param<dynamic, dynamic> printAction = const Param('printAction');
@@ -52,7 +54,6 @@ class MiLargeCard extends MiStatelessWidget {
     }
     return LayoutBuilder(
       builder: (context, constraints) {
-        debugPrint("constraints.maxWidth: ${constraints.maxWidth}");
         return GestureDetector(
           onTap: resolvedAction == null
               ? null
@@ -159,7 +160,6 @@ class MiLargeCard extends MiStatelessWidget {
   }
 
   List<Widget> _resolvedSections(BoxConstraints constraints, List? sections) {
-    debugPrint("constraints.maxWidth: ${constraints.maxWidth}");
     if (sections == null) {
       return [];
     }
