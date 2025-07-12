@@ -94,7 +94,7 @@ class MiSearchField extends MiStatelessWidget {
       color: getRawValue(color),
       width: getRawValue(width),
       height: getRawValue(height),
-      label: getRawValue(label),
+      label: getRawValue(label) ?? 'Search',
       labelBehavior: getRawValue(labelBehavior),
       fontSize: getRawValue(fontSize),
       value: null,
