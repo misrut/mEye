@@ -165,7 +165,7 @@ class MiSelectFromListButton extends MiStatelessWidget {
                           Border.all(color: resolveColor('t3') ?? Colors.grey),
                     ),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 22, vertical: 18),
+                        horizontal: 22, vertical: 0),
                     child: Row(
                       children: [
                         Text(
