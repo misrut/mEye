@@ -49,15 +49,39 @@ class MiColumn extends MiStatelessWidget {
     return finalChildren;
   }
 
+  Widget? processChild(dynamic child, double? spacing) {
+    if (child is Widget) {
+      return Padding(
+        padding: EdgeInsets.only(bottom: spacing ?? 20),
+        child: child,
+      );
+    }
+    return null;
+  }
+
   List<Widget>? applyPadding(List? children, double? spacing) {
-    return children
-        ?.map((e) => (e is Widget)
-            ? Padding(
-                padding: EdgeInsets.only(bottom: spacing ?? 20),
-                child: e,
-              )
-            : const SizedBox.shrink())
-        .toList();
+    List<Widget> finalChildren = [];
+    if (children != null && children.isNotEmpty) {
+      for (int i = 0; i < children.length - 1; i++) {
+        Widget? processedChild = processChild(resolve(children[i]), spacing);
+        if (processedChild != null) {
+          finalChildren.add(processedChild);
+        }
+      }
+      Widget? processedChild = processChild(resolve(children.last), 0);
+      if (processedChild != null) {
+        finalChildren.add(processedChild);
+      }
+    }
+    return finalChildren;
+    // return children
+    //     ?.map((e) => (e is Widget)
+    //         ? Padding(
+    //             padding: EdgeInsets.only(bottom: spacing ?? 20),
+    //             child: e,
+    //           )
+    //         : const SizedBox.shrink())
+    //     .toList();
   }
 
   @override

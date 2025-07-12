@@ -127,26 +127,30 @@ class ChatBottomBar extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return IntrinsicHeight(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-        decoration: BoxDecoration(
-          color: resolveColor('surface'),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+          decoration: BoxDecoration(
+            color: resolveColor('surface'),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            ),
+            border: Border.all(
+              color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
+            ),
           ),
-          border: Border.all(
-            color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
+          child: Column(
+            children: [
+              _buildButtons(),
+              _buildMessageSend(),
+            ],
           ),
         ),
-        child: Column(
-          children: [
-            _buildButtons(),
-            _buildMessageSend(),
-          ],
-        ),
-      ),
+      ],
     );
   }
 
