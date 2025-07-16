@@ -148,6 +148,10 @@ class MiListView extends MiStatelessWidget {
             newWidgetArgs) ??
         const SizedBox.shrink();
 
+    if (resolvedChildComponent is SizedBox &&
+        resolvedChildComponent.child == null) {
+      return resolvedChildComponent;
+    }
     return Padding(
       padding: EdgeInsets.only(bottom: resolvedSpacing),
       child: resolvedChildComponent,
