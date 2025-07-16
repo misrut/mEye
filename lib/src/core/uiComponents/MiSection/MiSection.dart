@@ -1,34 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiSection extends MiStatelessWidget {
-  final Param<Map, Map>? sectionConfig;
+  final Param<Map, Map> sectionConfig = const Param('sectionConfig');
 
   const MiSection({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.sectionConfig,
+    required super.componentConfig,
   });
+
+  static const String componentName = 'section';
+
+  @override
+  String get getComponentName => componentName;
+
+  const MiSection.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiSection.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -36,19 +37,25 @@ class MiSection extends MiStatelessWidget {
     List? margin,
     String? alignment,
     Map? sectionConfig,
-  })  : sectionConfig = Param(sectionConfig),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "sectionConfig": sectionConfig,
+            },
+          ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    var resolvedSectionConfig = resolveParam(sectionConfig);
+    var resolvedSectionConfig = componentConfig.config;
     return _buildSection(resolvedSectionConfig ?? {}, widgetArgs) ??
         const SizedBox.shrink();
   }
@@ -65,11 +72,54 @@ class MiSection extends MiStatelessWidget {
         return _buildTextMatrixSection(section, widgetArgs);
       case 'collapsible':
         return _buildCollapsibleSection(section, widgetArgs);
+      case 'iconAndText':
+        return _buildIconAndTextSection(section, widgetArgs);
     }
     if (section['component'] != null) {
       return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
+  }
+
+  Widget _buildIconAndTextSection(Map section, Map? widgetArgs) {
+    Widget? icon;
+    Widget? text;
+    Widget? spacing;
+    var resolvedSpacing = resolve(section['spacing'], widgetArgs: widgetArgs);
+    var resolvedIcon = resolve(section['icon'], widgetArgs: widgetArgs);
+    if (resolvedIcon is String) {
+      icon = MiIcon.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        icon: resolvedIcon,
+      );
+    } else {
+      icon = cubit?.miFactory.build(resolvedIcon, cubit!, widgetArgs);
+    }
+    var resolvedText = resolve(section['text'], widgetArgs: widgetArgs);
+    if (resolvedText is String) {
+      text = MiText.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        text: resolvedText,
+        style: section['textStyle'],
+      );
+    } else {
+      text = cubit?.miFactory.build(resolvedText, cubit!, widgetArgs);
+    }
+    if (resolvedSpacing != null) {
+      spacing = SizedBox(width: resolvedSpacing.toDouble());
+    } else if (resolvedIcon != null && resolvedText != null) {
+      spacing = const SizedBox(width: 4);
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        icon ?? const SizedBox.shrink(),
+        if (spacing != null) spacing,
+        Flexible(child: text ?? const SizedBox.shrink()),
+      ],
+    );
   }
 
   Widget _buildLineSection(Map section, Map? widgetArgs) {
@@ -157,8 +207,7 @@ class MiSection extends MiStatelessWidget {
                     padding: const EdgeInsets.only(bottom: 2),
                     child: line1,
                   ),
-                if (line2 is Widget)
-                  line2,
+                if (line2 is Widget) line2,
               ],
             ),
           ),
@@ -294,8 +343,14 @@ class MiSection extends MiStatelessWidget {
         };
       } else if (item is Map) {
         itemMap = item;
-        itemMap['size'] = item['size'] ?? section['size'] ?? 16;
-        itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
+        itemMap['size'] = item['size'] ??
+            TextHelper.getSizeFromStyle(item['style'], cubit) ??
+            section['size'] ??
+            16;
+        itemMap['weight'] = item['weight'] ??
+            TextHelper.getWeightFromStyle(item['style'], cubit) ??
+            section['weight'] ??
+            400;
         itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
       }
       Widget? itemWidget = cubit?.miFactory.build(itemMap, cubit!, widgetArgs);

@@ -88,6 +88,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
   late StreamSubscription<MiNotification> _notificationSubscription;
 
+  Map<String, TextEditingController> textFieldControllers = {};
+
   MiCubit(
     T initialState, {
     required this.context,
@@ -113,6 +115,20 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     if (actions != null) {
       actionProcessors.addAll(actions);
     }
+  }
+
+  void registerTextFieldController({
+    required String? key,
+    required Map? widgetArgs,
+  }) {
+    if (key == null) {
+      return;
+    }
+    if (textFieldControllers.containsKey(key)) {
+      return;
+    }
+    textFieldControllers[key] = TextEditingController(
+        text: getData(key: key, widgetArgs: widgetArgs)?.toString());
   }
 
   final Map<String, MiAction> defaultActionProcessors = const {
@@ -426,6 +442,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     return DataUtil.getValue(
       key: key,
       data: state.data,
+      extraArgs: widgetArgs,
+      context: context,
+    );
+  }
+
+  dynamic getDataFromCubitConfig({required String key, required Map? widgetArgs}) {
+    return DataUtil.getValue(
+      key: key,
+      data: state.uiConfig['cubitConfig'],
       extraArgs: widgetArgs,
       context: context,
     );

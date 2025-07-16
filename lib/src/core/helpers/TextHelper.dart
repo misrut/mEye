@@ -24,6 +24,7 @@ class TextHelper {
       }
       if (text != null) {
         text['size'] = text['size'] ?? textDefault['size'];
+        text['style'] = text['style'] ?? textDefault['style'];
         text['weight'] = text['weight'] ?? textDefault['weight'];
         text['color'] = text['color'] ?? textDefault['color'];
         text['maxLines'] = text['maxLines'] ?? textDefault['maxLines'];
@@ -33,5 +34,41 @@ class TextHelper {
       return null;
     }
     return null;
+  }
+
+  static num? getSizeFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['size'];
+  }
+
+  static int? getWeightFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['weight'];
+  }
+
+  static num? getLetterSpacingFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['letterSpacing'];
+  }
+
+  static String? getLocalFontFamilyFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['localFontFamily'];
+  }
+
+  static num? getLineHeightFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['lineHeight'];
+  }
+
+  static String? getFontFamilyFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['fontFamily'];
   }
 }

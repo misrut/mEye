@@ -13,7 +13,14 @@ class ConditionalsUtil {
         condition.map((e) => e is String ? getValue(e) : e).toList();
     String operator = params.removeAt(0);
     if (operator == 'match') {
-      return _handleSwitch(params[0], conditionMap);
+      dynamic returnValue = _handleSwitch(params[0], conditionMap);
+      if (returnValue is Map && returnValue['condition'] != null) {
+        returnValue = resolveCondition(
+          conditionMap: returnValue,
+          getValue: getValue,
+        );
+      }
+      return returnValue;
     }
     bool result = _getResultOfCondition(operator, params);
     dynamic returnValue;

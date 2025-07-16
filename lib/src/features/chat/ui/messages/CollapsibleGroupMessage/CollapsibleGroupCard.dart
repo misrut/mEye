@@ -72,6 +72,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
       width: widget.width,
       height: widget.height,
       child: buildWidget(context) ?? const SizedBox.shrink(),
+      componentName: widget.getComponentName,
     );
   }
 

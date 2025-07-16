@@ -39,6 +39,7 @@ class IconDataHelper {
       'policy' => Icons.policy,
       'description' => Icons.description,
       'location_on' => Icons.location_on,
+      'location_on_outlined' => Icons.location_on_outlined,
       'location_city' => Icons.location_city,
       'copy' => Icons.copy,
       'qr' => Icons.qr_code_2_rounded,
@@ -68,6 +69,10 @@ class IconDataHelper {
       "push_pin_outlined" => Icons.push_pin_outlined,
       "chat" => Icons.chat,
       "mic" => Icons.mic,
+      "analytics" => Icons.analytics,
+      "print" => Icons.print,
+      "clock" => Icons.access_time,
+      "payments_outlined" => Icons.payments_outlined,
       _ => null,
     };
   }

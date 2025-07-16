@@ -1,0 +1,172 @@
+import 'package:flutter/material.dart';
+import 'package:misrut_core/misrut_core.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+
+class ChatBottomBar extends MiStatelessWidget {
+  final Param<dynamic, String> micButton =
+      const Param('micButton', requiresBuild: true);
+  final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
+  final Param<String, String> label = const Param('label');
+  final Param<String, String> textFieldValue = const Param('textFieldValue');
+
+  static const String componentName = 'chatBottomBar';
+
+  @override
+  String get getComponentName => componentName;
+
+  const ChatBottomBar({
+    super.key,
+    required super.componentConfig,
+  });
+
+  const ChatBottomBar.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
+
+  Widget _buildMessageSend() {
+    var micButton = resolveParam(this.micButton);
+    EdgeInsets? micMargin;
+    if (micButton != null) micMargin = const EdgeInsets.only(right: 110);
+    var resolvedLabel = resolveParam(label) ?? 'Ask me anything, search!';
+    return Stack(
+      fit: StackFit.loose,
+      children: [
+        Container(
+          margin: micMargin ?? const EdgeInsets.only(right: 60),
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: CustomTheme.cardShadow,
+                blurRadius: 15,
+                offset: const Offset(4, 4),
+              ),
+            ],
+            color: resolveColor('white'),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: MiTextFormField.internal(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            borderRadius: 8,
+            fillColor: 'white',
+            value: getRawValue(textFieldValue),
+            label: resolvedLabel,
+            labelBehavior: 'hide',
+          ),
+        ),
+        Container(
+          alignment: Alignment.centerRight,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              if (micButton != null)
+                Container(
+                  decoration: BoxDecoration(
+                    color: resolveColor('accent'),
+                    shape: BoxShape.circle,
+                    // boxShadow: customBoxShadow,
+                  ),
+                  height: 50,
+                  width: 50,
+                  alignment: Alignment.centerRight,
+                  child: micButton,
+                ),
+              const SizedBox(width: 5),
+              InkWell(
+                borderRadius: BorderRadius.circular(30),
+                onTap: () {
+                  // (cubit as ChatCubit).handleTextInput();
+                  cubit?.invokeAction(
+                    action: [
+                      {
+                        'actionType': 'navigate',
+                        'navigationType': 'push',
+                        'pageUrl': '/chatbot',
+                        'pageArgs': {
+                          'FQ': resolveParam(textFieldValue),
+                        },
+                      }
+                    ],
+                    widgetArgs: widgetArgs,
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: resolveColor('accent'),
+                    shape: BoxShape.circle,
+                    // boxShadow: customBoxShadow,
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  height: 50,
+                  width: 50,
+                  child: Icon(
+                    Icons.send,
+                    color: resolveColor('t2'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildButtons() {
+    var buttons = resolveParam(this.buttons);
+    if (buttons == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        children: buttons.cast<Widget>(),
+      ),
+    );
+  }
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+          decoration: BoxDecoration(
+            color: resolveColor('surface'),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(20),
+              topRight: Radius.circular(20),
+            ),
+            border: Border.all(
+              color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
+            ),
+          ),
+          child: Column(
+            children: [
+              _buildButtons(),
+              _buildMessageSend(),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // @override
+  // Widget buildWidget(BuildContext context) {
+  //   return IntrinsicHeight(
+  //     child: MiTextFormField.internal(
+  //       cubit: cubit,
+  //       widgetArgs: widgetArgs,
+  //       roundBorders: true,
+  //       fillColor: 'white',
+  //       // controller: (cubit as ChatCubit).chatController,
+  //       // focusNode: (cubit as ChatCubit).focusNode,
+  //       label: '',
+  //       labelBehavior: 'hide',
+  //     ),
+  //   );
+  // }
+}

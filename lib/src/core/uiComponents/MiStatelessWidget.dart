@@ -33,7 +33,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
   Map? get widgetArgs => componentConfig.widgetArgs;
 
   dynamic get defaultThemeValues => WidgetHelper.defaultThemeValues(
-        componentName: componentName,
+        componentName: getComponentName,
         cubit: cubit,
       );
 
@@ -66,24 +66,30 @@ abstract class MiStatelessWidget extends StatelessWidget {
     Param<T, E> param, {
     Map? widgetArgs,
     bool root = false,
+    E? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParam(
         param: param,
         componentConfig: componentConfig,
         widgetArgs: widgetArgs ?? this.widgetArgs,
         root: root,
+        componentName: getComponentName,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
   String? resolveParamToString(
     Param param, {
     bool root = false,
     Map? widgetArgs,
+    String? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParamToString(
         param: param,
         componentConfig: componentConfig,
         widgetArgs: widgetArgs ?? this.widgetArgs,
         root: root,
+        componentName: getComponentName,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
   Widget? buildComponent(
@@ -120,6 +126,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
         width: width,
         height: height,
         child: buildWidget(context) ?? const SizedBox.shrink(),
+        componentName: getComponentName,
       );
     }
     return StreamBuilder(
@@ -134,6 +141,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
           width: width,
           height: height,
           child: buildWidget(context) ?? const SizedBox.shrink(),
+          componentName: getComponentName,
         );
       },
     );

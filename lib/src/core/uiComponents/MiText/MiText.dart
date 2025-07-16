@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/FontWeight.dart';
+import 'package:misrut_core/src/core/helpers/TextHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -10,14 +11,20 @@ import 'package:readmore/readmore.dart';
 
 class MiText extends MiStatelessWidget {
   final Param<String, String> text = const Param('text');
-  final Param<double, num> size = const Param('size', helper: DoubleHelper.get);
+  final Param<double, num> size =
+      const Param('size', helper: DoubleHelper.get, defaultValue: 16);
   final Param<FontWeight, int> weight =
       const Param('weight', helper: FontWeightHelper.get);
   final Param<int, int> maxLines = const Param('maxLines');
   final Param<bool, bool> collapsible = const Param('collapsible');
   final Param<String, String> fontFamily = const Param('fontFamily');
   final Param<String, String> localFontFamily = const Param('localFontFamily');
-  final Param<double, num> lineHeight = const Param('lineHeight', helper: DoubleHelper.get);
+  final Param<double, num> lineHeight =
+      const Param('lineHeight', helper: DoubleHelper.get);
+  final Param<double, num> letterSpacing =
+      const Param('letterSpacing', helper: DoubleHelper.get);
+  final Param<String, String> style = const Param('style');
+  final Param<String, String> casing = const Param('casing');
 
   static const String componentName = 'text';
   @override
@@ -49,6 +56,9 @@ class MiText extends MiStatelessWidget {
     String? fontFamily,
     String? localFontFamily,
     num? lineHeight,
+    String? style,
+    String? casing,
+    num? letterSpacing,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -68,50 +78,97 @@ class MiText extends MiStatelessWidget {
               "fontFamily": fontFamily,
               "localFontFamily": localFontFamily,
               "lineHeight": lineHeight,
+              "style": style,
+              "casing": casing,
+              "letterSpacing": letterSpacing,
             },
           ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
+    TextStyle textStyle;
     if (resolveParamToString(text) == null) {
       return const SizedBox.shrink();
     }
-    TextStyle style;
-    var fontFamily = resolveParam(this.fontFamily);
-    if (fontFamily != null) {
-      style = GoogleFonts.getFont(
-        fontFamily,
-        fontSize: resolveParam(size) ?? 16,
+    var resolvedStyle = resolveParam(style);
+    double? resolvedFontSize = resolveParam(
+      size,
+      priorityDefaultValue:
+          TextHelper.getSizeFromStyle(resolvedStyle, componentConfig.cubit),
+    );
+    FontWeight? resolvedWeight = resolveParam(
+      weight,
+      priorityDefaultValue:
+          TextHelper.getWeightFromStyle(resolvedStyle, componentConfig.cubit),
+    );
+    String? resolvedFontFamily = resolveParam(
+      fontFamily,
+      priorityDefaultValue: TextHelper.getFontFamilyFromStyle(
+          resolvedStyle, componentConfig.cubit),
+    );
+    String? resolvedLocalFontFamily = resolveParam(
+      localFontFamily,
+      priorityDefaultValue: TextHelper.getLocalFontFamilyFromStyle(
+          resolvedStyle, componentConfig.cubit),
+    );
+    double? resolvedLineHeight = resolveParam(
+      lineHeight,
+      priorityDefaultValue: TextHelper.getLineHeightFromStyle(
+          resolvedStyle, componentConfig.cubit),
+    );
+    double? resolvedLetterSpacing = resolveParam(
+      letterSpacing,
+      priorityDefaultValue: TextHelper.getLetterSpacingFromStyle(
+          resolvedStyle, componentConfig.cubit),
+    );
+    if (resolvedLocalFontFamily == 'Manrope') {
+      resolvedLetterSpacing = 0.8;
+    }
+    if (resolvedFontFamily != null) {
+      textStyle = GoogleFonts.getFont(
+        resolvedFontFamily,
+        fontSize: resolvedFontSize ?? 16,
         color: resolveParam(color) ?? resolveColor('t1'),
-        fontWeight: resolveParam(weight),
-        height: resolveParam(lineHeight),
+        fontWeight: resolvedWeight,
+        height: resolvedLineHeight,
+        letterSpacing: resolvedLetterSpacing,
       );
     } else {
-      style = TextStyle(
-        fontSize: resolveParam(size) ?? 16,
+      textStyle = TextStyle(
+        fontSize: resolvedFontSize,
         color: resolveParam(color) ?? resolveColor('t1'),
-        fontWeight: resolveParam(weight),
-        fontFamily: resolveParam(localFontFamily),
-        height: resolveParam(lineHeight),
+        fontWeight: resolvedWeight,
+        fontFamily: resolvedLocalFontFamily,
+        height: resolvedLineHeight,
+        letterSpacing: resolvedLetterSpacing,
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';
+    String? resolvedCasing = resolveParam(casing);
+    if (resolvedCasing != null) {
+      if (resolvedCasing == 'uppercase') {
+        resolvedText = resolvedText.toUpperCase();
+      } else if (resolvedCasing == 'lowercase') {
+        resolvedText = resolvedText.toLowerCase();
+      }
+    }
+    int? resolvedMaxLines = resolveParam(maxLines);
     return (!(resolveParam(collapsible) ?? false))
         ? Text(
             resolvedText,
-            style: style,
-            maxLines: resolveParam(maxLines),
+            style: textStyle,
+            maxLines: resolvedMaxLines,
             overflow: TextOverflow.ellipsis,
           )
         : ReadMoreText(
             resolvedText,
-            trimLines: resolveParam(maxLines) ?? 1,
+            trimLines: resolvedMaxLines ?? 1,
             colorClickableText: resolveColor('accent'),
             trimMode: TrimMode.Line,
             trimCollapsedText: 'show more',
             trimExpandedText: ' show less',
-            style: style,
+            style: textStyle,
           );
   }
 }

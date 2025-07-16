@@ -50,6 +50,9 @@ class MiCollapsibleCardBuilder implements IMiWidgetBuilder {
       print: Param.nullable<bool, bool>(component['print']),
       printAction: Param.nullable(component['printAction']),
       uniqueId: Param.nullable(component['uniqueId']),
+      headerSection: Param.nullable<List, List>(component['headerSection']),
+      cardHeaderColor: Param.nullable<Color, String>(
+          component['cardHeaderColor'], cubit.themeRepository.helper.get),
     );
   }
 }

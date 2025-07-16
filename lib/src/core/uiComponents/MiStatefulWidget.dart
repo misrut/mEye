@@ -77,6 +77,8 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
         componentConfig: widget.componentConfig,
         widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
+        componentName: widget.getComponentName,
+        priorityDefaultValue: param.defaultValue,
       );
 
   String? resolveParamToString(
@@ -89,6 +91,8 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
         componentConfig: widget.componentConfig,
         widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
+        componentName: widget.getComponentName,
+        priorityDefaultValue: param.defaultValue,
       );
 
   @override
@@ -102,6 +106,7 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
       width: widget.width,
       height: widget.height,
       child: buildWidget(context) ?? const SizedBox.shrink(),
+      componentName: widget.getComponentName,
     );
   }
 

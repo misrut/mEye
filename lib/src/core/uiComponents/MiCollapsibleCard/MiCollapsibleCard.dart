@@ -21,6 +21,8 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
   final Param<bool, bool>? print;
   final Param? printAction;
   final Param? uniqueId;
+  final Param<List, List>? headerSection;
+  final Param<Color, String>? cardHeaderColor;
 
   const MiCollapsibleCard({
     super.key,
@@ -43,6 +45,8 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
     required this.print,
     required this.printAction,
     required this.uniqueId,
+    required this.cardHeaderColor,
+    required this.headerSection,
   });
 
   @override
@@ -101,53 +105,81 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
                 ),
               ],
             ),
-            padding: const EdgeInsets.all(12),
+
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (resolveParam(highlightLine1) != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: MiText.internal(
-                          cubit: cubit,
-                          widgetArgs: widgetArgs,
-                          text: resolveParam(highlightLine1),
-                          weight: 700,
-                          size: 16,
-                        ),
+                if (resolveParam(headerSection) != null)
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: resolveParam(cardHeaderColor) ??
+                          resolveColor('white'),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12),
                       ),
-                    const Spacer(),
-                    if (resolveParam(cornerLabel) != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: MiText.internal(
-                          cubit: cubit,
-                          widgetArgs: widgetArgs,
-                          text: resolveParam(cornerLabel),
-                          weight: 600,
-                          size: 14,
-                          color: 'primary',
-                        ),
-                      )
-                  ],
-                ),
-                if (resolveParam(highlightLine2) != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: MiText.internal(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      text: resolveParam(highlightLine2),
-                      weight: 600,
-                      size: 14,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          ..._resolvedHeaderSection(
+                              constraints, resolveParam(headerSection))
+                        ],
+                      ),
                     ),
                   ),
-                ..._resolvedSections(constraints, resolveParam(sections)),
-                const SizedBox(height: 8),
-                _buildShowHideSummary(resolvedPrint),
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (resolveParam(highlightLine1) != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: MiText.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                text: resolveParam(highlightLine1),
+                                weight: 700,
+                                size: 16,
+                              ),
+                            ),
+                          const Spacer(),
+                          if (resolveParam(cornerLabel) != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: MiText.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                text: resolveParam(cornerLabel),
+                                weight: 600,
+                                size: 14,
+                                color: 'primary',
+                              ),
+                            )
+                        ],
+                      ),
+                      if (resolveParam(highlightLine2) != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: MiText.internal(
+                            cubit: cubit,
+                            widgetArgs: widgetArgs,
+                            text: resolveParam(highlightLine2),
+                            weight: 600,
+                            size: 14,
+                          ),
+                        ),
+                      ..._resolvedSections(constraints, resolveParam(sections)),
+                      const SizedBox(height: 8),
+                      _buildShowHideSummary(resolvedPrint),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -175,6 +207,29 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
       }
     }
     return finalSections.whereType<Widget>().toList();
+  }
+
+  List<Widget> _resolvedHeaderSection(
+      BoxConstraints constraints, List? headerSection) {
+    if (headerSection == null) {
+      return [];
+    }
+    List<Widget?> finalheaderSection = [];
+    for (var section in headerSection) {
+      Map? sectionMap = resolve(section);
+      if (sectionMap != null) {
+        if (get(collapsed)) {
+          if ((sectionMap['pin'] ?? true) == true) {
+            finalheaderSection
+                .add(_buildSection(constraints, sectionMap, widgetArgs));
+          }
+        } else {
+          finalheaderSection
+              .add(_buildSection(constraints, sectionMap, widgetArgs));
+        }
+      }
+    }
+    return finalheaderSection.whereType<Widget>().toList();
   }
 
   Widget? _buildSection(
