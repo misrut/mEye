@@ -196,7 +196,7 @@ class OrderingPageLayout extends PageLayout {
       ),
     );
   }
-  
+
   Widget _buildOrderSummary(Map body, dynamic actionName) {
     return Container(
       decoration: BoxDecoration(
@@ -241,7 +241,8 @@ class OrderingPageLayout extends PageLayout {
                     ),
                     const Spacer(),
                     if (cubit?.getData(
-                            key: "\${cartBaseData.ITEMS.length}", widgetArgs: widgetArgs) >
+                            key: "\${cartBaseData.ITEMS.length}",
+                            widgetArgs: widgetArgs) >
                         0)
                       GestureDetector(
                         onTap: () {
@@ -281,22 +282,29 @@ class OrderingPageLayout extends PageLayout {
                             }
                           ], widgetArgs: widgetArgs);
                         },
-                        child: Row(
-                          children: [
-                            MiText.internal(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              text: "Print KOT",
-                              style: "titleSmall",
-                            ),
-                            const SizedBox(width: 4),
-                            MiIcon.internal(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              icon: "print",
-                              size: 20,
-                            ),
-                          ],
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: resolveColor('tertiary'),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Row(
+                            children: [
+                              MiText.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                text: "Print KOT",
+                                style: "titleSmall",
+                              ),
+                              const SizedBox(width: 4),
+                              MiIcon.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                icon: "print",
+                                size: 20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],
