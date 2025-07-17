@@ -73,6 +73,7 @@ class IconDataHelper {
       "print" => Icons.print,
       "clock" => Icons.access_time,
       "payments_outlined" => Icons.payments_outlined,
+      "refresh_outlined" => Icons.refresh_outlined,
       _ => null,
     };
   }
