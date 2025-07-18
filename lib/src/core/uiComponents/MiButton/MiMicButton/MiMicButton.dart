@@ -45,7 +45,8 @@ class _MiMicButtonState extends MiState<MiMicButton> {
   Param<bool, bool> public = const Param("public");
   Param<bool, String> showOverlay = const Param("showOverlay");
   Param<String, String> folderPath = const Param("folderPath");
-  Param<Color, String> micIconColor = const Param("micIconColor");
+  Param<String, String> backgroundColor = const Param("backgroundColor");
+  Param<String, String> micIconColor = const Param("micIconColor");
   Param<String, String> fileName = const Param("fileName");
   Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
   Param<bool, bool> showMicButtonLoader = const Param("showMicButtonLoader");
@@ -313,11 +314,13 @@ class _MiMicButtonState extends MiState<MiMicButton> {
         width: 50,
         height: 50,
         decoration: BoxDecoration(
-          color: resolveColor('accent') ?? Colors.red,
+          color: resolveColor(resolveParam(backgroundColor)) ?? Colors.red,
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,
-        child: Icon(Icons.mic, color: resolveColor('white'), size: 32),
+        child: Icon(Icons.mic,
+            color: resolveColor(resolveParam(micIconColor)) ?? Colors.white,
+            size: 32),
       ),
     );
   }
