@@ -15,6 +15,8 @@ import 'package:misrut_core/src/features/ordering/cubit/OrderingCubit.dart';
 
 class OrderingPageLayout extends PageLayout {
   final Param<dynamic, dynamic> pageConfig = const Param('pageConfig');
+  final GlobalKey _orderSummaryKey = GlobalKey();
+  final double _orderSummaryHeight = 200.0; 
 
   @override
   Param<Color, String> get bgColor =>
@@ -28,12 +30,14 @@ class OrderingPageLayout extends PageLayout {
   @override
   String get getComponentName => componentName;
 
-  const OrderingPageLayout({
+  OrderingPageLayout({
     super.key,
     required super.componentConfig,
+    required GlobalKey orderSummaryKey,
+    required double orderSummaryHeight,
   });
 
-  const OrderingPageLayout.builder(ComponentConfig componentConfig, {super.key})
+  OrderingPageLayout.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
   @override
@@ -174,6 +178,8 @@ class OrderingPageLayout extends PageLayout {
                                     layoutConfig: "1",
                                   ),
                                   // _buildOrderSummary(),
+                                  // Dynamic bottom padding based on order summary height
+                                  SizedBox(height: _orderSummaryHeight + 200),
                                 ],
                               ),
                             ),
@@ -181,11 +187,20 @@ class OrderingPageLayout extends PageLayout {
                         ),
                       ),
                     ),
+
+                    // Order Summary with key for height measurement
                     Align(
                       alignment: Alignment.bottomCenter,
-                      child: _buildOrderSummary(
-                          resolvedPageConfig['orderSummaryConfig']['body'],
-                          resolvedPageConfig['completeAction']),
+                      child: Container(
+                        key: _orderSummaryKey,
+                        constraints: BoxConstraints(
+                          maxHeight:
+                              constraints.maxHeight * 0.5, // Max 50% of screen
+                        ),
+                        child: _buildOrderSummary(
+                            resolvedPageConfig['orderSummaryConfig']['body'],
+                            resolvedPageConfig['completeAction']),
+                      ),
                     ),
                   ],
                 );
