@@ -73,7 +73,7 @@ class MiSmallCard extends MiStatelessWidget {
           ),
         );
 
-Widget? processLine({
+  Widget? processLine({
     required dynamic line,
     required Map lineDefault,
   }) {
@@ -275,7 +275,11 @@ Widget? processLine({
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         if (resolvedButton1 != null)
-                                          resolvedButton1,
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.only(left: 12),
+                                            child: resolvedButton1,
+                                          ),
                                         if (resolvedButton2 != null)
                                           Padding(
                                             padding:

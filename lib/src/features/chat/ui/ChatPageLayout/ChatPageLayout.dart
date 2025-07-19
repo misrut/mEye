@@ -524,7 +524,7 @@ class ChatPageLayout extends PageLayout {
                 if (micButton != null)
                   Container(
                     decoration: BoxDecoration(
-                      color: resolveColor('secondary'),
+                      color: resolveColor('secondary50'),
                       shape: BoxShape.circle,
                       // boxShadow: customBoxShadow,
                     ),
@@ -541,7 +541,7 @@ class ChatPageLayout extends PageLayout {
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                      color: resolveColor('secondary'),
+                      color: resolveColor('secondary50'),
                       shape: BoxShape.circle,
                       // boxShadow: customBoxShadow,
                     ),
