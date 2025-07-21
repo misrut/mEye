@@ -24,6 +24,8 @@ class MiSmallCard extends MiStatelessWidget {
   final Param<double, num> borderWidth =
       const Param('borderWidth', helper: DoubleHelper.get);
   final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<Widget, Map> leadingButton =
+      const Param('leadingButton', requiresBuild: true);
 
   static const componentName = 'smallCard';
 
@@ -53,6 +55,7 @@ class MiSmallCard extends MiStatelessWidget {
     double? borderRadius,
     double? borderWidth,
     String? borderColor,
+    dynamic leadingButton,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -69,6 +72,7 @@ class MiSmallCard extends MiStatelessWidget {
               'borderRadius': borderRadius,
               'borderWidth': borderWidth,
               'borderColor': borderColor,
+              'leadingButton': leadingButton,
             },
           ),
         );
@@ -171,6 +175,7 @@ class MiSmallCard extends MiStatelessWidget {
         if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
           resolvedBorderColor = resolveColor('primary');
         }
+        Widget? resolvedLeadingButton = resolveParam(leadingButton);
         // if (resolvedBorderColor != null && resolvedBorderWidth == 0) {
         //   resolvedBorderWidth = 1;
         // }
@@ -225,6 +230,11 @@ class MiSmallCard extends MiStatelessWidget {
                             borderRadius: 8,
                           ),
                         ),
+                      ),
+                    if (resolvedLeadingButton != null && resolvedImage.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: resolvedLeadingButton,
                       ),
                     Expanded(
                       child: Padding(
