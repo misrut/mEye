@@ -305,6 +305,8 @@ class MiTextFormField extends MiStatelessWidget {
             alignLabelWithHint: true,
             helper: resolveParam(helperText) != null
                 ? MiTooltipButton.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
                     helperText: resolveParam(helperText),
                     fontSize: resolveParam(fontSize),
                     action: resolveParam(helperAction),
