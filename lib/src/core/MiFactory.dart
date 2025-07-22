@@ -52,6 +52,7 @@ import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefaultBottomSheetBuilder.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
@@ -188,6 +189,7 @@ class MiFactory {
     MiTextFormField.componentName: MiTextFormField.builder,
     MiSearchField.componentName: MiSearchField.builder,
     MiBottomCard.componentName: MiBottomCard.builder,
+    MiTooltipButton.componentName: MiTooltipButton.builder,
   };
 
   Widget? build(
