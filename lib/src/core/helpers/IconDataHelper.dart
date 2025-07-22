@@ -74,6 +74,11 @@ class IconDataHelper {
       "clock" => Icons.access_time,
       "payments_outlined" => Icons.payments_outlined,
       "refresh_outlined" => Icons.refresh_outlined,
+      "storefront" => Icons.storefront,
+      "schedule" => Icons.schedule,
+      "account_balance_wallet" => Icons.account_balance_wallet,
+      "loyalty" => Icons.loyalty,
+      "list_alt" => Icons.list_alt,
       _ => null,
     };
   }
