@@ -17,6 +17,7 @@ class MiButton extends MiStatelessWidget {
       const Param('borderRadius', helper: DoubleHelper.get);
   final Param<bool, bool> large = const Param('large');
   final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<Color, String> onSurfaceColor = const Param('onSurfaceColor');
   static const String componentName = 'button';
   @override
   String get getComponentName => componentName;
@@ -29,24 +30,25 @@ class MiButton extends MiStatelessWidget {
   const MiButton.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
-  MiButton.internal({
-    super.key,
-    MiCubit? cubit,
-    Map? widgetArgs,
-    String? color,
-    num? width,
-    num? height,
-    List? padding,
-    List? margin,
-    String? alignment,
-    dynamic actionName,
-    dynamic label,
-    dynamic icon,
-    String? type,
-    double? borderRadius,
-    bool? large,
-    String? borderColor,
-  }) : super(
+  MiButton.internal(
+      {super.key,
+      MiCubit? cubit,
+      Map? widgetArgs,
+      String? color,
+      num? width,
+      num? height,
+      List? padding,
+      List? margin,
+      String? alignment,
+      dynamic actionName,
+      dynamic label,
+      dynamic icon,
+      String? type,
+      double? borderRadius,
+      bool? large,
+      String? borderColor,
+      String? onSurfaceColor})
+      : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
             widgetArgs: widgetArgs,
@@ -64,6 +66,7 @@ class MiButton extends MiStatelessWidget {
               "borderRadius": borderRadius,
               "large": large,
               "borderColor": borderColor,
+              "onSurfaceColor": onSurfaceColor
             },
           ),
         );
@@ -74,6 +77,7 @@ class MiButton extends MiStatelessWidget {
     required bool large,
     required String? color,
     required String type,
+    String? onSurfaceColor,
   }) {
     Widget? resolvedLabel;
     Map? textConfig = IMiWidgetBuilder.applyDefault(
@@ -82,7 +86,8 @@ class MiButton extends MiStatelessWidget {
       defaults: {
         'size': getTextSize(large: large),
         'weight': 600,
-        'color': getOnSurfaceColor(color: color, type: type),
+        'color': getOnSurfaceColor(
+            color: color, onSurfaceColor: onSurfaceColor, type: type),
       },
     );
     if (textConfig != null) {
@@ -94,7 +99,8 @@ class MiButton extends MiStatelessWidget {
       componentName: MiIcon.componentName,
       defaults: {
         'size': getIconSize(label: label, type: type, large: large),
-        'color': getOnSurfaceColor(color: color, type: type),
+        'color': getOnSurfaceColor(
+            color: color, onSurfaceColor: onSurfaceColor, type: type),
       },
     );
     if (iconConfig != null) {
@@ -127,6 +133,7 @@ class MiButton extends MiStatelessWidget {
     var resolvedType = resolveParam(type) ?? "filled";
     var resolvedLarge = resolveParam(large) ?? false;
     var resolvedColor = getRawValue(color);
+    var resolvedOnSurfaceColor = getRawValue(onSurfaceColor);
     return GestureDetector(
       onTap: resolvedAction == null
           ? null
@@ -163,6 +170,7 @@ class MiButton extends MiStatelessWidget {
           large: resolvedLarge,
           type: resolvedType,
           color: resolvedColor,
+          onSurfaceColor: resolvedOnSurfaceColor,
         ),
       ),
     );
@@ -212,7 +220,7 @@ class MiButton extends MiStatelessWidget {
       'outlined' => 'transparent',
       'text' => 'transparent',
       'elevated' => 'white',
-      'tonal' => 'lightAccent',
+      'tonal' => color ?? 'lightAccent',
       _ => null,
     };
   }
@@ -233,14 +241,15 @@ class MiButton extends MiStatelessWidget {
 
   String? getOnSurfaceColor({
     required String? color,
+    required String? onSurfaceColor,
     required String type,
   }) {
     return switch (type) {
-      'filled' => 't2',
-      'outlined' => color ?? 'accent',
-      'text' => color ?? 'accent',
-      'elevated' => color ?? 'accent',
-      'tonal' => 'accentDark',
+      'filled' => onSurfaceColor ?? 't2',
+      'outlined' => onSurfaceColor ?? color ?? 'accent',
+      'text' => onSurfaceColor ?? color ?? 'accent',
+      'elevated' => onSurfaceColor ?? color ?? 'accent',
+      'tonal' => onSurfaceColor ?? 'accentDark',
       _ => null,
     };
   }

@@ -49,6 +49,7 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
           "type": "filled",
           "label": "Save",
           "icon": "check",
+          "color": "secondary",
           "large": true,
           "actionName": "save"
         },

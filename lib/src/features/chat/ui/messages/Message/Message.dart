@@ -81,7 +81,7 @@ class Message extends MiStatelessWidget {
 
   Color messageColor(bool sentByClient) {
     if (sentByClient) {
-      return resolveColor('primary') ?? Colors.white;
+      return resolveColor('secondary50') ?? Colors.white;
     }
     return Colors.white;
   }
@@ -270,7 +270,7 @@ class Message extends MiStatelessWidget {
                 width: 60,
                 padding: const EdgeInsets.only(right: 10, bottom: 10),
                 child: SpinKitThreeBounce(
-                  color: resolveColor('primary'),
+                  color: resolveColor('secondary50'),
                   size: 20,
                 ),
               ),

@@ -268,7 +268,7 @@ class MiDrawer extends MiStatelessWidget {
                   cubit: cubit,
                   config: {
                     "icon": tile['icon'],
-                    "color": 'primary',
+                    "color": 'secondary40',
                     "size": 28,
                   },
                 ),
@@ -277,7 +277,7 @@ class MiDrawer extends MiStatelessWidget {
           Text(
             tile['label'],
             style: TextStyle(
-              color: resolveColor('primary'),
+              color: resolveColor('secondary40'),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

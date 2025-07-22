@@ -24,6 +24,8 @@ class MiSmallCard extends MiStatelessWidget {
   final Param<double, num> borderWidth =
       const Param('borderWidth', helper: DoubleHelper.get);
   final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<Widget, Map> leadingButton =
+      const Param('leadingButton', requiresBuild: true);
 
   static const componentName = 'smallCard';
 
@@ -53,6 +55,7 @@ class MiSmallCard extends MiStatelessWidget {
     double? borderRadius,
     double? borderWidth,
     String? borderColor,
+    dynamic leadingButton,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -69,11 +72,12 @@ class MiSmallCard extends MiStatelessWidget {
               'borderRadius': borderRadius,
               'borderWidth': borderWidth,
               'borderColor': borderColor,
+              'leadingButton': leadingButton,
             },
           ),
         );
 
-Widget? processLine({
+  Widget? processLine({
     required dynamic line,
     required Map lineDefault,
   }) {
@@ -171,6 +175,7 @@ Widget? processLine({
         if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
           resolvedBorderColor = resolveColor('primary');
         }
+        Widget? resolvedLeadingButton = resolveParam(leadingButton);
         // if (resolvedBorderColor != null && resolvedBorderWidth == 0) {
         //   resolvedBorderWidth = 1;
         // }
@@ -226,6 +231,11 @@ Widget? processLine({
                           ),
                         ),
                       ),
+                    if (resolvedLeadingButton != null && resolvedImage.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: resolvedLeadingButton,
+                      ),
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 4),
@@ -275,7 +285,11 @@ Widget? processLine({
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         if (resolvedButton1 != null)
-                                          resolvedButton1,
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.only(left: 12),
+                                            child: resolvedButton1,
+                                          ),
                                         if (resolvedButton2 != null)
                                           Padding(
                                             padding:

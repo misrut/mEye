@@ -35,6 +35,7 @@ class MiMicButtonBuilder implements IMiWidgetBuilder {
           'iconColor': component['iconColor'],
           'base64ReturnKey': component['base64ReturnKey'],
           'showOverlay': component['showOverlay'],
+          'showMicButtonApiLoader': component['showMicButtonApiLoader'],
         },
       ),
     );

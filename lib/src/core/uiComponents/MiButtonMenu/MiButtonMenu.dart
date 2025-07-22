@@ -15,6 +15,11 @@ class MiButtonMenu extends MiStatelessWidget {
       const Param('iconSize', helper: DoubleHelper.get, defaultValue: 28);
   final Param<Color, String> iconColor =
       const Param('iconColor', defaultValue: 'onSurface');
+  final Param<String, String> text = const Param('text');
+  final Param<Color, String> textColor =
+      const Param('textColor', defaultValue: 'onSurface');
+  final Param<int, num> textSize = const Param('textSize', defaultValue: 15);
+  final Param<int, num> textStyle = const Param('textStyle');
 
   static const String componentName = 'buttonMenu';
   @override
@@ -43,13 +48,28 @@ class MiButtonMenu extends MiStatelessWidget {
         //   color: iconColor?.value ?? 'onSurface',
         //   size: iconSize?.value ?? 28,
         // ),
-        child: MiIcon.builder(componentConfig.copyWith(
-          config: {
-            "icon": resolveParam(icon),
-            "color": resolveParam(iconColor),
-            "size": resolveParam(iconSize),
-          },
-        )),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            MiIcon.builder(componentConfig.copyWith(
+              config: {
+                "icon": resolveParam(icon),
+                "color": resolveParam(iconColor),
+                "size": resolveParam(iconSize),
+              },
+            )),
+            MiText.builder(componentConfig.copyWith(
+              config: {
+                "text": resolveParam(text),
+                "color": resolveParam(textColor),
+                "size": resolveParam(textSize),
+                "style": resolveParam(textStyle),
+                "weight": 600,
+              },
+            )),
+            if (resolveParam(text) != null) const SizedBox(width: 8),
+          ],
+        ),
       ),
       itemBuilder: (context) {
         List resolvedButtonTiles = resolveParam(buttonTiles) ?? [];
@@ -67,27 +87,24 @@ class MiButtonMenu extends MiStatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        resolve(
-                          IconDataHelper.get(e['icon']),
+                      Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: resolveColor('primary')?.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                        color: resolveColor('onSurface'),
-                        size: 18,
+                        child: Icon(
+                          resolve(IconDataHelper.get(e['icon'])),
+                          color: resolveColor('primary'),
+                          size: 16,
+                        ),
                       ),
                       const SizedBox(width: 12),
-                      // MiText.internal(
-                      //   cubit: cubit,
-                      //   widgetArgs: widgetArgs,
-                      //   text: e['label'],
-                      //   color: 'onSurface',
-                      //   size: 15,
-                      //   weight: 600,
-                      // ),
                       MiText.builder(componentConfig.copyWith(config: {
                         "text": e['label'],
                         "color": 'onSurface',
                         "size": 15,
-                        "weight": 600,
+                        "weight": 800,
                       })),
                     ],
                   ),

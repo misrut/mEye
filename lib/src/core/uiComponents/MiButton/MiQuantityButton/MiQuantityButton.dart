@@ -47,27 +47,33 @@ class MiQuantityButton extends MiStatelessWidget {
                   resolveParam(onIncrement),
                 ], widgetArgs: widgetArgs);
               },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Spacer(),
-                  Icon(
-                    Icons.add,
-                    size: 22,
-                    color: resolveColor('green'),
-                  ),
-                  const SizedBox(width: 2),
-                  Text(
-                    'Add',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      color: resolveColor('t1'),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: resolveColor('green')!),
+                ),
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Spacer(),
+                    Text(
+                      'Add',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: resolveColor('t1'),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  const Spacer(),
-                ],
+                    const SizedBox(width: 2),
+                    Icon(
+                      Icons.add,
+                      size: 22,
+                      color: resolveColor('green'),
+                    ),
+                    const Spacer(),
+                  ],
+                ),
               ),
             )
           : Row(
