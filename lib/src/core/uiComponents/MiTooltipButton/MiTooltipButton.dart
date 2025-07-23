@@ -59,28 +59,28 @@ class MiTooltipButton extends MiStatelessWidget {
     var resolvedHelperText = resolveParam(helperText);
     var resolvedFontSize = resolveParam(fontSize);
     var resolvedAction = resolveParam(action);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: resolvedAction == null
-              ? null
-              : () {
-                  cubit?.invokeAction(
-                    action: resolvedAction,
-                    widgetArgs: widgetArgs,
-                  );
-                },
-          child: Icon(Icons.info, size: 14, color: resolveParam(color)),
-        ),
-        if (resolvedHelperText != null && resolvedHelperText is String)
-          const SizedBox(width: 4),
-        if (resolvedHelperText != null && resolvedHelperText is String)
-          Text(
-            resolvedHelperText,
-            style: TextStyle(fontSize: resolvedFontSize),
-          )
-      ],
+    return GestureDetector(
+      onTap: resolvedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolvedAction,
+                widgetArgs: widgetArgs,
+              );
+            },
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Icon(Icons.info, size: 14, color: resolveParam(color)),
+          if (resolvedHelperText != null && resolvedHelperText is String)
+            const SizedBox(width: 4),
+          if (resolvedHelperText != null && resolvedHelperText is String)
+            Text(
+              resolvedHelperText,
+              style: TextStyle(fontSize: resolvedFontSize),
+            )
+        ],
+      ),
     );
   }
 }

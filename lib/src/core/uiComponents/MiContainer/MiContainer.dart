@@ -62,8 +62,7 @@ class MiContainer extends MiStatelessWidget {
       height: resolveParam(height),
       decoration: BoxDecoration(
         color: resolveParam(color),
-        borderRadius:
-            BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+        borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
       ),
       child: resolveParam(child) ?? const SizedBox.shrink(),
     );

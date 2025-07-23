@@ -40,6 +40,8 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<String, String> controllerKey = const Param('controllerKey');
   final FocusNode? focusNode;
   final Param<String, String> helperText = const Param('helperText');
+  final Param<double, num> helperFontSize =
+      const Param('helperFontSize', helper: DoubleHelper.get);
   final Param<dynamic, dynamic> helperAction = const Param('helperAction');
   final Param<String, String> helperColor = const Param('helperColor');
 
@@ -87,6 +89,7 @@ class MiTextFormField extends MiStatelessWidget {
     bool? enabled,
     String? onChangedAction,
     String? helperText,
+    double? helperFontSize,
     dynamic helperAction,
     String? helperColor,
     this.validator,
@@ -124,6 +127,7 @@ class MiTextFormField extends MiStatelessWidget {
               "enabled": enabled,
               "onChangedAction": onChangedAction,
               "helperText": helperText,
+              "helperFontSize": helperFontSize,
               "helperAction": helperAction,
               "helperColor": helperColor,
             },
@@ -308,7 +312,7 @@ class MiTextFormField extends MiStatelessWidget {
                     cubit: cubit,
                     widgetArgs: widgetArgs,
                     helperText: resolveParam(helperText),
-                    fontSize: resolveParam(fontSize),
+                    fontSize: resolveParam(helperFontSize),
                     action: resolveParam(helperAction),
                     color: resolveParam(helperColor) ?? 't4',
                   )

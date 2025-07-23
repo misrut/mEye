@@ -46,6 +46,11 @@ class MiToggleSwitchBuilder implements IMiWidgetBuilder {
       inactiveColor: Param.nullable<Color, String>(
           component['inactiveColor'], cubit.themeRepository.helper.get),
       action: Param.nullable<dynamic, String>(component['actionName']),
+      helperText: Param.nullable<String, String>(component['helperText']),
+      helperColor: Param.nullable<String, String>(component['helperColor']),
+      helperAction: Param.nullable<dynamic, dynamic>(component['helperAction']),
+      helperFontSize: Param.nullable<int, int>(component['helperFontSize']),
+      showHelper: Param.nullable<bool, bool>(component['showHelper']),
     );
   }
 }

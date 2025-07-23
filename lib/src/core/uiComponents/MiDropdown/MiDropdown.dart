@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiDropdown extends MiStatefulWidgetOld {
@@ -24,6 +25,10 @@ class MiDropdown extends MiStatefulWidgetOld {
   final Param<String, String>? itemDisplayKey;
   final Param? onChangedAction;
   final Param<String, String>? uniqueId;
+  final Param<String, String>? helperText;
+  final Param<double, num>? helperFontSize;
+  final Param<dynamic, dynamic>? helperAction;
+  final Param<String, String>? helperColor;
 
   const MiDropdown({
     super.key,
@@ -52,6 +57,10 @@ class MiDropdown extends MiStatefulWidgetOld {
     required this.itemDisplayKey,
     required this.onChangedAction,
     required this.uniqueId,
+    this.helperText,
+    this.helperFontSize,
+    this.helperAction,
+    this.helperColor,
   });
 
   @override
@@ -383,6 +392,16 @@ class MiDropdown extends MiStatefulWidgetOld {
       Color? resolvedFillColor) {
     return DropDownDecoratorProps(
       dropdownSearchDecoration: InputDecoration(
+        helper: resolveParam(helperText) != null
+            ? MiTooltipButton.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                helperText: resolveParam(helperText),
+                fontSize: resolveParam(helperFontSize),
+                action: resolveParam(helperAction),
+                color: resolveParam(helperColor) ?? 't4',
+              )
+            : const SizedBox.shrink(),
         label: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

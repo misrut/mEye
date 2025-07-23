@@ -54,6 +54,10 @@ class MiDropdownBuilder implements IMiWidgetBuilder {
       multiSelect: Param.nullable(component['multiSelect']),
       onChangedAction: Param.nullable(component['onChangedAction']),
       uniqueId: Param.nullable(component['uniqueId']),
+      helperText: Param.nullable(component['helperText']),
+      helperFontSize: Param.nullable(component['helperFontSize'], DoubleHelper.get),
+      helperAction: Param.nullable(component['helperAction']),
+      helperColor: Param.nullable(component['helperColor']),
     );
   }
 }
