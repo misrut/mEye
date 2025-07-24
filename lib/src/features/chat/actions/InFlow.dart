@@ -15,7 +15,7 @@ class InFlowAction extends MiAction {
   ) async {
     String? inputMessage =
         resolve(action['inputMessage'], cubit, data, widgetArgs)?.toString();
-    String? nextAction = resolve(action['nextAction'], cubit, data, widgetArgs);
+    dynamic nextAction = resolve(action['nextAction'], cubit, data, widgetArgs);
     data = await cubit.resolveAction(
       action: [
         {
