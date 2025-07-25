@@ -204,8 +204,7 @@ class MiSliverAppBar extends MiStatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color:
-              focus ? resolveColor('primaryContainer') : resolveColor('white'),
+          color: focus ? resolveColor('tertiary') : resolveColor('white'),
           boxShadow: CustomTheme.shadow100,
           border: Border.all(
             strokeAlign: BorderSide.strokeAlignOutside,
@@ -222,7 +221,7 @@ class MiSliverAppBar extends MiStatelessWidget {
             MiIcon.builder(
                 ComponentConfig(cubit: cubit, widgetArgs: widgetArgs, config: {
               "icon": icon,
-              "color": focus ? "white" : "black",
+              "color": focus ? "black" : "primary",
               "size": 22,
             })),
             // const SizedBox(height: 6),
@@ -230,7 +229,7 @@ class MiSliverAppBar extends MiStatelessWidget {
               label,
               style: GoogleFonts.dmSans(
                 fontSize: 15,
-                color: focus ? resolveColor("white") : resolveColor('primary'),
+                color: focus ? resolveColor("t1") : resolveColor('secondary'),
                 fontWeight: FontWeight.w700,
               ),
             ),

@@ -20,6 +20,7 @@ class ChatMessageCardList extends Message {
     required super.height,
     required super.index,
     required super.text,
+    super.textStyle,   
     required super.profilePhoto,
     required super.actions,
     required super.sentByClient,

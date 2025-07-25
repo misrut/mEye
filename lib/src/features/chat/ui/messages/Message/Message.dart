@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
@@ -13,6 +14,8 @@ class Message extends MiStatelessWidget {
   final Param<List, List>? actions;
   final Param<bool, bool>? sentByClient;
   final Param<int, int>? delay;
+  final Param<String, String>? textStyle;
+  final Param<int, int>? maxLines;
 
   const Message({
     super.key,
@@ -30,6 +33,8 @@ class Message extends MiStatelessWidget {
     required this.actions,
     required this.sentByClient,
     required this.delay,
+    this.textStyle,
+    this.maxLines,
   });
 
   const Message.empty({
@@ -48,6 +53,8 @@ class Message extends MiStatelessWidget {
     this.actions,
     this.sentByClient,
     this.delay,
+    this.textStyle,
+    this.maxLines,
   });
 
   dynamic getMessageData(String? key) {
@@ -228,13 +235,15 @@ class Message extends MiStatelessWidget {
     required bool active,
     required bool sentByClient,
   }) {
-    return Text(
-      resolveParamToString(text) ?? '',
-      style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        color: sentByClient ? resolveColor('t2') : resolveColor('onSurface'),
-      ),
+    var resolvedStyle = resolveParamToString(textStyle);
+    var resolvedColor = sentByClient ? 't2' : 'onSurface';
+    return MiText.internal(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      text: resolveParamToString(text) ?? '',
+      style: resolvedStyle ?? 'bodyLarge',
+      maxLines: resolveParam(maxLines) ?? 4,
+      color: resolvedColor,
     );
   }
 

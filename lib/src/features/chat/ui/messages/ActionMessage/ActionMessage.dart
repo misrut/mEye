@@ -8,6 +8,8 @@ class ActionMessage extends ChatMessageCardList {
   final Param<bool, bool>? large;
   final Param<bool, bool>? center;
   final Param? action;
+  final Param<int, int>? maxLines;
+  final Param<String, String>? textStyle;
 
   @override
   const ActionMessage({
@@ -31,6 +33,8 @@ class ActionMessage extends ChatMessageCardList {
     required this.large,
     required this.center,
     required this.action,
+    this.maxLines,
+    this.textStyle,
   });
 
   @override
@@ -74,6 +78,8 @@ class ActionMessage extends ChatMessageCardList {
         large: Param(data['large']),
         center: Param(data['center']),
         action: Param(data['action']),
+        maxLines: Param(data['maxLines']),
+        textStyle: Param(data['textStyle']),
       );
     }
     return ActionCard(

@@ -148,6 +148,7 @@ class MiSection extends MiStatelessWidget {
         item: resolvedLine1,
         componentName: MiText.componentName,
         defaults: {
+          'maxLines': 4,
           'size': 15,
           'weight': 700,
         },

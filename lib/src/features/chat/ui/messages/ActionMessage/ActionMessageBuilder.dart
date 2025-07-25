@@ -46,6 +46,8 @@ class ActionMessageBuilder implements IMiWidgetBuilder {
       large: Param.nullable<bool, bool>(component['large']),
       center: Param.nullable<bool, bool>(component['center']),
       action: Param.nullable(component['action']),
+      maxLines: Param.nullable<int, int>(component['maxLines']),
+      textStyle: Param.nullable<String, String>(component['textStyle']),
     );
   }
 }

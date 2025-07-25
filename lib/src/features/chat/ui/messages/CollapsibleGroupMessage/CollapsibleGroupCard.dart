@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart' as old;
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
@@ -103,6 +104,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
     bool active = resolveParam(widget.active) ?? true;
     BoxConstraints constraints = resolveParam(widget.constraints)!;
     String? categoryPhoto = data['CAT_PHOTO_PATH'];
+    String resolvedColor = categoryPhoto != null ? 'onPrimary' : 'secondary';
     return Column(
       crossAxisAlignment:
           (index) % 2 == 0 ? CrossAxisAlignment.start : CrossAxisAlignment.end,
@@ -185,17 +187,15 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                       data['CAT_NAME'] != null
                           ? Padding(
                               padding: const EdgeInsets.only(bottom: 4),
-                              child: Text(
-                                data['CAT_NAME'] ?? '',
-                                maxLines: showItems ? 1 : 4,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  color: categoryPhoto != null
-                                      ? resolveColor('onPrimary')
-                                      : resolveColor('tertiary'),
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
+                              child: MiText.internal(
+                                  cubit: widget.cubit,
+                                  widgetArgs: widget.widgetArgs,
+                                  text: data['CAT_NAME'] ?? '',
+                                  maxLines: showItems ? 1 : 4,
+                                  style: 'titleMedium',
+                                  size: 18,
+                                  casing: 'uppercase',
+                                  color: resolvedColor),
                             )
                           : const SizedBox.shrink(),
                       if (!showItems && collapsed) const Spacer(),
@@ -203,17 +203,15 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                         data['CAT_DESC'] != null
                             ? Padding(
                                 padding: const EdgeInsets.only(bottom: 4),
-                                child: Text(
-                                  data['CAT_DESC'] ?? '',
+                                child: MiText.internal(
+                                  cubit: widget.cubit,
+                                  widgetArgs: widget.widgetArgs,
+                                  text: data['CAT_DESC'] ?? '',
                                   maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: categoryPhoto != null
-                                        ? resolveColor('onPrimary')
-                                        : resolveColor('outline'),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                  style: 'bodyMedium',
+                                  color: categoryPhoto != null
+                                      ? 'onPrimary'
+                                      : 'outline',
                                 ),
                               )
                             : const SizedBox.shrink(),
