@@ -5,6 +5,7 @@ import 'package:misrut_core/src/core/helpers/TextInputTypeHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
 class MiTextFormField extends MiStatelessWidget {
   final Param<String, String> label = const Param('label');
@@ -38,6 +39,11 @@ class MiTextFormField extends MiStatelessWidget {
   final TextEditingController? controller;
   final Param<String, String> controllerKey = const Param('controllerKey');
   final FocusNode? focusNode;
+  final Param<String, String> helperText = const Param('helperText');
+  final Param<double, num> helperFontSize =
+      const Param('helperFontSize', helper: DoubleHelper.get);
+  final Param<dynamic, dynamic> helperAction = const Param('helperAction');
+  final Param<String, String> helperColor = const Param('helperColor');
 
   static String get componentName => 'textField';
 
@@ -82,6 +88,10 @@ class MiTextFormField extends MiStatelessWidget {
     String? validationMessage,
     bool? enabled,
     String? onChangedAction,
+    String? helperText,
+    double? helperFontSize,
+    dynamic helperAction,
+    String? helperColor,
     this.validator,
     this.onChanged,
     this.controller,
@@ -116,6 +126,10 @@ class MiTextFormField extends MiStatelessWidget {
               "validationMessage": validationMessage,
               "enabled": enabled,
               "onChangedAction": onChangedAction,
+              "helperText": helperText,
+              "helperFontSize": helperFontSize,
+              "helperAction": helperAction,
+              "helperColor": helperColor,
             },
           ),
         );
@@ -293,6 +307,16 @@ class MiTextFormField extends MiStatelessWidget {
           ),
           decoration: InputDecoration(
             alignLabelWithHint: true,
+            helper: resolveParam(helperText) != null
+                ? MiTooltipButton.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    helperText: resolveParam(helperText),
+                    fontSize: resolveParam(helperFontSize),
+                    action: resolveParam(helperAction),
+                    color: resolveParam(helperColor) ?? 't4',
+                  )
+                : const SizedBox.shrink(),
             label: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

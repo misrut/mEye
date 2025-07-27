@@ -79,6 +79,7 @@ class IconDataHelper {
       "account_balance_wallet" => Icons.account_balance_wallet,
       "loyalty" => Icons.loyalty,
       "list_alt" => Icons.list_alt,
+      "info" => Icons.info,
       _ => null,
     };
   }

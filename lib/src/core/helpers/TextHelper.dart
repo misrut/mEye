@@ -71,4 +71,10 @@ class TextHelper {
     var themeRepository = cubit.themeRepository;
     return themeRepository.themeData['textStyles'][style]['fontFamily'];
   }
+
+  static String? getCasingFromStyle(String? style, MiCubit? cubit) {
+    if (style == null || cubit == null) return null;
+    var themeRepository = cubit.themeRepository;
+    return themeRepository.themeData['textStyles'][style]['casing'];
+  }
 }

@@ -122,6 +122,9 @@ class MiText extends MiStatelessWidget {
       priorityDefaultValue: TextHelper.getLetterSpacingFromStyle(
           resolvedStyle, componentConfig.cubit),
     );
+    String? resolvedCasing = resolveParam(casing,
+        priorityDefaultValue: TextHelper.getCasingFromStyle(
+            resolvedStyle, componentConfig.cubit));
     if (resolvedLocalFontFamily == 'Manrope') {
       resolvedLetterSpacing = 0.8;
     }
@@ -145,7 +148,6 @@ class MiText extends MiStatelessWidget {
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';
-    String? resolvedCasing = resolveParam(casing);
     if (resolvedCasing != null) {
       if (resolvedCasing == 'uppercase') {
         resolvedText = resolvedText.toUpperCase();

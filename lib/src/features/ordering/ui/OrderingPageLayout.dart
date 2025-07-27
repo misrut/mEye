@@ -113,7 +113,7 @@ class OrderingPageLayout extends PageLayout {
                                   MiSearchField.internal(
                                     cubit: cubit,
                                     widgetArgs: widgetArgs,
-                                    label: "Search for item. eg Pizza",
+                                    label: "Search for item.",
                                     labelBehavior: "hide",
                                     props: const [
                                       "ITEM_NAME",

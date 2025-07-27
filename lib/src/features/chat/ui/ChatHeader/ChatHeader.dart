@@ -69,9 +69,9 @@ class ChatHeader extends MiStatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    resolvedBackButtonRoute == null
-                        ? const SizedBox(width: 22)
-                        : Container(
+                    (Navigator.of(context).canPop() ||
+                            resolvedBackButtonRoute != null)
+                        ? Container(
                             height: 40,
                             padding: const EdgeInsets.only(left: 18),
                             child: InkWell(
@@ -81,11 +81,16 @@ class ChatHeader extends MiStatelessWidget {
                                 color: CustomTheme.t1,
                               ),
                               onTap: () {
-                                GoRouter.of(context)
-                                    .go(resolvedBackButtonRoute);
+                                if (resolvedBackButtonRoute != null) {
+                                  GoRouter.of(context)
+                                      .go(resolvedBackButtonRoute);
+                                } else {
+                                  Navigator.of(context).pop();
+                                }
                               },
                             ),
-                          ),
+                          )
+                        : const SizedBox(width: 22),
                     resolveParam(image) == null
                         ? const SizedBox.shrink()
                         : Container(

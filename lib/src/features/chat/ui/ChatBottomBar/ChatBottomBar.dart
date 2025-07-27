@@ -11,6 +11,7 @@ class ChatBottomBar extends MiStatelessWidget {
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
   final Param<String, String> label = const Param('label');
   final Param<String, String> textFieldValue = const Param('textFieldValue');
+  final Param<dynamic, dynamic> pageContext = const Param('pageContext');
 
   static const String componentName = 'chatBottomBar';
 
@@ -84,8 +85,10 @@ class ChatBottomBar extends MiStatelessWidget {
                         'actionType': 'navigate',
                         'navigationType': 'push',
                         'pageUrl': '/chatbot',
+                        'refresh': true,
                         'pageArgs': {
                           'FQ': resolveParam(textFieldValue),
+                          'PAGE_CONTEXT': resolveParam(pageContext),
                         },
                       }
                     ],

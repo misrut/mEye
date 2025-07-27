@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
 class MiToggleSwitch extends MiStatelessWidget {
   final Param<dynamic, String>? value;
@@ -13,6 +14,11 @@ class MiToggleSwitch extends MiStatelessWidget {
   final Param<Color, String>? activeColor;
   final Param<Color, String>? inactiveColor;
   final Param<dynamic, String>? action;
+  final Param<String, String>? helperText;
+  final Param<String, String>? helperColor;
+  final Param<dynamic, dynamic>? helperAction;
+  final Param<int, int>? helperFontSize;
+  final Param<bool, bool>? showHelper;
 
   const MiToggleSwitch({
     super.key,
@@ -33,6 +39,11 @@ class MiToggleSwitch extends MiStatelessWidget {
     required this.activeColor,
     required this.inactiveColor,
     required this.action,
+    this.helperText,
+    this.helperColor,
+    this.helperAction,
+    this.helperFontSize,
+    this.showHelper,
   });
 
   @override
@@ -124,9 +135,18 @@ class MiToggleSwitch extends MiStatelessWidget {
         );
         if (isTile) {
           return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
+              if (resolveParam(showHelper) == true)
+                MiTooltipButton.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  action: resolveParam(helperAction),
+                  color: resolveParam(helperColor) ?? 't4',
+                ),
+              const SizedBox(width: 6),
               if (resolveParam(label) != null) labelWidget,
+              const Spacer(),
               toggleButton,
             ],
           );
