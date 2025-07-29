@@ -25,6 +25,7 @@ import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.d
 import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardList.dart';
+import 'package:misrut_core/src/core/uiComponents/MiHorizontalListView/MiHorizontalListView.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
@@ -177,6 +178,7 @@ class MiFactory {
     MiRow.componentName: MiRow.builder,
     MiGroupCard.componentName: MiGroupCard.builder,
     MiListView.componentName: MiListView.builder,
+    MiHorizontalListView.componentName: MiHorizontalListView.builder,
     MiGroupCardList.componentName: MiGroupCardList.builder,
     MiSmallCard.componentName: MiSmallCard.builder,
     MiScrollableRow.componentName: MiScrollableRow.builder,
