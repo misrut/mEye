@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports to use new base classes and models
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
@@ -20,8 +21,8 @@ class MiHorizontalListView extends MiStatelessWidget {
       const Param('emptyDisplayText', defaultValue: 'No Data');
   final Param<String, String> layoutConfig =
       const Param('layoutConfig', defaultValue: '3-1');
-  @override
-  final Param<double, num> height = const Param('height', defaultValue: 200.0);
+  final Param<double, num> listViewHeight =
+      const Param('height', defaultValue: 200, helper: DoubleHelper.get);
 
   // Step 1.3: Add static componentName and its getter.
   static const String componentName = 'horizontalListView';
@@ -110,7 +111,7 @@ class MiHorizontalListView extends MiStatelessWidget {
 
             if (crossAxisCount == 1) {
               return SizedBox(
-                height: resolveParam(height)?.toDouble() ?? 200.0,
+                height: resolveParam(listViewHeight),
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const ClampingScrollPhysics(),
@@ -124,7 +125,7 @@ class MiHorizontalListView extends MiStatelessWidget {
 
             // For grid layout, use SingleChildScrollView with Row for horizontal scrolling
             return SizedBox(
-              height: resolveParam(height)?.toDouble() ?? 200.0,
+              height: resolveParam(listViewHeight),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 physics: const ClampingScrollPhysics(),
