@@ -26,6 +26,7 @@ import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.d
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardList.dart';
 import 'package:misrut_core/src/core/uiComponents/MiHorizontalListView/MiHorizontalListView.dart';
+import 'package:misrut_core/src/core/uiComponents/MiHeaderWithNavButtons/MiHeaderWithNavButtons.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
@@ -40,7 +41,6 @@ import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchField.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSection.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheetBuilder.dart';
@@ -51,6 +51,7 @@ import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dar
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTextFieldWithSuggestions/MiTextFieldWithSuggestions.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
@@ -192,6 +193,8 @@ class MiFactory {
     MiSearchField.componentName: MiSearchField.builder,
     MiBottomCard.componentName: MiBottomCard.builder,
     MiTooltipButton.componentName: MiTooltipButton.builder,
+    MiTextFieldWithSuggestions.componentName: MiTextFieldWithSuggestions.builder,
+    MiHeaderWithNavButtons.componentName: MiHeaderWithNavButtons.builder,
   };
 
   Widget? build(
