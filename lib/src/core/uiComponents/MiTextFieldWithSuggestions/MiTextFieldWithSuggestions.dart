@@ -13,6 +13,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       const Param('micButton', requiresBuild: true);
   final Param<String, String> textFieldValue = const Param('textFieldValue');
   final Param<String, String> label = const Param('label');
+  final Param<dynamic, dynamic> action = const Param('action');
 
   static String get componentName => 'textFieldWithSuggestions';
 
@@ -38,7 +39,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     Widget? micButton,
     String? textFieldValue,
     String? label,
-  }) : super(
+    dynamic action,  
+    }) : super(
             componentConfig: ComponentConfig(
           cubit: cubit,
           widgetArgs: widgetArgs,
@@ -53,6 +55,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
             "micButton": micButton,
             "textFieldValue": textFieldValue,
             "label": label,
+            "action": action,
           },
         ));
 
@@ -110,16 +113,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
                 borderRadius: BorderRadius.circular(30),
                 onTap: () {
                   cubit?.invokeAction(
-                    action: [
-                      {
-                        'actionType': 'navigate',
-                        'navigationType': 'push',
-                        'pageUrl': '/chatbot',
-                        'pageArgs': {
-                          'FQ': resolveParam(textFieldValue),
-                        },
-                      }
-                    ],
+                    action: resolveParam(action),
                     widgetArgs: widgetArgs,
                   );
                 },
@@ -162,17 +156,9 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
               for (var suggestion in resolvedSuggestions)
                 GestureDetector(
                   onTap: () {
+                    var action = suggestion['action'];
                     cubit?.invokeAction(
-                      action: [
-                        {
-                          'actionType': 'navigate',
-                          'navigationType': 'push',
-                          'pageUrl': '/chatbot',
-                          'pageArgs': {
-                            'FQ': suggestion['label'],
-                          },
-                        }
-                      ],
+                      action: resolve(action),
                       widgetArgs: widgetArgs,
                     );
                   },
