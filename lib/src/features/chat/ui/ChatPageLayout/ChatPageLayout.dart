@@ -347,7 +347,7 @@ class ChatPageLayout extends PageLayout {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: resolveColor('onsecondary'),
+                        color: resolveColor('onSecondary'),
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(
                           color: resolveColor('outline') ?? Colors.black,
@@ -375,7 +375,7 @@ class ChatPageLayout extends PageLayout {
                             color: resolveColor(i < currentPointIndex
                                 ? 'tertiary'
                                 : i == currentPointIndex
-                                    ? 'onsecondary'
+                                    ? 'onSecondary'
                                     : 'neutral90'),
                             borderRadius: BorderRadius.circular(30),
                             border: Border.all(
@@ -394,7 +394,7 @@ class ChatPageLayout extends PageLayout {
                               config: {
                                 "icon": progressPoints[i]['icon'],
                                 "color": i < currentPointIndex
-                                    ? 'onsecondary'
+                                    ? 'onSecondary'
                                     : i == currentPointIndex
                                         ? 'tertiary'
                                         : 'outline',

@@ -12,7 +12,7 @@ import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class DefaultPageLayout extends PageLayout {
   final Param<Widget, Map> header = const Param('header', requiresBuild: true);
-  final Param<List, List> body = const Param('body', requiresBuild: true);
+  final Param<List, List> body = const Param('body');
   final Param<double, num> bodySpacing =
       const Param('bodySpacing', helper: DoubleHelper.get);
   final Param<Widget, Map> footer = const Param('footer', requiresBuild: true);

@@ -9,6 +9,7 @@ class MiContainer extends MiStatelessWidget {
   final Param<Widget, Map> child = const Param('child', requiresBuild: true);
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<dynamic, dynamic> action = const Param('action');
 
   const MiContainer({
     super.key,
@@ -35,6 +36,7 @@ class MiContainer extends MiStatelessWidget {
     String? alignment,
     Widget? child,
     num? borderRadius,
+    dynamic action,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -48,23 +50,35 @@ class MiContainer extends MiStatelessWidget {
               "alignment": alignment,
               "child": child,
               "borderRadius": borderRadius,
+              "action": action,
             },
           ),
         );
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: resolveParam(padding),
-      margin: resolveParam(margin),
-      alignment: resolveParam(alignment),
-      width: resolveParam(width),
-      height: resolveParam(height),
-      decoration: BoxDecoration(
-        color: resolveParam(color),
-        borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+    var resolvedAction = resolveParam(action);
+    return GestureDetector(
+      onTap: resolvedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolvedAction,
+                widgetArgs: widgetArgs,
+              );
+            },
+      child: Container(
+        padding: resolveParam(padding),
+        margin: resolveParam(margin),
+        alignment: resolveParam(alignment),
+        width: resolveParam(width),
+        height: resolveParam(height),
+        decoration: BoxDecoration(
+          color: resolveParam(color),
+          borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+        ),
+        child: resolveParam(child) ?? const SizedBox.shrink(),
       ),
-      child: resolveParam(child) ?? const SizedBox.shrink(),
     );
   }
 
