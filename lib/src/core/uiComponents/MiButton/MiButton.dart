@@ -128,7 +128,7 @@ class MiButton extends MiStatelessWidget {
   @override
   Widget buildWidget(BuildContext context) {
     var resolvedAction = resolveParam(action);
-    var resolvedLabel = resolveParam(label);
+    var resolvedLabel = resolveParamToString(label);
     var resolvedIcon = resolveParam(icon);
     var resolvedType = resolveParam(type) ?? "filled";
     var resolvedLarge = resolveParam(large) ?? false;
