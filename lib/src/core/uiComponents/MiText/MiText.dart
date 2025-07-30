@@ -153,6 +153,8 @@ class MiText extends MiStatelessWidget {
         resolvedText = resolvedText.toUpperCase();
       } else if (resolvedCasing == 'lowercase') {
         resolvedText = resolvedText.toLowerCase();
+      } else if (resolvedCasing == 'normal') {
+        resolvedText = resolvedText;
       }
     }
     int? resolvedMaxLines = resolveParam(maxLines);
