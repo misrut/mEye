@@ -10,8 +10,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MiColumn extends MiStatelessWidget {
-  final Param<List, List> children =
-      const Param('children', requiresBuild: true);
+  final Param<List, List> children = const Param('children');
   final Param<double, num> spacing =
       const Param('spacing', helper: DoubleHelper.get, defaultValue: 20);
   final Param<MainAxisAlignment, String> mainAxisAlignment = const Param(
@@ -38,8 +37,27 @@ class MiColumn extends MiStatelessWidget {
 
   List<Widget> resolveChildren() {
     List<Widget> finalChildren = [];
-    for (var child in resolveParam((children)) ?? []) {
-      if (child != null && child is Widget) {
+    for (int i = 0; i < (resolveParam((children)) ?? []).length; i++) {
+      dynamic child = resolveParam((children))?[i];
+      if (child is Map) {
+        Widget? builtChild = buildComponent(resolve(child));
+        Map<String, dynamic>? resolvedChild = resolve(child);
+        if (builtChild != null && resolvedChild != null) {
+          if (resolvedChild['flexible'] == true) {
+            finalChildren.add(Flexible(
+              flex: resolvedChild['flex'] ?? 1, 
+              child: builtChild,
+            ));
+          } else if (resolve(child)['expanded'] == true) {
+            finalChildren.add(Expanded(
+              flex: resolve(child)['flex'] ?? 1,
+              child: builtChild,
+            ));
+          } else {
+            finalChildren.add(builtChild);
+          }
+        }
+      } else if (child is Widget) {
         if (child is MiCondition && child.isNull) {
           continue;
         }
@@ -74,14 +92,6 @@ class MiColumn extends MiStatelessWidget {
       }
     }
     return finalChildren;
-    // return children
-    //     ?.map((e) => (e is Widget)
-    //         ? Padding(
-    //             padding: EdgeInsets.only(bottom: spacing ?? 20),
-    //             child: e,
-    //           )
-    //         : const SizedBox.shrink())
-    //     .toList();
   }
 
   @override
