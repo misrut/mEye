@@ -1,13 +1,10 @@
-import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports to use new base classes and models
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 // The MiHorizontalListView class is updated to extend MiStatelessWidget.
@@ -19,10 +16,6 @@ class MiHorizontalListView extends MiStatelessWidget {
   final Param<Map, Map> childComponent = const Param('childComponent');
   final Param<String, String> emptyDisplayText =
       const Param('emptyDisplayText', defaultValue: 'No Data');
-  final Param<String, String> layoutConfig =
-      const Param('layoutConfig', defaultValue: '3-1');
-  final Param<double, num> listViewHeight =
-      const Param('height', defaultValue: 200, helper: DoubleHelper.get);
 
   // Step 1.3: Add static componentName and its getter.
   static const String componentName = 'horizontalListView';
@@ -87,7 +80,6 @@ class MiHorizontalListView extends MiStatelessWidget {
     //   return const SizedBox.shrink();
     // }
     return StreamBuilder(
-      // The cubit is now accessed from the componentConfig.
       stream: componentConfig.cubit?.stream,
       builder: (context, snapshot) {
         final resolvedList = resolveParam(listKey) ?? [];
@@ -102,41 +94,13 @@ class MiHorizontalListView extends MiStatelessWidget {
             ),
           );
         }
-        return ResponsiveBuilder(
-          builder: (context, constraints, layout) {
-            final resolvedLayoutConfig = resolveParam(layoutConfig);
-            final int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
-                    resolvedLayoutConfig!, layout)[layout] ??
-                1;
-
-            if (crossAxisCount == 1) {
-              return SizedBox(
-                height: resolveParam(listViewHeight),
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  physics: const ClampingScrollPhysics(),
-                  itemCount: resolvedList.length,
-                  itemBuilder: (context, index) {
-                    return itemBuilder(context, index, resolvedList);
-                  },
-                ),
-              );
-            }
-
-            // For grid layout, use SingleChildScrollView with Row for horizontal scrolling
-            return SizedBox(
-              height: resolveParam(listViewHeight),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                physics: const ClampingScrollPhysics(),
-                child: Row(
-                  children: List.generate(resolvedList.length, (index) {
-                    return itemBuilder(context, index, resolvedList);
-                  }),
-                ),
-              ),
-            );
-          },
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(resolvedList.length, (index) {
+              return itemBuilder(context, index, resolvedList);
+            }),
+          ),
         );
       },
     );
