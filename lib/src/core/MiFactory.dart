@@ -20,6 +20,7 @@ import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiContainer/MiContainer.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiDiscoveryCard/MiDiscoveryCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
@@ -193,8 +194,10 @@ class MiFactory {
     MiSearchField.componentName: MiSearchField.builder,
     MiBottomCard.componentName: MiBottomCard.builder,
     MiTooltipButton.componentName: MiTooltipButton.builder,
-    MiTextFieldWithSuggestions.componentName: MiTextFieldWithSuggestions.builder,
+    MiTextFieldWithSuggestions.componentName:
+        MiTextFieldWithSuggestions.builder,
     MiHeaderWithNavButtons.componentName: MiHeaderWithNavButtons.builder,
+    MiDiscoveryCard.componentName: MiDiscoveryCard.builder
   };
 
   Widget? build(
