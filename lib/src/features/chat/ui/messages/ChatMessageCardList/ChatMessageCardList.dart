@@ -87,12 +87,15 @@ class ChatMessageCardList extends Message {
         );
       }
     }
-    return buildCard(
-          data: resolvedData,
-          widgetArgs: widgetArgs ?? {},
-          active: active,
-        ) ??
-        const SizedBox.shrink();
+    if (resolvedData != null) {
+      return buildCard(
+            data: resolvedData,
+            widgetArgs: widgetArgs ?? {},
+            active: active,
+          ) ??
+          const SizedBox.shrink();
+    }
+    return null;
   }
 
   Widget? buildCard({
