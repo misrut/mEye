@@ -46,6 +46,8 @@ class CollapsibleGroupMessageBuilder implements IMiWidgetBuilder {
       childCard: Param.nullable<Map, Map>(component['childCard']),
       innerChildListKey:
           Param.nullable<dynamic, String>(component['innerChildListKey']),
+      startAsCollapsed:
+          Param.nullable<bool, bool>(component['startAsCollapsed']),
     );
   }
 }

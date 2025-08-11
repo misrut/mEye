@@ -21,6 +21,8 @@ class CollapsibleGroupCardBody extends MiStatefulWidget {
   final Param<BoxConstraints, BoxConstraints> constraints =
       const Param('constraints');
   final Param<int, int> index = const Param('index');
+  final Param<bool, bool> startAsCollapsed =
+      const Param('startAsCollapsed', defaultValue: true);
 
   const CollapsibleGroupCardBody({
     super.key,
@@ -60,6 +62,13 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
 
   @override
   bool get wantKeepAlive => true;
+
+  @override
+  void initState() {
+    super.initState();
+    collapsed = resolveParam(widget.startAsCollapsed) ?? true;
+    showItems = !collapsed;
+  }
 
   @override
   Widget build(BuildContext context) {

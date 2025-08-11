@@ -10,6 +10,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
   final Param<Map, Map>? groupCard;
   final Param<Map, Map>? childCard;
   final Param<dynamic, String>? innerChildListKey;
+  final Param<bool, bool>? startAsCollapsed;
 
   @override
   const CollapsibleGroupMessage({
@@ -32,6 +33,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required this.groupCard,
     required this.childCard,
     required this.innerChildListKey,
+    required this.startAsCollapsed,
   });
 
   @override
@@ -128,6 +130,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
         "innerChildListKey": innerChildListKey?.value,
         "constraints": constraints,
         "index": index,
+        "startAsCollapsed": startAsCollapsed?.value,
       },
     ));
   }
