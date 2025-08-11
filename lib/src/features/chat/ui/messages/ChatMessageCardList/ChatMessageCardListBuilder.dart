@@ -50,6 +50,7 @@ class ChatMessageCardListBuilder implements IMiWidgetBuilder {
       delay: Param.nullable<int, int>(component['delay']),
       data: Param.nullable<dynamic, String>(component['data']),
       card: Param.nullable<Map, Map>(card),
+      textStyle: Param.nullable<String, String>(component['textStyle'])
     );
   }
 }

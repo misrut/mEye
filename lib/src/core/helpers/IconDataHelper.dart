@@ -80,6 +80,8 @@ class IconDataHelper {
       "loyalty" => Icons.loyalty,
       "list_alt" => Icons.list_alt,
       "info" => Icons.info,
+      "star" => Icons.star,
+      "error_outline" => Icons.error_outline,
       _ => null,
     };
   }

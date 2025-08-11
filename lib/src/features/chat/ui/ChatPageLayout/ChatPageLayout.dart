@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
@@ -307,21 +308,16 @@ class ChatPageLayout extends PageLayout {
                         : i == progressPoints.length - 1
                             ? Alignment.centerRight
                             : Alignment.center,
-                    child: Text(
-                      resolve(progressPoints[i]['label']),
-                      style: TextStyle(
-                        color: resolveColor(i < currentPointIndex
-                            ? 'tertiary'
-                            : i == currentPointIndex
-                                ? 'tertiary'
-                                : 'outline'),
-                        fontSize: 14,
-                        fontWeight: i < currentPointIndex
-                            ? FontWeight.w400
-                            : i == currentPointIndex
-                                ? FontWeight.w700
-                                : FontWeight.w400,
-                      ),
+                    child: MiText.internal(
+                      cubit: cubit,
+                      widgetArgs: widgetArgs,
+                      text: resolve(progressPoints[i]['label']),
+                      style: 'bodyMedium',
+                      color: i < currentPointIndex
+                          ? 'tertiary'
+                          : i == currentPointIndex
+                              ? 'tertiary'
+                              : 'outline',
                     ),
                   ),
                 ),
@@ -337,11 +333,10 @@ class ChatPageLayout extends PageLayout {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: resolveColor('secondaryContainer'),
+                        color: resolveColor('tertiary'),
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(
-                          color: resolveColor('secondaryContainer') ??
-                              Colors.black,
+                          color: resolveColor('tertiary') ?? Colors.black,
                           width: 1,
                         ),
                       ),
@@ -352,7 +347,7 @@ class ChatPageLayout extends PageLayout {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: resolveColor('onsecondary'),
+                        color: resolveColor('onSecondary'),
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(
                           color: resolveColor('outline') ?? Colors.black,
@@ -380,7 +375,7 @@ class ChatPageLayout extends PageLayout {
                             color: resolveColor(i < currentPointIndex
                                 ? 'tertiary'
                                 : i == currentPointIndex
-                                    ? 'onsecondary'
+                                    ? 'onSecondary'
                                     : 'neutral90'),
                             borderRadius: BorderRadius.circular(30),
                             border: Border.all(
@@ -399,7 +394,7 @@ class ChatPageLayout extends PageLayout {
                               config: {
                                 "icon": progressPoints[i]['icon'],
                                 "color": i < currentPointIndex
-                                    ? 'onsecondary'
+                                    ? 'onSecondary'
                                     : i == currentPointIndex
                                         ? 'tertiary'
                                         : 'outline',
@@ -458,17 +453,15 @@ class ChatPageLayout extends PageLayout {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 0),
-                        child: Text(
-                          resolvedSuggestion['text'],
+                        child: MiText.internal(
+                          cubit: cubit,
+                          widgetArgs: widgetArgs,
+                          text: resolvedSuggestion['text'],
                           // textWidthBasis: TextWidthBasis.parent,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: (resolvedSuggestion['priority'] == true)
-                                ? resolveColor('white')
-                                : resolveColor('tertiary'),
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: 'bodyMedium',
+                          color: (resolvedSuggestion['priority'] == true)
+                              ? 'white'
+                              : 'tertiary',
                         ),
                       ),
                     ),

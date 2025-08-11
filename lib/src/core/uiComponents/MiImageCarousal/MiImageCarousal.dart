@@ -12,6 +12,8 @@ class MiImageCarousel extends MiStatelessWidget {
   final Param<bool, bool>? autoPlay;
   final Param<double, num>? borderRadius;
   final Param<double, num>? aspectRatio;
+  final Param<double, num>? viewportFraction;
+  final Param<double, num>? enlargeFactor;
 
   const MiImageCarousel({
     super.key,
@@ -28,6 +30,8 @@ class MiImageCarousel extends MiStatelessWidget {
     required this.autoPlay,
     required this.borderRadius,
     required this.aspectRatio,
+    required this.viewportFraction,
+    required this.enlargeFactor,
   });
 
   @override
@@ -50,9 +54,8 @@ class MiImageCarousel extends MiStatelessWidget {
     }
     return CarouselSlider(
       options: CarouselOptions(
-        height: 180.0,
-        aspectRatio: 16 / 9,
-        viewportFraction: 0.8,
+        aspectRatio: resolveParam(aspectRatio) ?? 16 / 9,
+        viewportFraction: resolveParam(viewportFraction) ?? 0.8,
         initialPage: 0,
         enableInfiniteScroll: true,
         reverse: false,
@@ -61,7 +64,7 @@ class MiImageCarousel extends MiStatelessWidget {
         autoPlayAnimationDuration: const Duration(milliseconds: 800),
         autoPlayCurve: Curves.fastOutSlowIn,
         enlargeCenterPage: true,
-        enlargeFactor: 0.3,
+        enlargeFactor: resolveParam(enlargeFactor) ?? 0.3,
         onPageChanged: (index, reason) {
           // handle page change if necessary
         },

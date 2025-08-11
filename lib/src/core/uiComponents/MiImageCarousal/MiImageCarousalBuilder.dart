@@ -43,6 +43,10 @@ class MiImageCarouselBuilder implements IMiWidgetBuilder {
           component['borderRadius'], DoubleHelper.get),
       aspectRatio: Param.nullable<double, num>(
           component['aspectRatio'], DoubleHelper.get),
+      viewportFraction: Param.nullable<double, num>(
+          component['viewportFraction'], DoubleHelper.get),
+      enlargeFactor: Param.nullable<double, num>(
+          component['enlargeFactor'], DoubleHelper.get),
     );
   }
 }

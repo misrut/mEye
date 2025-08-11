@@ -20,11 +20,14 @@ import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiContainer/MiContainer.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiDiscoveryCard/MiDiscoveryCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiDropdown/MiDropdownBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiFlexible/MiFlexibleBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiGroupCardList/MiGroupCardList.dart';
+import 'package:misrut_core/src/core/uiComponents/MiHorizontalListView/MiHorizontalListView.dart';
+import 'package:misrut_core/src/core/uiComponents/MiHeaderWithNavButtons/MiHeaderWithNavButtons.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImageCarousal/MiImageCarousalBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePicker.dart';
@@ -39,7 +42,6 @@ import 'package:misrut_core/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchField.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSearchField/MiSearchFieldBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSection/MiSection.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSideSheet/MiSideSheetBuilder.dart';
@@ -50,6 +52,7 @@ import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dar
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTextFieldWithSuggestions/MiTextFieldWithSuggestions.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTimePicker/MiTimePickerBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiToggleSwitch/MiToggleSwitchBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
@@ -177,6 +180,7 @@ class MiFactory {
     MiRow.componentName: MiRow.builder,
     MiGroupCard.componentName: MiGroupCard.builder,
     MiListView.componentName: MiListView.builder,
+    MiHorizontalListView.componentName: MiHorizontalListView.builder,
     MiGroupCardList.componentName: MiGroupCardList.builder,
     MiSmallCard.componentName: MiSmallCard.builder,
     MiScrollableRow.componentName: MiScrollableRow.builder,
@@ -190,6 +194,10 @@ class MiFactory {
     MiSearchField.componentName: MiSearchField.builder,
     MiBottomCard.componentName: MiBottomCard.builder,
     MiTooltipButton.componentName: MiTooltipButton.builder,
+    MiTextFieldWithSuggestions.componentName:
+        MiTextFieldWithSuggestions.builder,
+    MiHeaderWithNavButtons.componentName: MiHeaderWithNavButtons.builder,
+    MiDiscoveryCard.componentName: MiDiscoveryCard.builder
   };
 
   Widget? build(

@@ -8,6 +8,7 @@ import 'package:misrut_core/src/theme/theme.dart';
 
 class ProductMessageCard extends ChatMessageCard {
   final Param<bool, bool>? showMerchDetails;
+  final Param<bool, bool>? showCartButton;
 
   const ProductMessageCard({
     super.key,
@@ -23,6 +24,7 @@ class ProductMessageCard extends ChatMessageCard {
     required super.active,
     required super.action,
     required this.showMerchDetails,
+    required this.showCartButton,
   });
 
   @override
@@ -284,7 +286,8 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   Widget buildButtons(BuildContext context, var product) {
-    if (cubit?.getData(key: "\${cart.enabled}", widgetArgs: {}) != true) {
+    if (cubit?.getData(key: "\${cart.enabled}", widgetArgs: {}) != true ||
+        resolveParam(showCartButton) == false) {
       return const SizedBox.shrink();
     }
     int quantity = getQuantity(product);
