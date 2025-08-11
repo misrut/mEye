@@ -45,6 +45,8 @@ class ProductMessageBuilder implements IMiWidgetBuilder {
       action: Param.nullable<String, String>(component['action']),
       showMerchDetails:
           Param.nullable<bool, bool>(component['showMerchDetails']),
+      showCartButton:
+          Param.nullable<bool, bool>(component['showCartButton']),
     );
   }
 }

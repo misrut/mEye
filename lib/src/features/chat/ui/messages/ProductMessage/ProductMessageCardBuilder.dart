@@ -40,6 +40,8 @@ class ProductMessageCardBuilder implements IMiWidgetBuilder {
       active: component['active'],
       showMerchDetails:
           Param.nullable<bool, bool>(component['showMerchDetails']),
+      showCartButton:
+          Param.nullable<bool, bool>(component['showCartButton']),
     );
   }
 }

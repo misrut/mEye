@@ -7,6 +7,7 @@ import 'ProductMessageCard.dart';
 class ProductMessage extends ChatMessageCardList {
   final Param? action;
   final Param<bool, bool>? showMerchDetails;
+  final Param<bool, bool>? showCartButton;
 
   @override
   const ProductMessage({
@@ -28,6 +29,7 @@ class ProductMessage extends ChatMessageCardList {
     required super.data,
     required this.action,
     required this.showMerchDetails,
+    required this.showCartButton,
   });
 
   @override
@@ -49,6 +51,7 @@ class ProductMessage extends ChatMessageCardList {
       active: active,
       action: action,
       showMerchDetails: showMerchDetails,
+      showCartButton: showCartButton,
     );
   }
 }

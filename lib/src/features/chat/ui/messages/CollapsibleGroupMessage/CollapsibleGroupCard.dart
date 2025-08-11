@@ -362,6 +362,7 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                             active: active,
                             action: old.Param(action),
                             showMerchDetails: const old.Param(false),
+                            showCartButton: const old.Param(true),
                           ),
                         );
                       },
