@@ -6,6 +6,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart' as old;
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
@@ -233,148 +234,155 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
         ),
         if (!collapsed) SizedBox(height: 1, width: constraints.maxWidth),
         if (showItems)
-          Builder(
-            builder: (context) {
+          const SizedBox(height: 6),
+        if (showItems)
+          ResponsiveBuilder(
+            builder: (context, constraints, layoutType) {
               List list = data[DataUtil.extractKey(
                   key: getRawValue(widget.innerChildListKey)!)];
-              return Column(
+              return Wrap(
+                spacing: 8,
                 children: [
-                  const SizedBox(height: 6),
                   for (int i = 0; i < list.length; i++)
-                    Builder(
-                      builder: (context) {
-                        Map newWidgetArgs = DataUtil.updateWidgetArgs(
-                            widget.widgetArgs, [
-                          getRawValue(widget.innerChildListKey)!,
-                          '\${[$i]}'
-                        ]);
-                        Map action = {
-                          "actionType": "showBottomSheet",
-                          "bottomSheet": {
-                            "component": "defaultBottomSheet",
-                            "margin": [12],
-                            "childComponent": {
-                              "component": "column",
-                              "spacing": 0,
-                              "children": [
-                                {
-                                  "condition": [
-                                    "isNotNull",
-                                    "\${ITEM_PHOTO_PATH}",
-                                  ],
-                                  "true": {
-                                    "component": "imageCarousel",
-                                    "imageUrls": "\${ITEM_PHOTO_PATH}",
-                                    "aspectRatio": 1,
-                                    "borderRadius": 23,
+                    SizedBox(
+                      width: layoutType == LayoutType.compact
+                          ? constraints.maxWidth
+                          : getHalfWidth(constraints),
+                      child: Builder(
+                        builder: (context) {
+                          Map newWidgetArgs = DataUtil.updateWidgetArgs(
+                              widget.widgetArgs, [
+                            getRawValue(widget.innerChildListKey)!,
+                            '\${[$i]}'
+                          ]);
+                          Map action = {
+                            "actionType": "showBottomSheet",
+                            "bottomSheet": {
+                              "component": "defaultBottomSheet",
+                              "margin": [12],
+                              "childComponent": {
+                                "component": "column",
+                                "spacing": 0,
+                                "children": [
+                                  {
+                                    "condition": [
+                                      "isNotNull",
+                                      "\${ITEM_PHOTO_PATH}",
+                                    ],
+                                    "true": {
+                                      "component": "imageCarousel",
+                                      "imageUrls": "\${ITEM_PHOTO_PATH}",
+                                      "aspectRatio": 1,
+                                      "borderRadius": 23,
+                                    },
                                   },
-                                },
-                                {
-                                  "component": "spacing",
-                                  "height": 10,
-                                },
-                                {
-                                  "component": "column",
-                                  "spacing": 0,
-                                  "margin": [6],
-                                  "children": [
-                                    {
-                                      "component": "text",
-                                      "text": "\${ITEM_NAME}",
-                                      "size": 18,
-                                      "weight": 700,
-                                    },
-                                    {
-                                      "component": "spacing",
-                                      "height": 4,
-                                    },
-                                    {
-                                      "component": "row",
-                                      "children": [
-                                        {
-                                          "component": "text",
-                                          "text": "₹\${ITEM_PRICE}",
-                                          "size": 16,
-                                          "weight": 500,
-                                        },
-                                        {
-                                          "component": "spacing",
-                                          "width": 12,
-                                        },
-                                        {
-                                          "condition": [
-                                            "isNotNull",
-                                            "\${TAG_ID}",
-                                          ],
-                                          "true": {
-                                            "component": "container",
-                                            "padding": [8, 4],
-                                            "color": "\${TAG_COLOUR}",
-                                            "borderRadius": 30,
-                                            "child": {
-                                              "component": "text",
-                                              "text": "\${TAG_NAME}",
-                                              "size": 12,
-                                              "weight": 600,
-                                              "color": "white",
+                                  {
+                                    "component": "spacing",
+                                    "height": 10,
+                                  },
+                                  {
+                                    "component": "column",
+                                    "spacing": 0,
+                                    "margin": [6],
+                                    "children": [
+                                      {
+                                        "component": "text",
+                                        "text": "\${ITEM_NAME}",
+                                        "size": 18,
+                                        "weight": 700,
+                                      },
+                                      {
+                                        "component": "spacing",
+                                        "height": 4,
+                                      },
+                                      {
+                                        "component": "row",
+                                        "children": [
+                                          {
+                                            "component": "text",
+                                            "text": "₹\${ITEM_PRICE}",
+                                            "size": 16,
+                                            "weight": 500,
+                                          },
+                                          {
+                                            "component": "spacing",
+                                            "width": 12,
+                                          },
+                                          {
+                                            "condition": [
+                                              "isNotNull",
+                                              "\${TAG_ID}",
+                                            ],
+                                            "true": {
+                                              "component": "container",
+                                              "padding": [8, 4],
+                                              "color": "\${TAG_COLOUR}",
+                                              "borderRadius": 30,
+                                              "child": {
+                                                "component": "text",
+                                                "text": "\${TAG_NAME}",
+                                                "size": 12,
+                                                "weight": 600,
+                                                "color": "white",
+                                              }
                                             }
                                           }
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "component": "spacing",
-                                      "height": 6,
-                                    },
-                                    {
-                                      "condition": [
-                                        "isNotNull",
-                                        "\${ITEM_DESC}",
-                                      ],
-                                      "true": {
-                                        "component": "text",
-                                        "text": "\${ITEM_DESC}",
-                                        "size": 14,
-                                        "weight": 400,
-                                        "color": "outline",
-                                        "maxLines": 12,
+                                        ]
                                       },
-                                    },
-                                    {
-                                      "component": "spacing",
-                                      "height": 8,
-                                    },
-                                    {
-                                      "component": "cartAddButton",
-                                      "productData": "\${this}",
-                                      "alignment": "centerRight",
-                                      "active": resolveParam(widget.active),
-                                    },
-                                  ],
-                                }
-                              ],
+                                      {
+                                        "component": "spacing",
+                                        "height": 6,
+                                      },
+                                      {
+                                        "condition": [
+                                          "isNotNull",
+                                          "\${ITEM_DESC}",
+                                        ],
+                                        "true": {
+                                          "component": "text",
+                                          "text": "\${ITEM_DESC}",
+                                          "size": 14,
+                                          "weight": 400,
+                                          "color": "outline",
+                                          "maxLines": 12,
+                                        },
+                                      },
+                                      {
+                                        "component": "spacing",
+                                        "height": 8,
+                                      },
+                                      {
+                                        "component": "cartAddButton",
+                                        "productData": "\${this}",
+                                        "alignment": "centerRight",
+                                        "active": resolveParam(widget.active),
+                                      },
+                                    ],
+                                  }
+                                ],
+                              },
                             },
-                          },
-                        };
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: ProductMessageCard(
-                            cubit: widget.cubit!,
-                            widgetArgs: newWidgetArgs,
-                            padding: null,
-                            margin: null,
-                            alignment: null,
-                            color: null,
-                            width: null,
-                            height: null,
-                            data: list[i],
-                            active: active,
-                            action: old.Param(action),
-                            showMerchDetails: const old.Param(false),
-                            showCartButton: const old.Param(true),
-                          ),
-                        );
-                      },
+                          };
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: ProductMessageCard(
+                              cubit: widget.cubit!,
+                              widgetArgs: newWidgetArgs,
+                              padding: null,
+                              margin: null,
+                              alignment: null,
+                              color: null,
+                              width: null,
+                              height: null,
+                              data: list[i],
+                              active: active,
+                              action: old.Param(action),
+                              showMerchDetails: const old.Param(false),
+                              showCartButton: const old.Param(true),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                 ],
               );
