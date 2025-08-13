@@ -81,6 +81,7 @@ class ChatMessageCard extends MiStatelessWidget {
         child: Container(
           padding: cardPadding,
           alignment: cardAlignment,
+          constraints: const BoxConstraints(maxWidth: 412),
           decoration: BoxDecoration(
             color: cardColor,
             borderRadius: BorderRadius.circular(16),

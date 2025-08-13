@@ -66,6 +66,7 @@ dependencies:
   record: ^6.0.0
   permission_handler: ^11.0.1
   waveform_flutter: ^1.2.0
+  wolt_modal_sheet: ^0.11.0
 
 dependency_overrides:
   archive: ^3.6.1

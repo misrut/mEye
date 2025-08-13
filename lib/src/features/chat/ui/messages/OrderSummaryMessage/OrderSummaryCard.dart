@@ -78,6 +78,7 @@ class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
     return Container(
       padding: cardPadding,
       alignment: ChatMessageCardHelper.cardAlignment,
+      constraints: const BoxConstraints(maxWidth: 412),
       decoration: BoxDecoration(
         color: resolveColor(ChatMessageCardHelper.cardColor(active)),
         borderRadius: BorderRadius.circular(16),

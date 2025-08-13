@@ -34,21 +34,29 @@ class ImageCard extends ChatMessageCard {
     if (imageUrls.isEmpty) {
       return null;
     }
-    return LayoutBuilder(builder: (context, constraints) {
-      return Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: resolveColor('t3'),
-        ),
-        clipBehavior: Clip.antiAliasWithSaveLayer,
-        height: constraints.maxWidth,
-        width: constraints.maxWidth,
-        child: MiNetworkImage.internal(
-          cubit: cubit,
-          widgetArgs: widgetArgs,
-          imageUrl: imageUrls[0],
-        ),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: resolveColor('t3'),
+          ),
+          clipBehavior: Clip.antiAliasWithSaveLayer,
+          constraints: const BoxConstraints(maxWidth: 412, maxHeight: 412),
+          child: FittedBox(
+            fit: BoxFit.cover,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxWidth,
+              child: MiNetworkImage.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                imageUrl: imageUrls[0],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
