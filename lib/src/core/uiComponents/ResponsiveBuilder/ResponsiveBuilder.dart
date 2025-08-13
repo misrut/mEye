@@ -75,20 +75,25 @@ class ResponsiveBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < 600) {
-          return builder(context, constraints, LayoutType.compact);
-        }
-        if (constraints.maxWidth < 840) {
-          return builder(context, constraints, LayoutType.medium);
-        }
-        if (constraints.maxWidth < 1200) {
-          return builder(context, constraints, LayoutType.expanded);
-        }
-        if (constraints.maxWidth < 1600) {
-          return builder(context, constraints, LayoutType.large);
-        }
-        return builder(context, constraints, LayoutType.extraLarge);
+        return builder(
+            context, constraints, getLayoutType(constraints.maxWidth));
       },
     );
+  }
+
+  static LayoutType getLayoutType(double width) {
+    if (width < 600) {
+      return LayoutType.compact;
+    }
+    if (width < 840) {
+      return LayoutType.medium;
+    }
+    if (width < 1200) {
+      return LayoutType.expanded;
+    }
+    if (width < 1600) {
+      return LayoutType.large;
+    }
+    return LayoutType.extraLarge;
   }
 }
