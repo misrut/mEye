@@ -26,7 +26,7 @@ class SmallCardChat extends ChatMessageCard {
   });
 
   @override
-  Widget? buildWidget(BuildContext context) {
+  Widget? buildCardBody(BuildContext context) {
     return GestureDetector(
       onTap: !active
           ? null
@@ -43,56 +43,49 @@ class SmallCardChat extends ChatMessageCard {
                 );
               }
             },
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: cardColor,
-          borderRadius: BorderRadius.circular(15),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            resolveParamToString(line1) != null
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
-                      resolveParamToString(line1) ?? '',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: resolveColor('t1'),
-                        fontWeight: FontWeight.w600,
-                      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          resolveParamToString(line1) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line1) ?? '',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: resolveColor('t1'),
+                      fontWeight: FontWeight.w600,
                     ),
-                  )
-                : const SizedBox.shrink(),
-            resolveParamToString(line2) != null
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
-                      resolveParamToString(line2) ?? '',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: resolveColor('t1'),
-                        fontWeight: FontWeight.w500,
-                      ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+          resolveParamToString(line2) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line2) ?? '',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: resolveColor('t1'),
+                      fontWeight: FontWeight.w500,
                     ),
-                  )
-                : const SizedBox.shrink(),
-            resolveParamToString(line3) != null
-                ? Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Text(
-                      resolveParamToString(line3) ?? '',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: resolveColor('t3'),
-                        fontWeight: FontWeight.w400,
-                      ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+          resolveParamToString(line3) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line3) ?? '',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: resolveColor('t3'),
+                      fontWeight: FontWeight.w400,
                     ),
-                  )
-                : const SizedBox.shrink(),
-          ],
-        ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ],
       ),
     );
   }
