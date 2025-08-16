@@ -58,24 +58,21 @@ class ChatPageLayout extends PageLayout {
 
   @override
   Widget responsiveWrapper(BuildContext context, Widget page) {
-    var resolvedSidebar = resolveParam(sidebar);
-    if (resolvedSidebar == null) {
-      return page;
-    }
-    return ResponsiveBuilder(
-      builder: (context, constraints, layout) {
-        if (layout == LayoutType.compact || layout == LayoutType.medium) {
-          return page;
-        } else {
-          return Row(
+    var header = resolveParam(this.header);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SizedBox(
+          width: constraints.maxWidth,
+          height: constraints.maxHeight,
+          child: Column(
             children: [
-              resolvedSidebar,
+              if (header is! MiSliverAppBar && header != null) header,
               Flexible(
                 child: page,
               ),
             ],
-          );
-        }
+          ),
+        );
       },
     );
   }
@@ -205,7 +202,8 @@ class ChatPageLayout extends PageLayout {
         //     (cubit as ChatCubit).scrollToBottom();
         //   });
         // }
-        return SizedBox(
+        return Container(
+          color: resolveParam(bgColor.copyWith(defaultValue: "white")),
           height: constraints.maxHeight,
           width: constraints.maxWidth,
           child: BlocBuilder<ChatCubit, ChatState>(
@@ -216,7 +214,7 @@ class ChatPageLayout extends PageLayout {
                   if (header is! MiSliverAppBar && header != null)
                     Column(
                       children: [
-                        header,
+                        // header,
                         if (progressBarConfig != null)
                           buildProgressBar(constraints),
                       ],
