@@ -6,7 +6,6 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
@@ -55,6 +54,30 @@ class ChatPageLayout extends PageLayout {
     }
     return pageBodyWidth;
   }
+
+  // @override
+  // Widget responsiveWrapper(BuildContext context, Widget page) {
+  //   var resolvedSidebar = resolveParam(sidebar);
+  //   if (resolvedSidebar == null) {
+  //     return page;
+  //   }
+  //   return ResponsiveBuilder(
+  //     builder: (context, constraints, layout) {
+  //       if (layout == LayoutType.compact || layout == LayoutType.medium) {
+  //         return page;
+  //       } else {
+  //         return Row(
+  //           children: [
+  //             resolvedSidebar,
+  //             Flexible(
+  //               child: page,
+  //             ),
+  //           ],
+  //         );
+  //       }
+  //     },
+  //   );
+  // }
 
   @override
   Widget responsiveWrapper(BuildContext context, Widget page) {
