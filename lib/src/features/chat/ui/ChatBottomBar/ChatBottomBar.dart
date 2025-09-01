@@ -97,7 +97,7 @@ class ChatBottomBar extends MiStatelessWidget {
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: resolveColor('accent'),
+                    color: resolveColor('secondary50'),
                     shape: BoxShape.circle,
                     // boxShadow: customBoxShadow,
                   ),
