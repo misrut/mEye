@@ -58,7 +58,7 @@ dependencies:
   flutter_dotenv: ^6.0.0
   modal_bottom_sheet: ^3.0.0
   # fk_user_agent: ^2.1.0
-  js: ^0.7.2
+  js: ^0.6.7
   client_information: ^2.2.0
   sliver_app_bar_builder: ^1.1.0
   device_info_plus: ^11.5.0
