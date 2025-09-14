@@ -93,7 +93,8 @@ class _ImageViewDialogState extends State<ImageViewDialog> {
             const SizedBox(height: 10),
             DotsIndicator(
               dotsCount: widget.imageList.length,
-              position: position.toInt(),
+              // DotsIndicator expects a double for `position`
+              position: position,
               decorator: DotsDecorator(
                   activeColor: CustomTheme.accent,
                   size: const Size(5, 5),

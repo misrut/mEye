@@ -5,72 +5,74 @@ homepage:
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
-  flutter: ">=1.17.0"
+  flutter: ">=1.20.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  equatable: ^2.0.5 #old
-  flutter_bloc: ^8.1.6
-  provider: ^6.1.2
-  go_router: ^14.2.3
+  equatable: ^2.0.7
+  flutter_bloc: ^9.1.1
+  provider: ^6.1.5+1
+  go_router: ^16.2.1
   readmore: ^3.0.0
   dio: ^5.6.0
-  url_launcher: ^6.3.0
-  flutter_switch: ^0.3.2 #old
+  url_launcher: ^6.3.2
+  flutter_switch: ^0.3.2
   flutter_secure_storage: ^9.2.2
-  flutter_local_notifications: ^17.2.2
-  google_sign_in: ^6.2.1
-  flutter_spinkit: ^5.2.1
-  liquid_pull_to_refresh: ^3.0.1 #old
-  firebase_messaging: ^14.7.2
-  shimmer: ^3.0.0 #old
-  hexcolor: ^3.0.1 #old
-  dots_indicator: ^3.0.0 #old
-  dotted_line: ^3.2.2 #old
-  fluttertoast: ^8.2.8
-  google_fonts: ^6.2.1
-  geolocator: ^13.0.1
-  dotted_border: ^2.1.0 #old
-  image_picker: ^1.1.2
-  flutter_image_compress: ^2.3.0
-  intl: ^0.19.0 #old
-  share_plus: ^10.0.1
-  http: ^1.2.2
-  path_provider: ^2.1.4
-  dropdown_search: ^5.0.6 #old
+  flutter_local_notifications: ^19.4.1
+  google_sign_in: ^7.1.1
+  flutter_spinkit: ^5.2.2
+  liquid_pull_to_refresh: ^3.0.1
+  firebase_messaging: ^16.0.1
+  shimmer: ^3.0.0
+  hexcolor: ^3.0.1
+  dots_indicator: ^4.0.1
+  dotted_line: ^3.2.3
+  fluttertoast: ^8.2.12
+  google_fonts: ^6.3.1
+  geolocator: ^14.0.2
+  dotted_border: ^3.1.0
+  image_picker: ^1.2.0
+  flutter_image_compress: ^2.4.0
+  intl: ^0.20.2
+  share_plus: ^11.1.0
+  http: ^1.5.0
+  path_provider: ^2.1.5
+  # pin dropdown_search to a version that exposes DropDownDecoratorProps and
+  # named parameters used in the project
+  dropdown_search: 6.0.2
   google_maps_flutter: ^2.9.0
-  draggable_bottom_sheet: ^1.0.2 #old
-  dynamic_height_grid_view: ^0.0.4 #old  
-  printing: ^5.13.2
-  pdf: ^3.11.1
-  simple_barcode_scanner: ^0.1.1
-  fast_cached_network_image: ^1.2.9
+  draggable_bottom_sheet: ^1.0.2
+  dynamic_height_grid_view: ^0.0.4
+  printing: ^5.14.2
+  pdf: ^3.11.3
+  simple_barcode_scanner: ^0.3.0
+  fast_cached_network_image: ^1.3.3+5
   flutter_inappwebview: ^6.1.5
-  carousel_slider: ^5.0.0
-  percent_indicator: ^4.2.3 #old
-  universal_html: ^2.2.4 #old
-  file_picker: ^8.1.1
-  loading_animation_widget: ^1.2.1
-  flutter_dotenv: ^5.2.1
+  carousel_slider: ^5.1.1
+  percent_indicator: ^4.2.5
+  universal_html: ^2.2.4
+  file_picker: ^10.3.2
+  loading_animation_widget: ^1.3.0
+  flutter_dotenv: ^6.0.0
   modal_bottom_sheet: ^3.0.0
-  fk_user_agent: ^2.1.0
-  js: ^0.6.7
-  client_information: ^2.1.4
+  # fk_user_agent: ^2.1.0
+  js: ^0.7.2
+  client_information: ^2.2.0
   sliver_app_bar_builder: ^1.1.0
-  device_info_plus: ^11.2.0
-  graphic: ^2.5.0
-  flutter_svg: ^2.0.17
+  device_info_plus: ^11.5.0
+  graphic: ^2.6.0
+  flutter_svg: ^2.2.0
   slider_button: ^2.1.0
-  record: ^6.0.0
-  permission_handler: ^11.0.1
+  record: ^6.1.1
+  permission_handler: ^11.3.1
   waveform_flutter: ^1.2.0
   wolt_modal_sheet: ^0.11.0
 
 dependency_overrides:
-  archive: ^3.6.1
-  web: ^1.0.0
+  archive: ^4.0.7
+  web: ^1.1.1
   permission_handler_html:
     git:
       url: https://github.com/hpoul/flutter-permission-handler.git
@@ -80,7 +82,7 @@ dependency_overrides:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

@@ -151,7 +151,8 @@ class _ImageCarouselState extends State<ImageCarousel> {
             ),
             child: DotsIndicator(
               dotsCount: widget.imageList.length,
-              position: position.toInt(),
+              // DotsIndicator expects a double for `position`
+              position: position,
               decorator: DotsDecorator(
                 activeColor: CustomTheme.accent,
                 size: const Size(5, 5),
