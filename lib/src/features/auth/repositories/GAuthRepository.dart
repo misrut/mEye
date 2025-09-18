@@ -30,25 +30,10 @@ class GAuthRepository extends IAuthRepository {
 
   @override
   Future<bool> isSignedIn() async {
-    await _ensureInitialized();
-
-    bool userIdInStorage =
+    // bool googleSignedIn = await googleSignIn.isSignedIn();
+  bool userIdInStorage =
         await super.storageRepository.get(key: 'USER_ID') != null;
-    if (!userIdInStorage) {
-      return false;
-    }
-    // 5. Replace `isSignedIn()` with `attemptLightweightAuthentication()`
-    final result = googleSignIn.attemptLightweightAuthentication(
-      reportAllExceptions: true,
-    );
-    GoogleSignInAccount? account;
-    if (result is Future<GoogleSignInAccount?>) {
-      account = await result;
-    } else {
-      account = result;
-    }
-
-    return account != null && userIdInStorage;
+    return userIdInStorage;
   }
 
   @override
