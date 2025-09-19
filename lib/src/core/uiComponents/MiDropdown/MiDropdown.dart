@@ -302,11 +302,14 @@ class MiDropdown extends MiStatefulWidgetOld {
           ),
         if (resolveParam(multiSelect) == true)
           DropdownSearch<dynamic>.multiSelection(
-            items: get(dropdownItems),
+            items: (filter, infiniteScrollProps) async {
+              return get(dropdownItems);
+            },
             selectedItems: get(selectedItems),
+            compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
             onChanged: (newValue) {
-              update(selectedItem, newValue);
+              update(selectedItems, newValue);
               List valueList = newValue.map((e) => e[valueKey]).toList();
               cubit?.invokeAction(
                 action: [
@@ -332,7 +335,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               showSearchBox: resolveParam(searchable) ?? false,
               fit: FlexFit.loose,
             ),
-            dropdownDecoratorProps: getDropdownDecoratorProps(
+            decoratorProps: getDropdownDecoratorProps(
               resolvedFontSize,
               resolvedBorderRadius,
               resolvedBorderColor,
@@ -342,8 +345,11 @@ class MiDropdown extends MiStatefulWidgetOld {
           )
         else
           DropdownSearch<dynamic>(
-            items: get(dropdownItems),
+            items: (filter, infiniteScrollProps) async {
+              return get(dropdownItems);
+            },
             selectedItem: get(selectedItem),
+            compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
             autoValidateMode: AutovalidateMode.onUserInteraction,
             onChanged: (newValue) {
@@ -372,7 +378,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               showSearchBox: resolveParam(searchable) ?? false,
               fit: FlexFit.loose,
             ),
-            dropdownDecoratorProps: getDropdownDecoratorProps(
+            decoratorProps: getDropdownDecoratorProps(
               resolvedFontSize,
               resolvedBorderRadius,
               resolvedBorderColor,
@@ -391,7 +397,7 @@ class MiDropdown extends MiStatefulWidgetOld {
       Color resolvedFocusBorderColor,
       Color? resolvedFillColor) {
     return DropDownDecoratorProps(
-      dropdownSearchDecoration: InputDecoration(
+      decoration: InputDecoration(
         helper: resolveParam(helperText) != null
             ? MiTooltipButton.internal(
                 cubit: cubit,
