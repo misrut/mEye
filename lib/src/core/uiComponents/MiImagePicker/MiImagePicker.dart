@@ -111,6 +111,25 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         setState(() {
           imageMaps = updatedImageMaps;
         });
+      //compress images to webp
+      for (int i = 0; i < imagesToUpload.length; i++) {
+        final xFile = imagesToUpload[i];
+        final originalFile = File(xFile.path);
+
+        final webpPath = '${originalFile.parent.path}/${originalFile.uri.pathSegments.last.split('.').first}.webp';
+        final webpFile = await FlutterImageCompress.compressAndGetFile(
+          originalFile.path,
+          webpPath,
+          quality: 80,
+          format: CompressFormat.webp,
+          minWidth: 1080,
+          minHeight: 1080,
+        );
+
+        if (webpFile != null) {
+          imagesToUpload[i] = XFile(webpFile.path); // replace with WebP version
+          }
+        }
         // Upload images
         List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
           imagesToUpload: imagesToUpload,
