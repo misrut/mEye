@@ -14,6 +14,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:mime/mime.dart';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -83,19 +84,19 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       if (imagePickerResult == null || imagePickerResult is! List) {
         return;
       }
+
       List updatedImageMaps = imageMaps.toList();
       List imagesToUpload = [];
       var resolvedMaxUploadSize = resolveParam(widget.maxUploadSize);
+
       for (var xFile in imagePickerResult) {
-        // Validate max upload size
         if (resolvedMaxUploadSize != null) {
           double sizeInKb = await (xFile as XFile).length() / 1024;
           if (sizeInKb > resolvedMaxUploadSize) {
-            String errorMessage = 'File exceeds max upload size!';
             Future.delayed(const Duration(milliseconds: 200)).then((value) {
               MiSnackBar.showErrorSnackBar(
                 cubit: cubit!,
-                message: errorMessage,
+                message: 'File exceeds max upload size!',
               );
             });
             continue;
@@ -104,6 +105,7 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         imagesToUpload.add(xFile);
         updatedImageMaps.add(ImageUploadUtil.getImageMapFromXFile(xFile));
       }
+
       if (imagesToUpload.isNotEmpty && context.mounted) {
         if (!resolvedAllowMultiple) {
           updatedImageMaps = [updatedImageMaps.last];
@@ -111,65 +113,66 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         setState(() {
           imageMaps = updatedImageMaps;
         });
-      //compress images to webp
-      for (int i = 0; i < imagesToUpload.length; i++) {
-        final xFile = imagesToUpload[i];
-        final originalFile = File(xFile.path);
 
-        final webpPath = '${originalFile.parent.path}/${originalFile.uri.pathSegments.last.split('.').first}.webp';
-        final webpFile = await FlutterImageCompress.compressAndGetFile(
-          originalFile.path,
-          webpPath,
-          quality: 80,
-          format: CompressFormat.webp,
-          minWidth: 1080,
-          minHeight: 1080,
-        );
+        // Compress images to WebP
+        for (int i = 0; i < imagesToUpload.length; i++) {
+          final xFile = imagesToUpload[i];
+          final originalFile = File(xFile.path);
+          final webpPath =
+              '${originalFile.parent.path}/${DateTime.now().millisecondsSinceEpoch}.webp';
 
-        if (webpFile != null) {
-          imagesToUpload[i] = XFile(webpFile.path); // replace with WebP version
+          try {
+            final webpFile = await FlutterImageCompress.compressAndGetFile(
+              originalFile.path,
+              webpPath,
+              quality: 65,
+              format: CompressFormat.webp,
+              minWidth: 500,
+              minHeight: 800,
+              inSampleSize: 2,
+            );
+
+            if (webpFile != null) {
+              imagesToUpload[i] = XFile(webpFile.path);
+              debugPrint("Compressed image saved: ${webpFile.path}");
+            } else {
+              debugPrint("Compression failed, using original: ${originalFile.path}");
+            }
+          } catch (e) {
+            debugPrint("Compression error: $e");
           }
         }
-        // Upload images
-        List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
-          imagesToUpload: imagesToUpload,
-          folderPath: resolveParam(widget.folderPath) ?? '',
-          fileName: resolveParam(widget.fileName),
-          signedUrlApi: resolveParam(widget.signedUrlApi)!,
-          public: resolveParam(widget.public) ?? false,
-          cubit: cubit!,
-          widgetArgs: widgetArgs,
-        );
-        updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
-        for (int i = 0; i < uploadedImageMaps.length; i++) {
-          uploadedImageMaps[i]['state'] = 'uploaded';
-          updatedImageMaps.add(uploadedImageMaps[i]);
-        }
-        // Update imagePath
-        updateImagePath(updatedImageMaps);
-        setState(() {
-          imageMaps = updatedImageMaps;
-        });
       }
-    } catch (e) {
-      if (cubit?.context.mounted ?? false) {
-        String errorMessage = 'Upload failed, please try again!';
-        Future.delayed(const Duration(milliseconds: 200)).then((value) {
-          MiSnackBar.showErrorSnackBar(
-            cubit: cubit!,
-            message: errorMessage,
-          );
-        });
+
+      List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
+        imagesToUpload: imagesToUpload,
+        folderPath: resolveParam(widget.folderPath) ?? '',
+        fileName: resolveParam(widget.fileName),
+        signedUrlApi: resolveParam(widget.signedUrlApi)!,
+        public: resolveParam(widget.public) ?? false,
+        cubit: cubit!,
+        widgetArgs: widgetArgs,
+      );
+
+      updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
+      for (int i = 0; i < uploadedImageMaps.length; i++) {
+        uploadedImageMaps[i]['state'] = 'uploaded';
+        updatedImageMaps.add(uploadedImageMaps[i]);
       }
-      List updatedImageMaps = imageMaps.toList();
-      for (int i = 0; i < updatedImageMaps.length; i++) {
-        if (updatedImageMaps[i]['state'] != 'uploaded') {
-          updatedImageMaps.removeAt(i);
-        }
-      }
+
+      updateImagePath(updatedImageMaps);
       setState(() {
         imageMaps = updatedImageMaps;
       });
+    } catch (e) {
+      if (cubit?.context.mounted ?? false) {
+        Future.delayed(const Duration(milliseconds: 200)).then((value) {
+          MiSnackBar.showErrorSnackBar(
+            cubit: cubit!,
+            message: 'Upload failed, please try again!',
+          );
+        });
+      }
     }
   }
 
@@ -201,11 +204,13 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     int? imageQuality;
     double? maxHeight;
     double? maxWidth;
+
     if (resolveParam(widget.maxUploadSize) == null) {
       imageQuality = 100;
       maxHeight = 1000;
       maxWidth = 1000;
     }
+
     if (source == ImageSource.camera) {
       imagePickerResult = await picker.pickImage(
         source: ImageSource.camera,
@@ -216,13 +221,13 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     } else {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
-        allowedExtensions:
-            resolveParam(widget.allowedExtensions)?.cast<String>() ??
-                ['jpg', 'png', 'jpeg'],
+        allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
+            ['jpg', 'png', 'jpeg', 'webp'],
         allowMultiple: resolvedAllowMultiple,
       );
       imagePickerResult = result?.xFiles ?? [];
     }
+
     if (context.mounted) {
       processImagePickerResult(
         context: context,
@@ -242,10 +247,6 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
 
   bool get resolvedAllowMultiple => resolveParam(widget.allowMultiple) ?? true;
 
-  String? get singleImagePath => resolveParam(widget.imagePath) as String?;
-  List<String> get multipleImagePaths =>
-      (resolveParam(widget.imagePath) ?? []).cast<String>();
-
   @override
   Widget buildWidget(BuildContext context) {
     return BlocBuilder(
@@ -263,75 +264,67 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Center(
-              child: SizedBox(
-                // height: 200,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 12),
+                _buildAddButton(context),
+                _buildTaggingButton(context),
+                _buildMaxSizeLabel(context),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
                   children: [
-                    const SizedBox(height: 12),
-                    _buildAddButton(context),
-                    _buildTaggingButton(context),
-                    _buildMaxSizeLabel(context),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      runSpacing: 16,
-                      spacing: 16,
-                      children: [
-                        for (int i = 0; i < imageMaps.length; i++)
-                          Container(
-                            height: 100,
-                            width: 100,
-                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
+                    for (int i = 0; i < imageMaps.length; i++)
+                      Container(
+                        height: 100,
+                        width: 100,
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Stack(
+                          children: <Widget>[
+                            SizedBox(
+                              height: 100,
+                              width: 100,
+                              child: buildImage(imageMaps[i]),
                             ),
-                            child: Stack(
-                              children: <Widget>[
-                                SizedBox(
-                                  height: 100,
-                                  width: 100,
-                                  child: buildImage(imageMaps[i]),
-                                ),
-                                if (imageMaps[i]['state'] == 'uploading')
-                                  Positioned.fill(
-                                    child: Container(
-                                      color: Colors.black.withOpacity(0.4),
-                                      child: Center(
-                                        child: SizedBox(
-                                          height: 60,
-                                          width: 60,
-                                          child: SpinKitCircle(
-                                            color: resolveColor('white'),
-                                          ),
-                                        ),
+                            if (imageMaps[i]['state'] == 'uploading')
+                              Positioned.fill(
+                                child: Container(
+                                  color: Colors.black.withOpacity(0.4),
+                                  child: Center(
+                                    child: SizedBox(
+                                      height: 60,
+                                      width: 60,
+                                      child: SpinKitCircle(
+                                        color: resolveColor('white'),
                                       ),
                                     ),
                                   ),
-                                Positioned(
-                                  right: 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      removeImage(i);
-                                    },
-                                    child: Icon(
-                                      Icons.cancel,
-                                      color: resolveColor('red'),
-                                    ),
-                                  ),
                                 ),
-                              ],
+                              ),
+                            Positioned(
+                              right: 1,
+                              child: GestureDetector(
+                                onTap: () {
+                                  removeImage(i);
+                                },
+                                child: Icon(
+                                  Icons.cancel,
+                                  color: resolveColor('red'),
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                    (imageMaps.isNotEmpty)
-                        ? const SizedBox(height: 24)
-                        : const SizedBox.shrink(),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
-              ),
+                if (imageMaps.isNotEmpty) const SizedBox(height: 24),
+              ],
             ),
           ),
         );
@@ -339,78 +332,30 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     );
   }
 
-  Color getPreviewColorByExtension(String extension) {
-    switch (extension) {
-      case 'pdf':
-        return Colors.red;
-      case 'csv':
-        return Colors.blue;
-      case 'xlsx':
-        return Colors.green;
-      default:
-        return Colors.grey[800]!;
-    }
-  }
-
   Widget buildImage(Map imageMap) {
-    if (!['png', 'jpg', 'jpeg'].contains(imageMap['extension'])) {
+    if (!['png', 'jpg', 'jpeg', 'webp'].contains(imageMap['extension'])) {
       return Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: Colors.grey,
-          ),
-        ),
         alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: getPreviewColorByExtension(imageMap['extension']),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                imageMap['extension'].toString().toUpperCase(),
-                style: TextStyle(
-                  color: resolveColor('t2'),
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Text(
-                imageMap['name'],
-                style: TextStyle(
-                  color: resolveColor('t1'),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ],
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          imageMap['extension'].toUpperCase(),
+          style: TextStyle(
+            color: resolveColor('t2'),
+            fontWeight: FontWeight.bold,
+          ),
         ),
       );
     }
+
     if (imageMap['localPath'] != null) {
-      if (!kIsWeb) {
-        return Image.file(
-          File(
-            imageMap['localPath'],
-          ),
-          fit: BoxFit.cover,
-        );
-      } else {
-        return Image.network(
-          imageMap['localPath'],
-          fit: BoxFit.cover,
-        );
-      }
+      return kIsWeb
+          ? Image.network(imageMap['localPath'], fit: BoxFit.cover)
+          : Image.file(File(imageMap['localPath']), fit: BoxFit.cover);
     }
+
     return MiNetworkImage.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
@@ -423,7 +368,6 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     var resolvedDescription = resolveParam(widget.description);
     return InkWell(
       onTap: () {
-        // pickImageFromGallery();
         showModalBottomSheet(
           context: context,
           barrierColor: Colors.black.withOpacity(0.25),
@@ -435,61 +379,36 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        child: Column(
+        child: Row(
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (resolvedLabel != null)
-                        Text(
-                          resolvedLabel,
-                          style: TextStyle(
-                            color: resolveColor('t1'),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (resolvedLabel != null)
+                    Text(resolvedLabel,
+                        style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      if (resolvedDescription != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            resolvedDescription,
-                            style: TextStyle(
-                              color: resolveColor('t4'),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.cloud_upload_outlined,
-                      size: 24,
-                      color: resolveColor('primary'),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      "Upload",
-                      style: TextStyle(
-                        color: resolveColor('primary'),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                            color: resolveColor('t1'),
+                            fontWeight: FontWeight.w500)),
+                  if (resolvedDescription != null)
+                    Text(resolvedDescription,
+                        style: TextStyle(
+                            fontSize: 14, color: resolveColor('t4'))),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.cloud_upload_outlined,
+                size: 24, color: resolveColor('primary')),
+            const SizedBox(width: 6),
+            Text(
+              "Upload",
+              style: TextStyle(
+                color: resolveColor('primary'),
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
@@ -531,46 +450,20 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        child: Column(
+        child: Row(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                if (resolvedImageTaggingKey != null) ...[
-                  Text(
-                    "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey",
-                    style: TextStyle(
-                      color: resolveColor('t1'),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    Icons.edit,
-                    size: 20,
-                    color: resolveColor('primary'),
-                  ),
-                ] else ...[
-                  Text(
-                    resolvedImageTaggingLabel,
-                    style: TextStyle(
-                      color: resolveColor('primary'),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      // decoration: TextDecoration.underline,
-                    ),
-                  ),
-                  const SizedBox(width: 2),
-                  Icon(
-                    Icons.add,
-                    size: 22,
-                    color: resolveColor('primary'),
-                  ),
-                ]
-              ],
+            Text(
+              resolvedImageTaggingKey != null
+                  ? "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey"
+                  : resolvedImageTaggingLabel,
+              style: TextStyle(
+                color: resolveColor('primary'),
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+            const SizedBox(width: 4),
+            Icon(Icons.add, size: 22, color: resolveColor('primary')),
           ],
         ),
       ),
@@ -592,15 +485,17 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
             resolvedMaxUploadSize.toStringAsFixed(1).replaceAll(regex, '');
         label += '$sizeStr KB';
       }
-      return Container(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            color: resolveColor('t3'),
-            fontWeight: FontWeight.w400,
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              color: resolveColor('t3'),
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
       );
@@ -611,9 +506,7 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   Widget _buildBottomPopUp(BuildContext context) {
     return Card(
       margin: const EdgeInsets.all(15),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         child: Column(
@@ -621,38 +514,27 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
           children: [
             (!kIsWeb)
                 ? ListTile(
-                    contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.camera_alt_outlined,
                         color: resolveColor('t1')),
-                    title: Text(
-                      'Camera',
-                      style: TextStyle(fontSize: 17, color: resolveColor('t1')),
-                    ),
+                    title: Text('Camera',
+                        style:
+                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
                     onTap: () async {
                       await pickImage(
-                        context: context,
-                        source: ImageSource.camera,
-                      );
+                          context: context, source: ImageSource.camera);
                       if (context.mounted) GoRouter.of(context).pop();
                     },
                   )
                 : const SizedBox.shrink(),
             (!kIsWeb)
-                ? const Divider(
-                    indent: 10,
-                    endIndent: 10,
-                    height: 8,
-                    thickness: 1.5,
-                  )
+                ? const Divider(indent: 10, endIndent: 10, thickness: 1.5)
                 : const SizedBox.shrink(),
             ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.add_photo_alternate_outlined,
-                  color: resolveColor('t1')),
-              title: Text(
-                'Gallery',
-                style: TextStyle(fontSize: 17, color: resolveColor('t1')),
-              ),
+              leading:
+                  Icon(Icons.add_photo_alternate_outlined, color: resolveColor('t1')),
+              title: Text('Gallery',
+                  style:
+                      TextStyle(fontSize: 17, color: resolveColor('t1'))),
               onTap: () async {
                 await pickImage(context: context, source: ImageSource.gallery);
                 if (context.mounted) GoRouter.of(context).pop();
