@@ -14,6 +14,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:mime/mime.dart';
 
 import 'MiImagePickerTagPage.dart';
@@ -228,6 +229,45 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       imagePickerResult = result?.xFiles ?? [];
     }
 
+    if (imagePickerResult != null) {
+      List<XFile> files = imagePickerResult is XFile ? [imagePickerResult] : List<XFile>.from(imagePickerResult);
+      List<XFile> editedFiles = [];
+      for (var file in files) {
+        Uint8List data = await file.readAsBytes();
+        Uint8List? editedImageBytes = await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Scaffold(
+              body: ProImageEditor.memory(
+                data,
+                callbacks: ProImageEditorCallbacks(
+                  onImageEditingComplete: (Uint8List bytes) async {
+                    Navigator.pop(context, bytes);
+                  },
+                ),
+              ),
+            ),
+          ),
+        );
+        if (editedImageBytes != null) {
+          // Save edited image to temp file
+          final tempDir = Directory.systemTemp;
+          final tempFile = await File('${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg').create();
+          await tempFile.writeAsBytes(editedImageBytes);
+          editedFiles.add(XFile(tempFile.path));
+        } else {
+          // If user cancels editing, use original
+          editedFiles.add(file);
+        }
+      }
+      if (context.mounted) {
+        await processImagePickerResult(
+          context: context,
+          imagePickerResult: editedFiles,
+        );
+      }
+    }
+
     if (context.mounted) {
       processImagePickerResult(
         context: context,
@@ -411,9 +451,8 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
               ),
             ),
           ],
-        ),
-      ),
-    );
+        ),)
+      );
   }
 
   Widget _buildTaggingButton(BuildContext context) {
@@ -465,9 +504,8 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
             const SizedBox(width: 4),
             Icon(Icons.add, size: 22, color: resolveColor('primary')),
           ],
-        ),
-      ),
-    );
+        ),)
+      );
   }
 
   Widget _buildMaxSizeLabel(BuildContext context) {
