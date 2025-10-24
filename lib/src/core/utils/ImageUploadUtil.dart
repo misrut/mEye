@@ -145,7 +145,8 @@ class ImageUploadUtil {
   }) async {
     try {
       XFile file = image;
-      if (!kIsWeb) {
+      final extension = file.name.split('.').last.toLowerCase();
+      if (!kIsWeb && extension != 'webp') {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
           file = compressedFile;
@@ -177,7 +178,6 @@ class ImageUploadUtil {
       rethrow;
     }
   }
-
   static Future<List> uploadLocalImages({
     required List imagesToUpload,
     required String folderPath,
