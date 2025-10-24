@@ -197,84 +197,84 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   Future<void> pickImage({
-    required BuildContext context,
-    required ImageSource source,
-  }) async {
-    final ImagePicker picker = ImagePicker();
-    dynamic imagePickerResult;
-    int? imageQuality;
-    double? maxHeight;
-    double? maxWidth;
+  required BuildContext context,
+  required ImageSource source,
+}) async {
+  final ImagePicker picker = ImagePicker();
+  dynamic imagePickerResult;
+  int? imageQuality;
+  double? maxHeight;
+  double? maxWidth;
 
-    if (resolveParam(widget.maxUploadSize) == null) {
-      imageQuality = 100;
-      maxHeight = 1000;
-      maxWidth = 1000;
-    }
+  if (resolveParam(widget.maxUploadSize) == null) {
+    imageQuality = 100;
+    maxHeight = 1000;
+    maxWidth = 1000;
+  }
 
-    if (source == ImageSource.camera) {
-      imagePickerResult = await picker.pickImage(
-        source: ImageSource.camera,
-        imageQuality: imageQuality,
-        maxHeight: maxHeight,
-        maxWidth: maxWidth,
-      );
-    } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
-            ['jpg', 'png', 'jpeg', 'webp'],
-        allowMultiple: resolvedAllowMultiple,
-      );
-      imagePickerResult = result?.xFiles ?? [];
-    }
+  if (source == ImageSource.camera) {
+    imagePickerResult = await picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: imageQuality,
+      maxHeight: maxHeight,
+      maxWidth: maxWidth,
+    );
+  } else {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
+          ['jpg', 'png', 'jpeg', 'webp'],
+      allowMultiple: resolvedAllowMultiple,
+    );
+    imagePickerResult = result?.xFiles ?? [];
+  }
 
-    if (imagePickerResult != null) {
-      List<XFile> files = imagePickerResult is XFile ? [imagePickerResult] : List<XFile>.from(imagePickerResult);
-      List<XFile> editedFiles = [];
-      for (var file in files) {
-        Uint8List data = await file.readAsBytes();
-        Uint8List? editedImageBytes = await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Scaffold(
-              body: ProImageEditor.memory(
-                data,
-                callbacks: ProImageEditorCallbacks(
-                  onImageEditingComplete: (Uint8List bytes) async {
-                    Navigator.pop(context, bytes);
-                  },
-                ),
-              ),
+  if (imagePickerResult == null) return;
+
+  List<XFile> files = imagePickerResult is XFile
+      ? [imagePickerResult]
+      : List<XFile>.from(imagePickerResult);
+
+  List<XFile> editedFiles = [];
+
+  for (var file in files) {
+    Uint8List data = await file.readAsBytes();
+    Uint8List? editedImageBytes = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => Scaffold(
+          body: ProImageEditor.memory(
+            data,
+            callbacks: ProImageEditorCallbacks(
+              onImageEditingComplete: (Uint8List bytes) async {
+                Navigator.pop(context, bytes);
+              },
             ),
           ),
-        );
-        if (editedImageBytes != null) {
-          // Save edited image to temp file
-          final tempDir = Directory.systemTemp;
-          final tempFile = await File('${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg').create();
-          await tempFile.writeAsBytes(editedImageBytes);
-          editedFiles.add(XFile(tempFile.path));
-        } else {
-          // If user cancels editing, use original
-          editedFiles.add(file);
-        }
-      }
-      if (context.mounted) {
-        await processImagePickerResult(
-          context: context,
-          imagePickerResult: editedFiles,
-        );
-      }
-    }
+        ),
+      ),
+    );
 
-    if (context.mounted) {
-      processImagePickerResult(
-        context: context,
-        imagePickerResult: imagePickerResult,
-      );
+    if (editedImageBytes != null) {
+      final tempDir = Directory.systemTemp;
+      final tempFile = await File(
+        '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
+      ).create();
+      await tempFile.writeAsBytes(editedImageBytes);
+      editedFiles.add(XFile(tempFile.path));
+    } else {
+      editedFiles.add(file);
     }
   }
+
+  if (context.mounted) {
+    await processImagePickerResult(
+      context: context,
+      imagePickerResult: editedFiles,
+    );
+  }
+}
+
 
   void removeImage(int index) {
     List updatedImageMaps = imageMaps;
