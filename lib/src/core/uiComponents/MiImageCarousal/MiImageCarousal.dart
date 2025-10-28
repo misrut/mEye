@@ -125,42 +125,47 @@ class _ImageCarouselState extends State<ImageCarousel> {
   @override
   Widget build(BuildContext context) {
     return Stack(
-      alignment: Alignment.bottomCenter,
-      children: [
-        PageView(
-          physics: const BouncingScrollPhysics(),
-          controller: _controller,
-          pageSnapping: true,
-          onPageChanged: (value) {},
-          children: [
-            for (int i = 0; i < widget.imageList.length; i++)
-              MiNetworkImage.internal(
+  alignment: Alignment.bottomCenter,
+  children: [
+    AspectRatio(
+      aspectRatio: 1, // or 16/9, or resolveParam(aspectRatio)
+      child: PageView(
+        physics: const BouncingScrollPhysics(),
+        controller: _controller,
+        pageSnapping: true,
+        children: [
+          for (int i = 0; i < widget.imageList.length; i++)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(widget.borderRadius ?? 8),
+              child: MiNetworkImage.internal(
                 cubit: widget.cubit,
                 imageUrl: widget.imageList[i],
-                borderRadius: widget.borderRadius,
               ),
-          ],
-        ),
-        if (widget.imageList.length > 1)
-          Container(
-            padding: const EdgeInsets.all(4),
-            margin: const EdgeInsets.all(8.0),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(30),
             ),
-            child: DotsIndicator(
-              dotsCount: widget.imageList.length,
-              // DotsIndicator expects a double for `position`
-              position: position,
-              decorator: DotsDecorator(
-                activeColor: CustomTheme.accent,
-                size: const Size(5, 5),
-                spacing: const EdgeInsets.all(3),
-              ),
+        ],
+      ),
+    ),
+    if (widget.imageList.length > 1)
+      Positioned(
+        bottom: 8,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.8),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: DotsIndicator(
+            dotsCount: widget.imageList.length,
+            position: position,
+            decorator: DotsDecorator(
+              activeColor: CustomTheme.accent,
+              size: const Size(5, 5),
+              spacing: const EdgeInsets.all(3),
             ),
           ),
-      ],
-    );
+        ),
+      ),
+  ],
+);
   }
 }
