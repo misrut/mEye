@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
+import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
+import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 
 class ChatPageLayout extends PageLayout {
@@ -17,6 +22,7 @@ class ChatPageLayout extends PageLayout {
       const Param('sidebar', requiresBuild: true);
   final Param<Widget, Map> micButton =
       const Param('micButton', requiresBuild: true);
+  final Param<Map, Map> cameraConfig = const Param("cameraConfig");
 
   @override
   Param<Color, String> get bgColor =>
@@ -53,6 +59,181 @@ class ChatPageLayout extends PageLayout {
       }
     }
     return pageBodyWidth;
+  }
+
+  // Image upload methods
+  String get imageStorageKey => "\${CHAT_UPLOADED_IMAGES}";
+
+  List get imageMaps {
+    var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
+    return images is List ? images : [];
+  }
+
+  Future<void> pickImage({required BuildContext context, required ImageSource source}) async {
+    var config = resolveParam(cameraConfig) ?? {};
+    await ImagePickerUtil.pickImage(
+      context: context,
+      source: source,
+      allowMultiple: config['allowMultiple'] ?? true,
+      allowedExtensions: config['allowedExtensions']?.cast<String>(),
+      maxUploadSize: config['maxUploadSize']?.toDouble(),
+      processImagePickerResult: processImagePickerResult,
+    );
+  }
+
+  Future<void> processImagePickerResult({
+    required BuildContext context,
+    required dynamic imagePickerResult,
+  }) async {
+    try {
+      if (imagePickerResult is XFile) {
+        imagePickerResult = [imagePickerResult];
+      }
+      if (imagePickerResult == null || imagePickerResult is! List) {
+        return;
+      }
+      List updatedImageMaps = List.from(imageMaps);
+      List imagesToUpload = [];
+      var config = resolveParam(cameraConfig) ?? {};
+      var resolvedMaxUploadSize = config['maxUploadSize']?.toDouble();
+      for (var xFile in imagePickerResult) {
+        // Validate max upload size
+        if (resolvedMaxUploadSize != null) {
+          double sizeInKb = await (xFile as XFile).length() / 1024;
+          if (sizeInKb > resolvedMaxUploadSize) {
+            String errorMessage = 'File exceeds max upload size!';
+            Future.delayed(const Duration(milliseconds: 200)).then((value) {
+              MiSnackBar.showErrorSnackBar(
+                cubit: cubit!,
+                message: errorMessage,
+              );
+            });
+            continue;
+          }
+        }
+        imagesToUpload.add(xFile);
+        var imageMap = ImageUploadUtil.getImageMapFromXFile(xFile);
+        updatedImageMaps.add(imageMap);
+      }
+      if (imagesToUpload.isNotEmpty && context.mounted) {
+        if (!(config['allowMultiple'] ?? true)) {
+          updatedImageMaps = [updatedImageMaps.last];
+        }
+        cubit?.updateData(
+          key: imageStorageKey,
+          value: updatedImageMaps,
+          widgetArgs: widgetArgs,
+        );
+        // Upload images
+        List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
+          imagesToUpload: imagesToUpload,
+          folderPath: config['folderPath'] ?? '',
+          fileName: config['fileName'],
+          signedUrlApi: config['signedUrlApi']!,
+          public: config['public'] ?? false,
+          cubit: cubit!,
+          widgetArgs: widgetArgs,
+        );
+        updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
+        for (int i = 0; i < uploadedImageMaps.length; i++) {
+          uploadedImageMaps[i]['state'] = 'uploaded';
+          updatedImageMaps.add(uploadedImageMaps[i]);
+        }
+        // Update imagePath
+        cubit?.updateData(
+          key: imageStorageKey,
+          value: updatedImageMaps,
+          widgetArgs: widgetArgs,
+        );
+      }
+    } catch (e) {
+      if (cubit?.context.mounted ?? false) {
+        String errorMessage = 'Upload failed, please try again!';
+        Future.delayed(const Duration(milliseconds: 200)).then((value) {
+          MiSnackBar.showErrorSnackBar(
+            cubit: cubit!,
+            message: errorMessage,
+          );
+        });
+      }
+      List updatedImageMaps = List.from(imageMaps);
+      for (int i = updatedImageMaps.length - 1; i >= 0; i--) {
+        if (updatedImageMaps[i]['state'] != 'uploaded') {
+          updatedImageMaps.removeAt(i);
+        }
+      }
+      cubit?.updateData(
+        key: imageStorageKey,
+        value: updatedImageMaps,
+        widgetArgs: widgetArgs,
+      );
+    }
+  }
+
+  void removeImage(int index) {
+    List updatedImageMaps = List.from(imageMaps);
+    updatedImageMaps.removeAt(index);
+    cubit?.updateData(
+      key: imageStorageKey,
+      value: updatedImageMaps,
+      widgetArgs: widgetArgs,
+    );
+  }
+
+  Widget _buildUploadedImages() {
+    return SizedBox(
+      height: 80,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 19),
+        itemCount: imageMaps.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          return Stack(
+            children: [
+              Container(
+                height: 80,
+                width: 80,
+                clipBehavior: Clip.antiAliasWithSaveLayer,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: ImagePickerUtil.buildImage(
+                  imageMaps[index],
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  resolveColor: resolveColor,
+                ),
+              ),
+              if (imageMaps[index]['state'] == 'uploading')
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.black.withOpacity(0.4),
+                    child: Center(
+                      child: SpinKitCircle(color: resolveColor('white')),
+                    ),
+                  ),
+                ),
+              Positioned(
+                right: -4,
+                top: -4,
+                child: GestureDetector(
+                  onTap: () => removeImage(index),
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: resolveColor('white'),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, size: 16, color: resolveColor('red')),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   // @override
@@ -273,7 +454,10 @@ class ChatPageLayout extends PageLayout {
                     ),
                   ),
                   _buildSuggestions(state),
-                  _buildMessageSend(state),
+                  // Display uploaded images (ChatGPT style)
+                  if (imageMaps.isNotEmpty) _buildUploadedImages(),
+                  if (imageMaps.isNotEmpty) const SizedBox(height: 12),
+                  _buildMessageSend(state, context),
                 ],
               );
             },
@@ -494,83 +678,118 @@ class ChatPageLayout extends PageLayout {
     );
   }
 
-  Widget _buildMessageSend(ChatState state) {
+  Widget _buildMessageSend(ChatState state, BuildContext context) {
     var micButton = resolveParam(this.micButton);
-    var micMargin;
-    if (micButton != null) micMargin = const EdgeInsets.only(right: 110);
     var resolvedLabel = cubit?.getData(
       key: "\${_TEXT_FIELD_PROPS.label}",
       widgetArgs: null,
     );
+    
+    // Calculate button conditions
+    bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
+    bool hasImages = imageMaps.isNotEmpty;
+    bool canSend = hasImages || hasText;
+    bool showMic = !hasText && micButton != null;
+    
     return Padding(
       padding: const EdgeInsets.fromLTRB(19, 10, 19, 20),
-      child: Stack(
+      child: Row(
         children: [
-          Container(
-            margin: micMargin ?? const EdgeInsets.only(right: 60),
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: CustomTheme.cardShadow,
-                  blurRadius: 15,
-                  offset: const Offset(4, 4),
-                ),
-              ],
-              color: resolveColor('white'),
-              borderRadius: BorderRadius.circular(90),
-            ),
-            child: MiTextFormField.internal(
-              cubit: cubit,
-              widgetArgs: widgetArgs,
-              roundBorders: true,
-              fillColor: 'white',
-              controller: (cubit as ChatCubit).chatController,
-              focusNode: (cubit as ChatCubit).focusNode,
-              label: resolvedLabel,
-              labelBehavior: 'hide',
+          // Text field - expands to fill available space
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: CustomTheme.cardShadow,
+                    blurRadius: 15,
+                    offset: const Offset(4, 4),
+                  ),
+                ],
+                color: resolveColor('white'),
+                borderRadius: BorderRadius.circular(90),
+              ),
+              child: MiTextFormField.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                roundBorders: true,
+                fillColor: 'white',
+                controller: (cubit as ChatCubit).chatController,
+                focusNode: (cubit as ChatCubit).focusNode,
+                label: resolvedLabel,
+                labelBehavior: 'hide',
+              ),
             ),
           ),
-          Container(
-            alignment: Alignment.centerRight,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (micButton != null)
-                  Container(
-                    decoration: BoxDecoration(
-                      color: resolveColor('secondary50'),
-                      shape: BoxShape.circle,
-                      // boxShadow: customBoxShadow,
-                    ),
-                    height: 50,
-                    width: 50,
-                    alignment: Alignment.centerRight,
-                    child: micButton,
-                  ),
-                const SizedBox(width: 5),
-                InkWell(
-                  borderRadius: BorderRadius.circular(30),
-                  onTap: () {
-                    (cubit as ChatCubit).handleTextInput();
+          const SizedBox(width: 8),
+          
+          // Camera button - ALWAYS show if cameraConfig is provided (no other condition)
+          if (resolveParam(cameraConfig) != null) ...[
+            GestureDetector(
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  barrierColor: Colors.black.withOpacity(0.25),
+                  backgroundColor: Colors.transparent,
+                  builder: (popupContext) {
+                    return ImagePickerUtil.buildBottomPopUp(
+                      context: context,
+                      resolveColor: resolveColor,
+                      pickImage: pickImage,
+                    );
                   },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: resolveColor('secondary50'),
-                      shape: BoxShape.circle,
-                      // boxShadow: customBoxShadow,
-                    ),
-                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                    height: 50,
-                    width: 50,
-                    child: Icon(
-                      Icons.send,
-                      color: resolveColor('t2'),
-                    ),
-                  ),
+                );
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  color: resolveColor('secondary50'),
+                  shape: BoxShape.circle,
                 ),
-              ],
+                height: 50,
+                width: 50,
+                alignment: Alignment.center,
+                child: Icon(Icons.camera_alt, color: resolveColor('t2')),
+              ),
             ),
-          ),
+            const SizedBox(width: 8),
+          ],
+          
+          // Mic button - ONLY show when text field is EMPTY
+          if (showMic) ...[
+            Container(
+              decoration: BoxDecoration(
+                color: resolveColor('secondary50'),
+                shape: BoxShape.circle,
+              ),
+              height: 50,
+              width: 50,
+              alignment: Alignment.center,
+              child: micButton,
+            ),
+            const SizedBox(width: 8),
+          ],
+          
+          // Send button - Show if text OR images exist
+          if (canSend)
+            InkWell(
+              borderRadius: BorderRadius.circular(30),
+              onTap: () {
+                (cubit as ChatCubit).handleTextInput();
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  color: resolveColor('secondary50'),
+                  shape: BoxShape.circle,
+                ),
+                clipBehavior: Clip.antiAliasWithSaveLayer,
+                height: 50,
+                width: 50,
+                child: Icon(
+                  Icons.send,
+                  color: resolveColor('t2'),
+                ),
+              ),
+            ),
         ],
       ),
     );

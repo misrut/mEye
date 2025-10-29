@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
-import 'package:misrut_core/src/core/actions/UpdateTextFieldValueAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/exception/DoNothingException.dart';
 import 'package:misrut_core/src/core/exception/ValidationException.dart';
@@ -552,6 +551,10 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   FutureOr<void> handleTextInput() async {
     String inputText = chatController.text;
+    
+    // Get current images BEFORE clearing
+    List images = getData(key: "\${CHAT_UPLOADED_IMAGES}", widgetArgs: null) ?? [];
+    
     String? textFieldNextAction =
         getData(key: "\${$textFieldPropsKey.nextAction}", widgetArgs: {});
     if (textFieldNextAction == null) {
@@ -580,6 +583,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
                 "component": "message",
                 "text": inputText,
                 "sentByClient": true,
+                "images": images,
               }
             },
             {
@@ -597,6 +601,9 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     }
     String textFieldValueKey =
         getData(key: "\${$textFieldPropsKey.value}", widgetArgs: {});
+    
+    // IMMEDIATELY clear images and text
+    updateData(key: "\${CHAT_UPLOADED_IMAGES}", value: [], widgetArgs: null);
     chatController.clear();
     focusNode.unfocus();
     invokeAction(
@@ -618,6 +625,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
             "component": "message",
             "text": inputText,
             "sentByClient": true,
+            "images": images,
           }
         },
         textFieldNextAction,

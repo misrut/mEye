@@ -17,7 +17,7 @@ abstract class IAuthRepository {
   }
 
   void init() async {
-    // controller.sink.add(AuthStatus.authenticated);
+    // controller.sink.add(AuthStatus.authenticated);p
     if (await isSignedIn()) {
       controller.sink.add(AuthStatus.authenticated);
     } else {
