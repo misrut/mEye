@@ -19,7 +19,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
   final Param<String, String> textFieldValue = const Param('textFieldValue');
   final Param<String, String> label = const Param('label');
   final Param<dynamic, dynamic> action = const Param('action');
-  
+
   // Image upload configuration
   final Param<Map, Map> cameraConfig = const Param("cameraConfig");
 
@@ -50,7 +50,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     dynamic action,
     // Image upload parameters
     Map? cameraConfig,
-    }) : super(
+  }) : super(
             componentConfig: ComponentConfig(
           cubit: cubit,
           widgetArgs: widgetArgs,
@@ -70,7 +70,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           },
         ));
 
-  const MiTextFieldWithSuggestions.builder(ComponentConfig componentConfig, {super.key})
+  const MiTextFieldWithSuggestions.builder(ComponentConfig componentConfig,
+      {super.key})
       : super(componentConfig: componentConfig);
 
   Widget _buildMessageSend(BuildContext context) {
@@ -78,13 +79,12 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     String currentText = resolveParam(textFieldValue) ?? "";
     bool isTextEmpty = currentText.isEmpty;
     var resolvedLabel = resolveParam(label) ?? 'Ask me anything, search!';
-    
-    // Calculate button conditions (same logic as ChatPageLayout)
+
+    // Calculate button conditions
     bool hasText = !isTextEmpty;
-    bool hasImages = imageMaps.isNotEmpty;
-    bool canSend = hasImages || hasText;
+    bool canSend = hasText; // Only show send button when text is typed
     bool showMic = isTextEmpty && micButton != null;
-    
+
     return Row(
       children: [
         // Text field with decoration, expands to fill available space
@@ -113,7 +113,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        
+
         // Camera button - ALWAYS show if cameraConfig is provided (no other condition)
         if (resolveParam(cameraConfig) != null) ...[
           GestureDetector(
@@ -148,7 +148,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           ),
           const SizedBox(width: 6),
         ],
-        
+
         // Mic button - ONLY show when text field is EMPTY
         if (showMic) ...[
           Container(
@@ -163,8 +163,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           ),
           const SizedBox(width: 6),
         ],
-        
-        // Send button - Show if text OR images exist
+
+        // Send button - Show ONLY when text is typed (not when only images exist)
         if (canSend)
           InkWell(
             borderRadius: BorderRadius.circular(22),
@@ -210,7 +210,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     print('🔍 DEBUG: imageStorageKey = $imageStorageKey');
     print('🔍 DEBUG: cubit = $cubit');
     print('🔍 DEBUG: widgetArgs = $widgetArgs');
-    
+
     // Try to get data directly from cubit state
     if (cubit != null) {
       print('🔍 DEBUG: cubit.state.data = ${cubit!.state.data}');
@@ -218,15 +218,17 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       var directData = cubit!.state.data[imageStorageKey];
       print('🔍 DEBUG: Direct data from state = $directData');
     }
-    
+
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
     print('🔍 DEBUG: images from cubit.getData() = $images');
     print('🔍 DEBUG: images is List = ${images is List}');
-    print('🔍 DEBUG: images length = ${images is List ? images.length : 'N/A'}');
+    print(
+        '🔍 DEBUG: images length = ${images is List ? images.length : 'N/A'}');
     return images is List ? images : [];
   }
 
-  Future<void> pickImage({required BuildContext context, required ImageSource source}) async {
+  Future<void> pickImage(
+      {required BuildContext context, required ImageSource source}) async {
     var config = resolveParam(cameraConfig) ?? {};
     await ImagePickerUtil.pickImage(
       context: context,
@@ -244,7 +246,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
   }) async {
     print('🚀 DEBUG: processImagePickerResult called');
     print('🚀 DEBUG: imagePickerResult = $imagePickerResult');
-    print('🚀 DEBUG: imagePickerResult type = ${imagePickerResult.runtimeType}');
+    print(
+        '🚀 DEBUG: imagePickerResult type = ${imagePickerResult.runtimeType}');
     try {
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
@@ -256,7 +259,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       }
       print('🚀 DEBUG: Processing ${imagePickerResult.length} images');
       List updatedImageMaps = List.from(imageMaps);
-      print('🚀 DEBUG: Current imageMaps before processing = $updatedImageMaps');
+      print(
+          '🚀 DEBUG: Current imageMaps before processing = $updatedImageMaps');
       List imagesToUpload = [];
       var config = resolveParam(cameraConfig) ?? {};
       print('🚀 DEBUG: cameraConfig = $config');
@@ -286,9 +290,11 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       if (imagesToUpload.isNotEmpty && context.mounted) {
         if (!(config['allowMultiple'] ?? true)) {
           updatedImageMaps = [updatedImageMaps.last];
-          print('🚀 DEBUG: Single image mode, updatedImageMaps = $updatedImageMaps');
+          print(
+              '🚀 DEBUG: Single image mode, updatedImageMaps = $updatedImageMaps');
         }
-        print('🚀 DEBUG: Storing initial imageMaps with key = $imageStorageKey');
+        print(
+            '🚀 DEBUG: Storing initial imageMaps with key = $imageStorageKey');
         print('🚀 DEBUG: Storing value = $updatedImageMaps');
         cubit?.updateData(
           key: imageStorageKey,
@@ -297,7 +303,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         );
         print('🚀 DEBUG: Initial storage completed, checking cubit state...');
         if (cubit != null) {
-          print('🚀 DEBUG: cubit.state.data after initial storage = ${cubit!.state.data}');
+          print(
+              '🚀 DEBUG: cubit.state.data after initial storage = ${cubit!.state.data}');
         }
         // Upload images
         print('🚀 DEBUG: Starting upload to S3...');
@@ -310,7 +317,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           cubit: cubit!,
           widgetArgs: widgetArgs,
         );
-        print('🚀 DEBUG: Upload completed, uploadedImageMaps = $uploadedImageMaps');
+        print(
+            '🚀 DEBUG: Upload completed, uploadedImageMaps = $uploadedImageMaps');
         updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
         print('🚀 DEBUG: After removing uploading items = $updatedImageMaps');
         for (int i = 0; i < uploadedImageMaps.length; i++) {
@@ -328,7 +336,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         );
         print('🚀 DEBUG: Final storage completed, checking cubit state...');
         if (cubit != null) {
-          print('🚀 DEBUG: cubit.state.data after final storage = ${cubit!.state.data}');
+          print(
+              '🚀 DEBUG: cubit.state.data after final storage = ${cubit!.state.data}');
         }
         print('🚀 DEBUG: Image storage completed!');
       }
@@ -413,7 +422,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
                       color: resolveColor('white'),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.close, size: 16, color: resolveColor('red')),
+                    child:
+                        Icon(Icons.close, size: 16, color: resolveColor('red')),
                   ),
                 ),
               ),
@@ -442,7 +452,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
             // Display uploaded images
             if (currentImageMaps.isNotEmpty) _buildUploadedImages(),
             if (currentImageMaps.isNotEmpty) const SizedBox(height: 12),
-            
+
             _buildMessageSend(context),
             const SizedBox(height: 22),
             if (resolvedSuggestions != null)
