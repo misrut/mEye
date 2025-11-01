@@ -186,7 +186,7 @@ class Message extends MiStatelessWidget {
     var resolvedText = resolveParam(text);
     bool hasImages = resolvedImages != null && resolvedImages.isNotEmpty;
     bool hasText = resolvedText != null && resolvedText.isNotEmpty;
-    
+
     return LayoutBuilder(
       builder: (context, constraints) {
         return Container(
@@ -201,13 +201,12 @@ class Message extends MiStatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Display images FIRST (if present)
-              if (hasImages)
-                _buildImages(resolvedImages),
-              
-              // Display text (if present) - now extends to full width
+              if (hasImages) _buildImages(resolvedImages),
+
+              // Display text (if present)
               if (hasText)
                 Container(
-                  width: double.infinity,
+                  width: sentByClient ? null : double.infinity,
                   padding: sentByClient
                       ? EdgeInsets.fromLTRB(14, hasImages ? 8 : 14, 14, 14)
                       : EdgeInsets.fromLTRB(14, hasImages ? 8 : 14, 14, 14),
@@ -218,29 +217,29 @@ class Message extends MiStatelessWidget {
                     sentByClient: sentByClient,
                   ),
                 ),
-            
-            // Cards section
-            Builder(
-              builder: (context) {
-                Widget? cards = buildCards(
-                  context: context,
-                  active: active,
-                );
-                if (cards == null) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: EdgeInsets.only(
-                      top: resolveParam(text) != null ? 8 : 0, bottom: 4),
-                  child: cards,
-                );
-              },
-            ),
-          ],
-        ),
-      );
-    },
-  );
+
+              // Cards section
+              Builder(
+                builder: (context) {
+                  Widget? cards = buildCards(
+                    context: context,
+                    active: active,
+                  );
+                  if (cards == null) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: EdgeInsets.only(
+                        top: resolveParam(text) != null ? 8 : 0, bottom: 4),
+                    child: cards,
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget? buildMessageBody({
@@ -306,7 +305,7 @@ class Message extends MiStatelessWidget {
 
   Widget _buildImages(List images) {
     if (images.isEmpty) return const SizedBox.shrink();
-    
+
     // For single image
     if (images.length == 1) {
       String imageUrl = _getImageUrl(images[0]);
@@ -319,17 +318,17 @@ class Message extends MiStatelessWidget {
         ),
       );
     }
-    
+
     // For multiple images - improved grid layout (show up to 6 images)
     List displayImages = images.take(6).toList();
     int imageCount = displayImages.length;
-    
+
     return Container(
       padding: const EdgeInsets.all(8),
       child: _buildImageGrid(displayImages, imageCount),
     );
   }
-  
+
   Widget _buildImageGrid(List images, int count) {
     if (count == 2) {
       // 2 images side by side
@@ -363,7 +362,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 120,
-                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -402,7 +402,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 120,
-                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -422,7 +423,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 120,
-                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -448,7 +450,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 100,
-                  margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -468,7 +471,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 100,
-                  margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -494,7 +498,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 100,
-                  margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -514,7 +519,8 @@ class Message extends MiStatelessWidget {
               return Expanded(
                 child: Container(
                   height: 100,
-                  margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -541,19 +547,17 @@ class Message extends MiStatelessWidget {
         // Construct public S3 URL (without /assets/img/ since it's S3)
         return 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
       }
-      
+
       // Fallback to signed URL if no s3Path
       String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
       return ImageUrlUtil.resolve(
-        url: fallbackUrl,
-        baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com'
-      );
+          url: fallbackUrl,
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
     } else if (imageData is String) {
       // Use ImageUrlUtil for string URLs
       return ImageUrlUtil.resolve(
-        url: imageData,
-        baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com'
-      );
+          url: imageData,
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
     }
     return imageData.toString();
   }

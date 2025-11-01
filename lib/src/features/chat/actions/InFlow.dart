@@ -15,26 +15,48 @@ class InFlowAction extends MiAction {
   ) async {
     String? inputMessage =
         resolve(action['inputMessage'], cubit, data, widgetArgs)?.toString();
+    String? imageUrl =
+        resolve(action['imageUrl'], cubit, data, widgetArgs)?.toString();
     dynamic nextAction = resolve(action['nextAction'], cubit, data, widgetArgs);
+
+    List actionsToExecute = [
+      {
+        "actionType": "clearTextField",
+      },
+      {
+        "actionType": "clearSuggestions",
+      },
+    ];
+
+    // Add text message if inputMessage is provided
+    if (inputMessage != null) {
+      actionsToExecute.add({
+        "actionType": "addMessage",
+        "message": {
+          "component": "message",
+          "text": inputMessage,
+          "sentByClient": true,
+        }
+      });
+    }
+
+    // Add image message if imageUrl is provided
+    if (imageUrl != null) {
+      actionsToExecute.add({
+        "actionType": "addMessage",
+        "message": {
+          "component": "message",
+          "messageType": "image",
+          "imageUrl": imageUrl,
+          "sentByClient": true,
+        }
+      });
+    }
+
+    actionsToExecute.add(nextAction);
+
     data = await cubit.resolveAction(
-      action: [
-        {
-          "actionType": "clearTextField",
-        },
-        {
-          "actionType": "clearSuggestions",
-        },
-        if (inputMessage != null)
-          {
-            "actionType": "addMessage",
-            "message": {
-              "component": "message",
-              "text": inputMessage,
-              "sentByClient": true,
-            }
-          },
-        nextAction,
-      ],
+      action: actionsToExecute,
       data: data,
       widgetArgs: widgetArgs,
     );
