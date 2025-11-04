@@ -1,21 +1,19 @@
-import 'dart:io';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
-import 'package:mime/mime.dart';
+import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -178,102 +176,94 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
-    dynamic updatedImagePath;
-    for (var imageMap in imageMaps) {
-      if (includeNotUploaded || (imageMap['state'] == 'uploaded')) {
-        if (resolvedAllowMultiple) {
-          updatedImagePath ??= [];
-          updatedImagePath.add(imageMap['s3Path']);
-        } else {
-          updatedImagePath = imageMap['s3Path'];
-        }
-      }
-    }
-    cubit?.updateData(
-      key: getRawValue(widget.imagePath)!,
-      value: updatedImagePath,
+    ImagePickerUtil.updateImagePath(
+      imageMaps: imageMaps,
+      allowMultiple: resolvedAllowMultiple,
+      cubit: cubit,
+      imagePathKey: getRawValue(widget.imagePath)!,
       widgetArgs: widgetArgs,
+      includeNotUploaded: includeNotUploaded,
     );
   }
 
   Future<void> pickImage({
-  required BuildContext context,
-  required ImageSource source,
-}) async {
-  final ImagePicker picker = ImagePicker();
-  dynamic imagePickerResult;
-  int? imageQuality;
-  double? maxHeight;
-  double? maxWidth;
+    required BuildContext context,
+    required ImageSource source,
+  }) async {
+    final ImagePicker picker = ImagePicker();
+    dynamic imagePickerResult;
+    int? imageQuality;
+    double? maxHeight;
+    double? maxWidth;
 
-  if (resolveParam(widget.maxUploadSize) == null) {
-    imageQuality = 100;
-    maxHeight = 1000;
-    maxWidth = 1000;
-  }
+    if (resolveParam(widget.maxUploadSize) == null) {
+      imageQuality = 100;
+      maxHeight = 1000;
+      maxWidth = 1000;
+    }
 
-  if (source == ImageSource.camera) {
-    imagePickerResult = await picker.pickImage(
-      source: ImageSource.camera,
-      imageQuality: imageQuality,
-      maxHeight: maxHeight,
-      maxWidth: maxWidth,
-    );
-  } else {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
-          ['jpg', 'png', 'jpeg', 'webp'],
-      allowMultiple: resolvedAllowMultiple,
-    );
-    imagePickerResult = result?.xFiles ?? [];
-  }
+    if (source == ImageSource.camera) {
+      imagePickerResult = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth,
+      );
+    } else {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
+            ['jpg', 'png', 'jpeg', 'webp'],
+        allowMultiple: resolvedAllowMultiple,
+      );
+      imagePickerResult = result?.xFiles ?? [];
+    }
 
-  if (imagePickerResult == null) return;
+    if (imagePickerResult == null) return;
 
-  List<XFile> files = imagePickerResult is XFile
-      ? [imagePickerResult]
-      : List<XFile>.from(imagePickerResult);
+    List<XFile> files = imagePickerResult is XFile
+        ? [imagePickerResult]
+        : List<XFile>.from(imagePickerResult);
 
-  List<XFile> editedFiles = [];
+    List<XFile> editedFiles = [];
 
-  for (var file in files) {
-    Uint8List data = await file.readAsBytes();
-    Uint8List? editedImageBytes = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => Scaffold(
-          body: ProImageEditor.memory(
-            data,
-            callbacks: ProImageEditorCallbacks(
-              onImageEditingComplete: (Uint8List bytes) async {
-                Navigator.pop(context, bytes);
-              },
+    for (var file in files) {
+      Uint8List data = await file.readAsBytes();
+      Uint8List? editedImageBytes = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            body: ProImageEditor.memory(
+              data,
+              callbacks: ProImageEditorCallbacks(
+                onImageEditingComplete: (Uint8List bytes) async {
+                  Navigator.pop(context, bytes);
+                },
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    if (editedImageBytes != null) {
-      final tempDir = Directory.systemTemp;
-      final tempFile = await File(
-        '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
-      ).create();
-      await tempFile.writeAsBytes(editedImageBytes);
-      editedFiles.add(XFile(tempFile.path));
-    } else {
-      editedFiles.add(file);
+      if (editedImageBytes != null) {
+        final tempDir = Directory.systemTemp;
+        final tempFile = await File(
+          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
+        ).create();
+        await tempFile.writeAsBytes(editedImageBytes);
+        editedFiles.add(XFile(tempFile.path));
+      } else {
+        editedFiles.add(file);
+      }
+    }
+
+    if (context.mounted) {
+      await processImagePickerResult(
+        context: context,
+        imagePickerResult: editedFiles,
+      );
     }
   }
-
-  if (context.mounted) {
-    await processImagePickerResult(
-      context: context,
-      imagePickerResult: editedFiles,
-    );
-  }
-}
 
 
   void removeImage(int index) {
@@ -373,33 +363,11 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   Widget buildImage(Map imageMap) {
-    if (!['png', 'jpg', 'jpeg', 'webp'].contains(imageMap['extension'])) {
-      return Container(
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          imageMap['extension'].toUpperCase(),
-          style: TextStyle(
-            color: resolveColor('t2'),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
-    }
-
-    if (imageMap['localPath'] != null) {
-      return kIsWeb
-          ? Image.network(imageMap['localPath'], fit: BoxFit.cover)
-          : Image.file(File(imageMap['localPath']), fit: BoxFit.cover);
-    }
-
-    return MiNetworkImage.internal(
+    return ImagePickerUtil.buildImage(
+      imageMap,
       cubit: cubit,
       widgetArgs: widgetArgs,
-      imageUrl: imageMap['s3Path'],
+      resolveColor: resolveColor,
     );
   }
 
@@ -509,78 +477,17 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   Widget _buildMaxSizeLabel(BuildContext context) {
-    var resolvedMaxUploadSize = resolveParam(widget.maxUploadSize);
-    if (resolvedMaxUploadSize != null) {
-      String label = 'Maximum upload size: ';
-      RegExp regex = RegExp(r'([.]*0)(?!.*\d)');
-      if (resolvedMaxUploadSize >= 1024) {
-        String sizeStr = (resolvedMaxUploadSize / 1024)
-            .toStringAsFixed(1)
-            .replaceAll(regex, '');
-        label += '$sizeStr MB';
-      } else {
-        String sizeStr =
-            resolvedMaxUploadSize.toStringAsFixed(1).replaceAll(regex, '');
-        label += '$sizeStr KB';
-      }
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              color: resolveColor('t3'),
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
-      );
-    }
-    return const SizedBox.shrink();
+    return ImagePickerUtil.buildMaxSizeLabel(
+      maxUploadSize: resolveParam(widget.maxUploadSize),
+      resolveColor: resolveColor,
+    );
   }
 
   Widget _buildBottomPopUp(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.all(15),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            (!kIsWeb)
-                ? ListTile(
-                    leading: Icon(Icons.camera_alt_outlined,
-                        color: resolveColor('t1')),
-                    title: Text('Camera',
-                        style:
-                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
-                    onTap: () async {
-                      await pickImage(
-                          context: context, source: ImageSource.camera);
-                      if (context.mounted) GoRouter.of(context).pop();
-                    },
-                  )
-                : const SizedBox.shrink(),
-            (!kIsWeb)
-                ? const Divider(indent: 10, endIndent: 10, thickness: 1.5)
-                : const SizedBox.shrink(),
-            ListTile(
-              leading:
-                  Icon(Icons.add_photo_alternate_outlined, color: resolveColor('t1')),
-              title: Text('Gallery',
-                  style:
-                      TextStyle(fontSize: 17, color: resolveColor('t1'))),
-              onTap: () async {
-                await pickImage(context: context, source: ImageSource.gallery);
-                if (context.mounted) GoRouter.of(context).pop();
-              },
-            ),
-          ],
-        ),
-      ),
+    return ImagePickerUtil.buildBottomPopUp(
+      context: context,
+      resolveColor: resolveColor,
+      pickImage: pickImage,
     );
   }
 }

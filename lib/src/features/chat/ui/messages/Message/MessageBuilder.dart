@@ -90,6 +90,7 @@ class MessageBuilder implements IMiWidgetBuilder {
       delay: Param.nullable<int, int>(component['delay']),
       textStyle: Param.nullable<String, String>(component['textStyle']),
       maxLines: Param.nullable<int, int>(component['maxLines']),
+      images: Param.nullable<List, List>(component['images']),
     );
   }
 }

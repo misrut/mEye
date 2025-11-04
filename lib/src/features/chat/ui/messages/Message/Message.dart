@@ -4,6 +4,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
@@ -16,6 +17,7 @@ class Message extends MiStatelessWidget {
   final Param<int, int>? delay;
   final Param<String, String>? textStyle;
   final Param<int, int>? maxLines;
+  final Param<List, List>? images;
 
   const Message({
     super.key,
@@ -35,6 +37,7 @@ class Message extends MiStatelessWidget {
     required this.delay,
     this.textStyle,
     this.maxLines,
+    this.images,
   });
 
   const Message.empty({
@@ -55,6 +58,7 @@ class Message extends MiStatelessWidget {
     this.delay,
     this.textStyle,
     this.maxLines,
+    this.images,
   });
 
   dynamic getMessageData(String? key) {
@@ -178,52 +182,61 @@ class Message extends MiStatelessWidget {
     required bool sentByClient,
     required bool active,
   }) {
+    var resolvedImages = resolveParam(images);
+    var resolvedText = resolveParam(text);
+    bool hasImages = resolvedImages != null && resolvedImages.isNotEmpty;
+    bool hasText = resolvedText != null && resolvedText.isNotEmpty;
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (resolveParam(text) != null)
-              Container(
-                padding: sentByClient
-                    ? const EdgeInsets.fromLTRB(14, 10, 14, 14)
-                    : const EdgeInsets.fromLTRB(2, 0, 14, 10),
-                decoration: BoxDecoration(
-                  color: messageColor(sentByClient),
-                  // boxShadow: CustomTheme.shadow100,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(sentByClient ? 20 : 4),
-                    topRight: Radius.circular(sentByClient ? 4 : 20),
-                    bottomLeft: const Radius.circular(20),
-                    bottomRight: const Radius.circular(20),
+        return Container(
+          decoration: BoxDecoration(
+            color: messageColor(sentByClient),
+            borderRadius: BorderRadius.circular(20),
+            border: messageBorder(sentByClient),
+          ),
+          clipBehavior: Clip.antiAliasWithSaveLayer,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Display images FIRST (if present)
+              if (hasImages) _buildImages(resolvedImages),
+
+              // Display text (if present)
+              if (hasText)
+                Container(
+                  width: sentByClient ? null : double.infinity,
+                  padding: sentByClient
+                      ? EdgeInsets.fromLTRB(14, hasImages ? 8 : 14, 14, 14)
+                      : EdgeInsets.fromLTRB(14, hasImages ? 8 : 14, 14, 14),
+                  child: buildMessageBody(
+                    context: context,
+                    constraints: constraints,
+                    active: active,
+                    sentByClient: sentByClient,
                   ),
-                  border: messageBorder(sentByClient),
                 ),
-                child: buildMessageBody(
-                  context: context,
-                  constraints: constraints,
-                  active: active,
-                  sentByClient: sentByClient,
-                ),
+
+              // Cards section
+              Builder(
+                builder: (context) {
+                  Widget? cards = buildCards(
+                    context: context,
+                    active: active,
+                  );
+                  if (cards == null) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: EdgeInsets.only(
+                        top: resolveParam(text) != null ? 8 : 0, bottom: 4),
+                    child: cards,
+                  );
+                },
               ),
-            Builder(
-              builder: (context) {
-                Widget? cards = buildCards(
-                  context: context,
-                  active: active,
-                );
-                if (cards == null) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: EdgeInsets.only(
-                      top: resolveParam(text) != null ? 8 : 0, bottom: 4),
-                  child: cards,
-                );
-              },
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
@@ -288,5 +301,264 @@ class Message extends MiStatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildImages(List images) {
+    if (images.isEmpty) return const SizedBox.shrink();
+
+    // For single image
+    if (images.length == 1) {
+      String imageUrl = _getImageUrl(images[0]);
+      return Container(
+        constraints: const BoxConstraints(maxWidth: 300, maxHeight: 300),
+        child: MiNetworkImage.internal(
+          cubit: cubit,
+          widgetArgs: widgetArgs,
+          imageUrl: imageUrl,
+        ),
+      );
+    }
+
+    // For multiple images - improved grid layout (show up to 6 images)
+    List displayImages = images.take(6).toList();
+    int imageCount = displayImages.length;
+
+    return Container(
+      padding: const EdgeInsets.all(8),
+      child: _buildImageGrid(displayImages, imageCount),
+    );
+  }
+
+  Widget _buildImageGrid(List images, int count) {
+    if (count == 2) {
+      // 2 images side by side
+      return Row(
+        children: images.map((img) {
+          String imageUrl = _getImageUrl(img);
+          return Expanded(
+            child: Container(
+              height: 150,
+              margin: const EdgeInsets.symmetric(horizontal: 2),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              child: MiNetworkImage.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                imageUrl: imageUrl,
+              ),
+            ),
+          );
+        }).toList(),
+      );
+    } else if (count == 3) {
+      // 3 images: 2 on top, 1 on bottom
+      return Column(
+        children: [
+          Row(
+            children: images.take(2).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 120,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          Container(
+            height: 120,
+            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: MiNetworkImage.internal(
+              cubit: cubit,
+              widgetArgs: widgetArgs,
+              imageUrl: _getImageUrl(images[2]),
+            ),
+          ),
+        ],
+      );
+    } else if (count == 4) {
+      // 4 images: 2x2 grid
+      return Column(
+        children: [
+          Row(
+            children: images.take(2).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 120,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          Row(
+            children: images.skip(2).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 120,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      );
+    } else if (count == 5) {
+      // 5 images: 3 on top, 2 on bottom
+      return Column(
+        children: [
+          Row(
+            children: images.take(3).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 100,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          Row(
+            children: images.skip(3).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 100,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      );
+    } else {
+      // 6+ images: 3x2 grid (showing first 6)
+      return Column(
+        children: [
+          Row(
+            children: images.take(3).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 100,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          Row(
+            children: images.skip(3).take(3).map((img) {
+              String imageUrl = _getImageUrl(img);
+              return Expanded(
+                child: Container(
+                  height: 100,
+                  margin:
+                      const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: MiNetworkImage.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    imageUrl: imageUrl,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      );
+    }
+  }
+
+  String _getImageUrl(dynamic imageData) {
+    if (imageData is Map) {
+      // For S3 images, construct public URL from s3Path
+      String s3Path = imageData['s3Path'] ?? '';
+      if (s3Path.isNotEmpty) {
+        // Construct public S3 URL (without /assets/img/ since it's S3)
+        return 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
+      }
+
+      // Fallback to signed URL if no s3Path
+      String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
+      return ImageUrlUtil.resolve(
+          url: fallbackUrl,
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
+    } else if (imageData is String) {
+      // Use ImageUrlUtil for string URLs
+      return ImageUrlUtil.resolve(
+          url: imageData,
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
+    }
+    return imageData.toString();
   }
 }
