@@ -153,21 +153,45 @@ class ImageUploadUtil {
         }
       }
       Map imageMap = getImageMapFromXFile(file);
-      String resolvedFolderPath = folderPath;
+      
+      // Resolve the folderPath template variables
+      String resolvedFolderPath = DataUtil.getValue(
+        key: folderPath,
+        data: cubit.state.data,
+        extraArgs: widgetArgs,
+        context: cubit.context,
+      ) as String? ?? folderPath;
+      
       String s3FileName =
           "${fileName ?? DateTime.now().millisecondsSinceEpoch}.${imageMap['extension']}";
       String s3Path = "$resolvedFolderPath/$s3FileName";
+      
+      // Resolve the s3Path template variables (in case s3FileName had templates)
+      String resolvedS3Path = DataUtil.getValue(
+        key: s3Path,
+        data: cubit.state.data,
+        extraArgs: widgetArgs,
+        context: cubit.context,
+      ) as String? ?? s3Path;
+      
       String contentType = MimeUtil.fromExtension(imageMap['extension']);
       String signedUrl = await getSignedUrl(
         signedUrlApi: signedUrlApi,
-        filePath: s3Path,
+        filePath: resolvedS3Path,
         contentType: contentType,
         cubit: cubit,
         widgetArgs: widgetArgs,
       );
       imageMap['s3FileName'] = s3FileName;
-      imageMap['s3Path'] = s3Path;
+      imageMap['s3Path'] = resolvedS3Path;
       imageMap['s3SignedUrl'] = signedUrl;
+      
+      // Extract base S3 URL from signed URL (everything before the '?')
+      String s3Url = signedUrl.contains('?') 
+          ? signedUrl.substring(0, signedUrl.indexOf('?'))
+          : signedUrl;
+      imageMap['s3Url'] = s3Url;
+      
       await uploadFileToS3(
         signedUrl: signedUrl,
         file: file,

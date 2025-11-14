@@ -75,11 +75,10 @@ class MiDropdown extends MiStatefulWidgetOld {
 
   final StateVariable<PageState> status =
       const StateVariable('status', PageState.loading);
-  final StateVariable<List<Map>> dropdownItems =
-      const StateVariable('items', []);
+  final StateVariable<List> dropdownItems = const StateVariable('items', []);
   final StateVariable<Map?> selectedItem =
       const StateVariable('selectedItem', null);
-  final StateVariable<List<Map>> selectedItems =
+  final StateVariable<List> selectedItems =
       const StateVariable('selectedItems', []);
 
   @override
@@ -190,7 +189,14 @@ class MiDropdown extends MiStatefulWidgetOld {
         try {
           selectedItems = dropdownItems
               .where(
-                (element) => resolvedValue!.contains(element[valueKey]),
+                (element) =>
+                    resolvedValue!.contains(element[valueKey]) ||
+                    resolvedValue
+                        .where((e) =>
+                            (e is Map) &&
+                            (e[DataUtil.extractKey(key: itemValueKey?.value)] ==
+                                element[valueKey]))
+                        .isNotEmpty,
               )
               .toList();
         } catch (_) {}
