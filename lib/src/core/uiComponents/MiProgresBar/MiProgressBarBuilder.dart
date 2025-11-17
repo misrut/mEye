@@ -48,6 +48,7 @@ class MiProgressBarBuilder implements IMiWidgetBuilder {
       leadingValue: Param.nullable<double, num>(
           component['leadingValue'], DoubleHelper.get),
       center: Param.nullable<String, String>(component['center']),
+      animation: Param.nullable<bool, bool>(component['animation']),
     );
   }
 }
