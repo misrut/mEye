@@ -63,6 +63,7 @@ import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepositor
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
 import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
+import 'package:misrut_core/src/features/snackbar/actions/ThrowSnackBarError.dart';
 
 part 'MiState.dart';
 
@@ -118,16 +119,17 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   }
 
   void registerTextFieldController({
+    required String? textFieldKey,
     required String? key,
     required Map? widgetArgs,
   }) {
-    if (key == null) {
+    if (textFieldKey == null || key == null) {
       return;
     }
-    if (textFieldControllers.containsKey(key)) {
+    if (textFieldControllers.containsKey(textFieldKey)) {
       return;
     }
-    textFieldControllers[key] = TextEditingController(
+    textFieldControllers[textFieldKey] = TextEditingController(
         text: getData(key: key, widgetArgs: widgetArgs)?.toString());
   }
 
@@ -168,6 +170,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MathAction.actionType: MathAction(),
     UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction(),
     ExecuteJsonAction.actionType: ExecuteJsonAction(),
+    ThrowSnackBarError.actionType: ThrowSnackBarError(),
   };
 
   void initActionProcessors() {

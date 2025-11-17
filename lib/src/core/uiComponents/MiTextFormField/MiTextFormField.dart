@@ -186,6 +186,10 @@ class MiTextFormField extends MiStatelessWidget {
     return null;
   }
 
+  String getTextFieldKey() {
+    return "${getRawValue(value)}${widgetArgs?["keys"]?.toString() ?? ""}";
+  }
+
   @override
   Widget buildWidget(BuildContext context) {
     double resolvedFontSize = resolveParam(fontSize) ?? 15;
@@ -202,6 +206,7 @@ class MiTextFormField extends MiStatelessWidget {
     Color? resolvedFillColor = resolveParam(fillColor);
     var resolvedOnChangedAction = resolveParam(onChangedAction);
     cubit?.registerTextFieldController(
+      textFieldKey: getTextFieldKey(),
       key: getRawValue(value),
       widgetArgs: widgetArgs,
     );
@@ -247,9 +252,9 @@ class MiTextFormField extends MiStatelessWidget {
             ),
           ),
         TextFormField(
-          key: Key("textFormField${resolveParam(label).hashCode}"),
+          key: Key("textFormField${resolveParam(label)}${widgetArgs?.toString()}"),
           controller:
-              controller ?? cubit?.textFieldControllers[getRawValue(value)],
+              controller ?? cubit?.textFieldControllers[getTextFieldKey()],
           enabled: resolvedEnabled,
           // initialValue: resolvedInitialValue,
           cursorColor: resolveColor('accent'),
