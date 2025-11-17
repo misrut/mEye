@@ -37,6 +37,7 @@ class MiDatePickerBuilder implements IMiWidgetBuilder {
           Param.nullable<double, num>(component['height'], DoubleHelper.get),
       label: Param.nullable(component['label']),
       labelBehavior: Param.nullable(component['labelBehavior']),
+      dateDisplayFormat: Param.nullable(component['dateDisplayFormat']),
       value: Param.nullable(component['value']),
       valueType: Param.nullable(component['valueType']),
       keyboardType:
