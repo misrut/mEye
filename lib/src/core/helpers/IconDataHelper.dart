@@ -82,6 +82,7 @@ class IconDataHelper {
       "info" => Icons.info,
       "star" => Icons.star,
       "error_outline" => Icons.error_outline,
+      "skip_next_outlined" => Icons.skip_next_outlined,
       _ => null,
     };
   }
