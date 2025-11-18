@@ -30,6 +30,10 @@ class ListManipulatorAction extends MiAction {
           list: list,
           item: action['item'],
         ),
+      'remove' => remove(
+          list: list,
+          item: action['item'],
+        ),
       _ => null
     };
     updateValue(
@@ -54,8 +58,20 @@ class ListManipulatorAction extends MiAction {
     required dynamic item,
   }) {
     try {
-      list.add(item);
+      if (item is Map) {
+        list.add(Map.from(item));
+      } else {
+        list.add(item);
+      }
     } catch (_) {}
+    return list;
+  }
+
+  List remove({
+    required List list,
+    required dynamic item,
+  }) {
+    list.remove(item);
     return list;
   }
 
