@@ -153,7 +153,7 @@ class DefaultPageLayout extends PageLayout {
       floatingActionButtonList = floatingActionButtons;
     }
     return Scaffold(
-      key: Key(getRawValue(this.body).hashCode.toString()),
+      key: Key(resolve(this.body).hashCode.toString()),
       backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
       floatingActionButton: floatingActionButtons == null
           ? null
