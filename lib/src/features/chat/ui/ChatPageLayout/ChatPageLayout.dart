@@ -62,14 +62,23 @@ class ChatPageLayout extends PageLayout {
   }
 
   // Image upload methods
-  String get imageStorageKey => "\${CHAT_UPLOADED_IMAGES}";
+  String get imageStorageKey {
+    var config = resolveParam(cameraConfig) ?? {};
+    String key = config['uploadedImagesPath'] ?? 'CHAT_UPLOADED_IMAGES';
+    // Ensure key has ${} prefix for proper cubit storage
+    if (!key.startsWith('\$')) {
+      key = '\${$key}';
+    }
+    return key;
+  }
 
   List get imageMaps {
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
     return images is List ? images : [];
   }
 
-  Future<void> pickImage({required BuildContext context, required ImageSource source}) async {
+  Future<void> pickImage(
+      {required BuildContext context, required ImageSource source}) async {
     var config = resolveParam(cameraConfig) ?? {};
     await ImagePickerUtil.pickImage(
       context: context,
@@ -225,7 +234,8 @@ class ChatPageLayout extends PageLayout {
                       color: resolveColor('white'),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.close, size: 16, color: resolveColor('red')),
+                    child:
+                        Icon(Icons.close, size: 16, color: resolveColor('red')),
                   ),
                 ),
               ),
@@ -684,13 +694,13 @@ class ChatPageLayout extends PageLayout {
       key: "\${_TEXT_FIELD_PROPS.label}",
       widgetArgs: null,
     );
-    
+
     // Calculate button conditions
     bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
     bool hasImages = imageMaps.isNotEmpty;
     bool canSend = hasImages || hasText;
     bool showMic = !hasText && micButton != null;
-    
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(19, 10, 19, 20),
       child: Row(
@@ -722,7 +732,7 @@ class ChatPageLayout extends PageLayout {
             ),
           ),
           const SizedBox(width: 8),
-          
+
           // Camera button - ALWAYS show if cameraConfig is provided (no other condition)
           if (resolveParam(cameraConfig) != null) ...[
             GestureDetector(
@@ -753,7 +763,7 @@ class ChatPageLayout extends PageLayout {
             ),
             const SizedBox(width: 8),
           ],
-          
+
           // Mic button - ONLY show when text field is EMPTY
           if (showMic) ...[
             Container(
@@ -768,13 +778,16 @@ class ChatPageLayout extends PageLayout {
             ),
             const SizedBox(width: 8),
           ],
-          
+
           // Send button - Show if text OR images exist
           if (canSend)
             InkWell(
               borderRadius: BorderRadius.circular(30),
               onTap: () {
-                (cubit as ChatCubit).handleTextInput();
+                (cubit as ChatCubit).handleTextInput(
+                  imageStorageKey: imageStorageKey,
+                  widgetArgs: widgetArgs,
+                );
               },
               child: Container(
                 decoration: BoxDecoration(

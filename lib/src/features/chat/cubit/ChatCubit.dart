@@ -15,6 +15,7 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/actions/ClearSuggestions.dart';
 import 'package:misrut_core/src/features/chat/actions/AddMessage.dart';
 import 'package:misrut_core/src/features/chat/actions/ClearTextField.dart';
+import 'package:misrut_core/src/features/chat/actions/ClearChatImages.dart';
 import 'package:misrut_core/src/features/chat/actions/InFlow.dart';
 import 'package:misrut_core/src/features/chat/actions/SelectSuggestion.dart';
 import 'package:misrut_core/src/features/chat/actions/SetSuggestions.dart';
@@ -96,6 +97,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       SelectSuggestionAction.actionType: const SelectSuggestionAction(),
       ClearSuggestionsAction.actionType: const ClearSuggestionsAction(),
       ClearTextFieldAction.actionType: const ClearTextFieldAction(),
+      ClearChatImagesAction.actionType: const ClearChatImagesAction(),
       InFlowAction.actionType: const InFlowAction(),
       UpdateInactiveIndexAction.actionType: const UpdateInactiveIndexAction(),
     };
@@ -549,11 +551,20 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     );
   }
 
-  FutureOr<void> handleTextInput() async {
+  FutureOr<void> handleTextInput({String? imageStorageKey, Map? widgetArgs}) async {
     String inputText = chatController.text;
     
-    // Get current images BEFORE clearing
-    List images = getData(key: "\${CHAT_UPLOADED_IMAGES}", widgetArgs: null) ?? [];
+    // Use provided key or fallback to default
+    String storageKey = imageStorageKey ?? "\${CHAT_UPLOADED_IMAGES}";
+    // Use provided widgetArgs or null (null means global scope)
+    Map? storageWidgetArgs = widgetArgs;
+    
+    // Get current images BEFORE clearing - use same widgetArgs as storage
+    List images = getData(key: storageKey, widgetArgs: storageWidgetArgs) ?? [];
+    
+    // ALWAYS clear images immediately when send is clicked, regardless of text or other conditions
+    // This ensures images are removed from UI even if message sending fails or returns early
+    updateData(key: storageKey, value: [], widgetArgs: storageWidgetArgs);
     
     String? textFieldNextAction =
         getData(key: "\${$textFieldPropsKey.nextAction}", widgetArgs: {});
@@ -602,10 +613,12 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     String textFieldValueKey =
         getData(key: "\${$textFieldPropsKey.value}", widgetArgs: {});
     
-    // IMMEDIATELY clear images and text
-    updateData(key: "\${CHAT_UPLOADED_IMAGES}", value: [], widgetArgs: null);
+    // Clear text field first
     chatController.clear();
     focusNode.unfocus();
+    
+    // Images are already cleared above (before any early returns)
+    // Now proceed with the rest of the actions
     invokeAction(
       action: [
         {
@@ -630,7 +643,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         },
         textFieldNextAction,
       ],
-      widgetArgs: {},
+      widgetArgs: storageWidgetArgs,
     );
   }
 
