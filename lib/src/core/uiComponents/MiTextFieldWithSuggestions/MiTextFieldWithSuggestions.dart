@@ -201,30 +201,41 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     if (!key.startsWith('\$')) {
       key = '\${$key}';
     }
-    print('🔑 DEBUG: Resolved imageStorageKey = $key');
     return key;
   }
 
   List get imageMaps {
-    print('🔍 DEBUG: imageMaps getter called');
-    print('🔍 DEBUG: imageStorageKey = $imageStorageKey');
-    print('🔍 DEBUG: cubit = $cubit');
-    print('🔍 DEBUG: widgetArgs = $widgetArgs');
-
-    // Try to get data directly from cubit state
-    if (cubit != null) {
-      print('🔍 DEBUG: cubit.state.data = ${cubit!.state.data}');
-      print('🔍 DEBUG: Looking for key "$imageStorageKey" in cubit state');
-      var directData = cubit!.state.data[imageStorageKey];
-      print('🔍 DEBUG: Direct data from state = $directData');
-    }
-
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
-    print('🔍 DEBUG: images from cubit.getData() = $images');
-    print('🔍 DEBUG: images is List = ${images is List}');
-    print(
-        '🔍 DEBUG: images length = ${images is List ? images.length : 'N/A'}');
-    return images is List ? images : [];
+    List currentImageMaps = images is List ? images : [];
+    
+    // Initialize from imagePath if storage is empty and imagePath exists
+    if (currentImageMaps.isEmpty) {
+      var config = resolveParam(cameraConfig) ?? {};
+      var imagePath = config['imagePath'];
+      if (imagePath != null) {
+        var resolvedImagePath = resolve(imagePath);
+        List initializedImageMaps = [];
+        if (resolvedImagePath is List) {
+          for (var path in resolvedImagePath) {
+            if (path is String) {
+              initializedImageMaps.add(ImageUploadUtil.getImageMapFromPath(path));
+            }
+          }
+        } else if (resolvedImagePath is String) {
+          initializedImageMaps.add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
+        }
+        if (initializedImageMaps.isNotEmpty) {
+          cubit?.updateData(
+            key: imageStorageKey,
+            value: initializedImageMaps,
+            widgetArgs: widgetArgs,
+          );
+          return initializedImageMaps;
+        }
+      }
+    }
+    
+    return currentImageMaps;
   }
 
   Future<void> pickImage(
@@ -244,26 +255,16 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     required BuildContext context,
     required dynamic imagePickerResult,
   }) async {
-    print('🚀 DEBUG: processImagePickerResult called');
-    print('🚀 DEBUG: imagePickerResult = $imagePickerResult');
-    print(
-        '🚀 DEBUG: imagePickerResult type = ${imagePickerResult.runtimeType}');
     try {
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
-        print('🚀 DEBUG: Converted single XFile to list');
       }
       if (imagePickerResult == null || imagePickerResult is! List) {
-        print('🚀 DEBUG: No valid images to process, returning');
         return;
       }
-      print('🚀 DEBUG: Processing ${imagePickerResult.length} images');
       List updatedImageMaps = List.from(imageMaps);
-      print(
-          '🚀 DEBUG: Current imageMaps before processing = $updatedImageMaps');
       List imagesToUpload = [];
       var config = resolveParam(cameraConfig) ?? {};
-      print('🚀 DEBUG: cameraConfig = $config');
       var resolvedMaxUploadSize = config['maxUploadSize']?.toDouble();
       for (var xFile in imagePickerResult) {
         // Validate max upload size
@@ -283,31 +284,17 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         imagesToUpload.add(xFile);
         var imageMap = ImageUploadUtil.getImageMapFromXFile(xFile);
         updatedImageMaps.add(imageMap);
-        print('🚀 DEBUG: Added imageMap = $imageMap');
       }
-      print('🚀 DEBUG: imagesToUpload.length = ${imagesToUpload.length}');
-      print('🚀 DEBUG: updatedImageMaps before upload = $updatedImageMaps');
       if (imagesToUpload.isNotEmpty && context.mounted) {
         if (!(config['allowMultiple'] ?? true)) {
           updatedImageMaps = [updatedImageMaps.last];
-          print(
-              '🚀 DEBUG: Single image mode, updatedImageMaps = $updatedImageMaps');
         }
-        print(
-            '🚀 DEBUG: Storing initial imageMaps with key = $imageStorageKey');
-        print('🚀 DEBUG: Storing value = $updatedImageMaps');
         cubit?.updateData(
           key: imageStorageKey,
           value: updatedImageMaps,
           widgetArgs: widgetArgs,
         );
-        print('🚀 DEBUG: Initial storage completed, checking cubit state...');
-        if (cubit != null) {
-          print(
-              '🚀 DEBUG: cubit.state.data after initial storage = ${cubit!.state.data}');
-        }
         // Upload images
-        print('🚀 DEBUG: Starting upload to S3...');
         List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
           imagesToUpload: imagesToUpload,
           folderPath: config['folderPath'] ?? '',
@@ -317,29 +304,19 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
           cubit: cubit!,
           widgetArgs: widgetArgs,
         );
-        print(
-            '🚀 DEBUG: Upload completed, uploadedImageMaps = $uploadedImageMaps');
         updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
-        print('🚀 DEBUG: After removing uploading items = $updatedImageMaps');
         for (int i = 0; i < uploadedImageMaps.length; i++) {
           uploadedImageMaps[i]['state'] = 'uploaded';
           updatedImageMaps.add(uploadedImageMaps[i]);
         }
-        print('🚀 DEBUG: Final updatedImageMaps = $updatedImageMaps');
         // Update imagePath
-        print('🚀 DEBUG: Storing final imageMaps with key = $imageStorageKey');
-        print('🚀 DEBUG: Final value to store = $updatedImageMaps');
         cubit?.updateData(
           key: imageStorageKey,
           value: updatedImageMaps,
           widgetArgs: widgetArgs,
         );
-        print('🚀 DEBUG: Final storage completed, checking cubit state...');
-        if (cubit != null) {
-          print(
-              '🚀 DEBUG: cubit.state.data after final storage = ${cubit!.state.data}');
-        }
-        print('🚀 DEBUG: Image storage completed!');
+        // Update imagePath if configured
+        updateImagePath(updatedImageMaps);
       }
     } catch (e) {
       if (cubit?.context.mounted ?? false) {
@@ -373,12 +350,41 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       value: updatedImageMaps,
       widgetArgs: widgetArgs,
     );
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    var config = resolveParam(cameraConfig) ?? {};
+    var imagePath = config['imagePath'];
+    if (imagePath == null) return;
+    
+    // imagePath should be a string key (raw value from config, not resolved)
+    String? imagePathKey;
+    if (imagePath is String) {
+      imagePathKey = imagePath;
+    } else {
+      // If it's not a string, try to convert it
+      imagePathKey = imagePath.toString();
+    }
+    
+    if (imagePathKey.isEmpty) return;
+    
+    // Ensure key has ${} prefix for proper cubit storage
+    if (!imagePathKey.startsWith('\$')) {
+      imagePathKey = '\${$imagePathKey}';
+    }
+    
+    ImagePickerUtil.updateImagePath(
+      imageMaps: imageMaps,
+      allowMultiple: config['allowMultiple'] ?? true,
+      cubit: cubit,
+      imagePathKey: imagePathKey,
+      widgetArgs: widgetArgs,
+      includeNotUploaded: includeNotUploaded,
+    );
   }
 
   Widget _buildUploadedImages() {
-    print('🖼️ DEBUG: _buildUploadedImages called');
-    print('🖼️ DEBUG: imageMaps.length = ${imageMaps.length}');
-    print('🖼️ DEBUG: imageMaps = $imageMaps');
     return SizedBox(
       height: 80,
       child: ListView.separated(
@@ -439,13 +445,8 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     return StreamBuilder(
       stream: cubit?.stream,
       builder: (context, snapshot) {
-        print('🔄 DEBUG: StreamBuilder rebuild triggered');
-        print('🔄 DEBUG: snapshot.hasData = ${snapshot.hasData}');
-        print('🔄 DEBUG: snapshot.data = ${snapshot.data}');
         var resolvedSuggestions = resolveParam(suggestions);
         List currentImageMaps = imageMaps;
-        print('🔄 DEBUG: currentImageMaps in buildWidget = $currentImageMaps');
-        print('🔄 DEBUG: currentImageMaps.length = ${currentImageMaps.length}');
         return Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

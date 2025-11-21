@@ -74,7 +74,38 @@ class ChatPageLayout extends PageLayout {
 
   List get imageMaps {
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
-    return images is List ? images : [];
+    List currentImageMaps = images is List ? images : [];
+
+    // Initialize from imagePath if storage is empty and imagePath exists
+    if (currentImageMaps.isEmpty) {
+      var config = resolveParam(cameraConfig) ?? {};
+      var imagePath = config['imagePath'];
+      if (imagePath != null) {
+        var resolvedImagePath = resolve(imagePath);
+        List initializedImageMaps = [];
+        if (resolvedImagePath is List) {
+          for (var path in resolvedImagePath) {
+            if (path is String) {
+              initializedImageMaps
+                  .add(ImageUploadUtil.getImageMapFromPath(path));
+            }
+          }
+        } else if (resolvedImagePath is String) {
+          initializedImageMaps
+              .add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
+        }
+        if (initializedImageMaps.isNotEmpty) {
+          cubit?.updateData(
+            key: imageStorageKey,
+            value: initializedImageMaps,
+            widgetArgs: widgetArgs,
+          );
+          return initializedImageMaps;
+        }
+      }
+    }
+
+    return currentImageMaps;
   }
 
   Future<void> pickImage(
@@ -154,6 +185,8 @@ class ChatPageLayout extends PageLayout {
           value: updatedImageMaps,
           widgetArgs: widgetArgs,
         );
+        // Update imagePath if configured
+        updateImagePath(updatedImageMaps);
       }
     } catch (e) {
       if (cubit?.context.mounted ?? false) {
@@ -186,6 +219,38 @@ class ChatPageLayout extends PageLayout {
       key: imageStorageKey,
       value: updatedImageMaps,
       widgetArgs: widgetArgs,
+    );
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    var config = resolveParam(cameraConfig) ?? {};
+    var imagePath = config['imagePath'];
+    if (imagePath == null) return;
+
+    // imagePath should be a string key (raw value from config, not resolved)
+    String? imagePathKey;
+    if (imagePath is String) {
+      imagePathKey = imagePath;
+    } else {
+      // If it's not a string, try to convert it
+      imagePathKey = imagePath.toString();
+    }
+
+    if (imagePathKey.isEmpty) return;
+
+    // Ensure key has ${} prefix for proper cubit storage
+    if (!imagePathKey.startsWith('\$')) {
+      imagePathKey = '\${$imagePathKey}';
+    }
+
+    ImagePickerUtil.updateImagePath(
+      imageMaps: imageMaps,
+      allowMultiple: config['allowMultiple'] ?? true,
+      cubit: cubit,
+      imagePathKey: imagePathKey,
+      widgetArgs: widgetArgs,
+      includeNotUploaded: includeNotUploaded,
     );
   }
 
