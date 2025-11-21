@@ -207,7 +207,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
   List get imageMaps {
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
     List currentImageMaps = images is List ? images : [];
-    
+
     // Initialize from imagePath if storage is empty and imagePath exists
     if (currentImageMaps.isEmpty) {
       var config = resolveParam(cameraConfig) ?? {};
@@ -218,11 +218,13 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         if (resolvedImagePath is List) {
           for (var path in resolvedImagePath) {
             if (path is String) {
-              initializedImageMaps.add(ImageUploadUtil.getImageMapFromPath(path));
+              initializedImageMaps
+                  .add(ImageUploadUtil.getImageMapFromPath(path));
             }
           }
         } else if (resolvedImagePath is String) {
-          initializedImageMaps.add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
+          initializedImageMaps
+              .add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
         }
         if (initializedImageMaps.isNotEmpty) {
           cubit?.updateData(
@@ -234,7 +236,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         }
       }
     }
-    
+
     return currentImageMaps;
   }
 
@@ -357,7 +359,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     var config = resolveParam(cameraConfig) ?? {};
     var imagePath = config['imagePath'];
     if (imagePath == null) return;
-    
+
     // imagePath should be a string key (raw value from config, not resolved)
     String? imagePathKey;
     if (imagePath is String) {
@@ -366,14 +368,14 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
       // If it's not a string, try to convert it
       imagePathKey = imagePath.toString();
     }
-    
+
     if (imagePathKey.isEmpty) return;
-    
+
     // Ensure key has ${} prefix for proper cubit storage
     if (!imagePathKey.startsWith('\$')) {
       imagePathKey = '\${$imagePathKey}';
     }
-    
+
     ImagePickerUtil.updateImagePath(
       imageMaps: imageMaps,
       allowMultiple: config['allowMultiple'] ?? true,
