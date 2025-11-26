@@ -34,6 +34,9 @@ class ListManipulatorAction extends MiAction {
           list: list,
           item: action['item'],
         ),
+      'getLastItem' => getLastItem(
+          list: list,
+        ),
       _ => null
     };
     updateValue(
@@ -73,6 +76,12 @@ class ListManipulatorAction extends MiAction {
   }) {
     list.remove(item);
     return list;
+  }
+
+  dynamic getLastItem({
+    required List list,
+  }) {
+    return list.lastOrNull;
   }
 
   // dynamic firstWhere({
