@@ -127,6 +127,20 @@ class MiRouter {
                   );
                 },
               ),
+              GoRoute(
+                name: "route4",
+                path: "/:route1/:route2/:route3/:route4",
+                builder: (context, state) {
+                  Map args = (state.extra as Map?) ?? {};
+                  args.addEntries(state.pathParameters.entries);
+                  args.addEntries(state.uri.queryParameters.entries);
+                  args['route'] = state.matchedLocation;
+                  return DefaultPage(
+                    key: Key(state.matchedLocation.toString()),
+                    pageArgs: args,
+                  );
+                },
+              ),
             ],
           ),
         ],
