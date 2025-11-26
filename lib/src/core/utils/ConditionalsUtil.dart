@@ -82,7 +82,7 @@ class ConditionalsUtil {
   }
 
   static dynamic _handleSwitch(dynamic param, Map cases) {
-    return cases[param.toString()];
+    return cases[param.toString()] ?? cases['default'];
   }
 }
 
