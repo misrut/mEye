@@ -65,7 +65,7 @@ class MiSnackBar {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: _getMargin(cubit.context),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: resolveColor('errorContainer'),
+        backgroundColor: resolveColor('surface'),
         duration: const Duration(seconds: 2),
         content: Row(
           children: [

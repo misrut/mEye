@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
@@ -8,6 +9,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 class MiDatePicker extends MiStatelessWidget {
   final Param<String, String>? format;
+  final Param<String, String>? dateDisplayFormat; 
   final Param<String, String>? label;
   final Param<String, String>? labelBehavior; // hide, separate, inline
   final Param<double, num>? fontSize;
@@ -43,6 +45,7 @@ class MiDatePicker extends MiStatelessWidget {
     super.width,
     super.height,
     this.format,
+    this.dateDisplayFormat,
     this.label,
     this.labelBehavior,
     this.fontSize,
@@ -76,6 +79,7 @@ class MiDatePicker extends MiStatelessWidget {
     List? margin,
     String? alignment,
     String? format,
+    String? dateDisplayFormat,
     String? label,
     String? labelBehavior,
     double? fontSize,
@@ -97,6 +101,7 @@ class MiDatePicker extends MiStatelessWidget {
     this.controller,
     this.focusNode,
   })  : format = Param(format),
+        dateDisplayFormat = Param(dateDisplayFormat),
         label = Param(label),
         labelBehavior = Param(labelBehavior),
         fontSize = Param(fontSize, DoubleHelper.get),
@@ -132,6 +137,10 @@ class MiDatePicker extends MiStatelessWidget {
   Locale get locale {
     String localeStr = formatToLocaleMap[resolveParam(format)] ?? 'en_GB';
     return Locale(localeStr.substring(0, 2), localeStr.substring(3, 5));
+  }
+
+  String formatDate(String date, String format) {
+    return DateFormat(format).format(DateTime.parse(date));
   }
 
   // String getFormattedDate(String date) {
@@ -215,7 +224,12 @@ class MiDatePicker extends MiStatelessWidget {
           stream: cubit?.stream,
           builder: (context, snapshot) {
             if (controller?.text != resolveParamToString(value)) {
-              controller?.text = resolveParamToString(value) ?? '';
+              String resolvedDateDisplayFormat = resolveParam(dateDisplayFormat) ?? 'dd-MM-yyyy';
+              if (resolveParamToString(value) != null) {
+                controller?.text = formatDate(resolveParamToString(value) ?? '', resolvedDateDisplayFormat);
+              } else {
+                controller?.text = '';
+              }
             }
             return Stack(
               children: [

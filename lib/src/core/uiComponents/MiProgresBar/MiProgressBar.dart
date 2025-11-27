@@ -12,6 +12,7 @@ class MiProgressBar extends MiStatelessWidget {
   final Param<double, num>? leadingValue;
   final Param<double, num>? trailingValue;
   final Param<String, String>? center;
+  final Param<bool, bool>? animation;
 
   const MiProgressBar(
       {super.key,
@@ -30,7 +31,8 @@ class MiProgressBar extends MiStatelessWidget {
       required this.progressColor,
       required this.trailingValue,
       required this.leadingValue,
-      required this.center});
+      required this.center,
+      required this.animation});
 
   double calculateFilledPercentage(
       double? leadingValue, double? trailingValue) {
@@ -55,25 +57,27 @@ class MiProgressBar extends MiStatelessWidget {
     final double filledPercentage =
         calculateFilledPercentage(leading, trailing);
 
-    // Get the width of the screen or parent widget
-    final double screenWidth = MediaQuery.of(context).size.width;
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        LinearPercentIndicator(
-          width:
-              screenWidth * 0.8, // Dynamic width based on 80% of screen width
-          lineHeight: resolveParam(lineHeight) ?? 24.0,
-          percent: filledPercentage,
-          backgroundColor: resolveParam(backgroundColor) ?? Colors.grey,
-          progressColor: resolveParam(progressColor) ?? Colors.green,
-          animation: true,
-          animationDuration: 1000,
-          center: Text(resolveParam(center) ?? ''),
-          barRadius: const Radius.circular(16),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double screenWidth = constraints.maxWidth;
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            LinearPercentIndicator(
+              width: screenWidth, // Dynamic width based on 80% of screen width
+              lineHeight: resolveParam(lineHeight) ?? 24.0,
+              percent: filledPercentage,
+              backgroundColor: resolveParam(backgroundColor) ?? Colors.grey,
+              progressColor: resolveParam(progressColor) ?? Colors.green,
+              animation: resolveParam(animation) ?? true,
+              animationDuration: 1000,
+              center: Text(resolveParam(center) ?? ''),
+              barRadius: const Radius.circular(16),
+              padding: EdgeInsets.zero,
+            ),
+          ],
+        );
+      }
     );
   }
 }

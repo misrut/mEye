@@ -20,7 +20,7 @@ class MiHeader extends MiStatelessWidget {
   final Param<FontWeight, int> titleWeight = const Param(
     'titleWeight',
     helper: FontWeightHelper.get,
-    defaultValue: 800,
+    defaultValue: 900,
   );
   final Param<Color, String> titleColor = const Param(
     'titleColor',
@@ -75,7 +75,7 @@ class MiHeader extends MiStatelessWidget {
   @override
   Widget buildWidget(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -88,7 +88,23 @@ class MiHeader extends MiStatelessWidget {
                   context,
                 ),
                 const SizedBox(width: 6),
-                // resolveParam(title) ?? const SizedBox.shrink(),
+                // MiText(
+                //   // text: title,
+                //   // margin: const Param([20, 0], EdgeInsetsHelper.get),
+                //   // size: const Param(24, DoubleHelper.get),
+                //   // weight: const Param(800, FontWeightHelper.get),
+                //   // color: Param('t1', cubit?.themeRepository.helper.get),
+                //   componentConfig: componentConfig.copyWith(
+                //     config: {
+                //       'text': resolveParam(title),
+                //       'size': resolveParam(titleSize),
+                //       'weight': resolveParam(titleWeight),
+                //       'color': resolveParam(titleColor),
+                //       'style': resolveParam(titleStyle),
+                //       'casing': resolveParam(titleCasing),
+                //     },
+                //   ),
+                // ),
                 const SizedBox(width: 6),
                 // const SizedBox(
                 //   height: 48,
