@@ -36,7 +36,7 @@ class NavigationAction extends MiAction {
             extra: pageArgs,
           );
         }
-        if (popData != null) {
+        if (popData != null && action['popDataKey'] != null) {
           updateValue(
             key: action['popDataKey'],
             value: popData,

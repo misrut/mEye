@@ -75,9 +75,11 @@ class MiTooltipButton extends MiStatelessWidget {
           if (resolvedHelperText != null && resolvedHelperText is String)
             const SizedBox(width: 4),
           if (resolvedHelperText != null && resolvedHelperText is String)
-            Text(
-              resolvedHelperText,
-              style: TextStyle(fontSize: resolvedFontSize),
+            Flexible(
+              child: Text(
+                resolvedHelperText,
+                style: TextStyle(fontSize: resolvedFontSize),
+              ),
             )
         ],
       ),

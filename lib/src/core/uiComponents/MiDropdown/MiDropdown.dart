@@ -68,7 +68,7 @@ class MiDropdown extends MiStatefulWidgetOld {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}";
+      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}${widgetArgs?["keys"]?.toString().hashCode ?? ""}";
 
   static const String valueKey = 'value';
   static const String displayKey = 'display';

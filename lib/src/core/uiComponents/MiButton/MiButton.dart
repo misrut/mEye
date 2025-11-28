@@ -16,6 +16,7 @@ class MiButton extends MiStatelessWidget {
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
   final Param<bool, bool> large = const Param('large');
+  final Param<bool, bool> enabled = const Param('enabled');
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<Color, String> onSurfaceColor = const Param('onSurfaceColor');
   static const String componentName = 'button';
@@ -46,6 +47,7 @@ class MiButton extends MiStatelessWidget {
       String? type,
       double? borderRadius,
       bool? large,
+      bool? enabled,
       String? borderColor,
       String? onSurfaceColor})
       : super(
@@ -65,6 +67,7 @@ class MiButton extends MiStatelessWidget {
               "type": type,
               "borderRadius": borderRadius,
               "large": large,
+              "enabled": enabled,
               "borderColor": borderColor,
               "onSurfaceColor": onSurfaceColor
             },
@@ -78,6 +81,7 @@ class MiButton extends MiStatelessWidget {
     required String? color,
     required String type,
     String? onSurfaceColor,
+    required bool enabled,
   }) {
     Widget? resolvedLabel;
     Map? textConfig = IMiWidgetBuilder.applyDefault(
@@ -87,7 +91,7 @@ class MiButton extends MiStatelessWidget {
         'size': getTextSize(large: large),
         'weight': 600,
         'color': getOnSurfaceColor(
-            color: color, onSurfaceColor: onSurfaceColor, type: type),
+            color: color, onSurfaceColor: onSurfaceColor, type: type, enabled: enabled),
       },
     );
     if (textConfig != null) {
@@ -100,7 +104,7 @@ class MiButton extends MiStatelessWidget {
       defaults: {
         'size': getIconSize(label: label, type: type, large: large),
         'color': getOnSurfaceColor(
-            color: color, onSurfaceColor: onSurfaceColor, type: type),
+            color: color, onSurfaceColor: onSurfaceColor, type: type, enabled: enabled),
       },
     );
     if (iconConfig != null) {
@@ -134,28 +138,29 @@ class MiButton extends MiStatelessWidget {
     var resolvedIcon = resolveParam(icon);
     var resolvedType = resolveParam(type) ?? "filled";
     var resolvedLarge = resolveParam(large) ?? false;
+    var resolvedEnabled = resolveParam(enabled) ?? true;
     var resolvedColor = getRawValue(color);
     var resolvedOnSurfaceColor = getRawValue(onSurfaceColor);
     return GestureDetector(
-      onTap: resolvedAction == null
-          ? null
-          : () {
+      onTap: resolvedEnabled && resolvedAction != null
+          ? () {
               cubit?.invokeAction(
                 action: resolvedAction,
                 widgetArgs: widgetArgs,
               );
-            },
+            }
+          : null,
       child: Container(
         decoration: BoxDecoration(
           color: resolveColor(
-              getSurfaceColor(color: resolvedColor, type: resolvedType)),
+              getSurfaceColor(color: resolvedColor, type: resolvedType, enabled: resolvedEnabled)),
           borderRadius: BorderRadius.circular(resolveParam(borderRadius) ??
               getBorderRadius(large: resolvedLarge) ??
               80),
           border: Border.all(
             color: resolveParam(borderColor) ??
                 resolveColor(
-                    getBorderColor(color: resolvedColor, type: resolvedType)) ??
+                    getBorderColor(color: resolvedColor, type: resolvedType, enabled: resolvedEnabled)) ??
                 Colors.transparent,
           ),
         ),
@@ -173,6 +178,7 @@ class MiButton extends MiStatelessWidget {
           type: resolvedType,
           color: resolvedColor,
           onSurfaceColor: resolvedOnSurfaceColor,
+          enabled: resolvedEnabled,
         ),
       ),
     );
@@ -216,7 +222,18 @@ class MiButton extends MiStatelessWidget {
   String? getSurfaceColor({
     required String? color,
     required String type,
+    required bool enabled,
   }) {
+    if (!enabled) {
+      return switch (type) {
+        'filled' => 'outlineVariant',
+        'outlined' => 'transparent',
+        'text' => 'transparent',
+        'elevated' => 'outlineVariant',
+        'tonal' => 'outlineVariant',
+        _ => null,
+      };
+    }
     return switch (type) {
       'filled' => color ?? 'accent',
       'outlined' => 'transparent',
@@ -230,7 +247,18 @@ class MiButton extends MiStatelessWidget {
   String? getBorderColor({
     required String? color,
     required String type,
+    required bool enabled,
   }) {
+    if (!enabled) {
+      return switch (type) {
+        'filled' => 'outlineVariant',
+        'outlined' => 'outlineVariant',
+        'text' => 'transparent',
+        'elevated' => 'transparent',
+        'tonal' => 'transparent',
+        _ => null,
+      };
+    }
     return switch (type) {
       'filled' => color ?? 'primary',
       'outlined' => color ?? 'accent',
@@ -245,7 +273,18 @@ class MiButton extends MiStatelessWidget {
     required String? color,
     required String? onSurfaceColor,
     required String type,
+    required bool enabled,
   }) {
+    if (!enabled) {
+      return switch (type) {
+        'filled' => 'white',
+        'outlined' => 'outlineVariant',
+        'text' => 'outlineVariant',
+        'elevated' => 'outlineVariant',
+        'tonal' => 'outlineVariant',
+        _ => null,
+      };
+    }
     return switch (type) {
       'filled' => onSurfaceColor ?? 't2',
       'outlined' => onSurfaceColor ?? color ?? 'accent',
