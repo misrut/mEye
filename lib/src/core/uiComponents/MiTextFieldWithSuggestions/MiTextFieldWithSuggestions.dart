@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -11,6 +13,8 @@ import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormFiel
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'dart:io';
+import 'dart:typed_data';
 
 class MiTextFieldWithSuggestions extends MiStatelessWidget {
   final Param<List, List> suggestions = const Param('suggestions');
@@ -240,17 +244,89 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
     return currentImageMaps;
   }
 
-  Future<void> pickImage(
-      {required BuildContext context, required ImageSource source}) async {
+  Future<void> pickImage({
+    required BuildContext context,
+    required ImageSource source,
+  }) async {
     var config = resolveParam(cameraConfig) ?? {};
-    await ImagePickerUtil.pickImage(
-      context: context,
-      source: source,
-      allowMultiple: config['allowMultiple'] ?? true,
-      allowedExtensions: config['allowedExtensions']?.cast<String>(),
-      maxUploadSize: config['maxUploadSize']?.toDouble(),
-      processImagePickerResult: processImagePickerResult,
-    );
+
+    // First, pick images using ImagePicker
+    final ImagePicker picker = ImagePicker();
+    dynamic imagePickerResult;
+    int? imageQuality;
+    double? maxHeight;
+    double? maxWidth;
+
+    if (config['maxUploadSize'] == null) {
+      imageQuality = 100;
+      maxHeight = 1000;
+      maxWidth = 1000;
+    }
+
+    if (source == ImageSource.camera) {
+      imagePickerResult = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth,
+      );
+    } else {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: config['allowedExtensions']?.cast<String>() ??
+            ['jpg', 'png', 'jpeg', 'webp'],
+        allowMultiple: config['allowMultiple'] ?? true,
+      );
+      imagePickerResult = result?.xFiles ?? [];
+    }
+
+    if (imagePickerResult == null) return;
+
+    // Convert to list of XFile
+    List<XFile> files = imagePickerResult is XFile
+        ? [imagePickerResult]
+        : List<XFile>.from(imagePickerResult);
+
+    // Edit each image using ProImageEditor
+    List<XFile> editedFiles = [];
+
+    for (var file in files) {
+      Uint8List data = await file.readAsBytes();
+      Uint8List? editedImageBytes = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            body: ProImageEditor.memory(
+              data,
+              callbacks: ProImageEditorCallbacks(
+                onImageEditingComplete: (Uint8List bytes) async {
+                  Navigator.pop(context, bytes);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      if (editedImageBytes != null) {
+        final tempDir = Directory.systemTemp;
+        final tempFile = await File(
+          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
+        ).create();
+        await tempFile.writeAsBytes(editedImageBytes);
+        editedFiles.add(XFile(tempFile.path));
+      } else {
+        editedFiles.add(file);
+      }
+    }
+
+    // Process the edited files
+    if (context.mounted) {
+      await processImagePickerResult(
+        context: context,
+        imagePickerResult: editedFiles,
+      );
+    }
   }
 
   Future<void> processImagePickerResult({
