@@ -157,7 +157,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         if (showMic) ...[
           Container(
             decoration: BoxDecoration(
-              color: resolveColor('accent'),
+              color: resolveColor('secondary'),
               shape: BoxShape.circle,
             ),
             height: 44,
@@ -180,7 +180,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
             },
             child: Container(
               decoration: BoxDecoration(
-                color: resolveColor('accent'),
+                color: resolveColor('secondary'),
                 shape: BoxShape.circle,
               ),
               clipBehavior: Clip.antiAliasWithSaveLayer,

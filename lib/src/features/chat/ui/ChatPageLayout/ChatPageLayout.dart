@@ -117,20 +117,20 @@ class ChatPageLayout extends PageLayout {
     required ImageSource source,
   }) async {
     var config = resolveParam(cameraConfig) ?? {};
-    
+
     // First, pick images using ImagePicker
     final ImagePicker picker = ImagePicker();
     dynamic imagePickerResult;
     int? imageQuality;
     double? maxHeight;
     double? maxWidth;
-    
+
     if (config['maxUploadSize'] == null) {
       imageQuality = 100;
       maxHeight = 1000;
       maxWidth = 1000;
     }
-    
+
     if (source == ImageSource.camera) {
       imagePickerResult = await picker.pickImage(
         source: ImageSource.camera,
