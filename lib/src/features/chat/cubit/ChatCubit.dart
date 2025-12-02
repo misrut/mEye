@@ -551,21 +551,18 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     );
   }
 
-  FutureOr<void> handleTextInput({String? imageStorageKey, Map? widgetArgs}) async {
+  FutureOr<void> handleTextInput(
+      {String? imageStorageKey, Map? widgetArgs}) async {
     String inputText = chatController.text;
-    
+
     // Use provided key or fallback to default
     String storageKey = imageStorageKey ?? "\${CHAT_UPLOADED_IMAGES}";
     // Use provided widgetArgs or null (null means global scope)
     Map? storageWidgetArgs = widgetArgs;
-    
+
     // Get current images BEFORE clearing - use same widgetArgs as storage
     List images = getData(key: storageKey, widgetArgs: storageWidgetArgs) ?? [];
-    
-    // ALWAYS clear images immediately when send is clicked, regardless of text or other conditions
-    // This ensures images are removed from UI even if message sending fails or returns early
-    updateData(key: storageKey, value: [], widgetArgs: storageWidgetArgs);
-    
+
     String? textFieldNextAction =
         getData(key: "\${$textFieldPropsKey.nextAction}", widgetArgs: {});
     if (textFieldNextAction == null) {
@@ -604,21 +601,25 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
                 "text": resolvedValidationMessage,
               }
             },
+            {
+              "actionType": "updateData",
+              "key": storageKey,
+              "value": [],
+            },
           ],
-          widgetArgs: {},
+          widgetArgs: storageWidgetArgs ?? {},
         );
         return;
       }
     }
     String textFieldValueKey =
         getData(key: "\${$textFieldPropsKey.value}", widgetArgs: {});
-    
+
     // Clear text field first
     chatController.clear();
     focusNode.unfocus();
-    
-    // Images are already cleared above (before any early returns)
-    // Now proceed with the rest of the actions
+
+    // Send message with images, then clear storage after message is sent
     invokeAction(
       action: [
         {
@@ -641,9 +642,14 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
             "images": images,
           }
         },
+        {
+          "actionType": "updateData",
+          "key": storageKey,
+          "value": [],
+        },
         textFieldNextAction,
       ],
-      widgetArgs: storageWidgetArgs,
+      widgetArgs: storageWidgetArgs ?? {},
     );
   }
 
