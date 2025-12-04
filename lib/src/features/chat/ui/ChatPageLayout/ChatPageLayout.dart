@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
@@ -14,6 +16,8 @@ import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
 import 'package:misrut_core/src/theme/theme.dart';
+import 'dart:io';
+import 'dart:typed_data';
 
 class ChatPageLayout extends PageLayout {
   final Param<Widget, Map> header = const Param('header', requiresBuild: true);
@@ -62,23 +66,135 @@ class ChatPageLayout extends PageLayout {
   }
 
   // Image upload methods
-  String get imageStorageKey => "\${CHAT_UPLOADED_IMAGES}";
+  String get imageStorageKey {
+    var config = resolveParam(cameraConfig) ?? {};
+    String key = config['uploadedImagesPath'] ?? 'CHAT_UPLOADED_IMAGES';
+    // Ensure key has ${} prefix for proper cubit storage
+    if (!key.startsWith('\$')) {
+      key = '\${$key}';
+    }
+    return key;
+  }
 
   List get imageMaps {
     var images = cubit?.getData(key: imageStorageKey, widgetArgs: widgetArgs);
-    return images is List ? images : [];
+    List currentImageMaps = images is List ? images : [];
+
+    // Initialize from imagePath if storage is empty and imagePath exists
+    if (currentImageMaps.isEmpty) {
+      var config = resolveParam(cameraConfig) ?? {};
+      var imagePath = config['imagePath'];
+      if (imagePath != null) {
+        var resolvedImagePath = resolve(imagePath);
+        List initializedImageMaps = [];
+        if (resolvedImagePath is List) {
+          for (var path in resolvedImagePath) {
+            if (path is String) {
+              initializedImageMaps
+                  .add(ImageUploadUtil.getImageMapFromPath(path));
+            }
+          }
+        } else if (resolvedImagePath is String) {
+          initializedImageMaps
+              .add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
+        }
+        if (initializedImageMaps.isNotEmpty) {
+          cubit?.updateData(
+            key: imageStorageKey,
+            value: initializedImageMaps,
+            widgetArgs: widgetArgs,
+          );
+          return initializedImageMaps;
+        }
+      }
+    }
+
+    return currentImageMaps;
   }
 
-  Future<void> pickImage({required BuildContext context, required ImageSource source}) async {
+  Future<void> pickImage({
+    required BuildContext context,
+    required ImageSource source,
+  }) async {
     var config = resolveParam(cameraConfig) ?? {};
-    await ImagePickerUtil.pickImage(
-      context: context,
-      source: source,
-      allowMultiple: config['allowMultiple'] ?? true,
-      allowedExtensions: config['allowedExtensions']?.cast<String>(),
-      maxUploadSize: config['maxUploadSize']?.toDouble(),
-      processImagePickerResult: processImagePickerResult,
-    );
+
+    // First, pick images using ImagePicker
+    final ImagePicker picker = ImagePicker();
+    dynamic imagePickerResult;
+    int? imageQuality;
+    double? maxHeight;
+    double? maxWidth;
+
+    if (config['maxUploadSize'] == null) {
+      imageQuality = 100;
+      maxHeight = 1000;
+      maxWidth = 1000;
+    }
+
+    if (source == ImageSource.camera) {
+      imagePickerResult = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth,
+      );
+    } else {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: config['allowedExtensions']?.cast<String>() ??
+            ['jpg', 'png', 'jpeg', 'webp'],
+        allowMultiple: config['allowMultiple'] ?? true,
+      );
+      imagePickerResult = result?.xFiles ?? [];
+    }
+
+    if (imagePickerResult == null) return;
+
+    // Convert to list of XFile
+    List<XFile> files = imagePickerResult is XFile
+        ? [imagePickerResult]
+        : List<XFile>.from(imagePickerResult);
+
+    // Edit each image using ProImageEditor
+    List<XFile> editedFiles = [];
+
+    for (var file in files) {
+      Uint8List data = await file.readAsBytes();
+      Uint8List? editedImageBytes = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            body: ProImageEditor.memory(
+              data,
+              callbacks: ProImageEditorCallbacks(
+                onImageEditingComplete: (Uint8List bytes) async {
+                  Navigator.pop(context, bytes);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      if (editedImageBytes != null) {
+        final tempDir = Directory.systemTemp;
+        final tempFile = await File(
+          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
+        ).create();
+        await tempFile.writeAsBytes(editedImageBytes);
+        editedFiles.add(XFile(tempFile.path));
+      } else {
+        editedFiles.add(file);
+      }
+    }
+
+    // Process the edited files
+    if (context.mounted) {
+      await processImagePickerResult(
+        context: context,
+        imagePickerResult: editedFiles,
+      );
+    }
   }
 
   Future<void> processImagePickerResult({
@@ -145,6 +261,8 @@ class ChatPageLayout extends PageLayout {
           value: updatedImageMaps,
           widgetArgs: widgetArgs,
         );
+        // Update imagePath if configured
+        updateImagePath(updatedImageMaps);
       }
     } catch (e) {
       if (cubit?.context.mounted ?? false) {
@@ -177,6 +295,38 @@ class ChatPageLayout extends PageLayout {
       key: imageStorageKey,
       value: updatedImageMaps,
       widgetArgs: widgetArgs,
+    );
+    updateImagePath(updatedImageMaps, includeNotUploaded: true);
+  }
+
+  void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
+    var config = resolveParam(cameraConfig) ?? {};
+    var imagePath = config['imagePath'];
+    if (imagePath == null) return;
+
+    // imagePath should be a string key (raw value from config, not resolved)
+    String? imagePathKey;
+    if (imagePath is String) {
+      imagePathKey = imagePath;
+    } else {
+      // If it's not a string, try to convert it
+      imagePathKey = imagePath.toString();
+    }
+
+    if (imagePathKey.isEmpty) return;
+
+    // Ensure key has ${} prefix for proper cubit storage
+    if (!imagePathKey.startsWith('\$')) {
+      imagePathKey = '\${$imagePathKey}';
+    }
+
+    ImagePickerUtil.updateImagePath(
+      imageMaps: imageMaps,
+      allowMultiple: config['allowMultiple'] ?? true,
+      cubit: cubit,
+      imagePathKey: imagePathKey,
+      widgetArgs: widgetArgs,
+      includeNotUploaded: includeNotUploaded,
     );
   }
 
@@ -225,7 +375,8 @@ class ChatPageLayout extends PageLayout {
                       color: resolveColor('white'),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.close, size: 16, color: resolveColor('red')),
+                    child:
+                        Icon(Icons.close, size: 16, color: resolveColor('red')),
                   ),
                 ),
               ),
@@ -684,13 +835,13 @@ class ChatPageLayout extends PageLayout {
       key: "\${_TEXT_FIELD_PROPS.label}",
       widgetArgs: null,
     );
-    
+
     // Calculate button conditions
     bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
     bool hasImages = imageMaps.isNotEmpty;
     bool canSend = hasImages || hasText;
     bool showMic = !hasText && micButton != null;
-    
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(19, 10, 19, 20),
       child: Row(
@@ -722,7 +873,7 @@ class ChatPageLayout extends PageLayout {
             ),
           ),
           const SizedBox(width: 8),
-          
+
           // Camera button - ALWAYS show if cameraConfig is provided (no other condition)
           if (resolveParam(cameraConfig) != null) ...[
             GestureDetector(
@@ -753,7 +904,7 @@ class ChatPageLayout extends PageLayout {
             ),
             const SizedBox(width: 8),
           ],
-          
+
           // Mic button - ONLY show when text field is EMPTY
           if (showMic) ...[
             Container(
@@ -768,13 +919,16 @@ class ChatPageLayout extends PageLayout {
             ),
             const SizedBox(width: 8),
           ],
-          
+
           // Send button - Show if text OR images exist
           if (canSend)
             InkWell(
               borderRadius: BorderRadius.circular(30),
               onTap: () {
-                (cubit as ChatCubit).handleTextInput();
+                (cubit as ChatCubit).handleTextInput(
+                  imageStorageKey: imageStorageKey,
+                  widgetArgs: widgetArgs,
+                );
               },
               child: Container(
                 decoration: BoxDecoration(

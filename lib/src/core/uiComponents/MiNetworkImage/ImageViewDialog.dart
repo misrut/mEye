@@ -9,11 +9,13 @@ class ImageViewDialog extends StatefulWidget {
   final List<String> imageList;
   final MiCubit? cubit;
   final int initialIndex;
+  final int initialIndex;
 
   const ImageViewDialog({
     super.key,
     required this.imageList,
     required this.cubit,
+    this.initialIndex = 0,
     this.initialIndex = 0,
   });
 
@@ -22,6 +24,7 @@ class ImageViewDialog extends StatefulWidget {
 }
 
 class _ImageViewDialogState extends State<ImageViewDialog> {
+  late final PageController _controller;
   late final PageController _controller;
   double position = 0;
   String _baseUrl = "";
