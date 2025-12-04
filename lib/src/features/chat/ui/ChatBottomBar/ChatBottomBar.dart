@@ -6,10 +6,12 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
 class ChatBottomBar extends MiStatelessWidget {
-  final Param<Widget, dynamic> micButton = const Param('micButton', requiresBuild: true);
+  final Param<Widget, dynamic> micButton =
+      const Param('micButton', requiresBuild: true);
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
   final Param<String, String> label = const Param('label');
-  final Param<String, String> textFieldValue = const Param('textFieldValue');
+  final Param<String, String> textFieldValue =
+      const Param('textFieldValue', requiresBuild: true);
   final Param<dynamic, dynamic> pageContext = const Param('pageContext');
 
   static const String componentName = 'chatBottomBar';
@@ -29,15 +31,16 @@ class ChatBottomBar extends MiStatelessWidget {
     var resolvedLabel = resolveParam(label) ?? 'Ask me anything, search!';
     var textValue = resolveParam(textFieldValue) ?? '';
     bool hasText = textValue.trim().isNotEmpty;
-    
+
     // Properly resolve the mic button as a Widget
     Widget? micButtonWidget = resolveParam(micButton);
-    
+
     return Stack(
       fit: StackFit.loose,
       children: [
         Container(
-          margin: const EdgeInsets.only(right: 110), // Always reserve space for both buttons
+          margin: const EdgeInsets.only(
+              right: 110), // Always reserve space for both buttons
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -115,6 +118,7 @@ class ChatBottomBar extends MiStatelessWidget {
       ],
     );
   }
+
   Widget _buildButtons() {
     var buttons = resolveParam(this.buttons);
     if (buttons == null) return const SizedBox.shrink();
