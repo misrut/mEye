@@ -237,7 +237,7 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       if (isVideo) {
         imagePickerResult = await picker.pickVideo(
           source: ImageSource.camera,
-          maxDuration: const Duration(minutes: 10),
+          maxDuration: const Duration(minutes: 1),
         );
       } else {
         imagePickerResult = await picker.pickImage(
