@@ -4,18 +4,17 @@ import 'package:flutter/scheduler.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:video_player/video_player.dart';
+import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
 class ImageViewDialog extends StatefulWidget {
   final List<String> imageList;
   final MiCubit? cubit;
-  final int initialIndex;
   final int initialIndex;
 
   const ImageViewDialog({
     super.key,
     required this.imageList,
     required this.cubit,
-    this.initialIndex = 0,
     this.initialIndex = 0,
   });
 
@@ -24,7 +23,6 @@ class ImageViewDialog extends StatefulWidget {
 }
 
 class _ImageViewDialogState extends State<ImageViewDialog> {
-  late final PageController _controller;
   late final PageController _controller;
   double position = 0;
   String _baseUrl = "";
@@ -52,12 +50,9 @@ class _ImageViewDialogState extends State<ImageViewDialog> {
     try {
       final dynamic cubitDynamic = widget.cubit;
       final dynamic apiRepo = cubitDynamic.apiRepository;
-      
+
       String? foundUrl;
-
-      try { foundUrl = apiRepo.baseUrl; } catch (_) {}
-      
-
+      try { foundUrl = apiRepo.baseUrl; } catch (_) {}      
       if (foundUrl == null) {
          try { foundUrl = apiRepo.s3Url; } catch (_) {}
       }
@@ -117,7 +112,6 @@ class _ImageViewDialogState extends State<ImageViewDialog> {
               final path = widget.imageList[index];
 
               if (isVideoFile(path)) {
-                // If lookup somehow failed, resolveUrl handles empty baseUrl gracefully
                 final fullUrl = ImageUrlUtil.resolve(url: path, baseUrl: _baseUrl);
 
                 return Center(
@@ -258,27 +252,5 @@ class _SimpleVideoPlayerState extends State<SimpleVideoPlayer> {
         ),
       ),
     );
-  }
-}
-
-class ImageUrlUtil {
-  static String resolve({required String url, required String baseUrl}) {
-    if (url.startsWith('http')) {
-      return url;
-    }
-    
-    if (baseUrl.isEmpty) return url;
-
-    // Clean slashes
-    if (baseUrl.endsWith('/')) baseUrl = baseUrl.substring(0, baseUrl.length - 1);
-    if (url.startsWith('/')) url = url.substring(1);
-
-    // If using AWS/S3 URL directly, append path
-    if (baseUrl.contains('s3') || baseUrl.contains('amazonaws')) {
-       return '$baseUrl/$url';
-    }
-    
-    // Default fallback for custom domains
-    return '$baseUrl/assets/img/$url';
   }
 }
