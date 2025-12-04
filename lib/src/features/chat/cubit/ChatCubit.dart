@@ -15,7 +15,6 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/actions/ClearSuggestions.dart';
 import 'package:misrut_core/src/features/chat/actions/AddMessage.dart';
 import 'package:misrut_core/src/features/chat/actions/ClearTextField.dart';
-import 'package:misrut_core/src/features/chat/actions/ClearChatImages.dart';
 import 'package:misrut_core/src/features/chat/actions/InFlow.dart';
 import 'package:misrut_core/src/features/chat/actions/SelectSuggestion.dart';
 import 'package:misrut_core/src/features/chat/actions/SetSuggestions.dart';
@@ -97,7 +96,6 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       SelectSuggestionAction.actionType: const SelectSuggestionAction(),
       ClearSuggestionsAction.actionType: const ClearSuggestionsAction(),
       ClearTextFieldAction.actionType: const ClearTextFieldAction(),
-      ClearChatImagesAction.actionType: const ClearChatImagesAction(),
       InFlowAction.actionType: const InFlowAction(),
       UpdateInactiveIndexAction.actionType: const UpdateInactiveIndexAction(),
     };
