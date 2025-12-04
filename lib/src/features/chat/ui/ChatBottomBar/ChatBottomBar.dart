@@ -6,11 +6,12 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
 class ChatBottomBar extends MiStatelessWidget {
-  final Param<dynamic, String> micButton =
+  final Param<Widget, dynamic> micButton =
       const Param('micButton', requiresBuild: true);
   final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
   final Param<String, String> label = const Param('label');
-  final Param<String, String> textFieldValue = const Param('textFieldValue');
+  final Param<String, String> textFieldValue =
+      const Param('textFieldValue', requiresBuild: true);
   final Param<dynamic, dynamic> pageContext = const Param('pageContext');
 
   static const String componentName = 'chatBottomBar';
@@ -27,15 +28,19 @@ class ChatBottomBar extends MiStatelessWidget {
       : super(componentConfig: componentConfig);
 
   Widget _buildMessageSend() {
-    var micButton = resolveParam(this.micButton);
-    EdgeInsets? micMargin;
-    if (micButton != null) micMargin = const EdgeInsets.only(right: 110);
     var resolvedLabel = resolveParam(label) ?? 'Ask me anything, search!';
+    var textValue = resolveParam(textFieldValue) ?? '';
+    bool hasText = textValue.trim().isNotEmpty;
+
+    // Properly resolve the mic button as a Widget
+    Widget? micButtonWidget = resolveParam(micButton);
+
     return Stack(
       fit: StackFit.loose,
       children: [
         Container(
-          margin: micMargin ?? const EdgeInsets.only(right: 60),
+          margin: const EdgeInsets.only(
+              right: 110), // Always reserve space for both buttons
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
@@ -59,57 +64,54 @@ class ChatBottomBar extends MiStatelessWidget {
         ),
         Container(
           alignment: Alignment.centerRight,
+          height: 50, // Fixed height
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              if (micButton != null)
+              if (!hasText && micButtonWidget != null)
                 Container(
                   decoration: BoxDecoration(
                     color: resolveColor('accent'),
                     shape: BoxShape.circle,
-                    // boxShadow: customBoxShadow,
                   ),
                   height: 50,
                   width: 50,
-                  alignment: Alignment.centerRight,
-                  child: micButton,
+                  child: micButtonWidget,
                 ),
-              const SizedBox(width: 5),
-              InkWell(
-                borderRadius: BorderRadius.circular(30),
-                onTap: () {
-                  // (cubit as ChatCubit).handleTextInput();
-                  cubit?.invokeAction(
-                    action: [
-                      {
-                        'actionType': 'navigate',
-                        'navigationType': 'push',
-                        'pageUrl': '/chatbot',
-                        'refresh': true,
-                        'pageArgs': {
-                          'FQ': resolveParam(textFieldValue),
-                          'PAGE_CONTEXT': resolveParam(pageContext),
-                        },
-                      }
-                    ],
-                    widgetArgs: widgetArgs,
-                  );
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: resolveColor('secondary50'),
-                    shape: BoxShape.circle,
-                    // boxShadow: customBoxShadow,
-                  ),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  height: 50,
-                  width: 50,
-                  child: Icon(
-                    Icons.send,
-                    color: resolveColor('t2'),
+              if (hasText)
+                InkWell(
+                  borderRadius: BorderRadius.circular(30),
+                  onTap: () {
+                    cubit?.invokeAction(
+                      action: [
+                        {
+                          'actionType': 'navigate',
+                          'navigationType': 'push',
+                          'pageUrl': '/chatbot',
+                          'refresh': true,
+                          'pageArgs': {
+                            'FQ': resolveParam(textFieldValue),
+                            'PAGE_CONTEXT': resolveParam(pageContext),
+                          },
+                        }
+                      ],
+                      widgetArgs: widgetArgs,
+                    );
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: resolveColor('secondary50'),
+                      shape: BoxShape.circle,
+                    ),
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    height: 50,
+                    width: 50,
+                    child: Icon(
+                      Icons.send,
+                      color: resolveColor('t2'),
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
