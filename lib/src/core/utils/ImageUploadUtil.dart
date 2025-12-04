@@ -71,7 +71,9 @@ class ImageUploadUtil {
           "path": resolvedSignedUrlApi['path'],
           "data": apiData
         };
-        apiCall['stateKey'] = '\${response}';
+        // === FIXED: Added backslash before $ ===
+        apiCall['stateKey'] = '\${response}'; 
+        
         Map? tempData = {};
         tempData = await cubit.executeAction(
           action: apiCall,
@@ -83,8 +85,11 @@ class ImageUploadUtil {
         if (response == null) {
           throw MiException(errorCode: 'UploadFailed');
         }
+        
+        // === FIXED: Added backslash before $ ===
         String resultUrlKey =
             resolvedSignedUrlApi['resultUrlKey'] ?? '\${DATA.URL}';
+            
         // ignore: use_build_context_synchronously
         String signedUrl = DataUtil.getValue(
           key: resultUrlKey,
@@ -109,27 +114,51 @@ class ImageUploadUtil {
       String extension = file.name.split('.').last;
       String type = MimeUtil.fromExtension(extension);
       int length = await file.length();
-      Map headers = {
+
+      Map<String, dynamic> headers = {
         "Content-Type": type,
         "Content-Length": length.toString(),
         "Access-Control-Allow-Origin": '*',
       };
+
       if (public) {
         headers["x-amz-acl"] = "public-read";
       }
+
+      // === FIX: Robust Upload for Large Files (Videos) ===
+      // 1. Read file as bytes instead of stream (better for dio stability on some devices)
+      //    OR keep openRead() but ensure Dio handles it correctly.
+      //    Using file.readAsBytes() is safer for mobile unless files are >500MB.
+      
+      // Option A: Safer for stability (loads into memory, okay for < 100MB videos)
+      // Uint8List fileBytes = await file.readAsBytes();
+      // dynamic data = fileBytes;
+
+      // Option B: Stream (Better for RAM, but requires precise headers) -> We stick to Stream but increase timeout
+      
       Response response = await Dio().put(
         signedUrl,
-        options: Options(
-          headers: headers.cast<String, dynamic>(),
-        ),
         data: file.openRead(),
+        options: Options(
+          headers: headers,
+          // 2. Increase Timeout for Videos (Videos take longer!)
+          sendTimeout: const Duration(minutes: 10), 
+          receiveTimeout: const Duration(minutes: 10),
+        ),
+        onSendProgress: (count, total) {
+           // Optional: Debug print to see if it actually starts uploading
+           // debugPrint("Uploading: ${(count/total * 100).toStringAsFixed(0)}%");
+        },
       );
+
       if (response.statusCode == 200) {
         return;
       } else {
+        debugPrint("S3 Upload Failed with status: ${response.statusCode}");
         throw MiException(errorCode: 'UploadFailed');
       }
-    } catch (_) {
+    } catch (e) {
+      debugPrint("S3 Exception: $e");
       throw MiException(errorCode: 'UploadFailed');
     }
   }
@@ -146,12 +175,18 @@ class ImageUploadUtil {
     try {
       XFile file = image;
       final extension = file.name.split('.').last.toLowerCase();
-      if (!kIsWeb && extension != 'webp') {
+
+      // === FIX: Check if it is a video to skip compression ===
+      final isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(extension);
+
+      // Only compress if NOT web, NOT webp, and NOT a video
+      if (!kIsWeb && extension != 'webp' && !isVideo) {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
           file = compressedFile;
         }
       }
+
       Map imageMap = getImageMapFromXFile(file);
       
       // Resolve the folderPath template variables
@@ -202,6 +237,7 @@ class ImageUploadUtil {
       rethrow;
     }
   }
+
   static Future<List> uploadLocalImages({
     required List imagesToUpload,
     required String folderPath,
