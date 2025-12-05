@@ -64,6 +64,7 @@ import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
 import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 import 'package:misrut_core/src/features/snackbar/actions/ThrowSnackBarError.dart';
+import 'package:misrut_core/src/core/actions/PickContactAction.dart';
 
 part 'MiState.dart';
 
@@ -171,6 +172,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction(),
     ExecuteJsonAction.actionType: ExecuteJsonAction(),
     ThrowSnackBarError.actionType: ThrowSnackBarError(),
+    PickContactAction.actionType: PickContactAction(),
   };
 
   void initActionProcessors() {
