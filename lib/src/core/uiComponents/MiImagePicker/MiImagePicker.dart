@@ -1,19 +1,26 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart'; // Required for kIsWeb
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart'; // Required for GoRouter
 import 'package:image_picker/image_picker.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:pro_image_editor/pro_image_editor.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
+
+// Misrut Core Imports
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
-import 'package:pro_image_editor/pro_image_editor.dart';
-import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'dart:io';
-import 'dart:typed_data';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -56,6 +63,12 @@ class MiImagePicker extends MiStatefulWidget {
 class _MiImagePickerState extends MiState<MiImagePicker> {
   List imageMaps = [];
 
+  // Helper to check if a file is a video based on extension
+  bool isVideoFile(String path) {
+    final ext = path.split('.').last.toLowerCase();
+    return ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(ext);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -77,6 +90,8 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     required dynamic imagePickerResult,
   }) async {
     try {
+      if (!mounted) return; // Check if widget is active
+
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
@@ -92,12 +107,13 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         if (resolvedMaxUploadSize != null) {
           double sizeInKb = await (xFile as XFile).length() / 1024;
           if (sizeInKb > resolvedMaxUploadSize) {
-            Future.delayed(const Duration(milliseconds: 200)).then((value) {
+            if (mounted) {
               MiSnackBar.showErrorSnackBar(
                 cubit: cubit!,
-                message: 'File exceeds max upload size!',
+                message:
+                    'File too large! Max: ${(resolvedMaxUploadSize / 1024).toStringAsFixed(1)}MB',
               );
-            });
+            }
             continue;
           }
         }
@@ -105,18 +121,27 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         updatedImageMaps.add(ImageUploadUtil.getImageMapFromXFile(xFile));
       }
 
-      if (imagesToUpload.isNotEmpty && context.mounted) {
+      if (imagesToUpload.isNotEmpty) {
         if (!resolvedAllowMultiple) {
           updatedImageMaps = [updatedImageMaps.last];
         }
-        setState(() {
-          imageMaps = updatedImageMaps;
-        });
 
-        // Compress images to WebP
+        if (mounted) {
+          setState(() {
+            imageMaps = updatedImageMaps;
+          });
+        }
+
+        // Compress images (Skip Videos)
         for (int i = 0; i < imagesToUpload.length; i++) {
           final xFile = imagesToUpload[i];
           final originalFile = File(xFile.path);
+
+          if (isVideoFile(xFile.path)) {
+            debugPrint("Video detected, skipping compression: ${xFile.path}");
+            continue;
+          }
+
           final webpPath =
               '${originalFile.parent.path}/${DateTime.now().millisecondsSinceEpoch}.webp';
 
@@ -133,16 +158,14 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
 
             if (webpFile != null) {
               imagesToUpload[i] = XFile(webpFile.path);
-              debugPrint("Compressed image saved: ${webpFile.path}");
-            } else {
-              debugPrint("Compression failed, using original: ${originalFile.path}");
             }
           } catch (e) {
-            debugPrint("Compression error: $e");
+            debugPrint("Compression warning: $e");
           }
         }
       }
 
+      // Perform Upload
       List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
         imagesToUpload: imagesToUpload,
         folderPath: resolveParam(widget.folderPath) ?? '',
@@ -152,6 +175,9 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
         cubit: cubit!,
         widgetArgs: widgetArgs,
       );
+
+      // === CRITICAL FIX: Check mounted before updating UI after async upload ===
+      if (!mounted) return;
 
       updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
       for (int i = 0; i < uploadedImageMaps.length; i++) {
@@ -163,14 +189,18 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       setState(() {
         imageMaps = updatedImageMaps;
       });
-    } catch (e) {
-      if (cubit?.context.mounted ?? false) {
-        Future.delayed(const Duration(milliseconds: 200)).then((value) {
-          MiSnackBar.showErrorSnackBar(
-            cubit: cubit!,
-            message: 'Upload failed, please try again!',
-          );
+    } catch (e, stackTrace) {
+      debugPrint("UPLOAD ERROR: $e");
+      debugPrint("Stack: $stackTrace");
+
+      if (mounted) {
+        setState(() {
+          imageMaps.removeWhere((map) => map['state'] == 'uploading');
         });
+        MiSnackBar.showErrorSnackBar(
+          cubit: cubit!,
+          message: 'Upload failed: $e',
+        );
       }
     }
   }
@@ -189,6 +219,7 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   Future<void> pickImage({
     required BuildContext context,
     required ImageSource source,
+    bool isVideo = false,
   }) async {
     final ImagePicker picker = ImagePicker();
     dynamic imagePickerResult;
@@ -203,17 +234,25 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     }
 
     if (source == ImageSource.camera) {
-      imagePickerResult = await picker.pickImage(
-        source: ImageSource.camera,
-        imageQuality: imageQuality,
-        maxHeight: maxHeight,
-        maxWidth: maxWidth,
-      );
+      if (isVideo) {
+        imagePickerResult = await picker.pickVideo(
+          source: ImageSource.camera,
+          maxDuration: const Duration(minutes: 1),
+        );
+      } else {
+        imagePickerResult = await picker.pickImage(
+          source: ImageSource.camera,
+          imageQuality: imageQuality,
+          maxHeight: maxHeight,
+          maxWidth: maxWidth,
+        );
+      }
     } else {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
-        allowedExtensions: resolveParam(widget.allowedExtensions)?.cast<String>() ??
-            ['jpg', 'png', 'jpeg', 'webp'],
+        allowedExtensions:
+            resolveParam(widget.allowedExtensions)?.cast<String>() ??
+                ['jpg', 'png', 'jpeg', 'webp', 'mp4', 'mov', 'avi', 'mkv'],
         allowMultiple: resolvedAllowMultiple,
       );
       imagePickerResult = result?.xFiles ?? [];
@@ -228,6 +267,11 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
     List<XFile> editedFiles = [];
 
     for (var file in files) {
+      if (isVideoFile(file.path)) {
+        editedFiles.add(file);
+        continue;
+      }
+
       Uint8List data = await file.readAsBytes();
       Uint8List? editedImageBytes = await Navigator.push(
         context,
@@ -264,7 +308,6 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
       );
     }
   }
-
 
   void removeImage(int index) {
     List updatedImageMaps = imageMaps;
@@ -313,6 +356,7 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
                         clipBehavior: Clip.antiAliasWithSaveLayer,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade200,
                         ),
                         child: Stack(
                           children: <Widget>[
@@ -363,11 +407,63 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   Widget buildImage(Map imageMap) {
-    return ImagePickerUtil.buildImage(
-      imageMap,
+    // 1. Determine Extension safely
+    String extension = imageMap['extension'] ?? '';
+    final String? s3Path = imageMap['s3Path'];
+    final String? localPath = imageMap['localPath'];
+
+    // If local extension is missing, guess from the S3 URL
+    if ((extension.isEmpty || extension == 'bin') && s3Path != null) {
+      extension = s3Path.split('.').last;
+    }
+
+    // 2. CHECK FOR VIDEO
+    // We use isVideoFile logic here manually to check extension
+    final lowerExt = extension.toLowerCase();
+    final isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(lowerExt);
+
+    if (isVideo) {
+      // Determine which path to use (Local takes priority for faster preview)
+      final path = localPath ?? s3Path;
+
+      if (path != null) {
+        return VideoThumbnailWidget(
+          path: path,
+          isLocal: localPath != null,
+        );
+      }
+    }
+
+    // 3. Handle Local Preview (Image)
+    if (localPath != null) {
+      return kIsWeb
+          ? Image.network(localPath, fit: BoxFit.cover)
+          : Image.file(File(localPath), fit: BoxFit.cover);
+    }
+
+    // 4. Handle Unsupported Formats (Text fallback)
+    if (!['png', 'jpg', 'jpeg', 'webp'].contains(lowerExt)) {
+      return Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          extension.toUpperCase(),
+          style: TextStyle(
+            color: resolveColor('t2'),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      );
+    }
+
+    // 5. Render Server Image
+    return MiNetworkImage.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      resolveColor: resolveColor,
+      imageUrl: s3Path,
     );
   }
 
@@ -419,8 +515,9 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
               ),
             ),
           ],
-        ),)
-      );
+        ),
+      ),
+    );
   }
 
   Widget _buildTaggingButton(BuildContext context) {
@@ -472,8 +569,9 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
             const SizedBox(width: 4),
             Icon(Icons.add, size: 22, color: resolveColor('primary')),
           ],
-        ),)
-      );
+        ),
+      ),
+    );
   }
 
   Widget _buildMaxSizeLabel(BuildContext context) {
@@ -484,10 +582,164 @@ class _MiImagePickerState extends MiState<MiImagePicker> {
   }
 
   Widget _buildBottomPopUp(BuildContext context) {
-    return ImagePickerUtil.buildBottomPopUp(
-      context: context,
-      resolveColor: resolveColor,
-      pickImage: pickImage,
+    return Card(
+      margin: const EdgeInsets.all(15),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            (!kIsWeb)
+                ? ListTile(
+                    leading: Icon(Icons.camera_alt_outlined,
+                        color: resolveColor('t1')),
+                    title: Text('Camera (Photo)',
+                        style:
+                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      pickImage(context: context, source: ImageSource.camera);
+                    },
+                  )
+                : const SizedBox.shrink(),
+            (!kIsWeb)
+                ? ListTile(
+                    leading: Icon(Icons.videocam_outlined,
+                        color: resolveColor('t1')),
+                    title: Text('Camera (Video)',
+                        style:
+                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      pickImage(
+                          context: context,
+                          source: ImageSource.camera,
+                          isVideo: true);
+                    },
+                  )
+                : const SizedBox.shrink(),
+            (!kIsWeb)
+                ? const Divider(indent: 10, endIndent: 10, thickness: 1.5)
+                : const SizedBox.shrink(),
+            ListTile(
+              leading: Icon(Icons.add_photo_alternate_outlined,
+                  color: resolveColor('t1')),
+              title: Text('Gallery',
+                  style:
+                      TextStyle(fontSize: 17, color: resolveColor('t1'))),
+              onTap: () {
+                GoRouter.of(context).pop();
+                pickImage(context: context, source: ImageSource.gallery);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class VideoThumbnailWidget extends StatefulWidget {
+  final String path;
+  final bool isLocal;
+
+  const VideoThumbnailWidget(
+      {super.key, required this.path, required this.isLocal});
+
+  @override
+  State<VideoThumbnailWidget> createState() => _VideoThumbnailWidgetState();
+}
+
+class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
+  Uint8List? _thumbnailBytes;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _generateThumbnail();
+  }
+
+  Future<void> _generateThumbnail() async {
+    try {
+      if (kIsWeb) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+
+      // Skip Remote URLs (S3) to prevent "setDataSource failed" crashes
+      if (!widget.isLocal) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+
+      final uint8list = await VideoThumbnail.thumbnailData(
+        video: widget.path,
+        imageFormat: ImageFormat.JPEG,
+        maxWidth: 200,
+        quality: 50,
+        timeMs: 1000,
+      );
+
+      if (mounted) {
+        setState(() {
+          _thumbnailBytes = uint8list;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      debugPrint("Error generating thumbnail: $e");
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Container(
+        color: Colors.grey.shade200,
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    }
+
+    if (_thumbnailBytes != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.memory(
+            _thumbnailBytes!,
+            fit: BoxFit.cover,
+          ),
+          Center(
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.5),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.play_arrow,
+                  color: Colors.white, size: 20),
+            ),
+          ),
+        ],
+      );
+    }
+
+    // Fallback if thumbnail fails (or if S3 video where we skipped generation)
+    return Container(
+      color: Colors.grey.shade100,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.videocam, size: 30, color: Colors.grey),
+            const SizedBox(height: 4),
+            const Text("VIDEO",
+                style: TextStyle(fontSize: 10, color: Colors.grey)),
+          ],
+        ),
+      ),
     );
   }
 }
