@@ -16,15 +16,25 @@ class PickContactAction extends MiAction {
     Map data,
   ) async {
     if (await FlutterContacts.requestPermission()) {
-      
+    
       final Contact? contact = await FlutterContacts.openExternalPick();
 
       if (contact != null) {
         String name = contact.displayName;
         String phone = "";
+
         if (contact.phones.isNotEmpty) {
-          phone = contact.phones.first.number;
+          String rawPhone = contact.phones.first.number;
+
+          String digits = rawPhone.replaceAll(RegExp(r'[^\d]'), '');
+
+          if (digits.length >= 10) {
+            phone = digits.substring(digits.length - 10);
+          } else {
+            phone = digits; 
+          }
         }
+
         if (action['nameKey'] != null) {
           updateValue(
             key: action['nameKey'],
@@ -34,7 +44,6 @@ class PickContactAction extends MiAction {
           );
         }
 
-        // 4. Update Phone in Data (if key provided in action)
         if (action['phoneKey'] != null) {
           updateValue(
             key: action['phoneKey'],
@@ -46,7 +55,6 @@ class PickContactAction extends MiAction {
       }
     }
 
-    // 5. Return the modified data map so the Cubit can emit the new state
     return data;
   }
 }
