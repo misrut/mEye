@@ -62,6 +62,7 @@ class InFlowAction extends MiAction {
     return null;
   }
 
+
   @override
   Future<Map> execute(
     MiCubit cubit,
@@ -130,6 +131,83 @@ class InFlowAction extends MiAction {
               normalizedImages, // Pass imageMaps array, just like chatPageLayout
         }
       });
+    }
+
+    // Clear uploadedImages after processing to hide preview
+    // Check common storage keys and clear them if they contain the processed images
+    if (normalizedImages != null && normalizedImages.isNotEmpty) {
+      List<String> possibleKeys = [
+        'uploadedImages',
+        'CHAT_UPLOADED_IMAGES',
+        '_UPLOADED_IMAGES',
+        'UPLOADED_IMAGES',
+      ];
+
+      // Get the s3Paths that were processed
+      List<String> processedS3Paths = normalizedImages
+          .map((img) => img['s3Path']?.toString())
+          .where((path) => path != null && path.isNotEmpty)
+          .cast<String>()
+          .toList();
+
+      if (processedS3Paths.isNotEmpty) {
+        // Check each possible key and clear if it contains the processed images
+        for (String key in possibleKeys) {
+          String storageKey = key.startsWith('\$') ? key : '\${$key}';
+          dynamic storedImages =
+              cubit.getData(key: storageKey, widgetArgs: widgetArgs);
+
+          if (storedImages is List && storedImages.isNotEmpty) {
+            // Check if any stored image matches the processed s3Paths
+            bool hasMatch = storedImages.any((storedImg) {
+              if (storedImg is Map) {
+                String? storedS3Path = storedImg['s3Path']?.toString();
+                return storedS3Path != null &&
+                    processedS3Paths.contains(storedS3Path);
+              }
+              return false;
+            });
+
+            if (hasMatch) {
+              actionsToExecute.add({
+                "actionType": "updateData",
+                "key": storageKey,
+                "value": [],
+              });
+              // Also clear direct key in state.data
+              if (cubit.state.data.containsKey(key)) {
+                cubit.updateData(
+                    key: storageKey, value: [], widgetArgs: widgetArgs);
+              }
+              break; // Only clear one key (the first match)
+            }
+          } else {
+            // Also check direct key in state.data (for pageArgs data)
+            if (cubit.state.data.containsKey(key)) {
+              dynamic directValue = cubit.state.data[key];
+              if (directValue is List && directValue.isNotEmpty) {
+                bool hasMatch = directValue.any((storedImg) {
+                  if (storedImg is Map) {
+                    String? storedS3Path = storedImg['s3Path']?.toString();
+                    return storedS3Path != null &&
+                        processedS3Paths.contains(storedS3Path);
+                  }
+                  return false;
+                });
+
+                if (hasMatch) {
+                  actionsToExecute.add({
+                    "actionType": "updateData",
+                    "key": storageKey,
+                    "value": [],
+                  });
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
     }
 
     actionsToExecute.add(nextAction);
