@@ -180,7 +180,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
             },
             child: Container(
               decoration: BoxDecoration(
-                color: resolveColor('secondary'),
+                color: resolveColor('secondary50'),
                 shape: BoxShape.circle,
               ),
               clipBehavior: Clip.antiAliasWithSaveLayer,
