@@ -683,32 +683,238 @@ class Message extends MiStatelessWidget {
     }
   }
 
+  /// Look up full imageMap from imageStorageKey by matching s3Path
+  /// Uses the same logic as handleTextInput() in ChatPageLayout
+  /// Searches through common storage keys and also recursively searches state.data
+  String? _lookupS3UrlFromStorage(String s3Path) {
+    debugPrint(
+        '🟠 [Message] _lookupS3UrlFromStorage() called for s3Path: $s3Path');
+
+    if (cubit == null) {
+      debugPrint('🟠 [Message] cubit is null, returning null');
+      return null;
+    }
+
+    if (s3Path.isEmpty) {
+      debugPrint('🟠 [Message] s3Path is empty, returning null');
+      return null;
+    }
+
+    // Common imageStorageKey names to check (same as handleTextInput uses)
+    // Also includes 'uploadedImages' which is commonly used in cameraConfig
+    List<String> possibleKeys = [
+      'uploadedImages', // Common key from cameraConfig['uploadedImagesPath']
+      'CHAT_UPLOADED_IMAGES',
+      '_UPLOADED_IMAGES',
+      'UPLOADED_IMAGES',
+    ];
+
+    // Try with current widgetArgs and with null (global scope)
+    List<Map?> widgetArgsToTry = [widgetArgs, null];
+
+    // First, try common hardcoded keys (fast path) - both as template keys and direct keys
+    for (String key in possibleKeys) {
+      debugPrint('🟠 [Message] Checking key: $key');
+
+      // Try as template key (${key})
+      String storageKey = key.startsWith('\$') ? key : '\${$key}';
+      debugPrint('🟠 [Message] Trying template key: $storageKey');
+
+      for (Map? args in widgetArgsToTry) {
+        debugPrint('🟠 [Message] Searching with widgetArgs: $args');
+        String? foundUrl = _searchInStorageKey(storageKey, s3Path, args);
+        if (foundUrl != null) {
+          debugPrint('🟠 [Message] ✅ Found URL via template key: $foundUrl');
+          return foundUrl;
+        }
+      }
+
+      // Also try as direct key in state.data (in case it's stored directly)
+      debugPrint('🟠 [Message] Trying direct key in state.data: $key');
+      dynamic directValue = cubit!.state.data[key];
+      debugPrint('🟠 [Message] Direct value type: ${directValue.runtimeType}');
+      debugPrint('🟠 [Message] Direct value: $directValue');
+
+      if (directValue is List) {
+        String? foundUrl = _searchInList(directValue, s3Path);
+        if (foundUrl != null) {
+          debugPrint('🟠 [Message] ✅ Found URL via direct key: $foundUrl');
+          return foundUrl;
+        }
+      }
+    }
+
+    // If not found in common keys, search recursively through state.data
+    // This handles cases where the storage key is configured differently
+    debugPrint(
+        '🟠 [Message] Not found in common keys, trying recursive search');
+    String? recursiveResult =
+        _searchRecursivelyInData(cubit!.state.data, s3Path, widgetArgsToTry);
+    debugPrint('🟠 [Message] Recursive search result: $recursiveResult');
+    return recursiveResult;
+  }
+
+  /// Search for imageMap in a list
+  String? _searchInList(List images, String s3Path) {
+    for (var img in images) {
+      if (img is Map && img['s3Path'] == s3Path) {
+        // Found matching imageMap, return s3Url if available
+        String? foundS3Url = img['s3Url'];
+        if (foundS3Url != null && foundS3Url.isNotEmpty) {
+          return foundS3Url;
+        }
+        // If s3Url not found, try extracting from s3SignedUrl
+        String? s3SignedUrl = img['s3SignedUrl'];
+        if (s3SignedUrl != null && s3SignedUrl.isNotEmpty) {
+          // Extract base URL from signed URL (everything before the '?')
+          try {
+            String cleanUrl = s3SignedUrl.contains('?')
+                ? s3SignedUrl.substring(0, s3SignedUrl.indexOf('?'))
+                : s3SignedUrl;
+            return cleanUrl;
+          } catch (e) {
+            // If parsing fails, return null to fall through
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  /// Search for imageMap in a specific storage key
+  String? _searchInStorageKey(String storageKey, String s3Path, Map? args) {
+    dynamic images = cubit!.getData(key: storageKey, widgetArgs: args);
+    if (images is List) {
+      return _searchInList(images, s3Path);
+    }
+    return null;
+  }
+
+  /// Recursively search through state.data to find any list containing imageMaps
+  /// This handles cases where storage key is configured differently
+  String? _searchRecursivelyInData(
+      dynamic data, String s3Path, List<Map?> widgetArgsToTry) {
+    if (data is Map) {
+      // Search through all values in the map
+      for (var value in data.values) {
+        if (value is List) {
+          // Check if this list contains imageMaps
+          for (var item in value) {
+            if (item is Map && item['s3Path'] == s3Path) {
+              // Found matching imageMap
+              String? foundS3Url = item['s3Url'];
+              if (foundS3Url != null && foundS3Url.isNotEmpty) {
+                return foundS3Url;
+              }
+              // Try extracting from s3SignedUrl
+              String? s3SignedUrl = item['s3SignedUrl'];
+              if (s3SignedUrl != null && s3SignedUrl.isNotEmpty) {
+                try {
+                  String cleanUrl = s3SignedUrl.contains('?')
+                      ? s3SignedUrl.substring(0, s3SignedUrl.indexOf('?'))
+                      : s3SignedUrl;
+                  return cleanUrl;
+                } catch (e) {
+                  // Continue searching
+                }
+              }
+            }
+          }
+        } else if (value is Map) {
+          // Recursively search nested maps
+          String? found =
+              _searchRecursivelyInData(value, s3Path, widgetArgsToTry);
+          if (found != null) return found;
+        }
+      }
+    } else if (data is List) {
+      // Search through list items
+      for (var item in data) {
+        if (item is Map && item['s3Path'] == s3Path) {
+          String? foundS3Url = item['s3Url'];
+          if (foundS3Url != null && foundS3Url.isNotEmpty) {
+            return foundS3Url;
+          }
+          String? s3SignedUrl = item['s3SignedUrl'];
+          if (s3SignedUrl != null && s3SignedUrl.isNotEmpty) {
+            try {
+              String cleanUrl = s3SignedUrl.contains('?')
+                  ? s3SignedUrl.substring(0, s3SignedUrl.indexOf('?'))
+                  : s3SignedUrl;
+              return cleanUrl;
+            } catch (e) {
+              // Continue searching
+            }
+          }
+        } else if (item is Map || item is List) {
+          String? found =
+              _searchRecursivelyInData(item, s3Path, widgetArgsToTry);
+          if (found != null) return found;
+        }
+      }
+    }
+    return null;
+  }
+
   String _getImageUrl(dynamic imageData) {
+    debugPrint('🟡 [Message] _getImageUrl() called');
+    debugPrint('🟡 [Message] imageData type: ${imageData.runtimeType}');
+    debugPrint('🟡 [Message] imageData value: $imageData');
+
     if (imageData is Map) {
+      debugPrint('🟡 [Message] imageData is Map');
       // Prefer s3Url (public URL) if available - this is set during upload
       String s3Url = imageData['s3Url'] ?? '';
+      debugPrint('🟡 [Message] s3Url from imageData: "$s3Url"');
+
       if (s3Url.isNotEmpty) {
+        debugPrint('🟡 [Message] ✅ Returning s3Url: $s3Url');
         return s3Url;
       }
 
-      // Fallback: construct public URL from s3Path
+      // Fallback: look up full imageMap from imageStorageKey (same as handleTextInput)
       String s3Path = imageData['s3Path'] ?? '';
+      debugPrint('🟡 [Message] s3Path from imageData: "$s3Path"');
+
       if (s3Path.isNotEmpty) {
-        // Construct public S3 URL (without /assets/img/ since it's S3)
-        return 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
+        debugPrint('🟡 [Message] Attempting lookup for s3Path: $s3Path');
+        // Try to find s3Url from imageStorageKey
+        String? lookedUpS3Url = _lookupS3UrlFromStorage(s3Path);
+        debugPrint('🟡 [Message] Lookup result: $lookedUpS3Url');
+
+        if (lookedUpS3Url != null && lookedUpS3Url.isNotEmpty) {
+          debugPrint(
+              '🟡 [Message] ✅ Returning looked up s3Url: $lookedUpS3Url');
+          return lookedUpS3Url;
+        }
+
+        // Last resort: construct public S3 URL (should rarely be needed)
+        // Note: This still uses alpha, but only as absolute last resort
+        String fallbackUrl =
+            'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
+        debugPrint(
+            '🟡 [Message] ❌ FALLBACK: Using hardcoded alpha URL: $fallbackUrl');
+        return fallbackUrl;
       }
 
       // Fallback to signed URL if no s3Path
       String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
+      debugPrint(
+          '🟡 [Message] ❌ FALLBACK: Using s3SignedUrl or toString: $fallbackUrl');
       return ImageUrlUtil.resolve(
           url: fallbackUrl,
           baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
     } else if (imageData is String) {
+      debugPrint('🟡 [Message] imageData is String: $imageData');
       // Use ImageUrlUtil for string URLs
-      return ImageUrlUtil.resolve(
+      String resolved = ImageUrlUtil.resolve(
           url: imageData,
           baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
+      debugPrint('🟡 [Message] Resolved string URL: $resolved');
+      return resolved;
     }
+    debugPrint(
+        '🟡 [Message] ❌ FALLBACK: Returning toString(): ${imageData.toString()}');
     return imageData.toString();
   }
 
