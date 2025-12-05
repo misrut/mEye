@@ -687,18 +687,7 @@ class Message extends MiStatelessWidget {
   /// Uses the same logic as handleTextInput() in ChatPageLayout
   /// Searches through common storage keys and also recursively searches state.data
   String? _lookupS3UrlFromStorage(String s3Path) {
-    debugPrint(
-        '🟠 [Message] _lookupS3UrlFromStorage() called for s3Path: $s3Path');
-
-    if (cubit == null) {
-      debugPrint('🟠 [Message] cubit is null, returning null');
-      return null;
-    }
-
-    if (s3Path.isEmpty) {
-      debugPrint('🟠 [Message] s3Path is empty, returning null');
-      return null;
-    }
+    if (cubit == null || s3Path.isEmpty) return null;
 
     // Common imageStorageKey names to check (same as handleTextInput uses)
     // Also includes 'uploadedImages' which is commonly used in cameraConfig
@@ -714,44 +703,24 @@ class Message extends MiStatelessWidget {
 
     // First, try common hardcoded keys (fast path) - both as template keys and direct keys
     for (String key in possibleKeys) {
-      debugPrint('🟠 [Message] Checking key: $key');
-
       // Try as template key (${key})
       String storageKey = key.startsWith('\$') ? key : '\${$key}';
-      debugPrint('🟠 [Message] Trying template key: $storageKey');
-
       for (Map? args in widgetArgsToTry) {
-        debugPrint('🟠 [Message] Searching with widgetArgs: $args');
         String? foundUrl = _searchInStorageKey(storageKey, s3Path, args);
-        if (foundUrl != null) {
-          debugPrint('🟠 [Message] ✅ Found URL via template key: $foundUrl');
-          return foundUrl;
-        }
+        if (foundUrl != null) return foundUrl;
       }
 
       // Also try as direct key in state.data (in case it's stored directly)
-      debugPrint('🟠 [Message] Trying direct key in state.data: $key');
       dynamic directValue = cubit!.state.data[key];
-      debugPrint('🟠 [Message] Direct value type: ${directValue.runtimeType}');
-      debugPrint('🟠 [Message] Direct value: $directValue');
-
       if (directValue is List) {
         String? foundUrl = _searchInList(directValue, s3Path);
-        if (foundUrl != null) {
-          debugPrint('🟠 [Message] ✅ Found URL via direct key: $foundUrl');
-          return foundUrl;
-        }
+        if (foundUrl != null) return foundUrl;
       }
     }
 
     // If not found in common keys, search recursively through state.data
     // This handles cases where the storage key is configured differently
-    debugPrint(
-        '🟠 [Message] Not found in common keys, trying recursive search');
-    String? recursiveResult =
-        _searchRecursivelyInData(cubit!.state.data, s3Path, widgetArgsToTry);
-    debugPrint('🟠 [Message] Recursive search result: $recursiveResult');
-    return recursiveResult;
+    return _searchRecursivelyInData(cubit!.state.data, s3Path, widgetArgsToTry);
   }
 
   /// Search for imageMap in a list
@@ -857,66 +826,38 @@ class Message extends MiStatelessWidget {
   }
 
   String _getImageUrl(dynamic imageData) {
-    debugPrint('🟡 [Message] _getImageUrl() called');
-    debugPrint('🟡 [Message] imageData type: ${imageData.runtimeType}');
-    debugPrint('🟡 [Message] imageData value: $imageData');
-
     if (imageData is Map) {
-      debugPrint('🟡 [Message] imageData is Map');
       // Prefer s3Url (public URL) if available - this is set during upload
       String s3Url = imageData['s3Url'] ?? '';
-      debugPrint('🟡 [Message] s3Url from imageData: "$s3Url"');
-
       if (s3Url.isNotEmpty) {
-        debugPrint('🟡 [Message] ✅ Returning s3Url: $s3Url');
         return s3Url;
       }
 
       // Fallback: look up full imageMap from imageStorageKey (same as handleTextInput)
       String s3Path = imageData['s3Path'] ?? '';
-      debugPrint('🟡 [Message] s3Path from imageData: "$s3Path"');
-
       if (s3Path.isNotEmpty) {
-        debugPrint('🟡 [Message] Attempting lookup for s3Path: $s3Path');
         // Try to find s3Url from imageStorageKey
         String? lookedUpS3Url = _lookupS3UrlFromStorage(s3Path);
-        debugPrint('🟡 [Message] Lookup result: $lookedUpS3Url');
-
         if (lookedUpS3Url != null && lookedUpS3Url.isNotEmpty) {
-          debugPrint(
-              '🟡 [Message] ✅ Returning looked up s3Url: $lookedUpS3Url');
           return lookedUpS3Url;
         }
 
         // Last resort: construct public S3 URL (should rarely be needed)
         // Note: This still uses alpha, but only as absolute last resort
-        String fallbackUrl =
-            'https://misrut-menu-images-uat.s3.ap-south-1.amazonaws.com/$s3Path';
-        debugPrint(
-            '🟡 [Message] ❌ FALLBACK: Using hardcoded alpha URL: $fallbackUrl');
-        return fallbackUrl;
+        return 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
       }
 
       // Fallback to signed URL if no s3Path
       String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
-      debugPrint(
-          '🟡 [Message] ❌ FALLBACK: Using s3SignedUrl or toString: $fallbackUrl');
       return ImageUrlUtil.resolve(
           url: fallbackUrl,
-          baseUrl:
-              'https://misrut-menu-images-uat.s3.ap-south-1.amazonaws.com');
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
     } else if (imageData is String) {
-      debugPrint('🟡 [Message] imageData is String: $imageData');
       // Use ImageUrlUtil for string URLs
-      String resolved = ImageUrlUtil.resolve(
+      return ImageUrlUtil.resolve(
           url: imageData,
-          baseUrl:
-              'https://misrut-menu-images-uat.s3.ap-south-1.amazonaws.com');
-      debugPrint('🟡 [Message] Resolved string URL: $resolved');
-      return resolved;
+          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
     }
-    debugPrint(
-        '🟡 [Message] ❌ FALLBACK: Returning toString(): ${imageData.toString()}');
     return imageData.toString();
   }
 
