@@ -836,12 +836,6 @@ class ChatPageLayout extends PageLayout {
       widgetArgs: null,
     );
 
-    // Calculate button conditions
-    bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
-    bool hasImages = imageMaps.isNotEmpty;
-    bool canSend = hasImages || hasText;
-    bool showMic = !hasText && micButton != null;
-
     return Padding(
       padding: const EdgeInsets.fromLTRB(19, 10, 19, 20),
       child: Row(
@@ -905,45 +899,61 @@ class ChatPageLayout extends PageLayout {
             const SizedBox(width: 8),
           ],
 
-          // Mic button - ONLY show when text field is EMPTY
-          if (showMic) ...[
-            Container(
-              decoration: BoxDecoration(
-                color: resolveColor('secondary50'),
-                shape: BoxShape.circle,
-              ),
-              height: 50,
-              width: 50,
-              alignment: Alignment.center,
-              child: micButton,
-            ),
-            const SizedBox(width: 8),
-          ],
+          // Wrap mic and send buttons in ListenableBuilder to react to text changes
+          ListenableBuilder(
+            listenable: (cubit as ChatCubit).chatController,
+            builder: (context, _) {
+              // Calculate button conditions inside the builder
+              bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
+              bool hasImages = imageMaps.isNotEmpty;
+              bool canSend = hasImages || hasText;
+              bool showMic = !hasText && micButton != null;
 
-          // Send button - Show if text OR images exist
-          if (canSend)
-            InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () {
-                (cubit as ChatCubit).handleTextInput(
-                  imageStorageKey: imageStorageKey,
-                  widgetArgs: widgetArgs,
-                );
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  color: resolveColor('secondary50'),
-                  shape: BoxShape.circle,
-                ),
-                clipBehavior: Clip.antiAliasWithSaveLayer,
-                height: 50,
-                width: 50,
-                child: Icon(
-                  Icons.send,
-                  color: resolveColor('t2'),
-                ),
-              ),
-            ),
+              return Row(
+                children: [
+                  // Mic button - ONLY show when text field is EMPTY
+                  if (showMic) ...[
+                    Container(
+                      decoration: BoxDecoration(
+                        color: resolveColor('secondary50'),
+                        shape: BoxShape.circle,
+                      ),
+                      height: 50,
+                      width: 50,
+                      alignment: Alignment.center,
+                      child: micButton,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+
+                  // Send button - Show if text OR images exist
+                  if (canSend)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(30),
+                      onTap: () {
+                        (cubit as ChatCubit).handleTextInput(
+                          imageStorageKey: imageStorageKey,
+                          widgetArgs: widgetArgs,
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: resolveColor('secondary50'),
+                          shape: BoxShape.circle,
+                        ),
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        height: 50,
+                        width: 50,
+                        child: Icon(
+                          Icons.send,
+                          color: resolveColor('t2'),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
