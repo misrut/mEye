@@ -844,19 +844,19 @@ class Message extends MiStatelessWidget {
 
         // Last resort: construct public S3 URL (should rarely be needed)
         // Note: This still uses alpha, but only as absolute last resort
-        return 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com/$s3Path';
+        return 'https://misrut-menu-images-uat.s3.amazonaws.com/$s3Path';
       }
 
       // Fallback to signed URL if no s3Path
       String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
       return ImageUrlUtil.resolve(
           url: fallbackUrl,
-          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
+          baseUrl: 'https://misrut-menu-images-uat.s3.amazonaws.com');
     } else if (imageData is String) {
       // Use ImageUrlUtil for string URLs
       return ImageUrlUtil.resolve(
           url: imageData,
-          baseUrl: 'https://misrut-merchant-alpha.s3.ap-south-1.amazonaws.com');
+          baseUrl: 'https://misrut-menu-images-uat.s3.amazonaws.com');
     }
     return imageData.toString();
   }
