@@ -5,14 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
+import 'package:misrut_core/src/core/repositories/AppRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiShared/MiLoadingPopup.dart';
-import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
 import 'package:misrut_core/src/features/notification/MiNotification.dart';
-import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
-import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 
 class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
   final T cubit;
@@ -26,16 +21,7 @@ class MiPage<T extends MiCubit<E>, E extends MiState> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool showDrawer = pageArgs?['uiConfig']?['showDrawer'] ?? true;
-    Widget? drawer;
-    if (showDrawer) {
-      drawer = context.read<DrawerRepository?>()?.getDrawer(cubit);
-    }
-    return Scaffold(
-      backgroundColor: context.read<ThemeRepository>().get('bgColor'),
-      drawer: drawer,
-      body: getChild(),
-    );
+    return getChild();
   }
 
   Widget getChild() {
@@ -94,69 +80,13 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return BlocConsumer<T, E>(
-          listener: stateListener,
-          builder: (context, state) {
-            return Stack(
-              children: [
-                SizedBox(
-                  height: constraints.maxHeight,
-                  width: constraints.maxWidth,
-                  child: pageBuilder(context, state),
-                ),
-                if (widget.cubit.popupRepository != null)
-                  StreamBuilder(
-                    stream: widget.cubit.popupRepository?.popupStream,
-                    builder: (context, snapshot) {
-                      if (snapshot.data == null ||
-                          (snapshot.data as Map).isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return SizedBox(
-                        height: constraints.maxHeight,
-                        width: constraints.maxWidth,
-                        child: MiPopup(
-                          cubit: widget.cubit,
-                          widgetArgs: snapshot.data?['widgetArgs'],
-                          config: snapshot.data?['config'],
-                        ),
-                      );
-                    },
-                  ),
-                if (state.pageState == PageState.silentLoading)
-                  MiLoadingPopup(
-                    cubit: widget.cubit,
-                    widgetArgs: null,
-                  ),
-              ],
-            );
-          },
+    return BlocBuilder<T, E>(
+      builder: (context, state) {
+        return Scaffold(
+          body: state.ui ?? const SizedBox.shrink(),
         );
       },
     );
-  }
-
-  void stateListener(BuildContext context, E state) {
-    if (state.pageState == PageState.silentError) {
-      MiSnackBar.showErrorSnackBar(
-        cubit: widget.cubit,
-        message: state.stateMessage,
-      );
-    } else if (state.pageState == PageState.success) {
-      ScaffoldMessenger.of(context).clearSnackBars();
-    }
-  }
-
-  Widget pageBuilder(BuildContext context, E state) {
-    if (state.pageState == PageState.loading) {
-      return Loading(cubit: widget.cubit, widgetArgs: null);
-    }
-    if (state.pageState == PageState.error) {
-      return const Text('error');
-    }
-    return state.ui ?? const SizedBox.shrink();
   }
 }
 
@@ -178,13 +108,14 @@ class Loading extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return SizedBox(
+    Widget? loadingWidget = context.read<AppRepository>().loadingWidget;
+    return loadingWidget ?? SizedBox(
       height: MediaQuery.of(context).size.height,
       width: MediaQuery.of(context).size.width,
       child: Center(
         child: SpinKitCircle(
           size: size ?? 120,
-          color: resolveColor('primary'),
+          color: Colors.blue,
         ),
       ),
     );

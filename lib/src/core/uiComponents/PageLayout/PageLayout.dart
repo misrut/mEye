@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/MiException.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
+import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:misrut_core/src/core/uiShared/MiLoadingPopup.dart';
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
+import 'package:misrut_core/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:misrut_core/src/features/ordering/ui/OrderingPageLayout.dart';
+import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
+import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+
+import '../../models/PageState.dart';
 
 abstract class PageLayout extends MiStatelessWidget {
   final Param<Color, String> bgColor = const Param('bgColor');
@@ -34,6 +43,8 @@ abstract class PageLayout extends MiStatelessWidget {
         ChatPageLayout.builder(componentConfig, key: key),
       OrderingPageLayout.typeValue =>
         OrderingPageLayout.builder(componentConfig, key: key),
+      NestedListPageLayout.typeValue =>
+        NestedListPageLayout.builder(componentConfig, key: key),
       _ => throw MiException(errorCode: 'Invalid Type'),
       // case ChatPageLayoutBuilder.typeValue:
       //   component['component'] = ChatPageLayoutBuilder.componentName;
@@ -51,20 +62,117 @@ abstract class PageLayout extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return Container(
-      color: resolveParam(bgColor) ?? resolveColor('bgColor'),
-      child: SafeArea(
-        child: Form(
-          key: cubit?.formKey,
-          child: responsiveWrapper(
-            context,
-            responsiveSizedBox(
-              child: buildPageLayout(context),
-            ),
-          ),
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return BlocConsumer<MiCubit, MiState>(
+          bloc: cubit,
+          listener: stateListener,
+          builder: (context, state) {
+            return Stack(
+              children: [
+                Container(
+                  height: constraints.maxHeight,
+                  width: constraints.maxWidth,
+                  color: resolveParam(bgColor) ?? resolveColor('bgColor'),
+                  child: pageStateHandler(
+                    context: context,
+                    state: state,
+                    page: SafeArea(
+                      child: Form(
+                        key: cubit?.formKey,
+                        child: responsiveWrapper(
+                          context,
+                          responsiveSizedBox(
+                            child: buildPageLayout(context, state),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (cubit?.popupRepository != null)
+                  StreamBuilder(
+                    stream: cubit?.popupRepository?.popupStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.data == null ||
+                          (snapshot.data as Map).isEmpty) {
+                        return const SizedBox.shrink();
+                      }
+                      return SizedBox(
+                        height: constraints.maxHeight,
+                        width: constraints.maxWidth,
+                        child: MiPopup(
+                          cubit: cubit!,
+                          widgetArgs: snapshot.data?['widgetArgs'],
+                          config: snapshot.data?['config'],
+                        ),
+                      );
+                    },
+                  ),
+                buildLoadingPopup(
+                      context: context,
+                      state: state,
+                    ) ??
+                    const SizedBox.shrink(),
+                ...buildPopups(
+                  context: context,
+                  state: state,
+                  constraints: constraints,
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
+  }
+
+  List<Widget> buildPopups({
+    required BuildContext context,
+    required MiState state,
+    required BoxConstraints constraints,
+  }) {
+    return [];
+  }
+
+  void stateListener(BuildContext context, MiState state) {
+    if (state.pageState == PageState.silentError) {
+      MiSnackBar.showErrorSnackBar(
+        cubit: cubit!,
+        message: state.stateMessage,
+      );
+    } else if (state.pageState == PageState.success) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+    }
+  }
+
+  Widget? buildLoadingPopup({
+    required BuildContext context,
+    required MiState state,
+  }) {
+    if (state.pageState == PageState.silentLoading) {
+      return MiLoadingPopup(
+        cubit: cubit!,
+        widgetArgs: null,
+      );
+    }
+    return null;
+  }
+
+  Widget pageStateHandler({
+    required BuildContext context,
+    required MiState state,
+    required Widget page,
+  }) {
+    if (state.pageState == PageState.loading) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Loading, message: PageLayout');
+      return Loading(cubit: cubit!, widgetArgs: null);
+    }
+    if (state.pageState == PageState.error) {
+      return const Text('error');
+    }
+    return page;
   }
 
   Widget responsiveWrapper(BuildContext context, Widget page) {
@@ -103,5 +211,5 @@ abstract class PageLayout extends MiStatelessWidget {
     );
   }
 
-  Widget buildPageLayout(BuildContext context);
+  Widget buildPageLayout(BuildContext context, MiState state);
 }

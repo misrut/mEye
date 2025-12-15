@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
@@ -41,7 +42,7 @@ class CardWithBgPageLayout extends PageLayout {
       child: Form(
         key: cubit?.formKey,
         child: responsiveSizedBox(
-          child: buildPageLayout(context),
+          child: buildPageLayout(context, cubit!.state),
         ),
       ),
     );
@@ -114,7 +115,7 @@ class CardWithBgPageLayout extends PageLayout {
   }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
+  Widget buildPageLayout(BuildContext context, MiState state) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Padding(

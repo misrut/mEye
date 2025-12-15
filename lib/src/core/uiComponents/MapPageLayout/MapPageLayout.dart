@@ -45,7 +45,7 @@ class MapPageLayout extends PageLayout {
   }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
+  Widget buildPageLayout(BuildContext context, MiState state) {
     Map? resolveOrderData = resolveParam(orderData);
     return BlocBuilder<MapCubit, MiState>(
       bloc: cubit as MapCubit,

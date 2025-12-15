@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
@@ -547,7 +548,7 @@ class ChatPageLayout extends PageLayout {
   // }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
+  Widget buildPageLayout(BuildContext context, MiState state) {
     var header = resolveParam(this.header);
     var progressBarConfig = resolveParam(this.progressBarConfig);
     return LayoutBuilder(

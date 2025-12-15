@@ -14,7 +14,9 @@ class OpenDrawerAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    Scaffold.of(cubit.context).openDrawer();
+    if (Scaffold.of(cubit.context).hasDrawer) {
+      Scaffold.of(cubit.context).openDrawer();
+    } 
     return data;
   }
 }

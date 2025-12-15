@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
@@ -97,7 +99,7 @@ class DefaultPageLayout extends PageLayout {
   }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
+  Widget buildPageLayout(BuildContext context, MiState state) {
     // Return early for web, since responsiveWrapper handles its scaffold
     if (kIsWeb) {
       return getPage();
@@ -152,9 +154,13 @@ class DefaultPageLayout extends PageLayout {
     } else if (floatingActionButtons is List) {
       floatingActionButtonList = floatingActionButtons;
     }
+
+    final DrawerRepository drawerRepository = context.read<DrawerRepository>();
+    final Widget? drawer = drawerRepository.getDrawer(cubit!);
     return Scaffold(
       key: Key(resolve(this.body).hashCode.toString()),
       backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
+      drawer: drawer,
       floatingActionButton: floatingActionButtons == null
           ? null
           : Column(
@@ -183,6 +189,9 @@ class DefaultPageLayout extends PageLayout {
                           IconDataHelper.get(
                               resolve(floatingActionButton['icon'])),
                           size: resolve(floatingActionButton['size']) ?? 28,
+                          color: resolveColor(
+                              floatingActionButton['onSurfaceColor'] ??
+                                  'onPrimary'),
                         ),
                       );
                     }),
@@ -200,34 +209,39 @@ class DefaultPageLayout extends PageLayout {
   }
 
   Widget getPage() {
-    return Column(
-      children: [
-        resolveParam(header) ?? const SizedBox.shrink(),
-        const SizedBox(height: 8),
-        if (resolveParam(body) != null)
-          Padding(
-            padding: resolveParam(padding) ??
-                const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                MiColumn.builder(componentConfig.copyWith(
-                  config: {
-                    "children": resolveParam(body),
-                    "spacing": resolveParam(bodySpacing) ?? 20,
-                    "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
-                  },
-                )),
-                SizedBox(height: resolveParam(bodySpacing) ?? 20),
-                Column(
-                  children: (resolveParam(buttons))?.cast<Widget>() ?? [],
+    return Builder(
+      builder: (context) {
+        cubit?.updateContext(context: context);
+        return Column(
+          children: [
+            resolveParam(header) ?? const SizedBox.shrink(),
+            const SizedBox(height: 8),
+            if (resolveParam(body) != null)
+              Padding(
+                padding: resolveParam(padding) ??
+                    const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MiColumn.builder(componentConfig.copyWith(
+                      config: {
+                        "children": resolveParam(body),
+                        "spacing": resolveParam(bodySpacing) ?? 20,
+                        "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
+                      },
+                    )),
+                    SizedBox(height: resolveParam(bodySpacing) ?? 20),
+                    Column(
+                      children: (resolveParam(buttons))?.cast<Widget>() ?? [],
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-        const SizedBox(height: 16),
-      ],
+              ),
+            const SizedBox(height: 16),
+          ],
+        );
+      }
     );
   }
 }
