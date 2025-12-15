@@ -10,7 +10,10 @@ class MiLoadingPage extends StatelessWidget {
   static String name = 'loading';
   static String path = '/$name';
 
-  const MiLoadingPage({Key? key, this.size}) : super(key: key);
+  const MiLoadingPage({
+    super.key,
+    this.size,
+  });
 
   @override
   Widget build(BuildContext context) {

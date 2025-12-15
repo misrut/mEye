@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
@@ -12,6 +13,7 @@ class AppRepository {
   Map? _appConfig;
   MiFactory miFactory;
   Map<String, MiAction> customActions;
+  Widget? loadingWidget;
 
   Stream<AppStatus> get statusStream => _controller.stream;
 
@@ -22,6 +24,7 @@ class AppRepository {
     required Future<Map?> Function(APIRepository apiRepository) getAppConfig,
     Map<String, IMiWidgetBuilder> customComponents = const {},
     this.customActions = const {},
+    this.loadingWidget,
   })  : _appConfig = null,
         _getAppConfig = getAppConfig,
         _apiRepository = apiRepository,

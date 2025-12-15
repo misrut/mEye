@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
 import 'package:misrut_core/src/core/bloc/AppBloc/MiAppWrapper.dart';
+import 'package:misrut_core/src/core/repositories/AppRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListPage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
 import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
@@ -59,11 +60,14 @@ class MiRouter {
           ShellRoute(
             builder: (context, state, child) {
               routeInit(context, state, child);
-              return OldMiAppWrapper(
+              AppRepository appRepository = context.read<AppRepository>();
+              return MiAppWrapper(
+                loadingWidget: appRepository.loadingWidget,
                 child: context.read<IAuthRepository?>() != null
                     ? MiAuthWrapper(
                         routerState: state,
                         authRedirect: authRedirect,
+                        loadingWidget: appRepository.loadingWidget,
                         child: wrapperBuilder(context, state, child),
                       )
                     : wrapperBuilder(context, state, child),
