@@ -17,16 +17,17 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
     if (itemList == null) {
       Map apiCall =
           getDataFromCubitConfig(key: "\${pageItemsApi}", widgetArgs: null);
-      apiCall['stateKey'] = '\${itemResponse}';
+       apiCall['stateKey'] = '\${menu}';
+       apiCall['innerKey'] = '\${DATA.ITEMS}';
       await invokeAction(action: apiCall, widgetArgs: null);
-      items = ((getData(key: "\${itemResponse.DATA.ITEMS}", widgetArgs: null)
+      items = ((getData(key: "\${menu}", widgetArgs: null)
                   as List?) ??
               [])
           .cast<Map>()
           .toList();
     } else {
       items = itemList;
-      updateData(key: "\${itemResponse}", value: {}, widgetArgs: null);
+      updateData(key: "\${menu}", value: [], widgetArgs: null);
     }
     String itemId =
         getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null);
@@ -73,7 +74,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
         value: selectedItems.length,
         widgetArgs: null);
 
-    updateData(key: "\${itemResponse.ITEMS}", value: items, widgetArgs: null);
+    updateData(key: "\${menu}", value: items, widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success) as T);
   }
 
@@ -147,7 +148,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
 
   Future<void> save({required Map data, required Map? widgetArgs}) async {
     List<Map> items =
-        ((getData(key: "\${itemResponse.ITEMS}", widgetArgs: null) as List?) ??
+        ((getData(key: "\${menu}", widgetArgs: null) as List?) ??
                 [])
             .cast<Map>()
             .toList();
