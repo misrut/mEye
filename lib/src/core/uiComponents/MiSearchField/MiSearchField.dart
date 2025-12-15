@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
@@ -27,6 +28,8 @@ class MiSearchField extends MiStatelessWidget {
   final Param<List, List> props = const Param('props');
   final Param<String, String> nestedListKey = const Param('nestedListKey');
   final Param<List, List> nestedProps = const Param('nestedProps');
+  final Param<EdgeInsets, List> contentPadding =
+      const Param('contentPadding', helper: EdgeInsetsHelper.get);
 
   static const String componentName = 'searchField';
   @override
@@ -58,6 +61,7 @@ class MiSearchField extends MiStatelessWidget {
     List? props,
     String? nestedListKey,
     List? nestedProps,
+    List? contentPadding,
   }) : super(
             componentConfig: ComponentConfig(
           cubit: cubit,
@@ -80,6 +84,7 @@ class MiSearchField extends MiStatelessWidget {
             "props": props,
             "nestedListKey": nestedListKey,
             "nestedProps": nestedProps,
+            "contentPadding": contentPadding,
           },
         ));
 
@@ -116,6 +121,7 @@ class MiSearchField extends MiStatelessWidget {
           widgetArgs: widgetArgs,
         );
       },
+      contentPadding: getRawValue(contentPadding),
     );
   }
 }

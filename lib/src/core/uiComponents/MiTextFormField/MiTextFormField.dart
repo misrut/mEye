@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
+import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/helpers/TextInputTypeHelper.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -44,6 +45,8 @@ class MiTextFormField extends MiStatelessWidget {
       const Param('helperFontSize', helper: DoubleHelper.get);
   final Param<dynamic, dynamic> helperAction = const Param('helperAction');
   final Param<String, String> helperColor = const Param('helperColor');
+  final Param<EdgeInsets, List> contentPadding =
+      const Param('contentPadding', helper: EdgeInsetsHelper.get);
 
   static String get componentName => 'textField';
 
@@ -96,6 +99,7 @@ class MiTextFormField extends MiStatelessWidget {
     this.onChanged,
     this.controller,
     this.focusNode,
+    List? contentPadding,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -130,6 +134,7 @@ class MiTextFormField extends MiStatelessWidget {
               "helperFontSize": helperFontSize,
               "helperAction": helperAction,
               "helperColor": helperColor,
+              "contentPadding": contentPadding,
             },
           ),
         );
@@ -252,7 +257,8 @@ class MiTextFormField extends MiStatelessWidget {
             ),
           ),
         TextFormField(
-          key: Key("textFormField${resolveParam(label)}${widgetArgs?.toString()}"),
+          key: Key(
+              "textFormField${resolveParam(label)}${widgetArgs?.toString()}"),
           controller:
               controller ?? cubit?.textFieldControllers[getTextFieldKey()],
           enabled: resolvedEnabled,
@@ -374,7 +380,7 @@ class MiTextFormField extends MiStatelessWidget {
             fillColor: resolvedEnabled
                 ? resolvedFillColor
                 : Colors.grey.withOpacity(0.15),
-            contentPadding:
+            contentPadding: resolveParam(contentPadding) ??
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(resolvedBorderRadius),
