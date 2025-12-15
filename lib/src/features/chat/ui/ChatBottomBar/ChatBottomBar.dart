@@ -39,8 +39,7 @@ class ChatBottomBar extends MiStatelessWidget {
       fit: StackFit.loose,
       children: [
         Container(
-          margin: const EdgeInsets.only(
-              right: 110), // Always reserve space for both buttons
+          margin: const EdgeInsets.only(right: 60),
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(

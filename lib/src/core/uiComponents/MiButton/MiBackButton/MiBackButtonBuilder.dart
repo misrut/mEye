@@ -18,7 +18,6 @@ class MiBackButtonBuilder implements IMiWidgetBuilder {
       "component": "button",
       "type": "text",
       "icon": "arrow_back_ios_new_rounded",
-      "size": 40,
       "actionName": {
         "actionType": "navigate",
         "navigationType": "pop",
