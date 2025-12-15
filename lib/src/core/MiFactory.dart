@@ -67,6 +67,7 @@ import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPag
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
 import 'package:misrut_core/src/features/drawer/MiDrawer.dart';
 import 'package:misrut_core/src/features/drawer/MiSidebar.dart';
+import 'package:misrut_core/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:misrut_core/src/features/ordering/ui/OrderingPageLayout.dart';
 import 'package:misrut_core/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
@@ -197,7 +198,8 @@ class MiFactory {
     MiTextFieldWithSuggestions.componentName:
         MiTextFieldWithSuggestions.builder,
     MiHeaderWithNavButtons.componentName: MiHeaderWithNavButtons.builder,
-    MiDiscoveryCard.componentName: MiDiscoveryCard.builder
+    MiDiscoveryCard.componentName: MiDiscoveryCard.builder,
+    NestedListPageLayout.componentName: NestedListPageLayout.builder,
   };
 
   Widget? build(

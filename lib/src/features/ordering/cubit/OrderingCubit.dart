@@ -10,7 +10,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
   void init() async {
     emit(state.copyWith(
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
-    await invokeAction(action: 'init', widgetArgs: null);
+    await resolveAction(action: 'init', data: state.data, widgetArgs: null);
     List<Map> items = [];
     List<Map>? itemList =
         (getData(key: "\${itemList}", widgetArgs: null) as List?)?.cast<Map>();
@@ -19,7 +19,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
           getDataFromCubitConfig(key: "\${pageItemsApi}", widgetArgs: null);
        apiCall['stateKey'] = '\${menu}';
        apiCall['innerKey'] = '\${DATA.ITEMS}';
-      await invokeAction(action: apiCall, widgetArgs: null);
+      await resolveAction(action: apiCall, data: state.data, widgetArgs: null);
       items = ((getData(key: "\${menu}", widgetArgs: null)
                   as List?) ??
               [])
