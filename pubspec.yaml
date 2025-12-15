@@ -72,6 +72,7 @@ dependencies:
   pro_image_editor: ^5.1.4
   video_thumbnail: ^0.5.3
   video_player: ^2.8.1
+  flutter_contacts: ^1.1.9
 
 dependency_overrides:
   archive: ^4.0.7
