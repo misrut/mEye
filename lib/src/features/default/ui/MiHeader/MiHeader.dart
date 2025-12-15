@@ -74,77 +74,59 @@ class MiHeader extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return SizedBox(
+      height: 54,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          buildLeadingButton(
+            context,
+          ),
+          const SizedBox(width: 6),
+          if (resolveParam(searchBar) != null && resolveParam(title) == null)
+            Flexible(
+              child: resolveParam(searchBar)!,
+            ),
+          if (resolveParam(title) != null)
+            Flexible(
+              child: MiText(
+                // text: title,
+                // margin: const Param([20, 0], EdgeInsetsHelper.get),
+                // size: const Param(24, DoubleHelper.get),
+                // weight: const Param(800, FontWeightHelper.get),
+                // color: Param('t1', cubit?.themeRepository.helper.get),
+                componentConfig: componentConfig.copyWith(
+                  config: {
+                    'text': resolveParam(title),
+                    'margin': [0, 0],
+                    'size': resolveParam(titleSize),
+                    'weight': resolveParam(titleWeight),
+                    'color': resolveParam(titleColor),
+                    'style': resolveParam(titleStyle),
+                    'casing': resolveParam(titleCasing),
+                  },
+                ),
+              ),
+            ),
+          if (resolveParam(searchBar) == null && resolveParam(title) == null)
+            const Spacer(),
+          const SizedBox(width: 16),
+          // const SizedBox(
+          //   height: 48,
+          //   width: 48,
+          //   // child: resolveParam(leading),
+          // ),
           SizedBox(
             height: 54,
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                buildLeadingButton(
-                  context,
-                ),
-                const SizedBox(width: 6),
-                // MiText(
-                //   // text: title,
-                //   // margin: const Param([20, 0], EdgeInsetsHelper.get),
-                //   // size: const Param(24, DoubleHelper.get),
-                //   // weight: const Param(800, FontWeightHelper.get),
-                //   // color: Param('t1', cubit?.themeRepository.helper.get),
-                //   componentConfig: componentConfig.copyWith(
-                //     config: {
-                //       'text': resolveParam(title),
-                //       'size': resolveParam(titleSize),
-                //       'weight': resolveParam(titleWeight),
-                //       'color': resolveParam(titleColor),
-                //       'style': resolveParam(titleStyle),
-                //       'casing': resolveParam(titleCasing),
-                //     },
-                //   ),
-                // ),
-                const SizedBox(width: 6),
-                // const SizedBox(
-                //   height: 48,
-                //   width: 48,
-                //   // child: resolveParam(leading),
-                // ),
-                const Spacer(),
-                SizedBox(
-                  height: 54,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: (resolveParam(actions) ?? [])
-                        .whereType<Widget>()
-                        .toList(),
-                  ),
-                ),
-                const SizedBox(width: 8),
-              ],
+              children: (resolveParam(actions) ?? [])
+                  .whereType<Widget>()
+                  .toList(),
             ),
           ),
-          const SizedBox(height: 4),
-          MiText(
-            // text: title,
-            // margin: const Param([20, 0], EdgeInsetsHelper.get),
-            // size: const Param(24, DoubleHelper.get),
-            // weight: const Param(800, FontWeightHelper.get),
-            // color: Param('t1', cubit?.themeRepository.helper.get),
-            componentConfig: componentConfig.copyWith(
-              config: {
-                'text': resolveParam(title),
-                'margin': [20, 0],
-                'size': resolveParam(titleSize),
-                'weight': resolveParam(titleWeight),
-                'color': resolveParam(titleColor),
-                'style': resolveParam(titleStyle),
-                'casing': resolveParam(titleCasing),
-              },
-            ),
-          )
+          const SizedBox(width: 8),
         ],
       ),
     );

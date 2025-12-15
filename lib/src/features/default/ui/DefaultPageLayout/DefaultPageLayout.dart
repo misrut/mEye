@@ -209,39 +209,41 @@ class DefaultPageLayout extends PageLayout {
   }
 
   Widget getPage() {
-    return Builder(
-      builder: (context) {
-        cubit?.updateContext(context: context);
-        return Column(
-          children: [
-            resolveParam(header) ?? const SizedBox.shrink(),
-            const SizedBox(height: 8),
-            if (resolveParam(body) != null)
-              Padding(
-                padding: resolveParam(padding) ??
-                    const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    MiColumn.builder(componentConfig.copyWith(
-                      config: {
-                        "children": resolveParam(body),
-                        "spacing": resolveParam(bodySpacing) ?? 20,
-                        "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
-                      },
-                    )),
-                    SizedBox(height: resolveParam(bodySpacing) ?? 20),
-                    Column(
-                      children: (resolveParam(buttons))?.cast<Widget>() ?? [],
-                    ),
-                  ],
-                ),
+    return Builder(builder: (context) {
+      cubit?.updateContext(context: context);
+      return Column(
+        children: [
+          if (resolveParam(header) != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
+              child: resolveParam(header)!,
+            ),
+          const SizedBox(height: 8),
+          if (resolveParam(body) != null)
+            Padding(
+              padding: resolveParam(padding) ??
+                  const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  MiColumn.builder(componentConfig.copyWith(
+                    config: {
+                      "children": resolveParam(body),
+                      "spacing": resolveParam(bodySpacing) ?? 20,
+                      "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
+                    },
+                  )),
+                  SizedBox(height: resolveParam(bodySpacing) ?? 20),
+                  Column(
+                    children: (resolveParam(buttons))?.cast<Widget>() ?? [],
+                  ),
+                ],
               ),
-            const SizedBox(height: 16),
-          ],
-        );
-      }
-    );
+            ),
+          const SizedBox(height: 16),
+        ],
+      );
+    });
   }
 }
