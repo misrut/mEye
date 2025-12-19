@@ -74,21 +74,22 @@ class MiHeader extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return SizedBox(
+    return Container(
       height: 54,
+      padding: const EdgeInsets.only(left: 12, right: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           buildLeadingButton(
             context,
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: 8),
           if (resolveParam(searchBar) != null && resolveParam(title) == null)
             Flexible(
               child: resolveParam(searchBar)!,
             ),
           if (resolveParam(title) != null)
-            Flexible(
+            Expanded(
               child: MiText(
                 // text: title,
                 // margin: const Param([20, 0], EdgeInsetsHelper.get),
@@ -126,7 +127,6 @@ class MiHeader extends MiStatelessWidget {
                   .toList(),
             ),
           ),
-          const SizedBox(width: 8),
         ],
       ),
     );
@@ -136,7 +136,6 @@ class MiHeader extends MiStatelessWidget {
     if (resolveParam(leading) != null) {
       return SizedBox(
         height: 54,
-        width: 54,
         child: resolveParam(leading),
       );
     }
@@ -144,13 +143,13 @@ class MiHeader extends MiStatelessWidget {
     var resolvedBackButtonRoute = resolveParam(popRoute);
     if (canPop == true || resolvedBackButtonRoute != null) {
       return Container(
-        height: 40,
-        padding: const EdgeInsets.only(left: 18, right: 12),
+        height: 54,
+        padding: const EdgeInsets.only(left: 8, right: 8),
         child: InkWell(
           child: Icon(
-            Icons.arrow_back_ios,
+            Icons.arrow_back_ios_new_rounded,
             size: 22,
-            color: CustomTheme.t1,
+            color: resolveColor('primary'),
           ),
           onTap: () {
             if (resolvedBackButtonRoute == null) {

@@ -255,12 +255,12 @@ class NestedListPageLayout extends PageLayout {
                   pinned: true,
                   delegate: _FixedHeightHeaderDelegate(
                     child: headerWidget,
-                    padding:  const EdgeInsets.fromLTRB(8, 0, 8, 4),
+                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 4),
                     height: resolvedHeaderHeight,
                     bgColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
                   ),
                 ),
-              
+
               SliverToBoxAdapter(
                 child: SizedBox(height: 8),
               ),
@@ -674,13 +674,15 @@ class _FixedHeightHeaderDelegate extends SliverPersistentHeaderDelegate {
     return Container(
       decoration: BoxDecoration(
         color: bgColor,
-        boxShadow: shrinkOffset > 0 ? [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ] : [],
+        boxShadow: shrinkOffset > 0
+            ? [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ]
+            : [],
       ),
       padding: padding,
       child: child,
