@@ -108,7 +108,7 @@ class Loading extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    Widget? loadingWidget = context.read<AppRepository>().loadingWidget;
+    Widget? loadingWidget = context.read<AppRepository>().pageLoadingWidget;
     return loadingWidget ?? SizedBox(
       height: MediaQuery.of(context).size.height,
       width: MediaQuery.of(context).size.width,

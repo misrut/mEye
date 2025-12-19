@@ -14,6 +14,7 @@ class AppRepository {
   MiFactory miFactory;
   Map<String, MiAction> customActions;
   Widget? loadingWidget;
+  Widget? pageLoadingWidget;
 
   Stream<AppStatus> get statusStream => _controller.stream;
 
@@ -25,6 +26,7 @@ class AppRepository {
     Map<String, IMiWidgetBuilder> customComponents = const {},
     this.customActions = const {},
     this.loadingWidget,
+    this.pageLoadingWidget,
   })  : _appConfig = null,
         _getAppConfig = getAppConfig,
         _apiRepository = apiRepository,
