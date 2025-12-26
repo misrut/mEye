@@ -49,3 +49,6 @@ export 'src/features/notification/repositories/NotificationRepository.dart';
 export 'src/core/repositories/IMiReportingRepository.dart';
 export 'src/core/uiShared/MiDefaultLoading.dart';
 export 'src/core/uiShared/MiDefaultError.dart';
+export 'src/core/uiComponents/MiStatefulWidget.dart';
+export 'src/core/models/ComponentConfig.dart';
+export 'src/core/models/Param.dart';
