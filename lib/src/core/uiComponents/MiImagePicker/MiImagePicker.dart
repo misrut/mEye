@@ -60,7 +60,7 @@ class MiImagePicker extends MiStatefulWidget {
   State<MiImagePicker> createState() => _MiImagePickerState();
 }
 
-class _MiImagePickerState extends MiState<MiImagePicker> {
+class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
   List imageMaps = [];
 
   // Helper to check if a file is a video based on extension

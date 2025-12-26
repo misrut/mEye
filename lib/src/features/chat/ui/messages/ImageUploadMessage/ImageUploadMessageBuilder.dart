@@ -24,36 +24,36 @@ class ImageUploadMessageBuilder implements IMiWidgetBuilder {
     return ImageUploadMessage(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      data: Param.nullable<dynamic, String>(component['data']),
-      action: Param.nullable(component['action']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      data: ParamDeprecated.nullable<dynamic, String>(component['data']),
+      action: ParamDeprecated.nullable(component['action']),
       active: component['active'],
-      imagePath: Param.nullable(component['imagePath']),
-      folderPath: Param.nullable(component['folderPath']),
-      public: Param.nullable(component['public']),
-      allowMultiple: Param.nullable(component['allowMultiple']),
-      maxImages: Param.nullable(component['maxImages']),
-      signedUrlApi: Param.nullable(component['signedUrlApi']),
-      label: Param.nullable(component['label']),
-      description: Param.nullable(component['description']),
-      imageTaggingKey: Param.nullable(component['imageTaggingKey']),
-      imageTaggingLabel: Param.nullable(component['imageTaggingLabel']),
+      imagePath: ParamDeprecated.nullable(component['imagePath']),
+      folderPath: ParamDeprecated.nullable(component['folderPath']),
+      public: ParamDeprecated.nullable(component['public']),
+      allowMultiple: ParamDeprecated.nullable(component['allowMultiple']),
+      maxImages: ParamDeprecated.nullable(component['maxImages']),
+      signedUrlApi: ParamDeprecated.nullable(component['signedUrlApi']),
+      label: ParamDeprecated.nullable(component['label']),
+      description: ParamDeprecated.nullable(component['description']),
+      imageTaggingKey: ParamDeprecated.nullable(component['imageTaggingKey']),
+      imageTaggingLabel: ParamDeprecated.nullable(component['imageTaggingLabel']),
       imageTaggingTextFieldLabel:
-          Param.nullable(component['imageTaggingTextFieldLabel']),
-      localPreview: Param.nullable(component['localPreview']),
+          ParamDeprecated.nullable(component['imageTaggingTextFieldLabel']),
+      localPreview: ParamDeprecated.nullable(component['localPreview']),
       maxUploadSize:
-          Param.nullable(component['maxUploadSize'], DoubleHelper.get),
-      allowedExtensions: Param.nullable(component['allowedExtensions']),
+          ParamDeprecated.nullable(component['maxUploadSize'], DoubleHelper.get),
+      allowedExtensions: ParamDeprecated.nullable(component['allowedExtensions']),
     );
   }
 }

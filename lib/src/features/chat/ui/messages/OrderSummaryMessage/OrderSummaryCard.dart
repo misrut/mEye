@@ -28,7 +28,7 @@ class OrderSummaryCardBody extends MiStatefulWidget {
   State<OrderSummaryCardBody> createState() => _OrderSummaryCardBodyState();
 }
 
-class _OrderSummaryCardBodyState extends MiState<OrderSummaryCardBody> {
+class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
   bool editable = false;
   bool saving = false;
   bool showFullDetails = false;

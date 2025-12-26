@@ -23,20 +23,20 @@ class MiRadioBuilder implements IMiWidgetBuilder {
     return MiRadio(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      value: Param.nullable<dynamic, String>(component['value']),
-      groupValue: Param.nullable<dynamic, String>(component['groupValue']),
-      action: Param.nullable<dynamic, String>(component['actionName']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      value: ParamDeprecated.nullable<dynamic, String>(component['value']),
+      groupValue: ParamDeprecated.nullable<dynamic, String>(component['groupValue']),
+      action: ParamDeprecated.nullable<dynamic, String>(component['actionName']),
     );
   }
 }

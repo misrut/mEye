@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class ImageCard extends ChatMessageCard {
-  final Param? imageUrl;
+  final ParamDeprecated? imageUrl;
 
   const ImageCard({
     super.key,

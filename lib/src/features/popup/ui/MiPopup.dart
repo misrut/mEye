@@ -72,9 +72,9 @@ class MiPopup extends MiStatelessWidget {
   }
 
   Widget buildPopupBody(Map<dynamic, dynamic> resolvedConfig) {
-    String? title = resolveParam(Param(resolvedConfig['title']));
-    String? bodyText = resolveParam(Param(resolvedConfig['bodyText']));
-    dynamic textField = resolveParam(Param(resolvedConfig['textField']));
+    String? title = resolveParam(ParamDeprecated(resolvedConfig['title']));
+    String? bodyText = resolveParam(ParamDeprecated(resolvedConfig['bodyText']));
+    dynamic textField = resolveParam(ParamDeprecated(resolvedConfig['textField']));
     return Form(
       key: cubit?.formKeySecondary,
       child: Column(

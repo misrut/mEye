@@ -23,28 +23,28 @@ class MiSliverAppBarBuilder implements IMiWidgetBuilder {
     return MiSliverAppBar(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      title: Param.nullable<dynamic, dynamic>(component['title']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      title: ParamDeprecated.nullable<dynamic, dynamic>(component['title']),
       onTapAction:
-          Param.nullable<String, String>(component['profileTapAction']),
+          ParamDeprecated.nullable<String, String>(component['profileTapAction']),
       backButtonRoute:
-          Param.nullable<String, String>(component['backButtonRoute']),
-      trailingButtons: Param.nullable<List, List>(
+          ParamDeprecated.nullable<String, String>(component['backButtonRoute']),
+      trailingButtons: ParamDeprecated.nullable<List, List>(
           factory.resolve(component['trailingButtons'], cubit, widgetArgs)),
-      tabBarButtons: Param.nullable<List, List>(component['tabBarButtons']),
-      pinnedComponent: Param.nullable<Widget, Map>(
+      tabBarButtons: ParamDeprecated.nullable<List, List>(component['tabBarButtons']),
+      pinnedComponent: ParamDeprecated.nullable<Widget, Map>(
           factory.resolve(component['pinnedComponent'], cubit, widgetArgs)),
-      expandedComponent: Param.nullable<Widget, Map>(
+      expandedComponent: ParamDeprecated.nullable<Widget, Map>(
           factory.resolve(component['expandedComponent'], cubit, widgetArgs)),
     );
   }

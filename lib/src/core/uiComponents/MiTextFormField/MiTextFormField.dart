@@ -48,7 +48,7 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<EdgeInsets, List> contentPadding =
       const Param('contentPadding', helper: EdgeInsetsHelper.get);
 
-  static String get componentName => 'textField';
+  static const String componentName = 'textField';
 
   @override
   String get getComponentName => componentName;

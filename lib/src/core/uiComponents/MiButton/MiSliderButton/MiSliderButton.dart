@@ -10,17 +10,17 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
 class MiSliderButton extends MiStatelessWidget {
-  final Param<dynamic, dynamic>? action;
-  final Param<dynamic, dynamic>? label;
-  final Param<dynamic, dynamic>? icon;
-  final Param<String, String>? backgroundColor;
-  final Param<String, String>? buttonColor;
+  final ParamDeprecated<dynamic, dynamic>? action;
+  final ParamDeprecated<dynamic, dynamic>? label;
+  final ParamDeprecated<dynamic, dynamic>? icon;
+  final ParamDeprecated<String, String>? backgroundColor;
+  final ParamDeprecated<String, String>? buttonColor;
   // Remove the problematic parameter and handle it differently
-  final Param<String, String>? vibrationFlag;
-  final Param<bool, bool>? dismissible;
-  final Param<String, String>? buttonText;
-  final Param<String, String>? labelStyle;
-  final Param<int, num>? shimmer;
+  final ParamDeprecated<String, String>? vibrationFlag;
+  final ParamDeprecated<bool, bool>? dismissible;
+  final ParamDeprecated<String, String>? buttonText;
+  final ParamDeprecated<String, String>? labelStyle;
+  final ParamDeprecated<int, num>? shimmer;
 
   const MiSliderButton({
     super.key,
@@ -64,23 +64,23 @@ class MiSliderButton extends MiStatelessWidget {
     String? buttonText,
     String? labelStyle,
     num? shimmer,
-  })  : action = Param(action),
-        label = Param(label),
-        icon = Param(icon),
-        backgroundColor = Param(backgroundColor),
-        buttonColor = Param(buttonColor),
-        vibrationFlag = Param(vibrationFlag),
-        dismissible = Param(dismissible),
-        buttonText = Param(buttonText),
-        labelStyle = Param(labelStyle),
-        shimmer = Param(shimmer),
+  })  : action = ParamDeprecated(action),
+        label = ParamDeprecated(label),
+        icon = ParamDeprecated(icon),
+        backgroundColor = ParamDeprecated(backgroundColor),
+        buttonColor = ParamDeprecated(buttonColor),
+        vibrationFlag = ParamDeprecated(vibrationFlag),
+        dismissible = ParamDeprecated(dismissible),
+        buttonText = ParamDeprecated(buttonText),
+        labelStyle = ParamDeprecated(labelStyle),
+        shimmer = ParamDeprecated(shimmer),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   Widget? getButtonChild({

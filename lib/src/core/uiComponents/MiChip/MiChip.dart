@@ -17,7 +17,9 @@ class MiChip extends MiStatelessWidget {
       const Param('borderRadius', helper: DoubleHelper.get);
   final Param<bool, bool> large = const Param('large');
   final Param<Color, String> borderColor = const Param('borderColor');
+
   static const String componentName = 'chip';
+
   @override
   String get getComponentName => componentName;
 

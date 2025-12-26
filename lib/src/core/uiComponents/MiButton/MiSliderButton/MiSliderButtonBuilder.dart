@@ -37,30 +37,30 @@ class MiSliderButtonBuilder extends IMiWidgetBuilder {
     return MiSliderButton(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      padding: Param.nullable<EdgeInsets, List>(
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      action: Param.nullable<dynamic, String>(component['actionName']),
-      label: Param(component['label']),
-      icon: Param(component['icon']),
-      backgroundColor: Param(component['backgroundColor']),
-      buttonColor: Param(component['buttonColor']),
-      vibrationFlag: Param(component['vibrationFlag']),
-      dismissible: Param<bool, bool>(component['dismissible']),
-      buttonText: Param(component['buttonText']),
-      labelStyle: Param(component['labelStyle']),
-      shimmer: Param.nullable<int, num>(
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      action: ParamDeprecated.nullable<dynamic, String>(component['actionName']),
+      label: ParamDeprecated(component['label']),
+      icon: ParamDeprecated(component['icon']),
+      backgroundColor: ParamDeprecated(component['backgroundColor']),
+      buttonColor: ParamDeprecated(component['buttonColor']),
+      vibrationFlag: ParamDeprecated(component['vibrationFlag']),
+      dismissible: ParamDeprecated<bool, bool>(component['dismissible']),
+      buttonText: ParamDeprecated(component['buttonText']),
+      labelStyle: ParamDeprecated(component['labelStyle']),
+      shimmer: ParamDeprecated.nullable<int, num>(
         component['shimmer'],
         (num? v) => v?.toInt(),
       ),
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
     );
   }
 }

@@ -5,10 +5,10 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'SmallCardChat.dart';
 
 class SmallCardMessage extends ChatMessageCardList {
-  final Param<String, String>? line1;
-  final Param<String, String>? line2;
-  final Param<String, String>? line3;
-  final Param? action;
+  final ParamDeprecated<String, String>? line1;
+  final ParamDeprecated<String, String>? line2;
+  final ParamDeprecated<String, String>? line3;
+  final ParamDeprecated? action;
 
   @override
   const SmallCardMessage({

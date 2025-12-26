@@ -4,15 +4,15 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:percent_indicator/percent_indicator.dart';
 
 class MiProgressBar extends MiStatelessWidget {
-  final Param<double, num>? filledPercent;
-  final Param<String, String>? label;
-  final Param<double, num>? lineHeight;
-  final Param<Color, String>? backgroundColor;
-  final Param<Color, String>? progressColor;
-  final Param<double, num>? leadingValue;
-  final Param<double, num>? trailingValue;
-  final Param<String, String>? center;
-  final Param<bool, bool>? animation;
+  final ParamDeprecated<double, num>? filledPercent;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<double, num>? lineHeight;
+  final ParamDeprecated<Color, String>? backgroundColor;
+  final ParamDeprecated<Color, String>? progressColor;
+  final ParamDeprecated<double, num>? leadingValue;
+  final ParamDeprecated<double, num>? trailingValue;
+  final ParamDeprecated<String, String>? center;
+  final ParamDeprecated<bool, bool>? animation;
 
   const MiProgressBar(
       {super.key,

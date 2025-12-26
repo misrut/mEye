@@ -24,7 +24,7 @@ class AddressMessageCard extends ChatMessageCard {
     Map? address;
     if (data is Map) {
       address = data;
-    } else if (data is Param) {
+    } else if (data is ParamDeprecated) {
       address = resolveParam(data);
     } else {
       // address = resolve

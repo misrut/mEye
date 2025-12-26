@@ -23,34 +23,34 @@ class MiToggleSwitchBuilder implements IMiWidgetBuilder {
     return MiToggleSwitch(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      value: Param.nullable<dynamic, String>(component['value']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      value: ParamDeprecated.nullable<dynamic, String>(component['value']),
       defaultBoolState:
-          Param.nullable<bool, bool>(component['defaultBoolState']),
-      trueValue: Param.nullable<dynamic, String>(component['trueValue']),
-      falseValue: Param.nullable<dynamic, String>(component['falseValue']),
-      label: Param.nullable<String, String>(component['label']),
-      tile: Param.nullable<bool, bool>(component['tile']),
-      activeColor: Param.nullable<Color, String>(
+          ParamDeprecated.nullable<bool, bool>(component['defaultBoolState']),
+      trueValue: ParamDeprecated.nullable<dynamic, String>(component['trueValue']),
+      falseValue: ParamDeprecated.nullable<dynamic, String>(component['falseValue']),
+      label: ParamDeprecated.nullable<String, String>(component['label']),
+      tile: ParamDeprecated.nullable<bool, bool>(component['tile']),
+      activeColor: ParamDeprecated.nullable<Color, String>(
           component['activeColor'], cubit.themeRepository.helper.get),
-      inactiveColor: Param.nullable<Color, String>(
+      inactiveColor: ParamDeprecated.nullable<Color, String>(
           component['inactiveColor'], cubit.themeRepository.helper.get),
-      action: Param.nullable<dynamic, String>(component['actionName']),
-      helperText: Param.nullable<String, String>(component['helperText']),
-      helperColor: Param.nullable<String, String>(component['helperColor']),
-      helperAction: Param.nullable<dynamic, dynamic>(component['helperAction']),
-      helperFontSize: Param.nullable<int, int>(component['helperFontSize']),
-      showHelper: Param.nullable<bool, bool>(component['showHelper']),
+      action: ParamDeprecated.nullable<dynamic, String>(component['actionName']),
+      helperText: ParamDeprecated.nullable<String, String>(component['helperText']),
+      helperColor: ParamDeprecated.nullable<String, String>(component['helperColor']),
+      helperAction: ParamDeprecated.nullable<dynamic, dynamic>(component['helperAction']),
+      helperFontSize: ParamDeprecated.nullable<int, int>(component['helperFontSize']),
+      showHelper: ParamDeprecated.nullable<bool, bool>(component['showHelper']),
     );
   }
 }

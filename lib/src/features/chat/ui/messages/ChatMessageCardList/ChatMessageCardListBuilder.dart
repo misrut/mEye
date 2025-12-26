@@ -31,26 +31,26 @@ class ChatMessageCardListBuilder implements IMiWidgetBuilder {
     return ChatMessageCardList(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
       index: component['index'],
-      text: Param.nullable<String, String>(component['text']),
-      profilePhoto: Param.nullable<String, String>(component['profilePhoto']),
-      actions: Param.nullable<List, List>(component['actions']),
-      sentByClient: Param.nullable<bool, bool>(component['sentByClient']),
-      delay: Param.nullable<int, int>(component['delay']),
-      data: Param.nullable<dynamic, String>(component['data']),
-      card: Param.nullable<Map, Map>(card),
-      textStyle: Param.nullable<String, String>(component['textStyle'])
+      text: ParamDeprecated.nullable<String, String>(component['text']),
+      profilePhoto: ParamDeprecated.nullable<String, String>(component['profilePhoto']),
+      actions: ParamDeprecated.nullable<List, List>(component['actions']),
+      sentByClient: ParamDeprecated.nullable<bool, bool>(component['sentByClient']),
+      delay: ParamDeprecated.nullable<int, int>(component['delay']),
+      data: ParamDeprecated.nullable<dynamic, String>(component['data']),
+      card: ParamDeprecated.nullable<Map, Map>(card),
+      textStyle: ParamDeprecated.nullable<String, String>(component['textStyle'])
     );
   }
 }

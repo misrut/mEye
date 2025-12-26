@@ -27,7 +27,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
   // Image upload configuration
   final Param<Map, Map> cameraConfig = const Param("cameraConfig");
 
-  static String get componentName => 'textFieldWithSuggestions';
+  static const String componentName = 'textFieldWithSuggestions';
 
   @override
   String get getComponentName => componentName;

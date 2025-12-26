@@ -23,22 +23,22 @@ class MiNetworkImageBuilder implements IMiWidgetBuilder {
     return MiNetworkImage(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      imageUrl: Param.nullable(component['imageUrl']),
-      assetPath: Param.nullable<String, String>(component['assetPath']),
-      borderRadius: Param.nullable<double, num>(
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      imageUrl: ParamDeprecated.nullable(component['imageUrl']),
+      assetPath: ParamDeprecated.nullable<String, String>(component['assetPath']),
+      borderRadius: ParamDeprecated.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
-      base64Image: Param.nullable(component['base64Image']),
+      base64Image: ParamDeprecated.nullable(component['base64Image']),
     );
   }
 }

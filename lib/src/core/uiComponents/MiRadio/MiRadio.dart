@@ -3,9 +3,9 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiRadio extends MiStatelessWidget {
-  final Param<dynamic, String>? value;
-  final Param<dynamic, String>? groupValue;
-  final Param<dynamic, String>? action;
+  final ParamDeprecated<dynamic, String>? value;
+  final ParamDeprecated<dynamic, String>? groupValue;
+  final ParamDeprecated<dynamic, String>? action;
 
   const MiRadio({
     super.key,

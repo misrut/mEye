@@ -23,37 +23,37 @@ class MiLargeCardBuilder implements IMiWidgetBuilder {
     return MiLargeCardOld(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
       highlightLine1:
-          Param.nullable<String, String>(component['highlightLine1']),
+          ParamDeprecated.nullable<String, String>(component['highlightLine1']),
       highlightLine2:
-          Param.nullable<String, String>(component['highlightLine2']),
-      sections: Param.nullable<List, List>(component['sections']),
-      action: Param.nullable<String, String>(component['action']),
-      borderColor: Param.nullable<Color, String>(
+          ParamDeprecated.nullable<String, String>(component['highlightLine2']),
+      sections: ParamDeprecated.nullable<List, List>(component['sections']),
+      action: ParamDeprecated.nullable<String, String>(component['action']),
+      borderColor: ParamDeprecated.nullable<Color, String>(
           component['borderColor'], cubit.themeRepository.helper.get),
-      borderRadius: Param.nullable<double, num>(
+      borderRadius: ParamDeprecated.nullable<double, num>(
           component['borderRadius'], DoubleHelper.get),
-      borderWidth: Param.nullable<double, num>(
+      borderWidth: ParamDeprecated.nullable<double, num>(
           component['borderWidth'], DoubleHelper.get),
-      print: Param.nullable<bool, bool>(component['print']),
-      collapsible: Param.nullable<bool, bool>(component['collapsible']),
+      print: ParamDeprecated.nullable<bool, bool>(component['print']),
+      collapsible: ParamDeprecated.nullable<bool, bool>(component['collapsible']),
       collapsibleText:
-          Param.nullable<String, String>(component['collapsibleText']),
-      printAction: Param.nullable(component['printAction']),
-      uniqueId: Param.nullable(component['uniqueId']),
-      headerSection: Param.nullable<List, List>(component['headerSection']),
-      cardHeaderColor: Param.nullable<Color, String>(
+          ParamDeprecated.nullable<String, String>(component['collapsibleText']),
+      printAction: ParamDeprecated.nullable(component['printAction']),
+      uniqueId: ParamDeprecated.nullable(component['uniqueId']),
+      headerSection: ParamDeprecated.nullable<List, List>(component['headerSection']),
+      cardHeaderColor: ParamDeprecated.nullable<Color, String>(
           component['cardHeaderColor'], cubit.themeRepository.helper.get),
     );
   }

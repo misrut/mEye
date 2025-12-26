@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiCondition extends MiStatelessWidget {
-  final Param? condition;
+  final ParamDeprecated? condition;
 
   const MiCondition({
     super.key,

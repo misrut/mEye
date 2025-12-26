@@ -5,14 +5,14 @@ import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 class MiSideSheet extends MiStatefulWidgetOld {
-  final Param<String, String>? titleText;
-  final Param<String, String>? highlightLine1;
-  final Param<String, String>? highlightLine2;
-  final Param<List, List>? sections;
-  final Param? action;
-  final Param<double, num>? borderRadius;
-  final Param<double, num>? borderWidth;
-  final Param<Color, String>? borderColor;
+  final ParamDeprecated<String, String>? titleText;
+  final ParamDeprecated<String, String>? highlightLine1;
+  final ParamDeprecated<String, String>? highlightLine2;
+  final ParamDeprecated<List, List>? sections;
+  final ParamDeprecated? action;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<double, num>? borderWidth;
+  final ParamDeprecated<Color, String>? borderColor;
 
   const MiSideSheet({
     super.key,

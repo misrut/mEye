@@ -5,20 +5,20 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
 class MiToggleSwitch extends MiStatelessWidget {
-  final Param<dynamic, String>? value;
-  final Param<bool, bool>? defaultBoolState;
-  final Param<dynamic, String>? trueValue;
-  final Param<dynamic, String>? falseValue;
-  final Param<String, String>? label;
-  final Param<bool, bool>? tile;
-  final Param<Color, String>? activeColor;
-  final Param<Color, String>? inactiveColor;
-  final Param<dynamic, String>? action;
-  final Param<String, String>? helperText;
-  final Param<String, String>? helperColor;
-  final Param<dynamic, dynamic>? helperAction;
-  final Param<int, int>? helperFontSize;
-  final Param<bool, bool>? showHelper;
+  final ParamDeprecated<dynamic, String>? value;
+  final ParamDeprecated<bool, bool>? defaultBoolState;
+  final ParamDeprecated<dynamic, String>? trueValue;
+  final ParamDeprecated<dynamic, String>? falseValue;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? tile;
+  final ParamDeprecated<Color, String>? activeColor;
+  final ParamDeprecated<Color, String>? inactiveColor;
+  final ParamDeprecated<dynamic, String>? action;
+  final ParamDeprecated<String, String>? helperText;
+  final ParamDeprecated<String, String>? helperColor;
+  final ParamDeprecated<dynamic, dynamic>? helperAction;
+  final ParamDeprecated<int, int>? helperFontSize;
+  final ParamDeprecated<bool, bool>? showHelper;
 
   const MiToggleSwitch({
     super.key,

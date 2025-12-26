@@ -87,7 +87,7 @@ class WidgetHelper {
   }
 
   static T? resolveParam<T, E>({
-    Param<T, E>? param,
+    ParamDeprecated<T, E>? param,
     MiCubit? cubit,
     Map? widgetArgs,
     bool root = false,
@@ -121,12 +121,12 @@ class WidgetHelper {
   }
 
   static String? resolveParamToString({
-    Param? param,
+    ParamDeprecated? param,
     MiCubit? cubit,
     Map? widgetArgs,
     bool root = false,
   }) {
-    Param<dynamic, dynamic> textParam = Param(param?.value);
+    ParamDeprecated<dynamic, dynamic> textParam = ParamDeprecated(param?.value);
     dynamic value = resolveParam(
       param: textParam,
       cubit: cubit,
@@ -140,11 +140,11 @@ class WidgetHelper {
     required BuildContext context,
     required MiCubit? cubit,
     required Map? widgetArgs,
-    required Param<EdgeInsets, List>? padding,
-    required Param<EdgeInsets, List>? margin,
-    required Param<Alignment, String>? alignment,
-    required Param<double, num>? width,
-    required Param<double, num>? height,
+    required ParamDeprecated<EdgeInsets, List>? padding,
+    required ParamDeprecated<EdgeInsets, List>? margin,
+    required ParamDeprecated<Alignment, String>? alignment,
+    required ParamDeprecated<double, num>? width,
+    required ParamDeprecated<double, num>? height,
     required Widget child,
     bool listenToStateChanges = true,
   }) {

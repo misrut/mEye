@@ -43,7 +43,7 @@ class MiMicButton extends MiStatefulWidget {
   State<MiMicButton> createState() => _MiMicButtonState();
 }
 
-class _MiMicButtonState extends MiState<MiMicButton> {
+class _MiMicButtonState extends MiWidgetState<MiMicButton> {
   Param<bool, bool> public = const Param("public");
   Param<bool, String> showOverlay = const Param("showOverlay");
   Param<String, String> folderPath = const Param("folderPath");

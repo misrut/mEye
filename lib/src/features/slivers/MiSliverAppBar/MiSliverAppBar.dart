@@ -11,13 +11,13 @@ import 'package:misrut_core/src/theme/theme.dart';
 import 'package:sliver_app_bar_builder/sliver_app_bar_builder.dart';
 
 class MiSliverAppBar extends MiStatelessWidget {
-  final Param<dynamic, dynamic>? title;
-  final Param<String, String>? onTapAction;
-  final Param<String, String>? backButtonRoute;
-  final Param<List, List>? trailingButtons;
-  final Param<Widget, Map>? pinnedComponent;
-  final Param<Widget, Map>? expandedComponent;
-  final Param<List, List>? tabBarButtons;
+  final ParamDeprecated<dynamic, dynamic>? title;
+  final ParamDeprecated<String, String>? onTapAction;
+  final ParamDeprecated<String, String>? backButtonRoute;
+  final ParamDeprecated<List, List>? trailingButtons;
+  final ParamDeprecated<Widget, Map>? pinnedComponent;
+  final ParamDeprecated<Widget, Map>? expandedComponent;
+  final ParamDeprecated<List, List>? tabBarButtons;
 
   const MiSliverAppBar({
     super.key,

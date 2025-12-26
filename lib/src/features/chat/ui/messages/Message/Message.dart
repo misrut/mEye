@@ -11,14 +11,14 @@ import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 
 class Message extends MiStatelessWidget {
   final int? index;
-  final Param<String, String>? text;
-  final Param<String, String>? profilePhoto;
-  final Param<List, List>? actions;
-  final Param<bool, bool>? sentByClient;
-  final Param<int, int>? delay;
-  final Param<String, String>? textStyle;
-  final Param<int, int>? maxLines;
-  final Param<List, List>? images;
+  final ParamDeprecated<String, String>? text;
+  final ParamDeprecated<String, String>? profilePhoto;
+  final ParamDeprecated<List, List>? actions;
+  final ParamDeprecated<bool, bool>? sentByClient;
+  final ParamDeprecated<int, int>? delay;
+  final ParamDeprecated<String, String>? textStyle;
+  final ParamDeprecated<int, int>? maxLines;
+  final ParamDeprecated<List, List>? images;
 
   const Message({
     super.key,

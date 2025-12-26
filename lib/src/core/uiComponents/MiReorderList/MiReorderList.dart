@@ -9,9 +9,9 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class MiReorderList extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<String, String>? pageItemCardLine1;
-  final Param<String, String>? pageItemCardLine2;
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<String, String>? pageItemCardLine1;
+  final ParamDeprecated<String, String>? pageItemCardLine2;
 
   const MiReorderList({
     super.key,
@@ -41,16 +41,16 @@ class MiReorderList extends MiStatelessWidget {
     List? listKey,
     String? pageItemCardLine1,
     String? pageItemCardLine2,
-  })  : listKey = Param(listKey),
-        pageItemCardLine1 = Param(pageItemCardLine1),
-        pageItemCardLine2 = Param(pageItemCardLine2),
+  })  : listKey = ParamDeprecated(listKey),
+        pageItemCardLine1 = ParamDeprecated(pageItemCardLine1),
+        pageItemCardLine2 = ParamDeprecated(pageItemCardLine2),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

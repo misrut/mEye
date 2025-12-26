@@ -11,20 +11,20 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 class MiLargeCardOld extends MiStatefulWidgetOld {
-  final Param<String, String>? highlightLine1;
-  final Param<String, String>? highlightLine2;
-  final Param<List, List>? sections;
-  final Param? action;
-  final Param<double, num>? borderRadius;
-  final Param<double, num>? borderWidth;
-  final Param<Color, String>? borderColor;
-  final Param<bool, bool>? print;
-  final Param<bool, bool>? collapsible;
-  final Param? printAction;
-  final Param? uniqueId;
-  final Param<String, String>? collapsibleText;
-  final Param<List, List>? headerSection;
-  final Param<Color, String>? cardHeaderColor;
+  final ParamDeprecated<String, String>? highlightLine1;
+  final ParamDeprecated<String, String>? highlightLine2;
+  final ParamDeprecated<List, List>? sections;
+  final ParamDeprecated? action;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<double, num>? borderWidth;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<bool, bool>? print;
+  final ParamDeprecated<bool, bool>? collapsible;
+  final ParamDeprecated? printAction;
+  final ParamDeprecated? uniqueId;
+  final ParamDeprecated<String, String>? collapsibleText;
+  final ParamDeprecated<List, List>? headerSection;
+  final ParamDeprecated<Color, String>? cardHeaderColor;
 
   const MiLargeCardOld(
       {super.key,

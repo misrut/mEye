@@ -5,7 +5,7 @@ import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart
 
 class ChatMessageCard extends MiStatelessWidget {
   final dynamic data;
-  final Param? action;
+  final ParamDeprecated? action;
   final bool active;
 
   const ChatMessageCard({
