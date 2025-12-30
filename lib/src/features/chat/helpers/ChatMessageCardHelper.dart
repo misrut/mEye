@@ -22,7 +22,7 @@ class ChatMessageCardHelper {
 
   static List<BoxShadow>? get cardShadow {
     // return [];
-    return CustomTheme.shadow100;
+    return CustomTheme.shadow200;
   }
 
   static bool get hasBorder {

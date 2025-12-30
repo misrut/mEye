@@ -8,7 +8,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 import 'ImageViewDialog.dart';
 
-class MiNetworkImageWithDialog extends MiStatelessWidget {
+class MiNetworkImageWithDialog extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, dynamic>? imageUrl;
   final ParamDeprecated<double, num>? borderRadius;
 

@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
-class MiPopup extends MiStatelessWidget {
+class MiPopup extends MiStatelessWidgetDeprecated {
   final Map? config;
 
   const MiPopup({

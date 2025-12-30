@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
-class MiProgressBar extends MiStatelessWidget {
+class MiProgressBar extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<double, num>? filledPercent;
   final ParamDeprecated<String, String>? label;
   final ParamDeprecated<double, num>? lineHeight;

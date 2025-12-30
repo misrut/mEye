@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiCheckbox extends MiStatelessWidget {
+class MiCheckbox extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<bool, String>? value;
   final ParamDeprecated<String, String>? label;
   final ParamDeprecated? action;

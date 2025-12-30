@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiRadio extends MiStatelessWidget {
+class MiRadio extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, String>? value;
   final ParamDeprecated<dynamic, String>? groupValue;
   final ParamDeprecated<dynamic, String>? action;

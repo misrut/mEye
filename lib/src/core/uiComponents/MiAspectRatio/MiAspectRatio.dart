@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiAspectRatio extends MiStatelessWidget {
+class MiAspectRatio extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Widget, Map>? child;
   final ParamDeprecated<double, num>? aspectRatio;
 

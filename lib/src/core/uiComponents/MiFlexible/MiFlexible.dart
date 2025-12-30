@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiFlexible extends MiStatelessWidget {
+class MiFlexible extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Widget, Map>? child;
   final ParamDeprecated<int, int>? flex;
 

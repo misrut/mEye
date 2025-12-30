@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-abstract class IMiBottomSheet extends MiStatelessWidget {
+abstract class IMiBottomSheet extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Map, Map>? childComponent;
 
   const IMiBottomSheet({

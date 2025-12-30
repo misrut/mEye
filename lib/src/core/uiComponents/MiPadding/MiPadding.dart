@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiPadding extends MiStatelessWidget {
+class MiPadding extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Widget, Map>? child;
 
   const MiPadding({

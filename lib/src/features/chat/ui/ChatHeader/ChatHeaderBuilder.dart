@@ -25,23 +25,26 @@ class ChatHeaderBuilder implements IMiWidgetBuilder {
       widgetArgs: widgetArgs,
       color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      width: ParamDeprecated.nullable<double, num>(
+          component['width'], DoubleHelper.get),
       padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
       margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
       alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
-      height:
-          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      height: ParamDeprecated.nullable<double, num>(
+          component['height'], DoubleHelper.get),
       image: ParamDeprecated.nullable<String, String>(component['image']),
       name: ParamDeprecated.nullable<String, String>(component['name']),
-      profileTapAction:
-          ParamDeprecated.nullable<String, String>(component['profileTapAction']),
-      backButtonRoute:
-          ParamDeprecated.nullable<String, String>(component['backButtonRoute']),
+      profileTapAction: ParamDeprecated.nullable<String, String>(
+          component['profileTapAction']),
+      backButtonRoute: ParamDeprecated.nullable<String, String>(
+          component['backButtonRoute']),
       trailingButtons: ParamDeprecated.nullable<List, List>(
           factory.resolve(component['trailingButtons'], cubit, widgetArgs)),
+      availabilityStatus:
+          ParamDeprecated.nullable<bool, Map>(component['availabilityStatus']),
     );
   }
 }

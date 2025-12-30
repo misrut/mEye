@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiSpacing extends MiStatelessWidget {
+class MiSpacing extends MiStatelessWidgetDeprecated {
   const MiSpacing({
     super.key,
     required super.cubit,

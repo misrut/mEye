@@ -91,7 +91,7 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
   }
 }
 
-class Loading extends MiStatelessWidget {
+class Loading extends MiStatelessWidgetDeprecated {
   final double? size;
 
   const Loading({

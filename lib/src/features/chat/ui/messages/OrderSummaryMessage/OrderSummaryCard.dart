@@ -572,7 +572,7 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                                 Text(
                                   '₹ ${cartSummary['CHARGE_TOTAL']}',
                                   style: TextStyle(
-                                    fontSize: 15,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                     color: resolveColor('t1'),
                                   ),
@@ -584,22 +584,20 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                       )
                     : Row(
                         children: [
-                          Text(
-                            'Additional Charges',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w400,
-                              color: resolveColor('t4'),
-                            ),
+                          MiText.internal(
+                            cubit: widget.cubit!,
+                            widgetArgs: widget.widgetArgs,
+                            text: 'Additional Charges',
+                            style: 'bodyMedium',
+                            color: 't4',
                           ),
                           const Spacer(),
-                          Text(
-                            '₹ ${cartSummary['CHARGE_TOTAL']}',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w400,
-                              color: resolveColor('t4'),
-                            ),
+                          MiText.internal(
+                            cubit: widget.cubit!,
+                            widgetArgs: widget.widgetArgs,
+                            text: '₹ ${cartSummary['CHARGE_TOTAL']}',
+                            style: 'bodyMedium',
+                            color: 't4',
                           ),
                         ],
                       ),

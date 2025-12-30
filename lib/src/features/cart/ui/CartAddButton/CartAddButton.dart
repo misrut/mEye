@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class CartAddButton extends MiStatelessWidget {
+class CartAddButton extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Map, Map>? productData;
   final ParamDeprecated<bool, bool>? active;
 

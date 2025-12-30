@@ -7,7 +7,7 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDivider extends MiStatelessWidget {
+class MiDivider extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Axis, String>? direction;
   final ParamDeprecated<double, num>? thickness;
   final ParamDeprecated<bool, bool>? dotted;

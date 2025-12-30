@@ -10,7 +10,7 @@ import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/theme/theme.dart';
 import 'package:sliver_app_bar_builder/sliver_app_bar_builder.dart';
 
-class MiSliverAppBar extends MiStatelessWidget {
+class MiSliverAppBar extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, dynamic>? title;
   final ParamDeprecated<String, String>? onTapAction;
   final ParamDeprecated<String, String>? backButtonRoute;

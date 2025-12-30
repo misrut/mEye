@@ -11,8 +11,9 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
+import 'package:shimmer/shimmer.dart';
 
-class MiNetworkImage extends MiStatelessWidget {
+class MiNetworkImage extends MiStatelessWidgetDeprecated {
   final ParamDeprecated? imageUrl;
   final ParamDeprecated? base64Image;
   final ParamDeprecated<String, String>? assetPath;
@@ -100,31 +101,30 @@ class MiNetworkImage extends MiStatelessWidget {
               )
             : FastCachedImage(
                 url: finalUrl,
-                loadingBuilder: (context, progress) => FractionallySizedBox(
-                  widthFactor: 0.5,
-                  heightFactor: 0.5,
-                  child: Center(
-                    child: AspectRatio(
-                      aspectRatio: 0.5625,
-                      child: CircularProgressIndicator(
-                        value: progress.progressPercentage.value,
-                        color: resolveColor('accent'),
-                      ),
-                    ),
+                loadingBuilder: (context, progress) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    color: Colors.white,
                   ),
                 ),
-                errorBuilder: (context, url, error) =>
-                    Image.asset("assets/error.png"),
+                errorBuilder: (context, url, error) => Image.asset(
+                  "assets/error.png",
+                  fit: BoxFit.cover,
+                ),
                 fit: BoxFit.cover,
               ),
       );
     }
     var resolvedAssetPath = resolveParam(assetPath);
     if (resolvedAssetPath != null) {
-      return Image.asset(
-        resolvedAssetPath,
-        errorBuilder: errorBuilder,
-        fit: BoxFit.cover,
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.asset(
+          resolvedAssetPath,
+          errorBuilder: errorBuilder,
+          fit: BoxFit.cover,
+        ),
       );
     }
     // TODO: apply similar logic in other widgets
@@ -148,6 +148,8 @@ class MiNetworkImage extends MiStatelessWidget {
 
   Widget errorBuilder(
       BuildContext context, Object? error, StackTrace? stackTrace) {
-    return Image.asset("assets/error.png");
+    return Image.asset(
+      "assets/error.png",
+    );
   }
 }

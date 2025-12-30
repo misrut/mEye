@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiTimePicker extends MiStatelessWidget {
+class MiTimePicker extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<String, String>? format;
   final ParamDeprecated<String, String>? label;
   final ParamDeprecated<String, String>? labelBehavior;

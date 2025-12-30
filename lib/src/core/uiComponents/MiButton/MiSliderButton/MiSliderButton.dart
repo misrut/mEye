@@ -9,7 +9,7 @@ import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 
-class MiSliderButton extends MiStatelessWidget {
+class MiSliderButton extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, dynamic>? action;
   final ParamDeprecated<dynamic, dynamic>? label;
   final ParamDeprecated<dynamic, dynamic>? icon;

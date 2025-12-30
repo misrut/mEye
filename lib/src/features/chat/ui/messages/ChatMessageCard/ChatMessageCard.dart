@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
-class ChatMessageCard extends MiStatelessWidget {
+class ChatMessageCard extends MiStatelessWidgetDeprecated {
   final dynamic data;
   final ParamDeprecated? action;
   final bool active;

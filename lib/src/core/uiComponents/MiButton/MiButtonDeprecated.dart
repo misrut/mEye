@@ -6,7 +6,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiButton extends MiStatelessWidget {
+class MiButton extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, String>? action;
   final ParamDeprecated<Widget, dynamic>? label;
   final ParamDeprecated<Widget, dynamic>? icon;

@@ -7,7 +7,7 @@ import 'package:misrut_core/src/core/helpers/TextInputTypeHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDatePicker extends MiStatelessWidget {
+class MiDatePicker extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<String, String>? format;
   final ParamDeprecated<String, String>? dateDisplayFormat; 
   final ParamDeprecated<String, String>? label;

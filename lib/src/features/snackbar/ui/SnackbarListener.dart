@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/snackbar/ui/MiSnackbar.dart';
 
-class MiSnackbarListener extends MiStatelessWidget {
+class MiSnackbarListener extends MiStatelessWidgetDeprecated {
   final Widget child;
 
   const MiSnackbarListener({

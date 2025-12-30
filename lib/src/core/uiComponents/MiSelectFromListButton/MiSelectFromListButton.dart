@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiSelectFromListButton extends MiStatelessWidget {
+class MiSelectFromListButton extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<List, List>? selectedItems;
   final ParamDeprecated<String, String>? pageTitle;
   final ParamDeprecated<String, String>? pageItemName;

@@ -7,7 +7,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:video_player/video_player.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
-class MiImageCarousel extends MiStatelessWidget {
+class MiImageCarousel extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<List, List>? imageUrls;
   final ParamDeprecated<bool, bool>? previewNextImage;
   final ParamDeprecated<bool, bool>? autoPlay;

@@ -8,7 +8,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
-class MiProgressForm extends MiStatelessWidget {
+class MiProgressForm extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<Widget, Map>? mainHeading;
   final ParamDeprecated<String, String>? mainTitle;
   final ParamDeprecated<String, String>? mainSubTitle;

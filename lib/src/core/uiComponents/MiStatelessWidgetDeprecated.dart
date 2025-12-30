@@ -5,7 +5,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 
 @Deprecated(
     "Use the new MiStatelessWidget in MiStatelessWidget.dart instead. This class will be removed by the end of February 2025")
-abstract class MiStatelessWidget extends StatelessWidget {
+abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
   final MiCubit? cubit;
   final Map? widgetArgs;
   final ParamDeprecated<EdgeInsets, List>? padding;
@@ -17,7 +17,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
 
   String get componentName => 'statelessWidget';
 
-  const MiStatelessWidget({
+  const MiStatelessWidgetDeprecated({
     super.key,
     required this.cubit,
     required this.widgetArgs,

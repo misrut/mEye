@@ -8,7 +8,7 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiReorderList extends MiStatelessWidget {
+class MiReorderList extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<List, String>? listKey;
   final ParamDeprecated<String, String>? pageItemCardLine1;
   final ParamDeprecated<String, String>? pageItemCardLine2;

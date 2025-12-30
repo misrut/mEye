@@ -558,62 +558,70 @@ class ChatPageLayout extends PageLayout {
         //     (cubit as ChatCubit).scrollToBottom();
         //   });
         // }
-        return Container(
-          color: resolveParam(bgColor.copyWith(defaultValue: "white")),
-          height: constraints.maxHeight,
-          width: constraints.maxWidth,
-          child: BlocBuilder<ChatCubit, ChatState>(
-            bloc: cubit as ChatCubit,
-            builder: (context, state) {
-              return Column(
-                children: [
-                  if (header is! MiSliverAppBar && header != null)
-                    Column(
-                      children: [
-                        // header,
-                        if (progressBarConfig != null)
-                          buildProgressBar(constraints),
-                      ],
-                    ),
-                  Flexible(
-                    child: Stack(
-                      children: [
-                        CustomScrollView(
-                          controller: (cubit as ChatCubit).scrollController,
-                          slivers: [
-                            if (header is MiSliverAppBar) header,
-                            if (header is MiSliverAppBar &&
-                                progressBarConfig != null)
-                              SliverToBoxAdapter(
-                                child: buildProgressBar(constraints),
-                              ),
-                            const SliverToBoxAdapter(
-                              child: SizedBox(height: 12),
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: SoftGradientPainter(),
+              ),
+            ),
+            Container(
+              height: constraints.maxHeight,
+              width: constraints.maxWidth,
+              child: BlocBuilder<ChatCubit, ChatState>(
+                bloc: cubit as ChatCubit,
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      if (header is! MiSliverAppBar && header != null)
+                        Column(
+                          children: [
+                            // header,
+                            if (progressBarConfig != null)
+                              buildProgressBar(constraints),
+                          ],
+                        ),
+                      Flexible(
+                        child: Stack(
+                          children: [
+                            CustomScrollView(
+                              controller: (cubit as ChatCubit).scrollController,
+                              slivers: [
+                                if (header is MiSliverAppBar) header,
+                                if (header is MiSliverAppBar &&
+                                    progressBarConfig != null)
+                                  SliverToBoxAdapter(
+                                    child: buildProgressBar(constraints),
+                                  ),
+                                const SliverToBoxAdapter(
+                                  child: SizedBox(height: 12),
+                                ),
+                                SliverList(
+                                  delegate: SliverChildBuilderDelegate(
+                                    (context, index) => state.messages[index],
+                                    childCount: state.messages.length,
+                                  ),
+                                ),
+                              ],
                             ),
-                            SliverList(
-                              delegate: SliverChildBuilderDelegate(
-                                (context, index) => state.messages[index],
-                                childCount: state.messages.length,
-                              ),
+                            Align(
+                              alignment: Alignment.bottomRight,
+                              child: _buildScrollButton(state),
                             ),
                           ],
                         ),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: _buildScrollButton(state),
-                        ),
-                      ],
-                    ),
-                  ),
-                  _buildSuggestions(state),
-                  // Display uploaded images (ChatGPT style)
-                  if (imageMaps.isNotEmpty) _buildUploadedImages(),
-                  if (imageMaps.isNotEmpty) const SizedBox(height: 12),
-                  _buildMessageSend(state, context),
-                ],
-              );
-            },
-          ),
+                      ),
+                      _buildSuggestions(state),
+                      // Display uploaded images (ChatGPT style)
+                      if (imageMaps.isNotEmpty) _buildUploadedImages(),
+                      if (imageMaps.isNotEmpty) const SizedBox(height: 12),
+                      _buildMessageSend(state, context),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
         );
       },
     );
@@ -646,12 +654,12 @@ class ChatPageLayout extends PageLayout {
       width: constraints.maxWidth,
       decoration: BoxDecoration(
         color: resolveColor('white'),
-        border: Border(
-          bottom: BorderSide(
-            color: resolveColor('surfaceContainer') ?? Colors.black,
-            width: 1,
-          ),
-        ),
+        // border: Border(
+        //   bottom: BorderSide(
+        //     color: resolveColor('surfaceContainer') ?? Colors.black,
+        //     width: 1,
+        //   ),
+        // ),
       ),
       child: Column(
         children: [
@@ -669,11 +677,11 @@ class ChatPageLayout extends PageLayout {
                       cubit: cubit,
                       widgetArgs: widgetArgs,
                       text: resolve(progressPoints[i]['label']),
-                      style: 'bodyMedium',
+                      style: 'labelLarge',
                       color: i < currentPointIndex
-                          ? 'tertiary'
+                          ? 'black'
                           : i == currentPointIndex
-                              ? 'tertiary'
+                              ? 'black'
                               : 'outline',
                     ),
                   ),
@@ -685,34 +693,61 @@ class ChatPageLayout extends PageLayout {
             children: [
               Row(
                 children: [
-                  Flexible(
-                    flex: currentPointIndex,
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: resolveColor('tertiary'),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: resolveColor('tertiary') ?? Colors.black,
-                          width: 1,
+                  const SizedBox(width: 15),
+                  for (int i = 1; i < progressPoints.length; i++)
+                    Flexible(
+                      flex: 1,
+                      child: Container(
+                        height: 6,
+                        margin: const EdgeInsets.symmetric(horizontal: 22),
+                        decoration: BoxDecoration(
+                          color: resolveColor(i < currentPointIndex
+                                  ? null
+                                  : i == currentPointIndex
+                                      ? null
+                                      : 'neutral90') ??
+                              Colors.black,
+                          gradient: i <= currentPointIndex ? LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              resolveColor('secondary') ?? Colors.black,
+                              resolveColor('tertiary') ?? Colors.black,
+                            ],
+                          ) : null,
+                          borderRadius: BorderRadius.circular(6),
                         ),
                       ),
                     ),
-                  ),
-                  Flexible(
-                    flex: progressPoints.length - currentPointIndex - 1,
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: resolveColor('onSecondary'),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: resolveColor('outline') ?? Colors.black,
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                  ),
+                  const SizedBox(width: 15),
+                  // Flexible(
+                  //   flex: currentPointIndex,
+                  //   child: Container(
+                  //     height: 6,
+                  //     decoration: BoxDecoration(
+                  //       color: resolveColor('tertiary'),
+                  //       borderRadius: BorderRadius.circular(6),
+                  //       border: Border.all(
+                  //         color: resolveColor('tertiary') ?? Colors.black,
+                  //         width: 1,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                  // Flexible(
+                  //   flex: progressPoints.length - currentPointIndex - 1,
+                  //   child: Container(
+                  //     height: 6,
+                  //     decoration: BoxDecoration(
+                  //       color: resolveColor('onSecondary'),
+                  //       borderRadius: BorderRadius.circular(6),
+                  //       border: Border.all(
+                  //         color: resolveColor('outline') ?? Colors.black,
+                  //         width: 1,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               Row(
@@ -729,23 +764,24 @@ class ChatPageLayout extends PageLayout {
                           height: 30,
                           width: 30,
                           decoration: BoxDecoration(
-                            color: resolveColor(i < currentPointIndex
-                                ? 'tertiary'
-                                : i == currentPointIndex
-                                    ? 'onSecondary'
-                                    : 'neutral90'),
                             borderRadius: BorderRadius.circular(30),
-                            border: Border.all(
-                              color: resolveColor(i < currentPointIndex
-                                      ? 'tertiary'
-                                      : i == currentPointIndex
-                                          ? 'tertiary'
-                                          : 'neutral90') ??
-                                  Colors.black,
-                              width: 1,
-                            ),
+                            color: resolveColor(i < currentPointIndex
+                                    ? null
+                                    : i == currentPointIndex
+                                        ? null
+                                        : 'neutral90') ??
+                                Colors.black,
+                            gradient: i <= currentPointIndex ? LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                resolveColor('secondary') ?? Colors.black,
+                                resolveColor('tertiary') ?? Colors.black,
+                              ],
+                            ) : null,
                           ),
-                          child: MiIcon.builder(ComponentConfig(
+                          child: MiIcon.builder(
+                            ComponentConfig(
                               cubit: cubit,
                               widgetArgs: widgetArgs,
                               config: {
@@ -753,10 +789,12 @@ class ChatPageLayout extends PageLayout {
                                 "color": i < currentPointIndex
                                     ? 'onSecondary'
                                     : i == currentPointIndex
-                                        ? 'tertiary'
+                                        ? 'onTertiary'
                                         : 'outline',
                                 "size": 16,
-                              })),
+                              },
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -780,7 +818,7 @@ class ChatPageLayout extends PageLayout {
       child: Wrap(
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         alignment: WrapAlignment.center,
-        spacing: 12,
+        spacing: 10,
         runSpacing: 10,
         children: [
           for (Map? suggestion in suggestions)
@@ -797,16 +835,23 @@ class ChatPageLayout extends PageLayout {
                     },
                     child: Container(
                       // width: 181,
-                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                       decoration: BoxDecoration(
                         color: (resolvedSuggestion['priority'] == true)
-                            ? resolveColor('tertiary')
+                            ? resolveColor('secondary')
                             : resolveColor('white'),
                         borderRadius: BorderRadius.circular(40),
-                        border: Border.all(
-                          color: resolveColor('tertiary') ?? Colors.black,
-                          width: 1.5,
+                        border: resolvedSuggestion['priority'] == true ? null : Border.all(
+                          color: resolveColor('neutral95') ?? Colors.black,
+                          width: 1,
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.03),
+                            blurRadius: 4,
+                            offset: Offset(2, 2),
+                          ),
+                        ],
                       ),
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 0),
@@ -815,10 +860,10 @@ class ChatPageLayout extends PageLayout {
                           widgetArgs: widgetArgs,
                           text: resolvedSuggestion['text'],
                           // textWidthBasis: TextWidthBasis.parent,
-                          style: 'bodyMedium',
+                          style: 'labelLarge',
                           color: (resolvedSuggestion['priority'] == true)
                               ? 'white'
-                              : 'tertiary',
+                              : 'secondary',
                         ),
                       ),
                     ),
@@ -860,6 +905,7 @@ class ChatPageLayout extends PageLayout {
                 widgetArgs: widgetArgs,
                 roundBorders: true,
                 fillColor: 'white',
+                focusBorderColor: 'secondary',
                 controller: (cubit as ChatCubit).chatController,
                 focusNode: (cubit as ChatCubit).focusNode,
                 label: resolvedLabel,
@@ -905,7 +951,8 @@ class ChatPageLayout extends PageLayout {
             listenable: (cubit as ChatCubit).chatController,
             builder: (context, _) {
               // Calculate button conditions inside the builder
-              bool hasText = (cubit as ChatCubit).chatController.text.isNotEmpty;
+              bool hasText =
+                  (cubit as ChatCubit).chatController.text.isNotEmpty;
               bool hasImages = imageMaps.isNotEmpty;
               bool canSend = hasImages || hasText;
               bool showMic = !hasText && micButton != null;
@@ -999,5 +1046,52 @@ class ChatPageLayout extends PageLayout {
         );
       },
     );
+  }
+}
+
+class SoftGradientPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    // ----------------------------------------------------------------
+    // Configuration based on your Figma HTML export
+    // ----------------------------------------------------------------
+
+    // Blob 1: The Yellowish Tone (#FFD177)
+    // HTML: left: 199px, top: 576px, blur: 150px
+    final Paint yellowPaint = Paint()
+      ..color = const Color(0xFFFFD177).withValues(alpha: 0.4)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 80);
+    // Note: Sigma 80 approximates a wide CSS blur
+
+    // Blob 2: The Pinkish Tone (#FF86E1)
+    // HTML: left: -65px, top: 613px, blur: 250px
+    final Paint pinkPaint = Paint()
+      ..color = const Color(0xFFFF86E1).withValues(alpha: 0.4)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 100);
+
+    // ----------------------------------------------------------------
+    // Drawing
+    // ----------------------------------------------------------------
+
+    // 1. Draw Pink Blob (Bottom Left-ish)
+    // Positioning logic: -65px left (offscreen) and lower down.
+    canvas.drawCircle(
+      Offset(0, size.height * 0.8),
+      220, // Radius to mimic the width/spread
+      pinkPaint,
+    );
+
+    // 2. Draw Yellow Blob (Bottom Right-ish)
+    // Positioning logic: 199px left (roughly center-right) and slightly higher than pink.
+    canvas.drawCircle(
+      Offset(size.width * 0.8, size.height * 0.7),
+      160,
+      yellowPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false; // Static background, no need to repaint
   }
 }

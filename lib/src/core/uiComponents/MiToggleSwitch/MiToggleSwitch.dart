@@ -4,7 +4,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
-class MiToggleSwitch extends MiStatelessWidget {
+class MiToggleSwitch extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, String>? value;
   final ParamDeprecated<bool, bool>? defaultBoolState;
   final ParamDeprecated<dynamic, String>? trueValue;
