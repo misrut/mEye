@@ -134,7 +134,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
             "actionType": "apiCall",
             "path": "/gl",
             "apiWorkflow": "order",
-            "apiAction": "updateMerchant",
+            "apiAction": "updateMerchantNew",
             "data": "\${cartBaseData}"
           }
         ],
