@@ -95,6 +95,27 @@ abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
         priorityDefaultValue: param.defaultValue,
       );
 
+
+  Widget? buildComponent(
+    Map? componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.buildComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
+  dynamic resolveComponent(
+    dynamic componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.resolveComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
   @override
   Widget build(BuildContext context) {
     return WidgetHelper.buildWidget(

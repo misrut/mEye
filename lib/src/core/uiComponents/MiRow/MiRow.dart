@@ -10,7 +10,7 @@ import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiRow extends MiStatelessWidget {
-  final Param<List, List> children =
+  final Param<List, dynamic> children =
       const Param('children', requiresBuild: true);
   final Param<dynamic, String> mainAxisAlignment =
       const Param('mainAxisAlignment', defaultValue: 'start');

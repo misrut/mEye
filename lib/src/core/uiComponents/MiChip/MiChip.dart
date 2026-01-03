@@ -190,7 +190,7 @@ class MiChip extends MiStatelessWidget {
       } else if (type == 'text') {
         return [12, 10];
       } else {
-        return [24, 10];
+        return [12, 8];
       }
     } else if (icon != null) {
       if (type == 'text') {
