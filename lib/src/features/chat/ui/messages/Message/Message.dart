@@ -93,7 +93,7 @@ class Message extends MiStatelessWidgetDeprecated {
 
   Color messageColor(bool sentByClient) {
     if (sentByClient) {
-      return resolveColor('secondary50') ?? Colors.white;
+      return resolveColor('tertiary') ?? Colors.white;
     }
     return Colors.white;
   }
@@ -211,8 +211,7 @@ class Message extends MiStatelessWidgetDeprecated {
                       Container(
                         width: sentByClient ? null : double.infinity,
                         padding: sentByClient
-                            ? EdgeInsets.fromLTRB(
-                                12, hasImages ? 8 : 8, 14, 12)
+                            ? EdgeInsets.fromLTRB(12, hasImages ? 8 : 8, 14, 12)
                             : EdgeInsets.fromLTRB(
                                 12, hasImages ? 8 : 8, 14, 12),
                         decoration: BoxDecoration(
@@ -288,7 +287,28 @@ class Message extends MiStatelessWidgetDeprecated {
 
           // Display text - will automatically match image width due to IntrinsicWidth
           Container(
-            padding: EdgeInsets.fromLTRB(14, 8, 14, 14),
+            width: sentByClient ? null : double.infinity,
+            padding: sentByClient
+                ? EdgeInsets.fromLTRB(12, 8, 14, 12)
+                : EdgeInsets.fromLTRB(12, 8, 14, 12),
+            decoration: BoxDecoration(
+              color: messageColor(sentByClient),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sentByClient ? 20 : 4),
+                topRight: Radius.circular(sentByClient ? 4 : 20),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),
+              ),
+              border: messageBorder(sentByClient),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 4,
+                  offset: Offset(2, 2),
+                ),
+              ],
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
             child: buildMessageBody(
               context: context,
               constraints: constraints,
@@ -326,7 +346,7 @@ class Message extends MiStatelessWidgetDeprecated {
     required bool sentByClient,
   }) {
     var resolvedStyle = resolveParamToString(textStyle);
-    var resolvedColor = sentByClient ? 't2' : 'onSurface';
+    var resolvedColor = sentByClient ? 't1' : 'onSurface';
     return MiText.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
@@ -394,10 +414,18 @@ class Message extends MiStatelessWidgetDeprecated {
           onTap: () {
             _showImageDialog(context, images);
           },
-          child: MiNetworkImage.internal(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            imageUrl: imageUrl,
+          child: Container(
+            height: 200,
+            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: MiNetworkImage.internal(
+              cubit: cubit,
+              widgetArgs: widgetArgs,
+              imageUrl: imageUrl,
+            ),
           ),
         ),
       );
