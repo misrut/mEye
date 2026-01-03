@@ -89,6 +89,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
   late StreamSubscription<MiNotification> _notificationSubscription;
+  Function(MiState state)? initCallback;
 
   Map<String, TextEditingController> textFieldControllers = {};
 
@@ -123,6 +124,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required String? textFieldKey,
     required String? key,
     required Map? widgetArgs,
+    TextEditingController? textFieldController,
   }) {
     if (textFieldKey == null || key == null) {
       return;
@@ -130,7 +132,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     if (textFieldControllers.containsKey(textFieldKey)) {
       return;
     }
-    textFieldControllers[textFieldKey] = TextEditingController(
+    textFieldControllers[textFieldKey] = textFieldController ?? TextEditingController(
         text: getData(key: key, widgetArgs: widgetArgs)?.toString());
   }
 
@@ -178,6 +180,10 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   void initActionProcessors() {
     addActions(actions: defaultActionProcessors);
     addActions(actions: getAdditionalActionProcessors());
+  }
+
+  void registerInitCallback({required Function(MiState state) callback}) {
+    initCallback = callback;
   }
 
   Map<String, MiAction>? getAdditionalActionProcessors() {
@@ -230,6 +236,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
     await invokeAction(action: 'init', widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success) as T);
+    initCallback?.call(state);
     bool toRefreshOnNotification =
         state.data['uiConfig']['toRefreshOnNotification'] ?? false;
     if (toRefreshOnNotification && notificationRepository != null) {
