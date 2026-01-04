@@ -4,12 +4,12 @@ import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCa
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 class ActionMessage extends ChatMessageCardList {
-  final Param<String, String>? label;
-  final Param<bool, bool>? large;
-  final Param<bool, bool>? center;
-  final Param? action;
-  final Param<int, int>? maxLines;
-  final Param<String, String>? textStyle;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? large;
+  final ParamDeprecated<bool, bool>? center;
+  final ParamDeprecated? action;
+  final ParamDeprecated<int, int>? maxLines;
+  final ParamDeprecated<String, String>? textStyle;
 
   @override
   const ActionMessage({
@@ -74,12 +74,12 @@ class ActionMessage extends ChatMessageCardList {
         height: height,
         data: data,
         active: active,
-        label: Param(data['label']),
-        large: Param(data['large']),
-        center: Param(data['center']),
-        action: Param(data['action']),
-        maxLines: Param(data['maxLines']),
-        textStyle: Param(data['textStyle']),
+        label: ParamDeprecated(data['label']),
+        large: ParamDeprecated(data['large']),
+        center: ParamDeprecated(data['center']),
+        action: ParamDeprecated(data['action']),
+        maxLines: ParamDeprecated(data['maxLines']),
+        textStyle: ParamDeprecated(data['textStyle']),
       );
     }
     return ActionCard(

@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class LargeCardChat extends ChatMessageCard {
-  final Param<List, List>? children;
+  final ParamDeprecated<List, List>? children;
 
   const LargeCardChat({
     super.key,

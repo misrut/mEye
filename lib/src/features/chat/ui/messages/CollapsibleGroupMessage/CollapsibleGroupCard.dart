@@ -42,7 +42,7 @@ class CollapsibleGroupCardBody extends MiStatefulWidget {
   State<CollapsibleGroupCardBody> createState() => _CollapsibleGroupCardState();
 }
 
-class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
+class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
     with AutomaticKeepAliveClientMixin {
   bool collapsed = true;
   bool showItems = false;
@@ -376,9 +376,9 @@ class _CollapsibleGroupCardState extends MiState<CollapsibleGroupCardBody>
                               height: null,
                               data: list[i],
                               active: active,
-                              action: old.Param(action),
-                              showMerchDetails: const old.Param(false),
-                              showCartButton: const old.Param(true),
+                              action: old.ParamDeprecated(action),
+                              showMerchDetails: const old.ParamDeprecated(false),
+                              showCartButton: const old.ParamDeprecated(true),
                             ),
                           );
                         },

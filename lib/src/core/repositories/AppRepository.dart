@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
+import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class AppRepository {
@@ -24,6 +25,7 @@ class AppRepository {
     required APIRepository apiRepository,
     required Future<Map?> Function(APIRepository apiRepository) getAppConfig,
     Map<String, IMiWidgetBuilder> customComponents = const {},
+    Map<String, Widget Function(ComponentConfig)> newBuilders = const {},
     this.customActions = const {},
     this.loadingWidget,
     this.pageLoadingWidget,
@@ -32,6 +34,7 @@ class AppRepository {
         _apiRepository = apiRepository,
         miFactory = MiFactory.custom(
           additionalBuilders: customComponents,
+          additionalNewBuilders: newBuilders,
         );
 
   Map? get appConfig => _appConfig;

@@ -24,7 +24,7 @@ class AddressMessageCard extends ChatMessageCard {
     Map? address;
     if (data is Map) {
       address = data;
-    } else if (data is Param) {
+    } else if (data is ParamDeprecated) {
       address = resolveParam(data);
     } else {
       // address = resolve
@@ -37,7 +37,7 @@ class AddressMessageCard extends ChatMessageCard {
       children: [
         address['ADDR_TYPE'] != null
             ? Padding(
-                padding: const EdgeInsets.only(bottom: 4),
+                padding: const EdgeInsets.only(bottom: 2),
                 child: MiText.internal(
                   cubit: cubit,
                   widgetArgs: widgetArgs,
@@ -49,12 +49,12 @@ class AddressMessageCard extends ChatMessageCard {
             : const SizedBox.shrink(),
         address['ADDR_NAME'] != null
             ? Padding(
-                padding: const EdgeInsets.only(bottom: 4),
+                padding: const EdgeInsets.only(bottom: 2),
                 child: MiText.internal(
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: address['ADDR_NAME'],
-                  style: 'bodyLarge',
+                  style: 'bodyMedium',
                   color: 't1',
                 ),
               )
@@ -66,7 +66,7 @@ class AddressMessageCard extends ChatMessageCard {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: "${address['ADDR_LN_1']},",
-                  style: 'bodyMedium',
+                  style: 'bodySmall',
                   color: 't4',
                 ),
               )
@@ -78,7 +78,7 @@ class AddressMessageCard extends ChatMessageCard {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: "${address['ADDR_LN_2']},",
-                  style: 'bodyMedium',
+                  style: 'bodySmall',
                   color: 't4',
                 ),
               )
@@ -90,7 +90,7 @@ class AddressMessageCard extends ChatMessageCard {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: "${address['ADDR_LN_3']},",
-                  style: 'bodyMedium',
+                  style: 'bodySmall',
                   color: 't4',
                 ),
               )
@@ -102,7 +102,7 @@ class AddressMessageCard extends ChatMessageCard {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   text: "${address['POSTAL_CODE']}",
-                  style: 'bodyMedium',
+                  style: 'bodySmall',
                   color: 't4',
                 ),
               )

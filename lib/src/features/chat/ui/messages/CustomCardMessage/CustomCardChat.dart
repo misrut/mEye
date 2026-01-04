@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class CustomCardChat extends ChatMessageCard {
-  final Param<Widget, Map>? childComponent;
+  final ParamDeprecated<Widget, Map>? childComponent;
 
   const CustomCardChat({
     super.key,

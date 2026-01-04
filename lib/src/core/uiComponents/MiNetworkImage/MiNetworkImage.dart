@@ -11,12 +11,13 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
+import 'package:shimmer/shimmer.dart';
 
-class MiNetworkImage extends MiStatelessWidget {
-  final Param? imageUrl;
-  final Param? base64Image;
-  final Param<String, String>? assetPath;
-  final Param<double, num>? borderRadius;
+class MiNetworkImage extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated? imageUrl;
+  final ParamDeprecated? base64Image;
+  final ParamDeprecated<String, String>? assetPath;
+  final ParamDeprecated<double, num>? borderRadius;
 
   const MiNetworkImage({
     super.key,
@@ -48,17 +49,17 @@ class MiNetworkImage extends MiStatelessWidget {
     String? assetPath,
     num? borderRadius,
     String? base64Image,
-  })  : imageUrl = Param(imageUrl),
-        assetPath = Param(assetPath),
-        borderRadius = Param(borderRadius, DoubleHelper.get),
-        base64Image = Param(base64Image),
+  })  : imageUrl = ParamDeprecated(imageUrl),
+        assetPath = ParamDeprecated(assetPath),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+        base64Image = ParamDeprecated(base64Image),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override
@@ -100,31 +101,30 @@ class MiNetworkImage extends MiStatelessWidget {
               )
             : FastCachedImage(
                 url: finalUrl,
-                loadingBuilder: (context, progress) => FractionallySizedBox(
-                  widthFactor: 0.5,
-                  heightFactor: 0.5,
-                  child: Center(
-                    child: AspectRatio(
-                      aspectRatio: 0.5625,
-                      child: CircularProgressIndicator(
-                        value: progress.progressPercentage.value,
-                        color: resolveColor('accent'),
-                      ),
-                    ),
+                loadingBuilder: (context, progress) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    color: Colors.white,
                   ),
                 ),
-                errorBuilder: (context, url, error) =>
-                    Image.asset("assets/error.png"),
+                errorBuilder: (context, url, error) => Image.asset(
+                  "assets/error.png",
+                  fit: BoxFit.cover,
+                ),
                 fit: BoxFit.cover,
               ),
       );
     }
     var resolvedAssetPath = resolveParam(assetPath);
     if (resolvedAssetPath != null) {
-      return Image.asset(
-        resolvedAssetPath,
-        errorBuilder: errorBuilder,
-        fit: BoxFit.cover,
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.asset(
+          resolvedAssetPath,
+          errorBuilder: errorBuilder,
+          fit: BoxFit.cover,
+        ),
       );
     }
     // TODO: apply similar logic in other widgets
@@ -148,6 +148,8 @@ class MiNetworkImage extends MiStatelessWidget {
 
   Widget errorBuilder(
       BuildContext context, Object? error, StackTrace? stackTrace) {
-    return Image.asset("assets/error.png");
+    return Image.asset(
+      "assets/error.png",
+    );
   }
 }

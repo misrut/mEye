@@ -23,20 +23,20 @@ class MiFlexibleBuilder implements IMiWidgetBuilder {
     return MiFlexible(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      child: Param.nullable(
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      child: ParamDeprecated.nullable(
           factory.resolve(component['child'], cubit, widgetArgs)),
-      flex: Param.nullable(component['flex']),
+      flex: ParamDeprecated.nullable(component['flex']),
     );
   }
 }

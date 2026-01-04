@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
+import 'package:misrut_core/misrut_core.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/repositories/AppRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
@@ -90,7 +91,7 @@ class _MiPageViewState<T extends MiCubit<E>, E extends MiState>
   }
 }
 
-class Loading extends MiStatelessWidget {
+class Loading extends MiStatelessWidgetDeprecated {
   final double? size;
 
   const Loading({
@@ -115,7 +116,7 @@ class Loading extends MiStatelessWidget {
       child: Center(
         child: SpinKitCircle(
           size: size ?? 120,
-          color: Colors.blue,
+          color: CustomTheme.accent,
         ),
       ),
     );

@@ -5,9 +5,9 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class CartAddButton extends MiStatelessWidget {
-  final Param<Map, Map>? productData;
-  final Param<bool, bool>? active;
+class CartAddButton extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Map, Map>? productData;
+  final ParamDeprecated<bool, bool>? active;
 
   const CartAddButton({
     super.key,
@@ -35,15 +35,15 @@ class CartAddButton extends MiStatelessWidget {
     String? alignment,
     Map? productData,
     bool? active,
-  })  : productData = Param(productData),
-        active = Param(active),
+  })  : productData = ParamDeprecated(productData),
+        active = ParamDeprecated(active),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   int getQuantity(Map product) {

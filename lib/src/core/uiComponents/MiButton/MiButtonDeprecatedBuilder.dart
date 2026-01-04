@@ -64,28 +64,28 @@ class MiButtonBuilder extends IMiWidgetBuilder {
     return MiButton(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           updatedComponent['color'], cubit.themeRepository.helper.get),
-      borderColor: Param.nullable<Color, String>(
+      borderColor: ParamDeprecated.nullable<Color, String>(
           updatedComponent['borderColor'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(
+      width: ParamDeprecated.nullable<double, num>(
           updatedComponent['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           updatedComponent['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           updatedComponent['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           updatedComponent['alignment'], AlignmentHelper.get),
-      height: Param.nullable<double, num>(
+      height: ParamDeprecated.nullable<double, num>(
           updatedComponent['height'], DoubleHelper.get),
-      action: Param.nullable<dynamic, String>(updatedComponent['actionName']),
-      label: Param<Widget, Map>(
+      action: ParamDeprecated.nullable<dynamic, String>(updatedComponent['actionName']),
+      label: ParamDeprecated<Widget, Map>(
           factory.resolve(updatedComponent['label'], cubit, widgetArgs)),
-      icon: Param<Widget, Map>(
+      icon: ParamDeprecated<Widget, Map>(
           factory.resolve(updatedComponent['icon'], cubit, widgetArgs)),
-      borderRadius: Param.nullable<double, num>(
+      borderRadius: ParamDeprecated.nullable<double, num>(
           updatedComponent['borderRadius'], DoubleHelper.get),
-      large: Param<bool, bool>(
+      large: ParamDeprecated<bool, bool>(
           factory.resolve(updatedComponent['large'], cubit, widgetArgs)),
     );
   }

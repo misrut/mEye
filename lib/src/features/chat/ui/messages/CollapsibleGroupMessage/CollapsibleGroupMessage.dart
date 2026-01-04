@@ -7,10 +7,10 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/Ch
 import 'CollapsibleGroupCard.dart';
 
 class CollapsibleGroupMessage extends ChatMessageCardList {
-  final Param<Map, Map>? groupCard;
-  final Param<Map, Map>? childCard;
-  final Param<dynamic, String>? innerChildListKey;
-  final Param<bool, bool>? startAsCollapsed;
+  final ParamDeprecated<Map, Map>? groupCard;
+  final ParamDeprecated<Map, Map>? childCard;
+  final ParamDeprecated<dynamic, String>? innerChildListKey;
+  final ParamDeprecated<bool, bool>? startAsCollapsed;
 
   @override
   const CollapsibleGroupMessage({

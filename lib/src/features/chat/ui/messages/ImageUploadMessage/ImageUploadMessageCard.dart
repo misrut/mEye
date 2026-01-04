@@ -59,7 +59,7 @@ class ImageUploadMessageCard extends MiStatefulWidget {
   State<ImageUploadMessageCard> createState() => _ImageUploadMessageCardState();
 }
 
-class _ImageUploadMessageCardState extends MiState<ImageUploadMessageCard>
+class _ImageUploadMessageCardState extends MiWidgetState<ImageUploadMessageCard>
     with AutomaticKeepAliveClientMixin {
   List imageMaps = [];
 

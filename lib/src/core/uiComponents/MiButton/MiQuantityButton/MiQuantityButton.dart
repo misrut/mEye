@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiQuantityButton extends MiStatelessWidget {
-  final Param<String, String>? quantityKey;
-  final Param<dynamic, dynamic>? onIncrement;
-  final Param<dynamic, dynamic>? onDecrement;
+class MiQuantityButton extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? quantityKey;
+  final ParamDeprecated<dynamic, dynamic>? onIncrement;
+  final ParamDeprecated<dynamic, dynamic>? onDecrement;
 
   const MiQuantityButton({
     super.key,

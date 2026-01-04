@@ -6,13 +6,13 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiButton extends MiStatelessWidget {
-  final Param<dynamic, String>? action;
-  final Param<Widget, dynamic>? label;
-  final Param<Widget, dynamic>? icon;
-  final Param<double, num>? borderRadius;
-  final Param<bool, bool>? large;
-  final Param<Color, String>? borderColor;
+class MiButton extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<dynamic, String>? action;
+  final ParamDeprecated<Widget, dynamic>? label;
+  final ParamDeprecated<Widget, dynamic>? icon;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<bool, bool>? large;
+  final ParamDeprecated<Color, String>? borderColor;
 
   const MiButton({
     super.key,
@@ -48,24 +48,24 @@ class MiButton extends MiStatelessWidget {
     double? borderRadius,
     bool? large,
     String? borderColor,
-  })  : action = Param(action),
-        label = Param(label),
-        icon = Param(icon),
-        borderRadius = Param(borderRadius),
-        large = Param(large),
-        borderColor = Param(borderColor),
+  })  : action = ParamDeprecated(action),
+        label = ParamDeprecated(label),
+        icon = ParamDeprecated(icon),
+        borderRadius = ParamDeprecated(borderRadius),
+        large = ParamDeprecated(large),
+        borderColor = ParamDeprecated(borderColor),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   Widget? processedLabel({
-    Param<Widget, dynamic>? label,
-    Param<Widget, dynamic>? icon,
+    ParamDeprecated<Widget, dynamic>? label,
+    ParamDeprecated<Widget, dynamic>? icon,
   }) {
     Widget? resolvedLabel = resolveParam(label);
     Widget? resolvedIcon = resolveParam(icon);
@@ -112,7 +112,7 @@ class MiButton extends MiStatelessWidget {
         ),
         child: MiPadding(
           padding: padding,
-          child: Param(processedLabel(label: label, icon: icon)),
+          child: ParamDeprecated(processedLabel(label: label, icon: icon)),
         ),
       ),
     );

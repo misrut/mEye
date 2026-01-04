@@ -50,6 +50,7 @@ import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTabs/MiTabs.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFieldWithSuggestions/MiTextFieldWithSuggestions.dart';
@@ -74,24 +75,36 @@ import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBarBu
 
 class MiFactory {
   Map<String, IMiWidgetBuilder> _builders;
+  Map<String, Widget Function(ComponentConfig)> _newBuilders;
 
   MiFactory({
     Map<String, IMiWidgetBuilder>? builders,
+    Map<String, Widget Function(ComponentConfig)>? newBuilders,
   }) : _builders = builders ??
             {
               ..._coreBuilders,
               ...builders ?? {},
-            };
+            },
+        _newBuilders = newBuilders ?? {
+          ..._coreNewBuilders,
+          ...newBuilders ?? {},
+        };
 
   factory MiFactory.custom({
     Map<String, IMiWidgetBuilder>? additionalBuilders,
+    Map<String, Widget Function(ComponentConfig)>? additionalNewBuilders,
   }) {
     Map<String, IMiWidgetBuilder> builders = {};
     builders.addAll(_coreBuilders);
     if (additionalBuilders != null) {
       builders.addAll(additionalBuilders);
     }
-    return MiFactory(builders: builders);
+    Map<String, Widget Function(ComponentConfig)> newBuilders = {};
+    newBuilders.addAll(_coreNewBuilders);
+    if (additionalNewBuilders != null) {
+      newBuilders.addAll(additionalNewBuilders);
+    }
+    return MiFactory(builders: builders, newBuilders: newBuilders);
   }
 
   static const Map<String, IMiWidgetBuilder> _coreBuilders = {
@@ -161,7 +174,7 @@ class MiFactory {
     }
   }
 
-  Map<String, Widget Function(ComponentConfig)> newBuilders = {
+  static const Map<String, Widget Function(ComponentConfig)> _coreNewBuilders = {
     MiText.componentName: MiText.builder,
     MiIcon.componentName: MiIcon.builder,
     MiColumn.componentName: MiColumn.builder,
@@ -200,6 +213,7 @@ class MiFactory {
     MiHeaderWithNavButtons.componentName: MiHeaderWithNavButtons.builder,
     MiDiscoveryCard.componentName: MiDiscoveryCard.builder,
     NestedListPageLayout.componentName: NestedListPageLayout.builder,
+    MiTabs.componentName: MiTabs.builder,
   };
 
   Widget? build(
@@ -214,7 +228,7 @@ class MiFactory {
       return widget;
     } else {
       Widget Function(ComponentConfig)? builder =
-          newBuilders[component['component']];
+          _newBuilders[component['component']];
       if (builder != null) {
         return builder(ComponentConfig(
           config: component,
@@ -237,7 +251,7 @@ class MiFactory {
         return widget;
       } else {
         Widget Function(ComponentConfig)? builder =
-            newBuilders[component['component']];
+            _newBuilders[component['component']];
         if (builder != null) {
           return builder(ComponentConfig(
             config: component,

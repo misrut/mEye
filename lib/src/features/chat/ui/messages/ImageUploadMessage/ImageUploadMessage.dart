@@ -6,20 +6,20 @@ import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMe
 import 'ImageUploadMessageCard.dart';
 
 class ImageUploadMessage extends ChatMessageCard {
-  final Param<dynamic, String>? imagePath;
-  final Param<String, String>? folderPath;
-  final Param<bool, bool>? public;
-  final Param<bool, bool>? allowMultiple;
-  final Param<int, int>? maxImages;
-  final Param<Map, Map>? signedUrlApi;
-  final Param<String, String>? label;
-  final Param<String, String>? description;
-  final Param<String, String>? imageTaggingKey;
-  final Param<String, String>? imageTaggingLabel;
-  final Param<String, String>? imageTaggingTextFieldLabel;
-  final Param<bool, bool>? localPreview;
-  final Param<double, num>? maxUploadSize;
-  final Param<List, List>? allowedExtensions;
+  final ParamDeprecated<dynamic, String>? imagePath;
+  final ParamDeprecated<String, String>? folderPath;
+  final ParamDeprecated<bool, bool>? public;
+  final ParamDeprecated<bool, bool>? allowMultiple;
+  final ParamDeprecated<int, int>? maxImages;
+  final ParamDeprecated<Map, Map>? signedUrlApi;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>? description;
+  final ParamDeprecated<String, String>? imageTaggingKey;
+  final ParamDeprecated<String, String>? imageTaggingLabel;
+  final ParamDeprecated<String, String>? imageTaggingTextFieldLabel;
+  final ParamDeprecated<bool, bool>? localPreview;
+  final ParamDeprecated<double, num>? maxUploadSize;
+  final ParamDeprecated<List, List>? allowedExtensions;
 
   @override
   const ImageUploadMessage({

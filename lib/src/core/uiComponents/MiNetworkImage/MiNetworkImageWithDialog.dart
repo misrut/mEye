@@ -8,9 +8,9 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 
 import 'ImageViewDialog.dart';
 
-class MiNetworkImageWithDialog extends MiStatelessWidget {
-  final Param<dynamic, dynamic>? imageUrl;
-  final Param<double, num>? borderRadius;
+class MiNetworkImageWithDialog extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<dynamic, dynamic>? imageUrl;
+  final ParamDeprecated<double, num>? borderRadius;
 
   const MiNetworkImageWithDialog({
     super.key,
@@ -38,15 +38,15 @@ class MiNetworkImageWithDialog extends MiStatelessWidget {
     String? alignment,
     dynamic imageUrl,
     num? borderRadius,
-  })  : imageUrl = Param(imageUrl),
-        borderRadius = Param(borderRadius, DoubleHelper.get),
+  })  : imageUrl = ParamDeprecated(imageUrl),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

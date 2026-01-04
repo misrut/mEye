@@ -5,8 +5,8 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
 
 class ChatMessageCardList extends Message {
-  final Param<dynamic, String>? data;
-  final Param<Map, Map>? card;
+  final ParamDeprecated<dynamic, String>? data;
+  final ParamDeprecated<Map, Map>? card;
 
   @override
   const ChatMessageCardList({

@@ -10,11 +10,11 @@ import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiListBottomSheet extends IMiBottomSheet {
-  final Param<List, String>? listKey;
-  final Param<bool, bool>? searchable;
-  final Param<double, num>? spacing;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<bool, bool>? searchable;
+  final ParamDeprecated<double, num>? spacing;
+  final ParamDeprecated<String, String>? emptyDisplayText;
+  final ParamDeprecated<String, String>? layoutConfig;
 
   const MiListBottomSheet({
     super.key,
@@ -50,19 +50,19 @@ class MiListBottomSheet extends IMiBottomSheet {
     double? spacing,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        searchable = Param(searchable),
-        spacing = Param(spacing, DoubleHelper.get),
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
+  })  : listKey = ParamDeprecated(listKey),
+        searchable = ParamDeprecated(searchable),
+        spacing = ParamDeprecated(spacing, DoubleHelper.get),
+        emptyDisplayText = ParamDeprecated(emptyDisplayText),
+        layoutConfig = ParamDeprecated(layoutConfig),
         super(
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          childComponent: Param(childComponent),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          childComponent: ParamDeprecated(childComponent),
         );
 
   @override

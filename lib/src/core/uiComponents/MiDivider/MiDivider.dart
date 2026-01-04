@@ -7,12 +7,12 @@ import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDivider extends MiStatelessWidget {
-  final Param<Axis, String>? direction;
-  final Param<double, num>? thickness;
-  final Param<bool, bool>? dotted;
-  final Param<double, num>? dashLength;
-  final Param<double, num>? dashGapLength;
+class MiDivider extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Axis, String>? direction;
+  final ParamDeprecated<double, num>? thickness;
+  final ParamDeprecated<bool, bool>? dotted;
+  final ParamDeprecated<double, num>? dashLength;
+  final ParamDeprecated<double, num>? dashGapLength;
 
   const MiDivider({
     super.key,
@@ -46,18 +46,18 @@ class MiDivider extends MiStatelessWidget {
     bool? dotted,
     num? dashLength,
     num? dashGapLength,
-  })  : direction = Param(direction, AxisHelper.get),
-        thickness = Param(thickness, DoubleHelper.get),
-        dotted = Param(dotted),
-        dashLength = Param(dashLength, DoubleHelper.get),
-        dashGapLength = Param(dashGapLength, DoubleHelper.get),
+  })  : direction = ParamDeprecated(direction, AxisHelper.get),
+        thickness = ParamDeprecated(thickness, DoubleHelper.get),
+        dotted = ParamDeprecated(dotted),
+        dashLength = ParamDeprecated(dashLength, DoubleHelper.get),
+        dashGapLength = ParamDeprecated(dashGapLength, DoubleHelper.get),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

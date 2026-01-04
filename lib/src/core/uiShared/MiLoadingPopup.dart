@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiShared/MiLoadingPage.dart';
 
-class MiLoadingPopup extends MiStatelessWidget {
+class MiLoadingPopup extends MiStatelessWidgetDeprecated {
   const MiLoadingPopup({
     super.key,
     required super.cubit,

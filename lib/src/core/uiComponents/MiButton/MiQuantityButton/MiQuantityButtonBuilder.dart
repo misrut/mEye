@@ -23,20 +23,20 @@ class MiQuantityButtonBuilder implements IMiWidgetBuilder {
     return MiQuantityButton(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      quantityKey: Param.nullable<String, String>(component['quantityKey']),
-      onIncrement: Param.nullable<dynamic, dynamic>(component['onIncrement']),
-      onDecrement: Param.nullable<dynamic, dynamic>(component['onDecrement']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      quantityKey: ParamDeprecated.nullable<String, String>(component['quantityKey']),
+      onIncrement: ParamDeprecated.nullable<dynamic, dynamic>(component['onIncrement']),
+      onDecrement: ParamDeprecated.nullable<dynamic, dynamic>(component['onDecrement']),
     );
   }
 }

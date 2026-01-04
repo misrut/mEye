@@ -33,7 +33,7 @@ abstract class MiStatefulWidget extends StatefulWidget {
   Map? get widgetArgs => componentConfig.widgetArgs;
 }
 
-abstract class MiState<W extends MiStatefulWidget> extends State<W> {
+abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
   MiCubit? get cubit => widget.componentConfig.cubit;
   Map? get widgetArgs => widget.componentConfig.widgetArgs;
 
@@ -95,6 +95,27 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
         priorityDefaultValue: param.defaultValue,
       );
 
+
+  Widget? buildComponent(
+    Map? componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.buildComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
+  dynamic resolveComponent(
+    dynamic componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.resolveComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
   @override
   Widget build(BuildContext context) {
     return WidgetHelper.buildWidget(
@@ -133,7 +154,7 @@ class ExampleStatefulWidget extends MiStatefulWidget {
   State<ExampleStatefulWidget> createState() => _ExampleStatefulWidgetState();
 }
 
-class _ExampleStatefulWidgetState extends MiState<ExampleStatefulWidget> {
+class _ExampleStatefulWidgetState extends MiWidgetState<ExampleStatefulWidget> {
   @override
   void initState() {
     super.initState();

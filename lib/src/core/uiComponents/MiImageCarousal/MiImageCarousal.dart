@@ -7,14 +7,14 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.da
 import 'package:video_player/video_player.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 
-class MiImageCarousel extends MiStatelessWidget {
-  final Param<List, List>? imageUrls;
-  final Param<bool, bool>? previewNextImage;
-  final Param<bool, bool>? autoPlay;
-  final Param<double, num>? borderRadius;
-  final Param<double, num>? aspectRatio;
-  final Param<double, num>? viewportFraction;
-  final Param<double, num>? enlargeFactor;
+class MiImageCarousel extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<List, List>? imageUrls;
+  final ParamDeprecated<bool, bool>? previewNextImage;
+  final ParamDeprecated<bool, bool>? autoPlay;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<double, num>? aspectRatio;
+  final ParamDeprecated<double, num>? viewportFraction;
+  final ParamDeprecated<double, num>? enlargeFactor;
 
   const MiImageCarousel({
     super.key,

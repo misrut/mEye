@@ -3,11 +3,11 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiSlider extends MiStatelessWidget {
-  final Param<double, num>? min;
-  final Param<double, num>? max;
-  final Param<double, String>? value;
-  final Param<int, int>? divisions;
+class MiSlider extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<double, num>? min;
+  final ParamDeprecated<double, num>? max;
+  final ParamDeprecated<double, String>? value;
+  final ParamDeprecated<int, int>? divisions;
 
   const MiSlider({
     super.key,

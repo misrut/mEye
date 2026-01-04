@@ -23,21 +23,21 @@ class MiReorderListBuilder implements IMiWidgetBuilder {
     return MiReorderList(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(component['margin']),
-      alignment: Param.nullable<Alignment, String>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(component['margin']),
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      listKey: Param.nullable<List, String>(component['listKey']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      listKey: ParamDeprecated.nullable<List, String>(component['listKey']),
       pageItemCardLine1:
-          Param.nullable<String, String>(component['pageItemCardLine1']),
+          ParamDeprecated.nullable<String, String>(component['pageItemCardLine1']),
       pageItemCardLine2:
-          Param.nullable<String, String>(component['pageItemCardLine2']),
+          ParamDeprecated.nullable<String, String>(component['pageItemCardLine2']),
     );
   }
 }

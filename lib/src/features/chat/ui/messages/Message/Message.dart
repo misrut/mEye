@@ -9,16 +9,16 @@ import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
-class Message extends MiStatelessWidget {
+class Message extends MiStatelessWidgetDeprecated {
   final int? index;
-  final Param<String, String>? text;
-  final Param<String, String>? profilePhoto;
-  final Param<List, List>? actions;
-  final Param<bool, bool>? sentByClient;
-  final Param<int, int>? delay;
-  final Param<String, String>? textStyle;
-  final Param<int, int>? maxLines;
-  final Param<List, List>? images;
+  final ParamDeprecated<String, String>? text;
+  final ParamDeprecated<String, String>? profilePhoto;
+  final ParamDeprecated<List, List>? actions;
+  final ParamDeprecated<bool, bool>? sentByClient;
+  final ParamDeprecated<int, int>? delay;
+  final ParamDeprecated<String, String>? textStyle;
+  final ParamDeprecated<int, int>? maxLines;
+  final ParamDeprecated<List, List>? images;
 
   const Message({
     super.key,
@@ -93,21 +93,21 @@ class Message extends MiStatelessWidget {
 
   Color messageColor(bool sentByClient) {
     if (sentByClient) {
-      return resolveColor('secondary50') ?? Colors.white;
+      return resolveColor('tertiary') ?? Colors.white;
     }
     return Colors.white;
   }
 
   Border? messageBorder(bool sentByClient) {
-    return null;
-    // if (sentByClient) {
-    //   return null;
-    // }
-    // return Border.all(
-    //   strokeAlign: BorderSide.strokeAlignInside,
-    //   color: resolveColor('neutral95') ?? Colors.black,
-    //   width: 1,
-    // );
+    // return null;
+    if (sentByClient) {
+      return null;
+    }
+    return Border.all(
+      strokeAlign: BorderSide.strokeAlignInside,
+      color: resolveColor('neutral95') ?? Colors.black,
+      width: 1,
+    );
   }
 
   @override
@@ -191,12 +191,6 @@ class Message extends MiStatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         Widget messageContent = Container(
-          decoration: BoxDecoration(
-            color: messageColor(sentByClient),
-            borderRadius: BorderRadius.circular(20),
-            border: messageBorder(sentByClient),
-          ),
-          clipBehavior: Clip.antiAliasWithSaveLayer,
           child: hasImages && hasText
               ? _buildMessageWithImagesAndText(
                   context,
@@ -217,10 +211,27 @@ class Message extends MiStatelessWidget {
                       Container(
                         width: sentByClient ? null : double.infinity,
                         padding: sentByClient
-                            ? EdgeInsets.fromLTRB(
-                                14, hasImages ? 8 : 14, 14, 14)
+                            ? EdgeInsets.fromLTRB(12, hasImages ? 8 : 8, 14, 12)
                             : EdgeInsets.fromLTRB(
-                                14, hasImages ? 8 : 14, 14, 14),
+                                12, hasImages ? 8 : 8, 14, 12),
+                        decoration: BoxDecoration(
+                          color: messageColor(sentByClient),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(sentByClient ? 20 : 4),
+                            topRight: Radius.circular(sentByClient ? 4 : 20),
+                            bottomLeft: Radius.circular(20),
+                            bottomRight: Radius.circular(20),
+                          ),
+                          border: messageBorder(sentByClient),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.03),
+                              blurRadius: 4,
+                              offset: Offset(2, 2),
+                            ),
+                          ],
+                        ),
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
                         child: buildMessageBody(
                           context: context,
                           constraints: constraints,
@@ -276,7 +287,28 @@ class Message extends MiStatelessWidget {
 
           // Display text - will automatically match image width due to IntrinsicWidth
           Container(
-            padding: EdgeInsets.fromLTRB(14, 8, 14, 14),
+            width: sentByClient ? null : double.infinity,
+            padding: sentByClient
+                ? EdgeInsets.fromLTRB(12, 8, 14, 12)
+                : EdgeInsets.fromLTRB(12, 8, 14, 12),
+            decoration: BoxDecoration(
+              color: messageColor(sentByClient),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sentByClient ? 20 : 4),
+                topRight: Radius.circular(sentByClient ? 4 : 20),
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),
+              ),
+              border: messageBorder(sentByClient),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 4,
+                  offset: Offset(2, 2),
+                ),
+              ],
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
             child: buildMessageBody(
               context: context,
               constraints: constraints,
@@ -314,12 +346,14 @@ class Message extends MiStatelessWidget {
     required bool sentByClient,
   }) {
     var resolvedStyle = resolveParamToString(textStyle);
-    var resolvedColor = sentByClient ? 't2' : 'onSurface';
+    var resolvedColor = sentByClient ? 't1' : 'onSurface';
     return MiText.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
       text: resolveParamToString(text) ?? '',
       style: resolvedStyle ?? 'bodyLarge',
+      size: 15,
+      weight: sentByClient ? 500 : 400,
       maxLines: resolveParam(maxLines) ?? 4,
       color: resolvedColor,
     );
@@ -380,10 +414,18 @@ class Message extends MiStatelessWidget {
           onTap: () {
             _showImageDialog(context, images);
           },
-          child: MiNetworkImage.internal(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            imageUrl: imageUrl,
+          child: Container(
+            height: 200,
+            margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: MiNetworkImage.internal(
+              cubit: cubit,
+              widgetArgs: widgetArgs,
+              imageUrl: imageUrl,
+            ),
           ),
         ),
       );

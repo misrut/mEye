@@ -5,19 +5,19 @@ import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
 
 @Deprecated(
     "Use the new MiStatelessWidget in MiStatelessWidget.dart instead. This class will be removed by the end of February 2025")
-abstract class MiStatelessWidget extends StatelessWidget {
+abstract class MiStatelessWidgetDeprecated extends StatelessWidget {
   final MiCubit? cubit;
   final Map? widgetArgs;
-  final Param<EdgeInsets, List>? padding;
-  final Param<EdgeInsets, List>? margin;
-  final Param<Alignment, String>? alignment;
-  final Param<Color, String>? color;
-  final Param<double, num>? width;
-  final Param<double, num>? height;
+  final ParamDeprecated<EdgeInsets, List>? padding;
+  final ParamDeprecated<EdgeInsets, List>? margin;
+  final ParamDeprecated<Alignment, String>? alignment;
+  final ParamDeprecated<Color, String>? color;
+  final ParamDeprecated<double, num>? width;
+  final ParamDeprecated<double, num>? height;
 
   String get componentName => 'statelessWidget';
 
-  const MiStatelessWidget({
+  const MiStatelessWidgetDeprecated({
     super.key,
     required this.cubit,
     required this.widgetArgs,
@@ -52,7 +52,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
       );
 
   T? resolveParam<T, E>(
-    Param<T, E>? param, {
+    ParamDeprecated<T, E>? param, {
     bool root = false,
     Map? widgetArgs,
   }) =>
@@ -64,7 +64,7 @@ abstract class MiStatelessWidget extends StatelessWidget {
       );
 
   String? resolveParamToString(
-    Param? param, {
+    ParamDeprecated? param, {
     bool root = false,
     Map? widgetArgs,
   }) =>

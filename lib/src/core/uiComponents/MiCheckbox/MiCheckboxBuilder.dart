@@ -23,20 +23,20 @@ class MiCheckboxBuilder implements IMiWidgetBuilder {
     return MiCheckbox(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      value: Param.nullable<bool, String>(component['value']),
-      label: Param.nullable<String, String>(component['label']),
-      action: Param.nullable<dynamic, String>(component['actionName']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      value: ParamDeprecated.nullable<bool, String>(component['value']),
+      label: ParamDeprecated.nullable<String, String>(component['label']),
+      action: ParamDeprecated.nullable<dynamic, String>(component['actionName']),
     );
   }
 }

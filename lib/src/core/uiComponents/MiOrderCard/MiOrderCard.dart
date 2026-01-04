@@ -12,8 +12,8 @@ import 'package:misrut_core/src/theme/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MiOrderCard extends MiStatefulWidgetOld {
-  final Param<Map, Map>? orderData;
-  final Param<bool, bool>? isDeliveryCard;
+  final ParamDeprecated<Map, Map>? orderData;
+  final ParamDeprecated<bool, bool>? isDeliveryCard;
 
   const MiOrderCard({
     super.key,

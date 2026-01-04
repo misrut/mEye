@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart' as mi;
 import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -26,6 +26,11 @@ class MiMicButton extends MiStatefulWidget {
   final Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
   final Param<bool, bool> showMicButtonApiLoader =
       const Param("showMicButtonApiLoader");
+  final Param<double, num> buttonSize =
+      const Param("buttonSize", helper: DoubleHelper.get);
+  final Param<double, num> iconSize =
+      const Param("iconSize", helper: DoubleHelper.get);
+  final Param<Color, String> borderColor = const Param("borderColor");
 
   const MiMicButton({
     super.key,
@@ -43,7 +48,7 @@ class MiMicButton extends MiStatefulWidget {
   State<MiMicButton> createState() => _MiMicButtonState();
 }
 
-class _MiMicButtonState extends MiState<MiMicButton> {
+class _MiMicButtonState extends MiWidgetState<MiMicButton> {
   Param<bool, bool> public = const Param("public");
   Param<bool, String> showOverlay = const Param("showOverlay");
   Param<String, String> folderPath = const Param("folderPath");
@@ -53,6 +58,7 @@ class _MiMicButtonState extends MiState<MiMicButton> {
   Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
   Param<bool, bool> showMicButtonApiLoader =
       const Param("showMicButtonApiLoader");
+  Param<Color, String> borderColor = const Param("borderColor");
   bool isExpanded = false;
   @override
   void initState() {
@@ -318,16 +324,22 @@ class _MiMicButtonState extends MiState<MiMicButton> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
-        width: 50,
-        height: 50,
+        width: resolveParam(widget.buttonSize) ?? 50,
+        height: resolveParam(widget.buttonSize) ?? 50,
         decoration: BoxDecoration(
           color: resolveColor(resolveParam(backgroundColor)) ?? Colors.red,
           shape: BoxShape.circle,
+          border: resolveParam(widget.borderColor) != null
+              ? Border.all(
+                  color: resolveParam(widget.borderColor) ?? Colors.red,
+                  width: 1,
+                )
+              : null,
         ),
         alignment: Alignment.center,
         child: Icon(Icons.mic,
             color: resolveColor(resolveParam(micIconColor)) ?? Colors.white,
-            size: 32),
+            size: resolveParam(widget.iconSize) ?? 32),
       ),
     );
   }

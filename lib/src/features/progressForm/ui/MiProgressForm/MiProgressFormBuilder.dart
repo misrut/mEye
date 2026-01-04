@@ -23,22 +23,22 @@ class MiProgressFormBuilder implements IMiWidgetBuilder {
     return MiProgressForm(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
+      color: ParamDeprecated.nullable<Color, String>(
           component['color'], cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      mainHeading: Param.nullable<Widget, Map>(
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      mainHeading: ParamDeprecated.nullable<Widget, Map>(
           factory.resolve(component['mainHeading'], cubit, widgetArgs)),
-      mainTitle: Param.nullable<String, String>(component['mainTitle']),
-      mainSubTitle: Param.nullable<String, String>(component['mainSubTitle']),
-      sections: Param.nullable<List, List>(component['sections']),
+      mainTitle: ParamDeprecated.nullable<String, String>(component['mainTitle']),
+      mainSubTitle: ParamDeprecated.nullable<String, String>(component['mainSubTitle']),
+      sections: ParamDeprecated.nullable<List, List>(component['sections']),
     );
   }
 }

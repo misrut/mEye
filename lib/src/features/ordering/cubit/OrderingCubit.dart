@@ -17,36 +17,34 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
     if (itemList == null) {
       Map apiCall =
           getDataFromCubitConfig(key: "\${pageItemsApi}", widgetArgs: null);
-       apiCall['stateKey'] = '\${menu}';
-       apiCall['innerKey'] = '\${DATA.ITEMS}';
+      apiCall['stateKey'] = '\${menu}';
+      apiCall['innerKey'] = '\${DATA.ITEMS}';
       await resolveAction(action: apiCall, data: state.data, widgetArgs: null);
-      items = ((getData(key: "\${menu}", widgetArgs: null)
-                  as List?) ??
-              [])
+      items = ((getData(key: "\${menu}", widgetArgs: null) as List?) ?? [])
           .cast<Map>()
           .toList();
     } else {
       items = itemList;
       updateData(key: "\${menu}", value: [], widgetArgs: null);
     }
-    String itemId =
-        getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null);
-    if (items.isNotEmpty) {
-      if (!items.first.containsKey(itemId)) {
-        if ((items.first['ITEMS'] is List) &&
-            (items.first['ITEMS'] as List).isNotEmpty &&
-            (items.first['ITEMS'] as List).first is Map &&
-            (items.first['ITEMS'] as List).first[itemId] != null) {
-          List<Map> updatedItems = [];
-          for (var item in items) {
-            for (var subItem in item['ITEMS']) {
-              updatedItems.add(subItem);
-            }
-          }
-          items = updatedItems;
-        }
-      }
-    }
+    String itemId = DataUtil.extractKey(
+        key: getDataFromCubitConfig(key: "\${pageItemsId}", widgetArgs: null));
+    // if (items.isNotEmpty) {
+    //   if (!items.first.containsKey(itemId)) {
+    //     if ((items.first['ITEMS'] is List) &&
+    //         (items.first['ITEMS'] as List).isNotEmpty &&
+    //         (items.first['ITEMS'] as List).first is Map &&
+    //         (items.first['ITEMS'] as List).first[itemId] != null) {
+    //       List<Map> updatedItems = [];
+    //       for (var item in items) {
+    //         for (var subItem in item['ITEMS']) {
+    //           updatedItems.add(subItem);
+    //         }
+    //       }
+    //       items = updatedItems;
+    //     }
+    //   }
+    // }
     String? qtyKey =
         getDataFromCubitConfig(key: "\${pageItemsQuantity}", widgetArgs: null);
     if (qtyKey != null) {
@@ -57,14 +55,17 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
             .cast<Map>();
     if (selectedItems.isNotEmpty) {
       for (int i = 0; i < items.length; i++) {
-        for (int j = 0; j < selectedItems.length; j++) {
-          if (items[i][itemId].toString() ==
-              selectedItems[j][itemId].toString()) {
-            if (qtyKey != null) {
-              items[i][qtyKey] = selectedItems[j][qtyKey] ?? 1;
+        List<Map> innerItems = (items[i]['ITEMS'] as List?)?.cast<Map>() ?? [];
+        for (int j = 0; j < innerItems.length; j++) {
+          for (int k = 0; k < selectedItems.length; k++) {
+            if (items[i]['ITEMS'][j][itemId].toString() ==
+                selectedItems[k][itemId].toString()) {
+              if (qtyKey != null) {
+                items[i]['ITEMS'][j][qtyKey] = selectedItems[k][qtyKey] ?? 1;
+              }
+              items[i]['ITEMS'][j]['selected'] = true;
+              break;
             }
-            items[i]['selected'] = true;
-            break;
           }
         }
       }
@@ -133,7 +134,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
             "actionType": "apiCall",
             "path": "/gl",
             "apiWorkflow": "order",
-            "apiAction": "updateMerchant",
+            "apiAction": "updateMerchantNew",
             "data": "\${cartBaseData}"
           }
         ],
@@ -148,8 +149,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
 
   Future<void> save({required Map data, required Map? widgetArgs}) async {
     List<Map> items =
-        ((getData(key: "\${menu}", widgetArgs: null) as List?) ??
-                [])
+        ((getData(key: "\${menu}", widgetArgs: null) as List?) ?? [])
             .cast<Map>()
             .toList();
     // List list = items.where((element) => element['selected'] == true).toList();

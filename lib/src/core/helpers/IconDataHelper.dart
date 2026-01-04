@@ -84,6 +84,8 @@ class IconDataHelper {
       "error_outline" => Icons.error_outline,
       "skip_next_outlined" => Icons.skip_next_outlined,
       "local_activity" => Icons.local_activity,
+      "local_shipping_outlined" => Icons.local_shipping_outlined,
+      "local_offer_outlined" => Icons.local_offer_outlined,
       _ => null,
     };
   }

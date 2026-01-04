@@ -98,7 +98,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(state.matchedLocation.toString()),
+                    key: Key(state.matchedLocation.toString() + state.uri.queryParameters.toString()),
                     pageArgs: args,
                   );
                 },

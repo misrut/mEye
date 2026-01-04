@@ -180,7 +180,7 @@ class ImageUploadUtil {
       final isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(extension);
 
       // Only compress if NOT web, NOT webp, and NOT a video
-      if (!kIsWeb && extension != 'webp' && !isVideo) {
+      if (!kIsWeb && (['jpg', 'jpeg'].contains(extension))) {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
           file = compressedFile;
