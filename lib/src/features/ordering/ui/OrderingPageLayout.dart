@@ -33,21 +33,21 @@ class OrderingPageLayout extends NestedListPageLayout {
   OrderingPageLayout.builder(ComponentConfig componentConfig, {super.key})
       : super(componentConfig: componentConfig);
 
-  @override
-  List<double> get visualBreakpoints => [600, 768];
+  // @override
+  // List<double> get visualBreakpoints => [600, 768];
 
-  @override
-  double getPageBodyWidth(double maxWidth) {
-    double pageBodyWidth = maxWidth;
-    for (int i = visualBreakpoints.length - 1; i >= 0; i--) {
-      double breakpoint = visualBreakpoints[i];
-      if (maxWidth > breakpoint) {
-        pageBodyWidth = breakpoint;
-        break;
-      }
-    }
-    return pageBodyWidth;
-  }
+  // @override
+  // double getPageBodyWidth(double maxWidth) {
+  //   double pageBodyWidth = maxWidth;
+  //   for (int i = visualBreakpoints.length - 1; i >= 0; i--) {
+  //     double breakpoint = visualBreakpoints[i];
+  //     if (maxWidth > breakpoint) {
+  //       pageBodyWidth = breakpoint;
+  //       break;
+  //     }
+  //   }
+  //   return pageBodyWidth;
+  // }
 
   @override
   double get bottomPadding => 600;
