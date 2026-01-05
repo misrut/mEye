@@ -255,7 +255,7 @@ class NestedListPageLayout extends PageLayout {
                   pinned: true,
                   delegate: _FixedHeightHeaderDelegate(
                     child: headerWidget,
-                    padding: const EdgeInsets.fromLTRB(0, 0, 0, 4),
+                    padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
                     height: resolvedHeaderHeight,
                     bgColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
                   ),
