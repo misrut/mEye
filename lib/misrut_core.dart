@@ -57,3 +57,4 @@ export 'src/core/utils/NetworkImageUtil.dart';
 export 'src/core/utils/DataUtil.dart';
 export 'src/core/utils/ImagePickerUtil.dart';
 export 'src/core/helpers/IconDataHelper.dart';
+export 'src/features/popup/ui/MiPopup.dart';
