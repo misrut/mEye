@@ -150,6 +150,7 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
       BuildContext context, Object? error, StackTrace? stackTrace) {
     return Image.asset(
       "assets/error.png",
+      fit: BoxFit.cover,
     );
   }
 }
