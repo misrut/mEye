@@ -98,7 +98,9 @@ abstract class ILocationRepository {
       Position position;
       if (kIsWeb) {
         position = await Geolocator.getCurrentPosition(
-          locationSettings: WebSettings()
+          locationSettings: WebSettings(
+            timeLimit: Duration(seconds: 10),
+          )
         );
       } else {
         position = await Geolocator.getCurrentPosition(

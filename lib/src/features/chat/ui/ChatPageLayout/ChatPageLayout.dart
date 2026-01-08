@@ -420,13 +420,16 @@ class ChatPageLayout extends PageLayout {
         return SizedBox(
           width: constraints.maxWidth,
           height: constraints.maxHeight,
-          child: Column(
-            children: [
-              if (header is! MiSliverAppBar && header != null) header,
-              Flexible(
-                child: page,
-              ),
-            ],
+          child: CustomPaint(
+            painter: SoftGradientPainter(),
+            child: Column(
+              children: [
+                if (header is! MiSliverAppBar && header != null) header,
+                Flexible(
+                  child: page,
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -560,11 +563,11 @@ class ChatPageLayout extends PageLayout {
         // }
         return Stack(
           children: [
-            Positioned.fill(
-              child: CustomPaint(
-                painter: SoftGradientPainter(),
-              ),
-            ),
+            // Positioned.fill(
+            //   child: CustomPaint(
+            //     painter: SoftGradientPainter(),
+            //   ),
+            // ),
             Container(
               height: constraints.maxHeight,
               width: constraints.maxWidth,
@@ -1081,10 +1084,13 @@ class SoftGradientPainter extends CustomPainter {
       pinkPaint,
     );
 
+    double leftOffset = size.width * 0.8 > size.width - 60 ? size.width * 0.8 : size.width - 60;
+    // double leftOffset = size.width * 0.8;
+
     // 2. Draw Yellow Blob (Bottom Right-ish)
     // Positioning logic: 199px left (roughly center-right) and slightly higher than pink.
     canvas.drawCircle(
-      Offset(size.width * 0.8, size.height * 0.7),
+      Offset(leftOffset, size.height * 0.7),
       160,
       yellowPaint,
     );
