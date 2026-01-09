@@ -136,11 +136,11 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
     if (loadingProgress == null) {
       return child;
     } else {
-      return FractionallySizedBox(
-        widthFactor: 0.6,
-        heightFactor: 0.6,
-        child: CircularProgressIndicator(
-          color: resolveColor('accent'),
+      return Shimmer.fromColors(
+        baseColor: Colors.grey[300]!,
+        highlightColor: Colors.grey[100]!,
+        child: Container(
+          color: Colors.white,
         ),
       );
     }
@@ -148,9 +148,12 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
 
   Widget errorBuilder(
       BuildContext context, Object? error, StackTrace? stackTrace) {
-    return Image.asset(
-      "assets/error.png",
-      fit: BoxFit.cover,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+      child: Image.asset(
+        "assets/error.png",
+        fit: BoxFit.cover,
+      ),
     );
   }
 }
