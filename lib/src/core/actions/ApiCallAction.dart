@@ -51,7 +51,7 @@ class ApiCallAction extends MiAction {
       if (action['waitForResponse'] != false) {
         response = await cubit.apiRepository.post(
           path: action['path']!,
-          baseUrlName: action['baseUrlName'],
+          apiBaseUrlName: action['apiBaseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
           customHeaders: customHeaders,
@@ -88,7 +88,7 @@ class ApiCallAction extends MiAction {
       } else {
         cubit.apiRepository.post(
           path: action['path']!,
-          baseUrlName: action['baseUrlName'],
+          apiBaseUrlName: action['apiBaseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
           customHeaders: customHeaders,

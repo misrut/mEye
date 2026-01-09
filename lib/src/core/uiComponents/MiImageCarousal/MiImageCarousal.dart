@@ -43,7 +43,6 @@ class MiImageCarousel extends MiStatelessWidgetDeprecated {
     } else if (resolveParam(imageUrls) is String) {
       resolvedImageUrls = [resolveParam(imageUrls) as String];
     }
-    String baseUrl = _findBaseUrl(cubit);
     if (resolveParam(previewNextImage) != true) {
       return AspectRatio(
         aspectRatio: resolveParam(aspectRatio) ?? 16 / 9,
@@ -51,7 +50,6 @@ class MiImageCarousel extends MiStatelessWidgetDeprecated {
           imageList: resolvedImageUrls,
           cubit: cubit,
           borderRadius: resolveParam(borderRadius),
-          baseUrl: baseUrl, // Pass URL down
         ),
       );
     }
@@ -89,7 +87,7 @@ class MiImageCarousel extends MiStatelessWidgetDeprecated {
                 borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 8),
                 child: isVideo
                     ? SimpleVideoPlayer(
-                        videoUrl: ImageUrlUtil.resolve(url: path, baseUrl: baseUrl),
+                        videoUrl: ImageUrlUtil.resolve(url: path, apiRepository: cubit?.apiRepository),
                       )
                     : MiNetworkImage.internal(
                         imageUrl: path,
@@ -102,27 +100,6 @@ class MiImageCarousel extends MiStatelessWidgetDeprecated {
       }).toList(),
     );
   }
-  String _findBaseUrl(MiCubit? cubit) {
-    if (cubit == null) return "";
-    try {
-      final dynamic cubitDynamic = cubit;
-      final dynamic apiRepo = cubitDynamic.apiRepository;
-      
-      String? foundUrl;
-      try { foundUrl = apiRepo.baseUrl; } catch (_) {}
-      
-      if (foundUrl == null) {
-         try { foundUrl = apiRepo.s3Url; } catch (_) {}
-      }
-      if (foundUrl == null) {
-         try { foundUrl = apiRepo.imageBaseUrl; } catch (_) {}
-      }
-
-      return foundUrl ?? "";
-    } catch (e) {
-      return "";
-    }
-  }
 
   bool _isVideoFile(String path) {
     final ext = path.split('.').last.toLowerCase();
@@ -134,14 +111,12 @@ class ImageCarousel extends StatefulWidget {
   final List imageList;
   final MiCubit? cubit;
   final double? borderRadius;
-  final String baseUrl; // Received from parent
 
   const ImageCarousel({
     super.key,
     required this.imageList,
     required this.cubit,
     required this.borderRadius,
-    required this.baseUrl,
   });
 
   @override
@@ -190,7 +165,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                       
                       if (_isVideoFile(path)) {
                         return SimpleVideoPlayer(
-                          videoUrl: ImageUrlUtil.resolve(url: path, baseUrl: widget.baseUrl),
+                          videoUrl: ImageUrlUtil.resolve(url: path, apiRepository: widget.cubit?.apiRepository),
                         );
                       }
                       

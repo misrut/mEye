@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/ImageViewDialog.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
 import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
+import 'package:provider/provider.dart';
 // import 'package:misrut_core/src/theme/theme.dart';
 
 class Message extends MiStatelessWidgetDeprecated {
@@ -407,7 +409,7 @@ class Message extends MiStatelessWidgetDeprecated {
 
     // For single image
     if (images.length == 1) {
-      String imageUrl = _getImageUrl(images[0]);
+      String imageUrl = _getImageUrl(imageData: images[0], context: context);
       return Container(
         constraints: const BoxConstraints(maxWidth: 300, maxHeight: 300),
         child: GestureDetector(
@@ -449,7 +451,7 @@ class Message extends MiStatelessWidgetDeprecated {
         children: displayImages.asMap().entries.map((entry) {
           int index = entry.key;
           dynamic img = entry.value;
-          String imageUrl = _getImageUrl(img);
+          String imageUrl = _getImageUrl(imageData: img, context: context);
           return Expanded(
             child: GestureDetector(
               onTap: () {
@@ -481,7 +483,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.take(2).toList().asMap().entries.map((entry) {
               int index = entry.key;
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -519,7 +521,7 @@ class Message extends MiStatelessWidgetDeprecated {
               child: MiNetworkImage.internal(
                 cubit: cubit,
                 widgetArgs: widgetArgs,
-                imageUrl: _getImageUrl(displayImages[2]),
+                imageUrl: _getImageUrl(imageData: displayImages[2], context: context),
               ),
             ),
           ),
@@ -534,7 +536,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.take(2).toList().asMap().entries.map((entry) {
               int index = entry.key;
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -563,7 +565,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.skip(2).toList().asMap().entries.map((entry) {
               int index = entry.key + 2; // Offset by 2 since we skipped first 2
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -598,7 +600,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.take(3).toList().asMap().entries.map((entry) {
               int index = entry.key;
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -627,7 +629,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.skip(3).toList().asMap().entries.map((entry) {
               int index = entry.key + 3; // Offset by 3 since we skipped first 3
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -662,7 +664,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 displayImages.take(3).toList().asMap().entries.map((entry) {
               int index = entry.key;
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -696,7 +698,7 @@ class Message extends MiStatelessWidgetDeprecated {
                 .map((entry) {
               int index = entry.key + 3; // Offset by 3 since we skipped first 3
               dynamic img = entry.value;
-              String imageUrl = _getImageUrl(img);
+              String imageUrl = _getImageUrl(imageData: img, context: context);
               return Expanded(
                 child: GestureDetector(
                   onTap: () {
@@ -867,7 +869,7 @@ class Message extends MiStatelessWidgetDeprecated {
     return null;
   }
 
-  String _getImageUrl(dynamic imageData) {
+  String _getImageUrl({dynamic imageData, required BuildContext context}) {
     if (imageData is Map) {
       // Prefer s3Url (public URL) if available - this is set during upload
       String s3Url = imageData['s3Url'] ?? '';
@@ -892,13 +894,11 @@ class Message extends MiStatelessWidgetDeprecated {
       // Fallback to signed URL if no s3Path
       String fallbackUrl = imageData['s3SignedUrl'] ?? imageData.toString();
       return ImageUrlUtil.resolve(
-          url: fallbackUrl,
-          baseUrl: 'https://misrut-menu-images-uat.s3.amazonaws.com');
+          url: fallbackUrl, apiRepository: context.read<APIRepository>());
     } else if (imageData is String) {
       // Use ImageUrlUtil for string URLs
       return ImageUrlUtil.resolve(
-          url: imageData,
-          baseUrl: 'https://misrut-menu-images-uat.s3.amazonaws.com');
+          url: imageData, apiRepository: context.read<APIRepository>());
     }
     return imageData.toString();
   }
@@ -906,7 +906,12 @@ class Message extends MiStatelessWidgetDeprecated {
   void _showImageDialog(BuildContext context, List images,
       {int initialIndex = 0}) {
     // Convert images to list of URLs
-    List<String> imageUrls = images.map((img) => _getImageUrl(img)).toList();
+    List<String> imageUrls = images
+        .map((img) => _getImageUrl(
+              imageData: img,
+              context: context,
+            ))
+        .toList();
 
     Navigator.push(
       context,

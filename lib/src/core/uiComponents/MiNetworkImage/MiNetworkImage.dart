@@ -72,6 +72,7 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
     if (resolvedBase64Image is String && resolvedBase64Image.isNotEmpty) {
       Uint8List imageBytes = base64Decode(resolvedBase64Image);
       return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(resolvedBorderRadius),
         child: Image.memory(
           imageBytes,
@@ -88,9 +89,10 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
     if (finalUrl != null) {
       finalUrl = ImageUrlUtil.resolve(
         url: finalUrl,
-        baseUrl: context.read<APIRepository>().baseUrl,
+        apiRepository: context.read<APIRepository>(),
       );
       return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(resolvedBorderRadius),
         child: (kIsWeb)
             ? Image.network(
@@ -119,6 +121,7 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
     var resolvedAssetPath = resolveParam(assetPath);
     if (resolvedAssetPath != null) {
       return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(resolvedBorderRadius),
         child: Image.asset(
           resolvedAssetPath,
@@ -149,6 +152,7 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
   Widget errorBuilder(
       BuildContext context, Object? error, StackTrace? stackTrace) {
     return ClipRRect(
+      clipBehavior: Clip.antiAliasWithSaveLayer,
       borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
       child: Image.asset(
         "assets/error.png",

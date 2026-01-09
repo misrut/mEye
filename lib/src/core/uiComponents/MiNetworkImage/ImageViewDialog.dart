@@ -2,6 +2,8 @@ import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:provider/provider.dart';
+import 'package:misrut_core/src/core/repositories/APIRepository.dart';
 import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:video_player/video_player.dart';
 import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
@@ -112,8 +114,7 @@ class _ImageViewDialogState extends State<ImageViewDialog> {
               final path = widget.imageList[index];
 
               if (isVideoFile(path)) {
-                final fullUrl = ImageUrlUtil.resolve(url: path, baseUrl: _baseUrl);
-
+                final fullUrl = ImageUrlUtil.resolve(url: path, apiRepository: context.read<APIRepository>());
                 return Center(
                   child: SimpleVideoPlayer(videoUrl: fullUrl),
                 );

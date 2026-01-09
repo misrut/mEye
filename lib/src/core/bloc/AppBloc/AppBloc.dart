@@ -150,7 +150,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           globalData['user'] = _userRepository.user;
           // TODO: get from env
           if (globalData['user'] != null) {
-            globalData['user']['baseUrl'] = _apiRepository.baseUrl;
+            globalData['user']['baseUrl'] = _apiRepository.apiBaseUrl;
           }
           emit(state.copyWith(
             authStatus: AuthStatus.authenticated,
@@ -202,6 +202,10 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await FastCachedImageConfig.init(
           subDir: storageLocation, clearCacheAfter: const Duration(days: 7));
     }
+    Map globalData = Map.from(state.globalData);
+    globalData['publicBaseUrl'] = _apiRepository.publicBaseUrl;
+    globalData['assetBaseUrl'] = _apiRepository.assetBaseUrl;
+    globalData['apiBaseUrl'] = _apiRepository.apiBaseUrl;
     if (_authRepository == null) {
       await _appRepository.getAppConfig();
       _drawerRepository?.init(
@@ -210,6 +214,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
         appConfig: _appRepository.appConfig,
+        globalData: globalData,
       ));
       _locationRepository?.init();
       _appRepository.working();
@@ -218,6 +223,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       emit(state.copyWith(
         appConfig: _appRepository.appConfig,
         appStatus: AppStatus.working,
+        globalData: globalData,
       ));
       _authRepository?.init();
     }

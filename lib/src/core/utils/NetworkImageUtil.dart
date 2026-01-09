@@ -1,8 +1,10 @@
+import 'package:misrut_core/src/core/repositories/APIRepository.dart';
+
 class ImageUrlUtil {
-  static String resolve({required String url, required String baseUrl}) {
-    if (url.startsWith('http')) {
+  static String resolve({required String url, required APIRepository? apiRepository}) {
+    if (url.startsWith('http') || apiRepository == null) {
       return url;
     }
-    return '$baseUrl/assets/img/$url';
+    return '${apiRepository.assetBaseUrl}${apiRepository.assetBaseUrlPath}/$url';
   }
 }

@@ -83,8 +83,8 @@ class ShareAction extends MiAction {
     } else if (image == null) {
       Share.share(text);
     } else if (image is String) {
-      image = ImageUrlUtil.resolve(
-          url: image, baseUrl: cubit.apiRepository.baseUrl);
+      image =
+          ImageUrlUtil.resolve(url: image, apiRepository: cubit.apiRepository);
       final response = await http.get(Uri.parse(image));
       final directory = await getTemporaryDirectory();
       File file = await File('${directory.path}/Image.png')
@@ -93,7 +93,7 @@ class ShareAction extends MiAction {
     } else if (image is List) {
       if (image.isNotEmpty && image.first is String) {
         image = ImageUrlUtil.resolve(
-            url: image.first, baseUrl: cubit.apiRepository.baseUrl);
+            url: image.first, apiRepository: cubit.apiRepository);
         final response = await http.get(Uri.parse(image));
         final directory = await getTemporaryDirectory();
         File file = await File('${directory.path}/Image.png')

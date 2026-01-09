@@ -22,7 +22,6 @@ class MiUserRepository extends IUserRepository {
         },
       );
       _user = data['DATA'];
-      _user?['baseUrl'] = apiRepository.baseUrl;
       return _user;
     }
     return null;
