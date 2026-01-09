@@ -14,9 +14,16 @@ class APIRepository {
   final IMiReportingRepository? _crashRepository;
   final IMiExceptionHandler _exceptionHandler;
 
-  final Map _baseUrls;
-  final String _baseUrlName;
-  final String _baseUrlApiPath;
+  final Map _apiBaseUrls;
+  final String _apiBaseUrlName;
+  final String _apiBaseUrlPath;
+  final Map _assetBaseUrls;
+  final String _assetBaseUrlName;
+  final String _assetBaseUrlPath;
+  final Map _publicBaseUrls;
+  final String _publicBaseUrlName;
+  final String _publicBaseUrlPath;
+
   final Map _extraApiDataKeyMap;
   String _token;
   final String? _tokenKey;
@@ -30,9 +37,15 @@ class APIRepository {
     IMiReportingRepository? crashRepository,
     IMiExceptionHandler exceptionHandler = const MiExceptionHandler(),
     Map extraApiDataKeyMap = const {},
-    required Map baseUrls,
-    required String baseUrlName,
-    required String baseUrlApiPath,
+    required Map apiBaseUrls,
+    required String apiBaseUrlPath,
+    required String apiBaseUrlName,
+    required Map assetBaseUrls,
+    required String assetBaseUrlPath,
+    required String assetBaseUrlName,
+    required Map publicBaseUrls,
+    required String publicBaseUrlPath,
+    required String publicBaseUrlName,
     String token = '',
     String? tokenKey,
     int timeout = 30,
@@ -40,9 +53,15 @@ class APIRepository {
         _authRepository = authRepository,
         _exceptionHandler = exceptionHandler,
         _extraApiDataKeyMap = extraApiDataKeyMap,
-        _baseUrls = baseUrls,
-        _baseUrlName = baseUrlName,
-        _baseUrlApiPath = baseUrlApiPath,
+        _apiBaseUrls = apiBaseUrls,
+        _apiBaseUrlName = apiBaseUrlName,
+        _apiBaseUrlPath = apiBaseUrlPath,
+        _assetBaseUrls = assetBaseUrls,
+        _assetBaseUrlPath = assetBaseUrlPath,
+        _assetBaseUrlName = assetBaseUrlName,
+        _publicBaseUrls = publicBaseUrls,
+        _publicBaseUrlPath = publicBaseUrlPath,
+        _publicBaseUrlName = publicBaseUrlName,
         _token = token,
         _tokenKey = tokenKey,
         _timeout = timeout,
@@ -57,7 +76,13 @@ class APIRepository {
   String get token => _token;
   Map get extraApiDataKeyMap => _extraApiDataKeyMap;
   IMiExceptionHandler get exceptionHandler => _exceptionHandler;
-  String get baseUrl => _baseUrls[_baseUrlName];
+
+  String get apiBaseUrl => _apiBaseUrls[_apiBaseUrlName];
+  String get apiBaseUrlPath => _apiBaseUrlPath; 
+  String get assetBaseUrl => _assetBaseUrls[_assetBaseUrlName];
+  String get assetBaseUrlPath => _assetBaseUrlPath;
+  String get publicBaseUrl => _publicBaseUrls[_publicBaseUrlName];
+  String get publicBaseUrlPath => _publicBaseUrlPath;
 
   Future<void> updateToken(String token) async {
     _token = token;
@@ -94,7 +119,7 @@ class APIRepository {
   Future<Map> post({
     String? baseUrl,
     required String path,
-    String? baseUrlName,
+    String? apiBaseUrlName,
     Map? data,
     Map? customHeaders,
     bool includeHeadersInResponse = false,
@@ -102,7 +127,7 @@ class APIRepository {
     try {
       if (baseUrl == null) {
         _dio.options.baseUrl =
-            _baseUrls[baseUrlName ?? _baseUrlName] + _baseUrlApiPath;
+            _apiBaseUrls[apiBaseUrlName ?? _apiBaseUrlName] + _apiBaseUrlPath;
       } else {
         _dio.options.baseUrl = baseUrl;
       }
