@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
 import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
 import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
 
@@ -79,6 +80,9 @@ class DataUtil {
           Map user =
               context.read<IUserRepository>().user ?? {};
           return user[separatedKeys[2]];
+        } else {
+          AppBloc appBloc = context.read<AppBloc>();
+          return appBloc.state.globalData[separatedKeys[1]];
         }
       }
       if (key.startsWith("storage")) {
