@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:printing/printing.dart';
-import 'package:pdf/pdf.dart';
 
 class OpenPdfAction extends MiAction {
   static const String actionType = 'openpdf';
@@ -14,27 +13,25 @@ class OpenPdfAction extends MiAction {
   Future<Map> execute(
       MiCubit cubit, Map? widgetArgs, Map action, Map data) async {
     print("--------------------------------");
-    print("DEBUG: OpenPdfAction [Fixed Alignment]");
+    print("DEBUG: OpenPdfAction [Native PDF Sizing]");
 
     String? pdfBase64 = resolve(action['pdfBase64'], cubit, data, widgetArgs);
-
     String mode = action['mode']?.toString().toLowerCase() ?? 'share';
-    int width = int.tryParse(action['width']?.toString() ?? '58') ?? 58;
-    String name = action['pdfName'] ?? 'receipt.pdf';
+    String name = action['pdfName'] ?? 'document.pdf';
 
-    print("DEBUG: Mode: $mode | Width: $width mm");
+    print("DEBUG: Mode: $mode");
 
     if (pdfBase64 != null && pdfBase64.isNotEmpty) {
       try {
         Uint8List pdfBytes = base64.decode(pdfBase64);
 
         if (mode == 'print') {
-          // --- PRINT MODE - DIRECT RENDERING ---
-
+          // --- PRINT MODE ---
+          // We do not pass a 'format' parameter.
+          // We rely on the Printer/OS reading the MediaBox directly from 'pdfBytes'.
           await Printing.layoutPdf(
-            onLayout: (PdfPageFormat format) async => pdfBytes,
-            name: 'Bill_Print',
-            // Don't specify format - use the PDF's embedded dimensions
+            onLayout: (_) async => pdfBytes,
+            name: name,
           );
         } else {
           // --- SHARE MODE ---
