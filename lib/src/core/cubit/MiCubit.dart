@@ -20,6 +20,7 @@ import 'package:misrut_core/src/core/actions/NavigationAction.dart';
 import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
 import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
 import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
+import 'package:misrut_core/src/core/actions/OpenPdfAction.dart';
 import 'package:misrut_core/src/core/actions/PrintAction.dart';
 import 'package:misrut_core/src/core/actions/ReadDeviceInfoAction.dart';
 import 'package:misrut_core/src/core/actions/ReorderListAction.dart';
@@ -132,8 +133,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     if (textFieldControllers.containsKey(textFieldKey)) {
       return;
     }
-    textFieldControllers[textFieldKey] = textFieldController ?? TextEditingController(
-        text: getData(key: key, widgetArgs: widgetArgs)?.toString());
+    textFieldControllers[textFieldKey] = textFieldController ??
+        TextEditingController(
+            text: getData(key: key, widgetArgs: widgetArgs)?.toString());
   }
 
   final Map<String, MiAction> defaultActionProcessors = const {
@@ -156,6 +158,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MarkAsDeliveredAction.actionType: MarkAsDeliveredAction(),
     UpdateDataInStorageAction.actionType: UpdateDataInStorageAction(),
     OpenWebViewAction.actionType: OpenWebViewAction(),
+    OpenPdfAction.actionType: OpenPdfAction(),
     SignInAction.actionType: SignInAction(),
     ListManipulatorAction.actionType: ListManipulatorAction(),
     ScannerAction.actionType: ScannerAction(),
@@ -459,7 +462,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     );
   }
 
-  dynamic getDataFromCubitConfig({required String key, required Map? widgetArgs}) {
+  dynamic getDataFromCubitConfig(
+      {required String key, required Map? widgetArgs}) {
     return DataUtil.getValue(
       key: key,
       data: state.uiConfig['cubitConfig'],
