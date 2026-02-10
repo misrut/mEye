@@ -68,6 +68,7 @@ import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dar
 import 'package:misrut_core/src/features/snackbar/actions/ThrowSnackBarError.dart';
 import 'package:misrut_core/src/core/actions/PickContactAction.dart';
 import 'package:misrut_core/src/core/actions/ExecuteAfterDelayAction.dart';
+import 'package:misrut_core/src/core/actions/FocusTextFieldAction.dart';
 
 part 'MiState.dart';
 
@@ -95,6 +96,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   Function(MiState state)? initCallback;
 
   Map<String, TextEditingController> textFieldControllers = {};
+  Map<String, FocusNode> textFieldFocusNodes = {};
 
   MiCubit(
     T initialState, {
@@ -123,21 +125,43 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     }
   }
 
+  String getTextFieldKey({
+    required String? key,
+    required Map? widgetArgs,
+  }) {
+    return "${key ?? ""}${widgetArgs?["keys"]?.toString() ?? ""}";
+  }
+
   void registerTextFieldController({
-    required String? textFieldKey,
     required String? key,
     required Map? widgetArgs,
     TextEditingController? textFieldController,
   }) {
-    if (textFieldKey == null || key == null) {
+    if (key == null) {
       return;
     }
+    String textFieldKey = getTextFieldKey(key: key, widgetArgs: widgetArgs);
     if (textFieldControllers.containsKey(textFieldKey)) {
       return;
     }
     textFieldControllers[textFieldKey] = textFieldController ??
         TextEditingController(
             text: getData(key: key, widgetArgs: widgetArgs)?.toString());
+  }
+
+  void registerTextFieldFocusNode({
+    required String? key,
+    required Map? widgetArgs,
+    FocusNode? focusNode,
+  }) {
+    String textFieldKey = getTextFieldKey(key: key, widgetArgs: widgetArgs);
+    if (key == null) {
+      return;
+    }
+    if (textFieldFocusNodes.containsKey(textFieldKey)) {
+      return;
+    }
+    textFieldFocusNodes[textFieldKey] = focusNode ?? FocusNode();
   }
 
   final Map<String, MiAction> defaultActionProcessors = const {
@@ -182,6 +206,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     PickContactAction.actionType: PickContactAction(),
     ShowSnackbarAction.actionType: ShowSnackbarAction(),
     ExecuteAfterDelayAction.actionType: ExecuteAfterDelayAction(),
+    FocusTextFieldAction.actionType: FocusTextFieldAction(),
   };
 
   void initActionProcessors() {

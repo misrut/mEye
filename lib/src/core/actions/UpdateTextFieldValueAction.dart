@@ -33,14 +33,18 @@ class UpdateTextFieldValueAction extends MiAction {
     // }
 
     if (action['key'] != null) {
-      if (cubit.textFieldControllers.containsKey(action['key'])) {
+      String textFieldKey = cubit.getTextFieldKey(
+        key: action['key'],
+        widgetArgs: widgetArgs,
+      );
+      if (cubit.textFieldControllers.containsKey(textFieldKey)) {
         updateValue(
           key: action['key'],
           value: value?.toString() ?? '',
           data: data,
           widgetArgs: widgetArgs,
         );
-        cubit.textFieldControllers[action['key']]?.text =
+        cubit.textFieldControllers[textFieldKey]?.text =
             value?.toString() ?? '';
       }
     }

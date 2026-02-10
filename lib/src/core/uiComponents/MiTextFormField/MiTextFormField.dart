@@ -191,10 +191,6 @@ class MiTextFormField extends MiStatelessWidget {
     return null;
   }
 
-  String getTextFieldKey() {
-    return "${getRawValue(value)}${widgetArgs?["keys"]?.toString() ?? ""}";
-  }
-
   @override
   Widget buildWidget(BuildContext context) {
     double resolvedFontSize = resolveParam(fontSize) ?? 15;
@@ -211,10 +207,13 @@ class MiTextFormField extends MiStatelessWidget {
     Color? resolvedFillColor = resolveParam(fillColor);
     var resolvedOnChangedAction = resolveParam(onChangedAction);
     cubit?.registerTextFieldController(
-      textFieldKey: getTextFieldKey(),
       key: getRawValue(value),
       widgetArgs: widgetArgs,
     );
+    // cubit?.registerTextFieldFocusNode(
+    //   key: getRawValue(value),
+    //   widgetArgs: widgetArgs,
+    // );
     // TODO: Resolve bug
     // if (resolveParamToString(value) == null && value?.value != null) {
     //   cubit?.updateData(
@@ -259,8 +258,11 @@ class MiTextFormField extends MiStatelessWidget {
         TextFormField(
           key: Key(
               "textFormField${resolveParam(label)}${widgetArgs?.toString()}"),
-          controller:
-              controller ?? cubit?.textFieldControllers[getTextFieldKey()],
+          controller: controller ??
+              cubit?.textFieldControllers[cubit?.getTextFieldKey(
+                key: getRawValue(value),
+                widgetArgs: widgetArgs,
+              )],
           enabled: resolvedEnabled,
           // initialValue: resolvedInitialValue,
           cursorColor: resolveColor('accent'),
