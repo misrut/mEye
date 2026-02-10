@@ -60,12 +60,14 @@ import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
 import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
 import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
 import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
+import 'package:misrut_core/src/features/snackbar/actions/ShowSnackbar.dart';
 import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
 import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
 import 'package:misrut_core/src/core/actions/ScannerAction.dart';
 import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 import 'package:misrut_core/src/features/snackbar/actions/ThrowSnackBarError.dart';
 import 'package:misrut_core/src/core/actions/PickContactAction.dart';
+import 'package:misrut_core/src/core/actions/ExecuteAfterDelayAction.dart';
 
 part 'MiState.dart';
 
@@ -178,6 +180,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ExecuteJsonAction.actionType: ExecuteJsonAction(),
     ThrowSnackBarError.actionType: ThrowSnackBarError(),
     PickContactAction.actionType: PickContactAction(),
+    ShowSnackbarAction.actionType: ShowSnackbarAction(),
+    ExecuteAfterDelayAction.actionType: ExecuteAfterDelayAction(),
   };
 
   void initActionProcessors() {
