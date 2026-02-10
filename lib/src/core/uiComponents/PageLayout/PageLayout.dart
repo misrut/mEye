@@ -142,7 +142,7 @@ abstract class PageLayout extends MiStatelessWidget {
         message: state.stateMessage,
       );
     } else if (state.pageState == PageState.success) {
-      ScaffoldMessenger.of(context).clearSnackBars();
+      // ScaffoldMessenger.of(context).clearSnackBars();
     }
   }
 

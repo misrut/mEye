@@ -155,7 +155,8 @@ class DefaultPageLayout extends PageLayout {
       floatingActionButtonList = floatingActionButtons;
     }
 
-    final DrawerRepository? drawerRepository = context.read<DrawerRepository?>();
+    final DrawerRepository? drawerRepository =
+        context.read<DrawerRepository?>();
     final Widget? drawer = drawerRepository?.getDrawer(cubit!);
     return Scaffold(
       key: Key(resolve(this.body).hashCode.toString()),
