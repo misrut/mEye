@@ -29,7 +29,7 @@ class APIRepository {
   final String? _tokenKey;
   final int _timeout;
 
-  Dio _dio;
+  Dio dio;
 
   APIRepository({
     required StorageRepository storageRepository,
@@ -66,7 +66,7 @@ class APIRepository {
         _tokenKey = tokenKey,
         _timeout = timeout,
         _crashRepository = crashRepository,
-        _dio = Dio(
+        dio = Dio(
           BaseOptions(
             headers: tokenKey != null ? {tokenKey: token} : {},
             receiveTimeout: Duration(seconds: timeout),
@@ -77,8 +77,14 @@ class APIRepository {
   Map get extraApiDataKeyMap => _extraApiDataKeyMap;
   IMiExceptionHandler get exceptionHandler => _exceptionHandler;
 
+  /// Exposed for subclasses that use super only (e.g. MyAPIRepository).
+  Map get apiBaseUrls => _apiBaseUrls;
+  String get apiBaseUrlName => _apiBaseUrlName;
+  IAuthRepository? get authRepository => _authRepository;
+  IMiReportingRepository? get crashRepository => _crashRepository;
+
   String get apiBaseUrl => _apiBaseUrls[_apiBaseUrlName];
-  String get apiBaseUrlPath => _apiBaseUrlPath; 
+  String get apiBaseUrlPath => _apiBaseUrlPath;
   String get assetBaseUrl => _assetBaseUrls[_assetBaseUrlName];
   String get assetBaseUrlPath => _assetBaseUrlPath;
   String get publicBaseUrl => _publicBaseUrls[_publicBaseUrlName];
@@ -87,7 +93,7 @@ class APIRepository {
   Future<void> updateToken(String token) async {
     _token = token;
     await _storageRepository.write(key: 'TOKEN', value: _token);
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -97,7 +103,7 @@ class APIRepository {
 
   Future<void> setTokenFromStorage() async {
     _token = (await _storageRepository.get(key: 'TOKEN'))!;
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -108,7 +114,7 @@ class APIRepository {
   void clear() {
     _storageRepository.delete(key: 'TOKEN');
     _token = '';
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -126,12 +132,12 @@ class APIRepository {
   }) async {
     try {
       if (baseUrl == null) {
-        _dio.options.baseUrl =
+        dio.options.baseUrl =
             _apiBaseUrls[apiBaseUrlName ?? _apiBaseUrlName] + _apiBaseUrlPath;
       } else {
-        _dio.options.baseUrl = baseUrl;
+        dio.options.baseUrl = baseUrl;
       }
-      Response response = await _dio.post(
+      Response response = await dio.post(
         path,
         data: data,
         options: Options(
