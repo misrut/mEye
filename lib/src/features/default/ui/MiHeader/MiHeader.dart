@@ -6,8 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/theme/theme.dart';
-
 class MiHeader extends MiStatelessWidget {
   final Param<Widget, Map> leading =
       const Param('leading', requiresBuild: true);
@@ -28,6 +26,7 @@ class MiHeader extends MiStatelessWidget {
   );
   final Param<String, String> titleStyle = const Param('titleStyle');
   final Param<String, String> titleCasing = const Param('titleCasing');
+  final Param<String, String> titleAlignment = const Param('titleAlignment');
 
   static const String componentName = 'header';
   @override
@@ -54,6 +53,7 @@ class MiHeader extends MiStatelessWidget {
     Color? titleColor,
     String? titleStyle,
     String? titleCasing,
+    String? titleAlignment,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -68,68 +68,101 @@ class MiHeader extends MiStatelessWidget {
               'titleColor': titleColor,
               'titleStyle': titleStyle,
               'titleCasing': titleCasing,
+              'titleAlignment': titleAlignment,
             },
           ),
         );
 
+  bool get _isTitleAlignmentCenter {
+    final resolved =
+        (resolveParam(titleAlignment) ?? '').toLowerCase();
+    return resolved == 'centre' || resolved == 'center';
+  }
+
+  Widget _buildTitleWidget() {
+    return MiText(
+      componentConfig: componentConfig.copyWith(
+        config: {
+          'text': resolveParam(title),
+          'margin': [0, 0],
+          'size': resolveParam(titleSize),
+          'weight': resolveParam(titleWeight),
+          'color': resolveParam(titleColor),
+          'style': resolveParam(titleStyle),
+          'casing': resolveParam(titleCasing),
+        },
+      ),
+    );
+  }
+
   @override
   Widget buildWidget(BuildContext context) {
+    final hasTitle = resolveParam(title) != null;
+    final useStackForCenterTitle =
+        hasTitle && _isTitleAlignmentCenter;
+
     return Container(
       height: 54,
       padding: const EdgeInsets.only(left: 12, right: 20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          buildLeadingButton(
-            context,
-          ),
-          const SizedBox(width: 8),
-          if (resolveParam(searchBar) != null && resolveParam(title) == null)
-            Flexible(
-              child: resolveParam(searchBar)!,
-            ),
-          if (resolveParam(title) != null)
-            Expanded(
-              child: MiText(
-                // text: title,
-                // margin: const Param([20, 0], EdgeInsetsHelper.get),
-                // size: const Param(24, DoubleHelper.get),
-                // weight: const Param(800, FontWeightHelper.get),
-                // color: Param('t1', cubit?.themeRepository.helper.get),
-                componentConfig: componentConfig.copyWith(
-                  config: {
-                    'text': resolveParam(title),
-                    'margin': [0, 0],
-                    'size': resolveParam(titleSize),
-                    'weight': resolveParam(titleWeight),
-                    'color': resolveParam(titleColor),
-                    'style': resolveParam(titleStyle),
-                    'casing': resolveParam(titleCasing),
-                  },
+      child: useStackForCenterTitle
+          ? Stack(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    buildLeadingButton(context),
+                    const SizedBox(width: 8),
+                    const Spacer(),
+                    const SizedBox(width: 16),
+                    SizedBox(
+                      height: 54,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: (resolveParam(actions) ?? [])
+                            .whereType<Widget>()
+                            .toList(),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ),
-          if (resolveParam(searchBar) == null && resolveParam(title) == null)
-            const Spacer(),
-          const SizedBox(width: 16),
-          // const SizedBox(
-          //   height: 48,
-          //   width: 48,
-          //   // child: resolveParam(leading),
-          // ),
-          SizedBox(
-            height: 54,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: Center(child: _buildTitleWidget()),
+                  ),
+                ),
+              ],
+            )
+          : Row(
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: (resolveParam(actions) ?? [])
-                  .whereType<Widget>()
-                  .toList(),
+              children: [
+                buildLeadingButton(context),
+                const SizedBox(width: 8),
+                if (resolveParam(searchBar) != null && !hasTitle)
+                  Flexible(
+                    child: resolveParam(searchBar)!,
+                  ),
+                if (hasTitle) _buildTitleSection(),
+                if (resolveParam(searchBar) == null && !hasTitle)
+                  const Spacer(),
+                const SizedBox(width: 16),
+                SizedBox(
+                  height: 54,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: (resolveParam(actions) ?? [])
+                        .whereType<Widget>()
+                        .toList(),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
+  }
+
+  Widget _buildTitleSection() {
+    return Expanded(child: _buildTitleWidget());
   }
 
   Widget buildLeadingButton(BuildContext context) {
