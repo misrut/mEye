@@ -86,6 +86,9 @@ class IconDataHelper {
       "local_activity" => Icons.local_activity,
       "local_shipping_outlined" => Icons.local_shipping_outlined,
       "local_offer_outlined" => Icons.local_offer_outlined,
+      "calendar_month" => Icons.calendar_month,
+      "domain_rounded" => Icons.domain_rounded,
+      "school_outlined" => Icons.school_outlined,
       _ => null,
     };
   }
