@@ -50,6 +50,7 @@ import 'package:misrut_core/src/core/uiComponents/MiSmallCard/MiSmallCard.dart';
 import 'package:misrut_core/src/core/uiComponents/MiCheckbox/MiCheckboxBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiSpacing/MiSpacingBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTable/MiTableBuilder.dart';
+import 'package:misrut_core/src/core/uiComponents/MiTableCalendar/MiTableCalendarBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTabs/MiTabs.dart';
 import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
 import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
@@ -214,6 +215,7 @@ class MiFactory {
     MiDiscoveryCard.componentName: MiDiscoveryCard.builder,
     NestedListPageLayout.componentName: NestedListPageLayout.builder,
     MiTabs.componentName: MiTabs.builder,
+    MiTableCalendarBuilder.componentName: MiTableCalendarBuilder.builder,
   };
 
   Widget? build(
