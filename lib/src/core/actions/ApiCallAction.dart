@@ -60,7 +60,9 @@ class ApiCallAction extends MiAction {
         String statusCodeKey =
             cubit.apiRepository.exceptionHandler.statusCodeKey;
         String successCode = cubit.apiRepository.exceptionHandler.successCode;
-        if (response[statusCodeKey] == successCode) {
+        final bool isSuccess = response[statusCodeKey] == successCode ||
+            response['success'] == true;
+        if (isSuccess) {
           dynamic finalStateData;
           String? stateKey = action['stateKey'];
           if (action['innerKey'] != null && context.mounted) {
