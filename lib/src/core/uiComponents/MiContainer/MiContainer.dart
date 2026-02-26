@@ -9,6 +9,9 @@ class MiContainer extends MiStatelessWidget {
   final Param<Widget, Map> child = const Param('child', requiresBuild: true);
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<double, num> borderWidth =
+      const Param('borderWidth', helper: DoubleHelper.get);
   final Param<dynamic, dynamic> action = const Param('action');
 
   const MiContainer({
@@ -36,6 +39,8 @@ class MiContainer extends MiStatelessWidget {
     String? alignment,
     Widget? child,
     num? borderRadius,
+    String? borderColor,
+    num? borderWidth,
     dynamic action,
   }) : super(
           componentConfig: ComponentConfig(
@@ -50,6 +55,8 @@ class MiContainer extends MiStatelessWidget {
               "alignment": alignment,
               "child": child,
               "borderRadius": borderRadius,
+              "borderColor": borderColor,
+              "borderWidth": borderWidth,
               "action": action,
             },
           ),
@@ -76,9 +83,20 @@ class MiContainer extends MiStatelessWidget {
         decoration: BoxDecoration(
           color: resolveParam(color),
           borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+          border: _buildBorder(context),
         ),
         child: resolveParam(child) ?? const SizedBox.shrink(),
       ),
+    );
+  }
+
+  Border? _buildBorder(BuildContext context) {
+    final width = resolveParam(borderWidth);
+    final color = resolveParam(borderColor);
+    if (width == null || width <= 0) return null;
+    return Border.all(
+      color: color ?? Theme.of(context).dividerColor,
+      width: width,
     );
   }
 
