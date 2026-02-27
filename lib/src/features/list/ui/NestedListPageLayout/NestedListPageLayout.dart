@@ -352,6 +352,16 @@ class NestedListPageLayout extends PageLayout {
   }) {
     debugPrint(
         '${DateTime.now().toIso8601String()} Building Section Header for index: $index');
+    final String? resolvedTitle =
+        resolveParam(groupTitle, widgetArgs: widgetArgs);
+    final bool hasTitle =
+        resolvedTitle != null && resolvedTitle.trim().isNotEmpty;
+    final bool hasGroupButtons = resolveParam(groupButtons) != null;
+
+    if (!hasTitle && !hasGroupButtons) {
+      return const SliverToBoxAdapter(child: SizedBox.shrink());
+    }
+
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 4, 28, 12),
@@ -361,7 +371,7 @@ class NestedListPageLayout extends PageLayout {
               child: MiText(
                 componentConfig: componentConfig.copyWith(
                   config: {
-                    'text': resolveParam(groupTitle, widgetArgs: widgetArgs)!,
+                    'text': resolvedTitle ?? '',
                     'size': resolveParam(groupTitleSize),
                     'weight': resolveParam(groupTitleWeight),
                     'color': resolveParam(groupTitleColor),
@@ -372,7 +382,7 @@ class NestedListPageLayout extends PageLayout {
               ),
             ),
             const SizedBox(width: 8),
-            if (resolveParam(groupButtons) != null)
+            if (hasGroupButtons)
               MiRow.internal(
                 cubit: componentConfig.cubit,
                 widgetArgs: widgetArgs,
