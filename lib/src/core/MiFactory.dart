@@ -8,6 +8,7 @@ import 'package:misrut_core/src/core/uiComponents/MiBottomCard/MiBottomCard.dart
 import 'package:misrut_core/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
+import 'package:misrut_core/src/core/uiComponents/MiButton/MiAudioRecorder/MiAudioRecorder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiMicButton/MiMicButton.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiQuantityButton/MiQuantityButtonBuilder.dart';
 import 'package:misrut_core/src/core/uiComponents/MiButton/MiShareButton/MiShareButtonBuilder.dart';
@@ -192,6 +193,7 @@ class MiFactory {
     MiImagePicker.componentName: MiImagePicker.builder,
     MiLineChart.componentName: MiLineChart.builder,
     MiMicButton.componentName: MiMicButton.builder,
+    MiAudioRecorder.componentName: MiAudioRecorder.builder,
     MiRow.componentName: MiRow.builder,
     MiGroupCard.componentName: MiGroupCard.builder,
     MiListView.componentName: MiListView.builder,
