@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
+import 'package:misrut_core/src/core/helpers/FontWeight.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/PageState.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
@@ -38,7 +39,7 @@ class NestedListPageLayout extends PageLayout {
   final Param<String, String> groupTitle = const Param('groupTitle');
   final Param<double, num> groupTitleSize = const Param('groupTitleSize');
   final Param<FontWeight, int> groupTitleWeight =
-      const Param('groupTitleWeight');
+      const Param('groupTitleWeight', helper: FontWeightHelper.get);
   final Param<String, String> groupTitleColor = const Param('groupTitleColor');
   final Param<String, String> groupTitleStyle = const Param('groupTitleStyle');
   final Param<String, String> groupTitleCasing =

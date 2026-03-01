@@ -285,8 +285,15 @@ class MiSection extends MiStatelessWidget {
                   resolvedLine2 =
                       _buildSection(section['line2'], newWidgetArgs);
                 }
-                var resolvedRightText =
-                    resolve(section['rightText'], widgetArgs: newWidgetArgs);
+                dynamic resolvedRightText;
+                if (section['rightText'] != null) {
+                  var raw = resolve(section['rightText'], widgetArgs: newWidgetArgs);
+                  if (raw is String) {
+                    resolvedRightText = raw;
+                  } else if (raw is Map) {
+                    resolvedRightText = _buildSection(raw, newWidgetArgs);
+                  }
+                }
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -310,13 +317,17 @@ class MiSection extends MiStatelessWidget {
                       ),
                     ),
                     if (resolvedRightText != null)
-                      MiText.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        text: resolvedRightText,
-                        size: 18,
-                        weight: 400,
-                      ),
+                      resolvedRightText is String
+                          ? MiText.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              text: resolvedRightText,
+                              size: 18,
+                              weight: 400,
+                            )
+                          : resolvedRightText is Widget
+                              ? resolvedRightText
+                              : const SizedBox.shrink(),
                   ],
                 );
               },

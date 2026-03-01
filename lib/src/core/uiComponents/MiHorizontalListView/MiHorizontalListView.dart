@@ -14,6 +14,8 @@ class MiHorizontalListView extends MiStatelessWidget {
   final Param<bool, bool> searchable = const Param('searchable');
   final Param<double, num> spacing = const Param('spacing', defaultValue: 20.0);
   final Param<Map, Map> childComponent = const Param('childComponent');
+  /// Optional component shown between each child (e.g. " | "). Hidden when null.
+  final Param<Map, Map> spacerComponent = const Param('spacerComponent');
   final Param<String, String> emptyDisplayText =
       const Param('emptyDisplayText', defaultValue: 'No Data');
 
@@ -49,6 +51,7 @@ class MiHorizontalListView extends MiStatelessWidget {
     bool? searchable,
     double? spacing,
     Map? childComponent,
+    Map? spacerComponent,
     String? emptyDisplayText,
     String? layoutConfig,
   }) : super(
@@ -66,6 +69,7 @@ class MiHorizontalListView extends MiStatelessWidget {
               'searchable': searchable,
               'spacing': spacing,
               'childComponent': childComponent,
+              'spacerComponent': spacerComponent,
               'emptyDisplayText': emptyDisplayText,
               'layoutConfig': layoutConfig,
             },
@@ -94,12 +98,26 @@ class MiHorizontalListView extends MiStatelessWidget {
             ),
           );
         }
+        final spacerConfig = resolveParam(spacerComponent);
+        final hasSpacer = spacerConfig != null && spacerConfig.isNotEmpty;
+        final resolvedSpacing = resolveParam(spacing)!;
+
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: List.generate(resolvedList.length, (index) {
-              return itemBuilder(context, index, resolvedList);
-            }),
+            children: [
+              for (int index = 0; index < resolvedList.length; index++) ...[
+                itemBuilder(context, index, resolvedList),
+                if (hasSpacer && index < resolvedList.length - 1)
+                  Padding(
+                    padding: EdgeInsets.only(right: resolvedSpacing),
+                    child: buildComponent(
+                      spacerConfig,
+                      componentConfig.widgetArgs ?? {},
+                    ) ?? const SizedBox.shrink(),
+                  ),
+              ],
+            ],
           ),
         );
       },

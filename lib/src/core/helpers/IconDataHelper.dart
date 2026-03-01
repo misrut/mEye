@@ -89,7 +89,9 @@ class IconDataHelper {
       "calendar_month" => Icons.calendar_month,
       "domain_rounded" => Icons.domain_rounded,
       "school_outlined" => Icons.school_outlined,
-      "emoji_food_beverage_outlined" => Icons.emoji_food_beverage_outlined,
+      "emoji_food_beverage_outlined" => Icons.emoji_food_beverage_outlined, 
+      "filter_alt_outlined" => Icons.filter_alt_outlined,
+      "filter_alt_off_outlined" => Icons.filter_alt_off_outlined,
       _ => null,
     };
   }

@@ -3,7 +3,7 @@ import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 class MiTabs extends MiStatelessWidget {
   final Param<List, List> tabs = const Param('tabs');
   final Param<dynamic, String> valueKey = const Param('valueKey');
@@ -11,7 +11,8 @@ class MiTabs extends MiStatelessWidget {
   final Param<dynamic, dynamic> onChangedAction =
       const Param('onChangedAction');
   final Param<bool, bool> expand = const Param('expand');
-
+  final Param<double, num> labelFontSize =
+      const Param('labelFontSize', helper: DoubleHelper.get);
   static const String componentName = 'tabs';
   @override
   String get getComponentName => componentName;
@@ -37,6 +38,7 @@ class MiTabs extends MiStatelessWidget {
     List? tabs,
     int? selectedIndex,
     int? initialIndex,
+    double? labelFontSize,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -51,6 +53,7 @@ class MiTabs extends MiStatelessWidget {
               "tabs": tabs,
               "selectedIndex": selectedIndex,
               "initialIndex": initialIndex,
+              "labelFontSize": labelFontSize,
             },
           ),
         );
@@ -59,9 +62,8 @@ class MiTabs extends MiStatelessWidget {
   Widget? buildWidget(BuildContext context) {
     List<Map> resolvedTabs = resolveParam(tabs)?.cast<Map>() ?? [];
     dynamic resolvedInitialValue = resolveParam(initialValue);
-    dynamic resolvedSelectedValue = resolveParam(valueKey) ??
-        resolvedInitialValue ??
-        resolve(resolvedTabs.first['value']);
+    dynamic resolvedSelectedValue =
+        resolveParam(valueKey) ?? resolvedInitialValue;
     return Container(
       decoration: BoxDecoration(
         color: resolveColor('surfaceContainer'),
@@ -114,7 +116,7 @@ class MiTabs extends MiStatelessWidget {
             color: isSelected
                 ? resolveColor('onSurface')
                 : resolveColor('onSurfaceVariant'),
-            fontSize: 14,
+            fontSize: resolveParam(labelFontSize) ?? 14,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
         ),
