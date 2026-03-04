@@ -9,6 +9,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 class MiDrawer extends MiStatelessWidget {
   final Param<String, String> imageUrl = const Param('imageUrl');
   final Param<String, String> title = const Param('title');
+  final Param<String, String> subtitle = const Param('subtitle');
   final Param<List, List> tiles = const Param('tiles');
   final Param<List, List> buttons = const Param('buttons');
   final Param<Map, Map> bottomTile = const Param('bottomTile');
@@ -33,6 +34,7 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildWidget(BuildContext context) {
     var resolvedImageUrl = resolveParam(imageUrl);
     var resolvedTitle = resolveParam(title);
+    var resolvedSubtitle = resolveParam(subtitle);
     var resolvedTiles = resolveParam(tiles);
     var resolvedButtons = resolveParam(buttons);
     var resolvedBottomTile = resolveParam(bottomTile);
@@ -84,13 +86,27 @@ class MiDrawer extends MiStatelessWidget {
                         const SizedBox(height: 12),
                         if (resolvedTitle != null)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
+                            padding: const EdgeInsets.only(bottom: 4),
                             child: Text(
                               resolvedTitle,
+                              maxLines: 3,
                               style: TextStyle(
                                 color: resolveColor('t1'),
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        if (resolvedSubtitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Text(
+                              resolvedSubtitle,
+                              maxLines: 3,
+                              style: TextStyle(
+                                color: resolveColor('t5'),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
