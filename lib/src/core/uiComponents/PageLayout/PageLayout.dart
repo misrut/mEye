@@ -11,6 +11,7 @@ import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiShared/MiLoadingPopup.dart';
 import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
+import 'package:misrut_core/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:misrut_core/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:misrut_core/src/features/ordering/ui/OrderingPageLayout.dart';
 import 'package:misrut_core/src/features/popup/ui/MiPopup.dart';
@@ -43,6 +44,8 @@ abstract class PageLayout extends MiStatelessWidget {
         ChatPageLayout.builder(componentConfig, key: key),
       OrderingPageLayout.typeValue =>
         OrderingPageLayout.builder(componentConfig, key: key),
+      ListPageLayout.typeValue =>
+        ListPageLayout.builder(componentConfig, key: key),
       NestedListPageLayout.typeValue =>
         NestedListPageLayout.builder(componentConfig, key: key),
       _ => throw MiException(errorCode: 'Invalid Type'),
