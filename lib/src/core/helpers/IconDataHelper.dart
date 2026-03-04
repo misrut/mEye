@@ -92,6 +92,7 @@ class IconDataHelper {
       "emoji_food_beverage_outlined" => Icons.emoji_food_beverage_outlined, 
       "filter_alt_outlined" => Icons.filter_alt_outlined,
       "filter_alt_off_outlined" => Icons.filter_alt_off_outlined,
+      "person_search_rounded" => Icons.person_search_rounded,
       _ => null,
     };
   }
