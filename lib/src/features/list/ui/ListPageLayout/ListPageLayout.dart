@@ -39,7 +39,8 @@ class ListPageLayout extends PageLayout {
   final Param<bool, bool> searchable = const Param('searchable');
   final Param<Widget, Map> emptyDisplayComponent =
       const Param('emptyDisplayComponent', requiresBuild: true);
-  final Param<String, String> emptyDisplayText = const Param('emptyDisplayText');
+  final Param<String, String> emptyDisplayText =
+      const Param('emptyDisplayText');
 
   static const String componentName = 'listPageLayout';
   static const String typeValue = 'list';
@@ -172,20 +173,18 @@ class ListPageLayout extends PageLayout {
               if (state.pageState == PageState.loading)
                 _buildShimmerHeader()
               else if (headerWidget != null)
-                SliverPersistentHeader(
-                  pinned: true,
-                  delegate: _FixedHeightHeaderDelegate(
-                    child: headerWidget,
+                SliverToBoxAdapter(
+                  child: Padding(
                     padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
-                    height: resolvedHeaderHeight,
-                    bgColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
+                    child: SizedBox(
+                      height: resolvedHeaderHeight,
+                      child: headerWidget,
+                    ),
                   ),
                 ),
-
               SliverToBoxAdapter(
                 child: SizedBox(height: 8),
               ),
-
               if (state.pageState == PageState.loading)
                 _buildShimmerBody()
               else if (resolveParam(body) != null)
@@ -203,7 +202,6 @@ class ListPageLayout extends PageLayout {
                     ),
                   ),
                 ),
-
               if (state.pageState == PageState.loading)
                 ..._buildShimmerList()
               else if (listData.isEmpty)
@@ -219,7 +217,6 @@ class ListPageLayout extends PageLayout {
                   layout: layout,
                   listData: listData,
                 ),
-
               SliverToBoxAdapter(child: SizedBox(height: bottomPadding)),
             ],
           ),
@@ -240,8 +237,9 @@ class ListPageLayout extends PageLayout {
     if (rawListKey == null) return [];
 
     final resolvedLayoutConfig = resolveParam(layoutConfig) ?? '3-1';
-    final int crossAxisCount =
-        ResponsiveBuilder.getCrossAxisCount(resolvedLayoutConfig, layout)[layout] ?? 1;
+    final int crossAxisCount = ResponsiveBuilder.getCrossAxisCount(
+            resolvedLayoutConfig, layout)[layout] ??
+        1;
 
     if (crossAxisCount > 1) {
       final int rowCount = (listData.length / crossAxisCount).ceil();
@@ -250,9 +248,10 @@ class ListPageLayout extends PageLayout {
           delegate: SliverChildBuilderDelegate(
             (context, index) {
               final int startIndex = index * crossAxisCount;
-              final int endIndex = (startIndex + crossAxisCount < listData.length)
-                  ? startIndex + crossAxisCount
-                  : listData.length;
+              final int endIndex =
+                  (startIndex + crossAxisCount < listData.length)
+                      ? startIndex + crossAxisCount
+                      : listData.length;
               final List<dynamic> rowList =
                   listData.sublist(startIndex, endIndex);
               return Padding(
@@ -269,7 +268,8 @@ class ListPageLayout extends PageLayout {
                             return const SizedBox.shrink();
                           }
                           final Map newWidgetArgs = DataUtil.updateWidgetArgs(
-                              widgetArgs ?? {}, [rawListKey, '\${[$itemIndex]}']);
+                              widgetArgs ?? {},
+                              [rawListKey, '\${[$itemIndex]}']);
                           return Expanded(
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -285,9 +285,7 @@ class ListPageLayout extends PageLayout {
                           );
                         },
                       ),
-                    for (int i = 0;
-                        i < crossAxisCount - rowList.length;
-                        i++)
+                    for (int i = 0; i < crossAxisCount - rowList.length; i++)
                       const Expanded(child: SizedBox()),
                   ],
                 ),
@@ -412,58 +410,5 @@ class ListPageLayout extends PageLayout {
   Widget? _buildBottomBar() {
     if (resolveParam(bottomBar) == null) return null;
     return resolveParam(bottomBar);
-  }
-}
-
-class _FixedHeightHeaderDelegate extends SliverPersistentHeaderDelegate {
-  const _FixedHeightHeaderDelegate({
-    required this.child,
-    required this.padding,
-    required this.height,
-    this.bgColor,
-  });
-
-  final Widget child;
-  final EdgeInsets padding;
-  final double height;
-  final Color? bgColor;
-
-  double get _totalExtent => height + padding.vertical;
-
-  @override
-  double get maxExtent => _totalExtent;
-
-  @override
-  double get minExtent => _totalExtent;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        boxShadow: shrinkOffset > 0
-            ? [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ]
-            : [],
-      ),
-      padding: padding,
-      child: child,
-    );
-  }
-
-  @override
-  bool shouldRebuild(covariant _FixedHeightHeaderDelegate oldDelegate) {
-    return child != oldDelegate.child ||
-        padding != oldDelegate.padding ||
-        height != oldDelegate.height;
   }
 }
