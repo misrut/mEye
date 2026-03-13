@@ -417,6 +417,8 @@ class NestedListPageLayout extends PageLayout {
     if (crossAxisCount > 1) {
       final int rowCount = (innerList.length / crossAxisCount).ceil();
       return SliverList(
+        key: Key(
+            'sliver_${outerListIndex}_${identityHashCode(listData[outerListIndex])}'),
         delegate: SliverChildBuilderDelegate(
           (context, index) {
             debugPrint(
@@ -447,17 +449,23 @@ class NestedListPageLayout extends PageLayout {
                             innerList[innerListIndex]?['match'] == false) {
                           return const SizedBox.shrink();
                         }
+                        final int outerIdentity =
+                            identityHashCode(listData[outerListIndex]);
                         return Expanded(
                           child: Padding(
                             padding: EdgeInsets.only(
                                 right: i - 1 % crossAxisCount == 0 ? 0 : 20),
-                            child: buildComponent(
-                                  resolveParam(card,
-                                          widgetArgs: newWidgetArgs) ??
-                                      {},
-                                  newWidgetArgs,
-                                ) ??
-                                SizedBox.shrink(),
+                            child: KeyedSubtree(
+                              key: ValueKey(
+                                  'nested_${outerIdentity}_${outerListIndex}_$innerListIndex'),
+                              child: buildComponent(
+                                    resolveParam(card,
+                                            widgetArgs: newWidgetArgs) ??
+                                        {},
+                                    newWidgetArgs,
+                                  ) ??
+                                  SizedBox.shrink(),
+                            ),
                           ),
                         );
                       },
@@ -474,6 +482,8 @@ class NestedListPageLayout extends PageLayout {
       );
     }
     return SliverList(
+      key: Key(
+          'sliver_${outerListIndex}_${identityHashCode(listData[outerListIndex])}'),
       delegate: SliverChildBuilderDelegate(
         (context, index) {
           debugPrint('outerListIndex: $outerListIndex innerListIndex: $index');
@@ -483,11 +493,18 @@ class NestedListPageLayout extends PageLayout {
           }
           final Map newWidgetArgs = DataUtil.updateWidgetArgs(
               widgetArgs, [getRawValue(this.innerListKey)!, '\${[$index]}']);
+          final int outerIdentity =
+              identityHashCode(listData[outerListIndex]);
           return Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: buildComponent(
-              resolveParam(card, widgetArgs: newWidgetArgs) ?? {},
-              newWidgetArgs,
+            child: KeyedSubtree(
+              key: ValueKey(
+                  'nested_${outerIdentity}_${outerListIndex}_$index'),
+              child: buildComponent(
+                    resolveParam(card, widgetArgs: newWidgetArgs) ?? {},
+                    newWidgetArgs,
+                  ) ??
+                  const SizedBox.shrink(),
             ),
           );
         },

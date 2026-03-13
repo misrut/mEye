@@ -13,6 +13,7 @@ class MiDrawer extends MiStatelessWidget {
   final Param<List, List> tiles = const Param('tiles');
   final Param<List, List> buttons = const Param('buttons');
   final Param<Map, Map> bottomTile = const Param('bottomTile');
+  final Param<Map, Map> bottomTile2 = const Param('bottomTile2');
   final Param<Map, Map> footer = const Param('footer');
   final Param<Color, String> highlightColor = const Param('highlightColor');
   final Param<Color, String> buttonTextColor = const Param('buttonTextColor');
@@ -38,6 +39,7 @@ class MiDrawer extends MiStatelessWidget {
     var resolvedTiles = resolveParam(tiles);
     var resolvedButtons = resolveParam(buttons);
     var resolvedBottomTile = resolveParam(bottomTile);
+    var resolvedBottomTile2 = resolveParam(bottomTile2);
     var resolvedFooter = resolveParam(footer);
     return SafeArea(
       child: LayoutBuilder(
@@ -130,9 +132,15 @@ class MiDrawer extends MiStatelessWidget {
                   const SizedBox(height: 4),
                   if (resolvedBottomTile != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: buildBottomTile(
                           context: context, tile: resolvedBottomTile),
+                    ),
+                  if (resolvedBottomTile2 != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: buildBottomTile2(
+                          context: context, tile: resolvedBottomTile2),
                     ),
                   if (resolvedFooter != null)
                     buildFooter(footer: resolvedFooter),
@@ -294,6 +302,65 @@ class MiDrawer extends MiStatelessWidget {
             tile['label'],
             style: TextStyle(
               color: resolveColor('secondary40'),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildBottomTile2({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    String tileColor = tile['color'] ?? 'secondary40';
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
+      ),
+      onPressed: () {
+        Scaffold.of(context).closeDrawer();
+        if (tile['action'] != null && tile['action'] is Map) {
+          cubit?.invokeAction(
+            action: Map<String, dynamic>.from(tile['action'] as Map),
+            widgetArgs: widgetArgs,
+          );
+        } else if (tile['routeUrl'] != null) {
+          String navigationType = tile['navigationType'] ?? 'go';
+          cubit?.invokeAction(
+            action: {
+              "actionType": "navigate",
+              "navigationType": navigationType,
+              "pageUrl": tile['routeUrl'],
+            },
+            widgetArgs: widgetArgs,
+          );
+        }
+      },
+      child: Row(
+        children: [
+          const SizedBox(width: 20),
+          const SizedBox(width: 10),
+          if (tile['icon'] != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": tileColor,
+                    "size": 28,
+                  },
+                ),
+              ),
+            ),
+          Text(
+            tile['label'] ?? '',
+            style: TextStyle(
+              color: resolveColor(tileColor),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

@@ -109,6 +109,7 @@ class Loading extends MiStatelessWidgetDeprecated {
 
   @override
   Widget buildWidget(BuildContext context) {
+    ThemeRepository theme = context.read<ThemeRepository>();
     Widget? loadingWidget = context.read<AppRepository>().pageLoadingWidget;
     return loadingWidget ?? SizedBox(
       height: MediaQuery.of(context).size.height,
@@ -116,7 +117,7 @@ class Loading extends MiStatelessWidgetDeprecated {
       child: Center(
         child: SpinKitCircle(
           size: size ?? 120,
-          color: CustomTheme.accent,
+          color: theme.get('primary'),
         ),
       ),
     );
