@@ -69,6 +69,7 @@ import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayout.d
 import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 import 'package:misrut_core/src/features/default/ui/MiHeader/MiHeader.dart';
 import 'package:misrut_core/src/features/drawer/MiDrawer.dart';
+import 'package:misrut_core/src/features/filter/ui/FilterPageLayout/FilterPageLayout.dart';
 import 'package:misrut_core/src/features/drawer/MiSidebar.dart';
 import 'package:misrut_core/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:misrut_core/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
@@ -218,6 +219,7 @@ class MiFactory {
     MiDiscoveryCard.componentName: MiDiscoveryCard.builder,
     ListPageLayout.componentName: ListPageLayout.builder,
     NestedListPageLayout.componentName: NestedListPageLayout.builder,
+    FilterPageLayout.componentName: FilterPageLayout.builder,
     MiTabs.componentName: MiTabs.builder,
     MiTableCalendarBuilder.componentName: MiTableCalendarBuilder.builder,
   };
