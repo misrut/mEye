@@ -6,7 +6,7 @@ import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/FocusOnMarker.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/FocusOnRoute.dart';
 import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/SetMarkers.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/SetROute.dart';
+import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/SetRoute.dart';
 
 class MapCubit<T extends MiState> extends MiCubit<T> {
   static const String markerKey = "_MARKERS";
