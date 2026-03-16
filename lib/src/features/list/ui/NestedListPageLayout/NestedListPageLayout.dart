@@ -439,7 +439,7 @@ class NestedListPageLayout extends PageLayout {
                         return Expanded(
                           child: Padding(
                             padding: EdgeInsets.only(
-                                right: i - 1 % crossAxisCount == 0 ? 0 : 20),
+                                right: i + 1 % crossAxisCount == 0 ? 0 : 20),
                             child: buildComponent(
                                   resolveParam(card,
                                           widgetArgs: newWidgetArgs) ??
