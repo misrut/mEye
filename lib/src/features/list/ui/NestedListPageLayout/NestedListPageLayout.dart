@@ -376,7 +376,7 @@ class NestedListPageLayout extends PageLayout {
               MiRow.internal(
                 cubit: componentConfig.cubit,
                 widgetArgs: widgetArgs,
-                children: resolveParam(groupButtons),
+                children: resolveParam(groupButtons, widgetArgs: widgetArgs),
                 spacing: 12,
                 runSpacing: 2,
                 mainAxisAlignment: 'end',
