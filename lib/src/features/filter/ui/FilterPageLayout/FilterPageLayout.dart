@@ -17,6 +17,7 @@ class FilterPageLayout extends PageLayout {
   final Param<String, String> optionValueKey = const Param('optionValueKey', defaultValue: 'id');
   final Param<bool, bool> searchable = const Param('searchable');
   final Param<String, String> selectedFiltersKey = const Param('selectedFiltersKey');
+  final Param<dynamic, dynamic> clearFilterAction = const Param('clearFilterAction');
   final Param<dynamic, dynamic> applyFilterAction = const Param('applyFilterAction');
 
   static const String componentName = 'filterPageLayout';
@@ -43,6 +44,7 @@ class FilterPageLayout extends PageLayout {
     if (state.pageState == PageState.loading) return [];
     final String? selectedFiltersKeyRaw = getRawValue(selectedFiltersKey);
     final dynamic applyAction = resolveParam(applyFilterAction);
+    final dynamic clearAction = resolveParam(clearFilterAction);
     return [
       Align(
         alignment: Alignment.bottomCenter,
@@ -51,6 +53,7 @@ class FilterPageLayout extends PageLayout {
           state: state,
           selectedFiltersKeyRaw: selectedFiltersKeyRaw,
           applyFilterAction: applyAction,
+          clearFilterAction: clearAction,
         ),
       ),
     ];
@@ -61,6 +64,7 @@ class FilterPageLayout extends PageLayout {
     required MiState state,
     required String? selectedFiltersKeyRaw,
     dynamic applyFilterAction,
+    dynamic clearFilterAction,
   }) {
     final Color surface = resolveColor('surface') ?? Colors.white;
     final Color surfaceContainerHigh = resolveColor('surfaceContainerHigh') ?? Colors.grey;
@@ -87,7 +91,7 @@ class FilterPageLayout extends PageLayout {
           children: [
             Expanded(
               child: OutlinedButton(
-                onPressed: () {
+                onPressed: () async {
                   if (cubit == null || selectedFiltersKeyRaw == null) return;
                   final String keyForUpdate = selectedFiltersKeyRaw.startsWith(r'$')
                       ? selectedFiltersKeyRaw
@@ -97,6 +101,21 @@ class FilterPageLayout extends PageLayout {
                     value: <String, List<dynamic>>{},
                     widgetArgs: widgetArgs,
                   );
+
+                  final bool hasAction = clearFilterAction != null &&
+                      switch (clearFilterAction) {
+                        List list => list.isNotEmpty,
+                        _ => true,
+                      };
+                  if (hasAction) {
+                    // Use the cubit's updated state data so the custom clear action
+                    // sees the cleared filters.
+                    await cubit!.resolveAction(
+                      action: clearFilterAction,
+                      data: cubit!.state.data,
+                      widgetArgs: widgetArgs,
+                    );
+                  }
                 },
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -266,14 +285,32 @@ class _FilterPageLayoutBodyState extends State<_FilterPageLayoutBody> {
           }).toList()
         : optionsList;
 
-    final String? selectedFiltersKeyRaw = layout.getRawValue(layout.selectedFiltersKey);
+    final String? selectedFiltersKeyRaw =
+        layout.getRawValue(layout.selectedFiltersKey);
     final String selectedFiltersDataKey = selectedFiltersKeyRaw != null
-        ? (selectedFiltersKeyRaw.startsWith(r'$') ? DataUtil.extractKey(key: selectedFiltersKeyRaw) : selectedFiltersKeyRaw)
+        ? (selectedFiltersKeyRaw.startsWith(r'$')
+            ? DataUtil.extractKey(key: selectedFiltersKeyRaw)
+            : selectedFiltersKeyRaw)
         : 'selectedFilters';
+
+    // `applyFilterAction` can legitimately send `null` for unselected categories.
+    // Coerce the incoming shape into `Map<String, List<dynamic>>` so the UI
+    // can safely call `selectedFilters[categoryKey]` and run `contains(...)`.
     final dynamic selectedFiltersData = state.data[selectedFiltersDataKey];
-    final Map<String, List<dynamic>> selectedFilters = selectedFiltersData is Map
-        ? Map<String, List<dynamic>>.from(selectedFiltersData)
-        : <String, List<dynamic>>{};
+    final Map<String, List<dynamic>> selectedFilters = <String, List<dynamic>>{};
+    if (selectedFiltersData is Map) {
+      selectedFiltersData.forEach((key, value) {
+        final String category = key.toString();
+        if (value == null) {
+          selectedFilters[category] = <dynamic>[];
+        } else if (value is List) {
+          selectedFilters[category] = List<dynamic>.from(value);
+        } else {
+          // Fallback: treat a single non-list value as one selected item.
+          selectedFilters[category] = <dynamic>[value];
+        }
+      });
+    }
     final Map selectedCategoryArgs = DataUtil.updateWidgetArgs(
       layout.widgetArgs ?? {},
       rawListKey != null ? [rawListKey, '\${[$selectedIndex]}'] : [],
