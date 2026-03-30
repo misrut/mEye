@@ -17,7 +17,7 @@ class MiLargeCard extends MiStatefulWidget {
       const Param('borderRadius', defaultValue: 16, helper: DoubleHelper.get);
   final Param<double, num> borderWidth =
       const Param('borderWidth', defaultValue: 0, helper: DoubleHelper.get);
-  final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<Color, String> borderColor = const Param('borderColor', defaultValue: 'neutral90');
   final Param<bool, bool> print = const Param('print');
   final Param<dynamic, dynamic> printAction = const Param('printAction');
   final Param<String, String> collapsibleText = const Param('collapsibleText');

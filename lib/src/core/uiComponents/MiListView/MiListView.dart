@@ -7,6 +7,7 @@ import 'package:misrut_core/src/core/models/ComponentConfig.dart';
 import 'package:misrut_core/src/core/models/Param.dart';
 import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
 import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
 // The MiListView class is updated to extend MiStatelessWidget.
@@ -14,7 +15,8 @@ class MiListView extends MiStatelessWidget {
   // Step 1.2: Update class properties to the new non-nullable Param pattern.
   final Param<List, String> listKey = const Param('listKey');
   final Param<bool, bool> searchable = const Param('searchable');
-  final Param<double, num> spacing = const Param('spacing', defaultValue: 20.0);
+  final Param<double, num> spacing =
+      const Param('spacing', defaultValue: 20.0, helper: DoubleHelper.get);
   final Param<Map, Map> childComponent = const Param('childComponent');
   final Param<String, String> emptyDisplayText =
       const Param('emptyDisplayText', defaultValue: 'No Data');
@@ -110,6 +112,7 @@ class MiListView extends MiStatelessWidget {
                 shrinkWrap: true,
                 physics: const ClampingScrollPhysics(),
                 itemCount: resolvedList.length,
+                padding: resolveParam(padding),
                 itemBuilder: (context, index) {
                   return itemBuilder(context, index, resolvedList);
                 },

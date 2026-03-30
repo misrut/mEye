@@ -387,7 +387,7 @@ class NestedListPageLayout extends PageLayout {
               MiRow.internal(
                 cubit: componentConfig.cubit,
                 widgetArgs: widgetArgs,
-                children: resolveParam(groupButtons),
+                children: resolveParam(groupButtons, widgetArgs: widgetArgs),
                 spacing: 12,
                 runSpacing: 2,
                 mainAxisAlignment: 'end',
@@ -454,16 +454,16 @@ class NestedListPageLayout extends PageLayout {
                         return Expanded(
                           child: Padding(
                             padding: EdgeInsets.only(
-                                right: i - 1 % crossAxisCount == 0 ? 0 : 20),
+                                // Remove trailing padding on the last item in this row.
+                                right: i == rowInnerList.length - 1 ? 0 : 20),
                             child: KeyedSubtree(
                               key: ValueKey(
                                   'nested_${outerIdentity}_${outerListIndex}_$innerListIndex'),
                               child: buildComponent(
-                                    resolveParam(card,
-                                            widgetArgs: newWidgetArgs) ??
-                                        {},
-                                    newWidgetArgs,
-                                  ) ??
+                                resolveParam(card, widgetArgs: newWidgetArgs) ??
+                                    {},
+                                newWidgetArgs,
+                              ) ??
                                   SizedBox.shrink(),
                             ),
                           ),

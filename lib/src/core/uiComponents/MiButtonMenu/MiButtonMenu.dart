@@ -12,7 +12,7 @@ class MiButtonMenu extends MiStatelessWidget {
   final Param<IconData, String> icon = const Param('icon',
       helper: IconDataHelper.get, defaultValue: 'more_vert');
   final Param<double, num> iconSize =
-      const Param('iconSize', helper: DoubleHelper.get, defaultValue: 28);
+      const Param('iconSize', helper: DoubleHelper.get, defaultValue: 24);
   final Param<Color, String> iconColor =
       const Param('iconColor', defaultValue: 'onSurface');
   final Param<String, String> text = const Param('text');
@@ -37,8 +37,9 @@ class MiButtonMenu extends MiStatelessWidget {
   Widget buildWidget(BuildContext context) {
     return PopupMenuButton<Map>(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
+      color: resolveColor('surface'),
       child: Padding(
         padding: const EdgeInsets.all(4),
         // child: MiIcon.internal(
@@ -58,6 +59,7 @@ class MiButtonMenu extends MiStatelessWidget {
                 "size": resolveParam(iconSize),
               },
             )),
+            if (resolveParam(text) != null) const SizedBox(width: 8),
             MiText.builder(componentConfig.copyWith(
               config: {
                 "text": resolveParam(text),
@@ -67,7 +69,6 @@ class MiButtonMenu extends MiStatelessWidget {
                 "weight": 600,
               },
             )),
-            if (resolveParam(text) != null) const SizedBox(width: 8),
           ],
         ),
       ),
@@ -104,7 +105,7 @@ class MiButtonMenu extends MiStatelessWidget {
                         "text": e['label'],
                         "color": 'onSurface',
                         "size": 15,
-                        "weight": 800,
+                        "weight": 600,
                       })),
                     ],
                   ),
