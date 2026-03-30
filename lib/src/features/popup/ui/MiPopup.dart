@@ -137,6 +137,12 @@ class MiPopup extends MiStatelessWidgetDeprecated {
                   buttonColor: (resolvedConfig['cancelButtonColor'] != null)
                       ? resolveColor(resolvedConfig['cancelButtonColor'])
                       : resolveColor("red"),
+                  borderColor: (resolvedConfig['cancelButtonBorderColor'] != null)
+                      ? resolveColor(resolvedConfig['cancelButtonBorderColor'])
+                      : null,
+                  labelColor: (resolvedConfig['cancelButtonLabelColor'] != null)
+                      ? resolveColor(resolvedConfig['cancelButtonLabelColor'])
+                      : null,
                   onTap: () {
                     cubit?.invokeAction(
                       action: [
@@ -155,6 +161,12 @@ class MiPopup extends MiStatelessWidgetDeprecated {
                   buttonColor: (resolvedConfig['saveButtonColor'] != null)
                       ? resolveColor(resolvedConfig['saveButtonColor'])
                       : resolveColor("accent"),
+                  borderColor: (resolvedConfig['saveButtonBorderColor'] != null)
+                      ? resolveColor(resolvedConfig['saveButtonBorderColor'])
+                      : null,
+                  labelColor: (resolvedConfig['saveButtonLabelColor'] != null)
+                      ? resolveColor(resolvedConfig['saveButtonLabelColor'])
+                      : null,
                   onTap: () {
                     if (!(cubit?.formKeySecondary.currentState!.validate() ??
                         true)) {
@@ -181,6 +193,8 @@ class MiPopup extends MiStatelessWidgetDeprecated {
   Widget _buildActionButton({
     required String text,
     required Color? buttonColor,
+    Color? borderColor,
+    Color? labelColor,
     required Function() onTap,
   }) {
     return GestureDetector(
@@ -189,10 +203,12 @@ class MiPopup extends MiStatelessWidgetDeprecated {
         width: 150,
         decoration: BoxDecoration(
           color: buttonColor,
-          // border: Border.all(
-          //   width: 1,
-          //   color: CustomTheme.red,
-          // ),
+          border: borderColor != null
+              ? Border.all(
+                  width: 1,
+                  color: borderColor,
+                )
+              : null,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Padding(
@@ -201,7 +217,7 @@ class MiPopup extends MiStatelessWidgetDeprecated {
             child: Text(
               text,
               style: TextStyle(
-                color: resolveColor("white"),
+                color: labelColor ?? resolveColor("white"),
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
               ),

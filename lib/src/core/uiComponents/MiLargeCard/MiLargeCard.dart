@@ -23,6 +23,8 @@ class MiLargeCard extends MiStatefulWidget {
   final Param<String, String> collapsibleText = const Param('collapsibleText');
   final Param<bool, bool> collapsible =
       const Param('collapsible', defaultValue: false);
+  final Param<bool, bool> reverseCollapsible =
+      const Param('reverseCollapsible', defaultValue: false);
   final Param<bool, bool> showCollapsibleText =
       const Param('showCollapsibleText', defaultValue: false);
   final Param<List, List> headerSection = const Param('headerSection');
@@ -52,7 +54,7 @@ class MiLargeCard extends MiStatefulWidget {
 }
 
 class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
-  bool _isCollapsed = true;
+  bool? _isCollapsed;
 
   @override
   Widget buildWidget(BuildContext context) {
@@ -61,6 +63,10 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     var resolvedBorderColor = resolveParam(widget.borderColor);
     var resolvedBorderWidth = resolveParam(widget.borderWidth)!;
     final isCollapsible = resolveParam(widget.collapsible) == true;
+    final isReverseCollapsible = resolveParam(widget.reverseCollapsible) == true;
+
+    _isCollapsed ??= isCollapsible ? !isReverseCollapsible : false;
+
     if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
       resolvedBorderColor = resolveColor('primary');
     }
@@ -69,7 +75,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
         return GestureDetector(
           onTap: isCollapsible
               ? () {
-                  setState(() => _isCollapsed = !_isCollapsed);
+                  setState(() => _isCollapsed = !_isCollapsed!);
                 }
               : resolvedAction == null
                   ? null
@@ -184,13 +190,13 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
       padding: const EdgeInsets.only(top: 8),
       child: GestureDetector(
         onTap: () {
-          setState(() => _isCollapsed = !_isCollapsed);
+          setState(() => _isCollapsed = !_isCollapsed!);
         },
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              _isCollapsed ? 'Show $label' : 'Hide $label',
+              _isCollapsed! ? 'Show $label' : 'Hide $label',
               style: TextStyle(
                 color: resolveColor('primary'),
                 fontSize: 16,
@@ -198,7 +204,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
               ),
             ),
             Icon(
-              _isCollapsed
+              _isCollapsed!
                   ? Icons.arrow_drop_down_rounded
                   : Icons.arrow_drop_up_rounded,
               color: resolveColor('primary'),
@@ -215,7 +221,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     if (sections == null) {
       return [];
     }
-    final showOnlyPinned = isCollapsible && _isCollapsed;
+    final showOnlyPinned = isCollapsible && _isCollapsed!;
     List<Widget?> finalSections = [];
     for (var section in sections) {
       Map? sectionMap = resolve(section);
@@ -234,7 +240,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     if (headerSection == null) {
       return [];
     }
-    final showOnlyPinned = isCollapsible && _isCollapsed;
+    final showOnlyPinned = isCollapsible && _isCollapsed!;
     List<Widget?> finalheaderSection = [];
     for (var section in headerSection) {
       Map? sectionMap = resolve(section);
