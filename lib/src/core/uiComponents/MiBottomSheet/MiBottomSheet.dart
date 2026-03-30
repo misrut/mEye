@@ -672,9 +672,6 @@ class MiButtomSheet extends MiStatefulWidgetOld {
       case Constants.userRoleDeliveryBoy:
         if (data["CUST_ORDER_STATUS"] == Constants.orderStatusOutForDelivery &&
             data["DELIVERY_BOY_ID"].toString() == currentUserId) {
-          print(data["CUST_ORDER_STATUS"]);
-          print(data["DELIVERY_BOY_ID"]);
-          print(currentUserId);
           return _buildMarkAsDeliveredButton(data: data);
         }
         return const SizedBox.shrink();

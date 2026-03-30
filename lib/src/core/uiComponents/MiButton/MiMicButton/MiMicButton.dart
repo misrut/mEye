@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart' as mi;
@@ -304,8 +305,10 @@ class _MiMicButtonState extends MiWidgetState<MiMicButton> {
           if (resolveParam(showMicButtonApiLoader) == true) {
             showOverlayUI(buildLoadingWidget());
           }
-          print(
-              "value of resolveParam(showMicButtonApiLoader) is: ${resolveParam(showMicButtonApiLoader)}");
+          if (kDebugMode) {
+            debugPrint(
+                'MiMicButton: showMicButtonApiLoader=${resolveParam(showMicButtonApiLoader)}');
+          }
           await cubit?.invokeAction(
             action: [
               {

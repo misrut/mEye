@@ -138,7 +138,9 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
           final originalFile = File(xFile.path);
 
           if (isVideoFile(xFile.path)) {
-            debugPrint("Video detected, skipping compression: ${xFile.path}");
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: video detected, skipping compression: ${xFile.name}');
+            }
             continue;
           }
 
@@ -160,7 +162,9 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
               imagesToUpload[i] = XFile(webpFile.path);
             }
           } catch (e) {
-            debugPrint("Compression warning: $e");
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: compression warning: $e');
+            }
           }
         }
       }
@@ -190,8 +194,10 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         imageMaps = updatedImageMaps;
       });
     } catch (e, stackTrace) {
-      debugPrint("UPLOAD ERROR: $e");
-      debugPrint("Stack: $stackTrace");
+      if (kDebugMode) {
+        debugPrint('MiImagePicker: upload error: $e');
+        debugPrint('MiImagePicker: stack: $stackTrace');
+      }
 
       if (mounted) {
         setState(() {

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:misrut_core/src/core/MiAction.dart';
 import 'package:misrut_core/src/core/cubit/MiCubit.dart';
 
@@ -18,14 +19,21 @@ class InitiateIterator extends MiAction {
     String? listId = action['listId'];
 
     if (listId == null || listId.isEmpty) {
-      print("listId is required for initiateIterator.");
+      if (kDebugMode) {
+        debugPrint('InitiateIterator: listId is required.');
+      }
     }
     if (list == null || (list is! List && list is! String)) {
-      print("list must be a valid List or a key referencing a list in data.");
+      if (kDebugMode) {
+        debugPrint(
+            'InitiateIterator: list must be a List or a key referencing a list in data.');
+      }
     }
     if (list is String) {
       list = data[list] ?? [];
-      print("list is: " + list);
+      if (kDebugMode) {
+        debugPrint('InitiateIterator: resolved list from key (length=${(list as List).length}).');
+      }
     }
 
     if (list is! List || list.isEmpty) {

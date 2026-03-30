@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:http/http.dart' as http;
@@ -146,7 +147,9 @@ class _MiAudioRecorderState extends MiWidgetState<MiAudioRecorder> {
         executeStartAndEnd: false,
       );
     } catch (e) {
-      debugPrint('MiAudioRecorder meetingStart failed: $e');
+      if (kDebugMode) {
+        debugPrint('MiAudioRecorder: meetingStart failed: $e');
+      }
       return null;
     }
     final response = tempData['response'];
@@ -223,7 +226,9 @@ class _MiAudioRecorderState extends MiWidgetState<MiAudioRecorder> {
         context: cubit!.context,
       ) as String?;
     } catch (e) {
-      debugPrint('MiAudioRecorder getPartUrl failed: $e');
+      if (kDebugMode) {
+        debugPrint('MiAudioRecorder: getPartUrl failed: $e');
+      }
       return null;
     }
   }

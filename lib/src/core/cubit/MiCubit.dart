@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:misrut_core/src/core/MiAction.dart';
@@ -622,8 +623,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   @override
   void onError(Object error, StackTrace stackTrace) {
     super.onError(error, stackTrace);
-    debugPrint('--------error-------');
-    debugPrint(error.toString());
+    if (kDebugMode) {
+      debugPrint('MiCubit error: $error');
+    }
     if (state.pageState == PageState.loading) {
       emit(state.copyWith(pageState: PageState.error) as T);
     } else {

@@ -1,7 +1,8 @@
 import 'dart:convert'; // For Base64 decoding
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform, kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:misrut_core/src/core/MiAction.dart';
@@ -60,7 +61,9 @@ class ShareAction extends MiAction {
           sharePositionOrigin: sharePositionOrigin,
         );
       } catch (e) {
-        print("Error decoding or sharing PDF: $e");
+        if (kDebugMode) {
+          debugPrint('ShareAction: error decoding/sharing PDF: $e');
+        }
       }
     } else if (xlsx != null) {
       try {
@@ -87,7 +90,9 @@ class ShareAction extends MiAction {
           sharePositionOrigin: sharePositionOrigin,
         );
       } catch (e) {
-        print("Error decoding or sharing xlsx: $e");
+        if (kDebugMode) {
+          debugPrint('ShareAction: error decoding/sharing XLSX: $e');
+        }
       }
     } else if (base64Image != null) {
       try {
@@ -101,7 +106,9 @@ class ShareAction extends MiAction {
           sharePositionOrigin: sharePositionOrigin,
         );
       } catch (e) {
-        print("Error decoding or sharing image: $e");
+        if (kDebugMode) {
+          debugPrint('ShareAction: error decoding/sharing image: $e');
+        }
       }
     } else if (image == null) {
       await Share.share(

@@ -321,8 +321,10 @@ class NestedListPageLayout extends PageLayout {
     required List listData,
     required int index,
   }) {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Building Group, index: $index');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Building Group, index: $index');
+    }
     final Map newWidgetArgs = DataUtil.updateWidgetArgs(
         widgetArgs, [getRawValue(listKey)!, '\${[$index]}']);
     if (resolveParam(searchable) == true &&
@@ -351,8 +353,10 @@ class NestedListPageLayout extends PageLayout {
     required Map widgetArgs,
     required int index,
   }) {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Building Section Header for index: $index');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Building Section Header for index: $index');
+    }
     final String? resolvedTitle =
         resolveParam(groupTitle, widgetArgs: widgetArgs);
     final bool hasTitle =
@@ -486,7 +490,10 @@ class NestedListPageLayout extends PageLayout {
           'sliver_${outerListIndex}_${identityHashCode(listData[outerListIndex])}'),
       delegate: SliverChildBuilderDelegate(
         (context, index) {
-          debugPrint('outerListIndex: $outerListIndex innerListIndex: $index');
+          if (kDebugMode) {
+            debugPrint(
+                'NestedListPageLayout indices: outer=$outerListIndex inner=$index');
+          }
           if (resolveParam(searchable) == true &&
               innerList[index]?['match'] == false) {
             return const SizedBox.shrink();
@@ -576,8 +583,10 @@ class NestedListPageLayout extends PageLayout {
 
   // This generates fake slivers to mimic the final structure
   List<Widget> _buildShimmerList() {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Loading, message: Shimmer NestedListPageLayout');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Loading: Shimmer NestedListPageLayout');
+    }
     return [
       // Fake Group 1 Header
       SliverToBoxAdapter(child: _buildShimmerListHeader()),

@@ -154,11 +154,15 @@ class ImageUploadUtil {
       if (response.statusCode == 200) {
         return;
       } else {
-        debugPrint("S3 Upload Failed with status: ${response.statusCode}");
+        if (kDebugMode) {
+          debugPrint("S3 Upload Failed with status: ${response.statusCode}");
+        }
         throw MiException(errorCode: 'UploadFailed');
       }
     } catch (e) {
-      debugPrint("S3 Exception: $e");
+      if (kDebugMode) {
+        debugPrint("S3 Exception: $e");
+      }
       throw MiException(errorCode: 'UploadFailed');
     }
   }

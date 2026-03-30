@@ -20,13 +20,9 @@ class CaptureBrowserData extends MiAction {
     String? userAgent = js.context['userAgent'] as String?;
     String? fingerprint = js.context['fingerprint'] as String?;
     ClientInformation clientInformation = await ClientInformation.fetch();
-    print("client info : ${clientInformation.osName}");
 
     // print("platform is IOS : ${Platform.isIOS}");
     // print("platform is Android : ${Platform.isAndroid}");
-
-    print('Fingerprint: $fingerprint');
-    print('User-Agent: $userAgent');
 
       String platformKey = action['platformKey'] ?? 'platform';
       updateValue(

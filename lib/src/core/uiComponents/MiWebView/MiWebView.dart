@@ -65,11 +65,8 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
       // Base64 decode
       final decodedBytes = base64.decode(base64String);
       final decodedString = utf8.decode(decodedBytes);
-
-      print('Decoded String: $decodedString');
       return decodedString;
     } catch (e) {
-      print('Error decoding Base64: $e');
       return null;
     }
   }
@@ -157,14 +154,11 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
                 );
               }
             } else {
-              print("webEventListeners in : ${widget.webEventListeners}");
               // Listen for the DEBUG_EVENT from the iframe
               for (Map eventListener in widget.webEventListeners) {
                 html.window.addEventListener(eventListener['eventName'],
                     (event) async {
                   final message = event as html.MessageEvent;
-                  print("message data : ${message.data}");
-                  print("data type : ${message.data.runtimeType}");
                   Map? eventData;
                   String? decodedString = decodeBase64(message.data);
                   if (decodedString != null) {
@@ -249,9 +243,8 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
             });
           },
           onConsoleMessage: (controller, consoleMessage) {
-            if (kDebugMode) {
-              print(consoleMessage);
-            }
+            // Intentionally avoid logging console messages, as they can contain
+            // sensitive data (tokens/PII) originating from web content.
           },
         ),
       ),
