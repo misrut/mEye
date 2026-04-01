@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/uiComponents/MiPage/MiPage.dart';
+import 'package:meye/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListCubit.dart';
 
 class MiSelectFromListPage extends StatefulWidget {
   static const String name = 'select-from-list';

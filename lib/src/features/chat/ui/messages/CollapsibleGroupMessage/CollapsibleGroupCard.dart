@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart' as old;
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
-import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCard.dart';
+import 'package:meye/src/core/helpers/WidgetHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart' as old;
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
+import 'package:meye/src/features/chat/helpers/ChatMessageCardHelper.dart';
+import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageCard.dart';
 
 class CollapsibleGroupCardBody extends MiStatefulWidget {
   final Param<Map, Map> groupCard = const Param('groupCard');

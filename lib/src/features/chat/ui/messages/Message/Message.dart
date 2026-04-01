@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/ImageViewDialog.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
-import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/ImageViewDialog.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/utils/NetworkImageUtil.dart';
+import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
 import 'package:provider/provider.dart';
-// import 'package:misrut_core/src/theme/theme.dart';
+// import 'package:meye/src/theme/theme.dart';
 
 class Message extends MiStatelessWidgetDeprecated {
   final int? index;

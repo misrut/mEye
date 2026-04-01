@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class MiSnackBar {
   static EdgeInsets _getMargin(BuildContext context) {

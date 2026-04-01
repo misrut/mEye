@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class MiLargeCard extends MiStatefulWidget {
   final Param<String, String> highlightLine1 = const Param('highlightLine1');

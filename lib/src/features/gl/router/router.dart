@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/features/gl/GLPage.dart';
+import 'package:meye/src/features/gl/GLPage.dart';
 import 'package:go_router/go_router.dart';
 
 class MyRouter {

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class ComponentConfig extends Equatable {
   final Map? config;

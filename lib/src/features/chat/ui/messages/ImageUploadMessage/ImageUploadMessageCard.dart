@@ -7,15 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerTagPage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/WidgetHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiImagePicker/MiImagePickerTagPage.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
 class ImageUploadMessageCard extends MiStatefulWidget {
   final Param<dynamic, String> imagePath = const Param("imagePath");

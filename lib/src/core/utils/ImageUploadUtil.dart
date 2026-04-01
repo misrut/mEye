@@ -2,10 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/core/utils/MimeUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/utils/MimeUtil.dart';
 
 class ImageUploadUtil {
   static Map getImageMapFromPath(String path, [bool local = false]) {

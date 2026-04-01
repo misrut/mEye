@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelperDeprecated.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/WidgetHelperDeprecated.dart';
+import 'package:meye/src/theme/theme.dart';
 
 class ChatMessageCardHelper {
   static String? cardColor(bool active) {

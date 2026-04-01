@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/exception/SnackbarException.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/exception/SnackbarException.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 /// if api's status code is not 200
 ///     errorScreen will be shown

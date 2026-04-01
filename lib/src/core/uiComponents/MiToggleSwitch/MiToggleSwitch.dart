@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
 class MiToggleSwitch extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, String>? value;

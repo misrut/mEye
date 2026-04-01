@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
 class MiPopup extends MiStatelessWidgetDeprecated {
   final Map? config;

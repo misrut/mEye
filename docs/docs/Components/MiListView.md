@@ -86,7 +86,7 @@ JSON key: `"component": "listView"`
 **Explanation of Example 2:**
 - `component: "listView"` - Identifies this configuration as being for a `MiListView` component.
 - `listKey: "${products}"` - Specifies that the data for the list will be retrieved from the state using the key `"products"`. It is assumed that the state contains a list of product objects. Refer to `Key`.
-- `layoutConfig: "2-1"` - Configures the grid layout to have 2 columns on larger screens and 1 column on smaller screens. The mEye Framework uses this to manage column counts.
+- `layoutConfig: "2-1"` - Configures the grid layout to have 2 columns on larger screens and 1 column on smaller screens. The meye Framework uses this to manage column counts.
 - `spacing: 16` - Sets the spacing between the grid items to 16 logical pixels.  This numeric JSON value is converted to a Flutter `double` using `DoubleHelper.get`.
 - `childComponent`: Defines the component that will be rendered for each item in the list.
     - `component: "card"` - Specifies that a `MiCard` component will be used to display each item, providing a visual container.

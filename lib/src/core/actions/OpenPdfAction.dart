@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:printing/printing.dart';
 
 class OpenPdfAction extends MiAction {

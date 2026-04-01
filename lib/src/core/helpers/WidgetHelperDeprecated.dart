@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/utils/ConditionalsUtil.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 @Deprecated(
     "Use the new WidgetHelper in WidgetHelper.dart instead. This class will be removed by the end of February 2025")

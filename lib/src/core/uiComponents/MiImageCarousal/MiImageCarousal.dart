@@ -1,11 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 import 'package:video_player/video_player.dart';
-import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
+import 'package:meye/src/core/utils/NetworkImageUtil.dart';
 
 class MiImageCarousel extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<List, List>? imageUrls;

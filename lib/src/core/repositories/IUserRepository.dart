@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 abstract class IUserRepository {
   final APIRepository apiRepository;

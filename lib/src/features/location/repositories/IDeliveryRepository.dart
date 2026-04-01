@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
-import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/core/repositories/IUserRepository.dart';
+import 'package:meye/src/features/location/repositories/ILocationRepository.dart';
 
 abstract class IDeliveryRepository {
   final ILocationRepository locationRepository;

@@ -1,4 +1,4 @@
-import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
+import 'package:meye/src/core/exception/IMiExceptionHandler.dart';
 
 class MiExceptionHandler implements IMiExceptionHandler {
   const MiExceptionHandler();

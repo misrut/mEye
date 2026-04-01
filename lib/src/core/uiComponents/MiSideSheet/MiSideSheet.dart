@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidgetOld.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class MiSideSheet extends MiStatefulWidgetOld {
   final ParamDeprecated<String, String>? titleText;

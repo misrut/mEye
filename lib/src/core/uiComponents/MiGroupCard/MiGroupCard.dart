@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports for the new pattern
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/TextHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiListView/MiListView.dart';
-import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/TextHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiListView/MiListView.dart';
+import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
 // The MiGroupCard class is updated to extend MiStatelessWidget.
 class MiGroupCard extends MiStatelessWidget {

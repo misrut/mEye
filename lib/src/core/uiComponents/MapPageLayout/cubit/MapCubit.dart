@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/FocusOnMarker.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/FocusOnRoute.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/SetMarkers.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/actions/SetRoute.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/actions/FocusOnMarker.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/actions/FocusOnRoute.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/actions/SetMarkers.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/actions/SetRoute.dart';
 
 class MapCubit<T extends MiState> extends MiCubit<T> {
   static const String markerKey = "_MARKERS";

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 class ActionMessage extends ChatMessageCardList {
   final ParamDeprecated<String, String>? label;

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiButton/MiButton.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiButton/MiButton.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 
 class OrderingPageLayout extends NestedListPageLayout {
   final Param<dynamic, dynamic> pageConfig = const Param('pageConfig');

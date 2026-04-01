@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/StateVariable.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/models/StateVariable.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-export 'package:misrut_core/src/core/models/StateVariable.dart';
+export 'package:meye/src/core/models/StateVariable.dart';
 
 abstract class MiStatefulWidgetOld extends MiStatelessWidgetDeprecated {
   const MiStatefulWidgetOld({

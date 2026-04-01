@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
-import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
+import 'package:meye/src/core/uiComponents/MiPage/MiPage.dart';
+import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
 
 class ChatPage extends StatefulWidget {
   final String? uiConfig;

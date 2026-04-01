@@ -1,11 +1,11 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiShared/MiLoadingPage.dart';
-import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiShared/MiLoadingPage.dart';
+import 'package:meye/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
 class OrderSummaryCardBody extends MiStatefulWidget {
   final Param<dynamic, dynamic> data = const Param('data');

@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class InFlowAction extends MiAction {
   static const String actionType = 'inFlow';

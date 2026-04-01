@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
 
 class GAuthRepository extends IAuthRepository {
   // 1. Use the singleton instance provided by the package

@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
-import 'package:misrut_core/src/core/exception/MiExceptionHandler.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/core/exception/IMiExceptionHandler.dart';
+import 'package:meye/src/core/exception/MiExceptionHandler.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/repositories/IMiReportingRepository.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 class APIRepository {
   final StorageRepository _storageRepository;

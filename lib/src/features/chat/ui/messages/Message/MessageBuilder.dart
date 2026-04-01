@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
 
 import 'Message.dart';
 

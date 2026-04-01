@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:mEye/src/generator/create_app_command.dart';
+import 'package:meye/src/generator/create_app_command.dart';
 
 Future<void> main(List<String> args) async {
   final cmd = CreateAppCommand();

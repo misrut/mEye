@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/WrapAlignment.dart';
-import 'package:misrut_core/src/core/helpers/WrapCrossAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/WrapAlignment.dart';
+import 'package:meye/src/core/helpers/WrapCrossAlignmentHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiRow extends MiStatelessWidget {
   final Param<List, dynamic> children =

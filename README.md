@@ -1,8 +1,8 @@
-# mEye
+# meye
 
 **A config-driven Flutter app framework that turns JSON into full-featured screens — complete with routing, theming, auth, and an action engine — scaffolded in one command.**
 
-[![pub version](https://img.shields.io/pub/v/mEye.svg)](https://pub.dev/packages/mEye)
+[![pub version](https://img.shields.io/pub/v/meye.svg)](https://pub.dev/packages/meye)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![platform: Android | iOS | Web ](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20macOS%20%7C%20Windows-lightgrey)](https://flutter.dev)
 [![Dart SDK: >=3.0.5 <4.0.0](https://img.shields.io/badge/Dart%20SDK-%3E%3D3.0.5%20%3C4.0.0-0175C2)](https://dart.dev)
@@ -12,7 +12,7 @@
 
 ## Overview
 
-`mEye` is a **host-embedded Flutter/Dart package** that provides a complete runtime framework for building config-driven mobile and web applications. Rather than writing bespoke widget trees for every screen, you describe your UI in JSON and let the engine render, bind, and respond to user interactions automatically.
+`meye` is a **host-embedded Flutter/Dart package** that provides a complete runtime framework for building config-driven mobile and web applications. Rather than writing bespoke widget trees for every screen, you describe your UI in JSON and let the engine render, bind, and respond to user interactions automatically.
 
 Host applications provide concrete repository implementations (auth, API, user, theme, etc.). The framework handles the rest: app lifecycle, routing with `go_router`, authentication gating, data binding with `${...}` placeholders, and a declarative action pipeline.
 
@@ -45,13 +45,13 @@ A companion **`create_app` CLI** scaffolds a fully-wired host app in a single co
 ```yaml
 # pubspec.yaml
 dependencies:
-  mEye: ^0.0.1
+  meye: ^0.0.1
 ```
 
 Or via the command line:
 
 ```bash
-flutter pub add mEye
+flutter pub add meye
 ```
 
 ### Scaffolding a new host app (recommended)
@@ -61,13 +61,13 @@ The fastest path is the `create_app` CLI, which generates and fully wires a new 
 **From a local checkout:**
 
 ```bash
-dart run mEye:create_app
+dart run meye:create_app
 ```
 
 **From pub.dev (global install):**
 
 ```bash
-dart pub global activate mEye
+dart pub global activate meye
 create_app
 ```
 
@@ -77,7 +77,7 @@ See [CLI Reference](#cli-reference) below for all flags and options.
 
 ### Platform-specific setup
 
-Because `mEye` bundles a rich set of native plugins (camera, location, notifications, secure storage, contacts, etc.), each platform requires additional configuration. The `create_app` CLI handles **Android** NDK pinning, desugaring, and minSdk patching automatically. The iOS Podfile and deployment target are also patched automatically. Manual additions required for each feature you use are listed below.
+Because `meye` bundles a rich set of native plugins (camera, location, notifications, secure storage, contacts, etc.), each platform requires additional configuration. The `create_app` CLI handles **Android** NDK pinning, desugaring, and minSdk patching automatically. The iOS Podfile and deployment target are also patched automatically. Manual additions required for each feature you use are listed below.
 
 #### Android
 
@@ -140,7 +140,7 @@ The CLI sets the iOS deployment target to `15.0` (or higher if plugins require i
 #### Interactive mode (default)
 
 ```bash
-dart run mEye:create_app
+dart run meye:create_app
 ```
 
 The wizard prompts for:
@@ -155,7 +155,7 @@ The wizard prompts for:
 #### Non-interactive mode
 
 ```bash
-dart run mEye:create_app \
+dart run meye:create_app \
   --no-interactive \
   --name my_app \
   --out ./my_app \
@@ -174,7 +174,7 @@ dart run mEye:create_app \
 | `--auth` | Include auth scaffolding (login/signup + repository stubs) |
 | `--platforms <csv>` | Platforms forwarded to `flutter create` (e.g. `android,ios,web`) |
 | `--android-min-sdk <int>` | Override derived Android minSdk |
-| `--local <path>` | Use a local path dependency to `mEye` instead of pub.dev |
+| `--local <path>` | Use a local path dependency to `meye` instead of pub.dev |
 | `--no-interactive` | Skip prompts; all inputs come from flags |
 
 ---

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
 
 part 'ThemeState.dart';
 

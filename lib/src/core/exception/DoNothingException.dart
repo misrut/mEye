@@ -1,4 +1,4 @@
-import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:meye/src/core/models/MiException.dart';
 
 class DoNothingException extends MiException {
   DoNothingException({

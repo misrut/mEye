@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PickContactAction extends MiAction {

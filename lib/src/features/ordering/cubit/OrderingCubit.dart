@@ -1,6 +1,6 @@
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class OrderingCubit<T extends MiState> extends MiCubit<T> {
   OrderingCubit({required super.context, T? initialState})

@@ -5,9 +5,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'mEye',
+  title: 'meye',
   tagline: 'Framework documentation',
-  favicon: 'img/mEyeFavicon.ico',
+  favicon: 'img/meyeFavicon.ico',
 
   // Set the production url of your site here
   url: 'https://docs.misrut.com',
@@ -18,7 +18,7 @@ const config: Config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'misrut', // Usually your GitHub org/user name.
-  projectName: 'mEye', // Usually your repo name.
+  projectName: 'meye', // Usually your repo name.
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -70,7 +70,7 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
     navbar: {
-      title: 'mEye',
+      title: 'meye',
       logo: {
         alt: 'My Site Logo',
         src: 'img/MascotHead.png',
@@ -84,7 +84,7 @@ const config: Config = {
         },
         // { to: '/blog', label: 'Blog', position: 'left', },
         {
-          href: 'https://github.com/misrut/mEye',
+          href: 'https://github.com/misrut/meye',
           label: 'GitHub',
           position: 'right',
         },

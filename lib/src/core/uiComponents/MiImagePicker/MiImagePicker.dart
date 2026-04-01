@@ -13,14 +13,14 @@ import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 // Misrut Core Imports
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImagePickerUtil.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 

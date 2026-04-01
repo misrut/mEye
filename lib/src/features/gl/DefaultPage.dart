@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/CubitHelper.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
-import 'package:misrut_core/src/features/gl/cubit/GLCubit.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/CubitHelper.dart';
+import 'package:meye/src/core/uiComponents/MiPage/MiPage.dart';
+import 'package:meye/src/features/gl/cubit/GLCubit.dart';
 
 class DefaultPage extends StatefulWidget {
   static const String name = 'default';

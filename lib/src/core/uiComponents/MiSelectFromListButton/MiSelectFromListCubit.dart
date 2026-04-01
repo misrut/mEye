@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class MiSelectFromListCubit extends MiCubit<MiState> {
   MiSelectFromListCubit({required super.context}) : super(MiState.init());

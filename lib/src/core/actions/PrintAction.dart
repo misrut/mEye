@@ -1,6 +1,6 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/utils/PrintUtil.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/utils/PrintUtil.dart';
 
 class PrintAction extends MiAction {
   static const String actionType = 'print';

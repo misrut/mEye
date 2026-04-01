@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports to use new base classes and models
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 // The MiHorizontalListView class is updated to extend MiStatelessWidget.
 class MiHorizontalListView extends MiStatelessWidget {

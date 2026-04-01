@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:client_information/client_information.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:universal_html/js.dart' as js;
 
 class CaptureBrowserData extends MiAction {

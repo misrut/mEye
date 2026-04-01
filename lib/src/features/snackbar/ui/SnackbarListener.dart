@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/features/snackbar/repositories/SnackbarRepository.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
 class MiSnackbarListener extends MiStatelessWidgetDeprecated {
   final Widget child;

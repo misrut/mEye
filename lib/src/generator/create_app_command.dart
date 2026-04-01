@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mEye/src/generator/app_config_generator.dart';
-import 'package:mEye/src/generator/pubspec_patcher.dart';
-import 'package:mEye/src/generator/template_engine.dart';
-import 'package:mEye/src/generator/templates/auth_templates.dart';
-import 'package:mEye/src/generator/templates/no_auth_templates.dart';
-import 'package:mEye/src/generator/templates/shared_templates.dart';
+import 'package:meye/src/generator/app_config_generator.dart';
+import 'package:meye/src/generator/pubspec_patcher.dart';
+import 'package:meye/src/generator/template_engine.dart';
+import 'package:meye/src/generator/templates/auth_templates.dart';
+import 'package:meye/src/generator/templates/no_auth_templates.dart';
+import 'package:meye/src/generator/templates/shared_templates.dart';
 import 'package:path/path.dart' as p;
 
 const _dartReservedWords = <String>{
@@ -58,10 +58,10 @@ class CreateAppCommand {
     if (isInteractive) {
       stdout.writeln('');
       stdout.writeln('╔══════════════════════════════════════════════════════════╗');
-      stdout.writeln('║           Flutter App Generator (powered by mEye)       ║');
+      stdout.writeln('║           Flutter App Generator (powered by meye)       ║');
       stdout.writeln('╠══════════════════════════════════════════════════════════╣');
       stdout.writeln('║  This tool creates a new Flutter app pre-configured     ║');
-      stdout.writeln('║  with theming, routing, and app config from the mEye    ║');
+      stdout.writeln('║  with theming, routing, and app config from the meye    ║');
       stdout.writeln('║  core package.                                          ║');
       stdout.writeln('║                                                         ║');
       stdout.writeln('║  You will be asked a few questions to set up your app.  ║');
@@ -667,7 +667,7 @@ class CreateAppCommand {
     stderr.writeln('  Alternatively: Android Studio → SDK Manager → SDK Tools → NDK (Side by side).');
     stderr.writeln('');
     stderr.writeln('  After fixing, re-run:');
-    stderr.writeln('    dart run mEye:create_app');
+    stderr.writeln('    dart run meye:create_app');
     stderr.writeln('');
     return 2;
   }

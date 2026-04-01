@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/MiAppWrapper.dart';
-import 'package:misrut_core/src/core/repositories/AppRepository.dart';
-import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListPage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/auth/ui/MiAuthWrapper.dart';
-import 'package:misrut_core/src/features/gl/DefaultPage.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/bloc/AppBloc/MiAppWrapper.dart';
+import 'package:meye/src/core/repositories/AppRepository.dart';
+import 'package:meye/src/core/uiComponents/MiReorderList/MiReorderListPage.dart';
+import 'package:meye/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/auth/ui/MiAuthWrapper.dart';
+import 'package:meye/src/features/gl/DefaultPage.dart';
 import 'package:provider/provider.dart';
 
 class MiRouter {
