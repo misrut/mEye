@@ -1,7 +1,10 @@
 name: misrut_core
-description: A new Flutter package project.
+description: Core Flutter package for config-driven UI, app lifecycle orchestration, and go_router integration in host applications.
 version: 0.0.1
 homepage:
+
+executables:
+  create_app: create_app
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
@@ -64,7 +67,7 @@ dependencies:
   device_info_plus: ^11.5.0
   graphic: ^2.6.0
   flutter_svg: ^2.2.0
-  slider_button: ^2.1.0
+  slider_button: ^3.1.0
   record: ^6.1.1
   flutter_sound: ^9.30.0
   permission_handler: ^11.3.1
@@ -80,6 +83,7 @@ dependencies:
 dependency_overrides:
   archive: ^4.0.7
   web: ^1.1.1
+  vibration: ^3.1.8
   permission_handler_html:
     git:
       url: https://github.com/hpoul/flutter-permission-handler.git
