@@ -1,6 +1,6 @@
 name: meye
 description: Core Flutter package for config-driven UI, app lifecycle orchestration, and go_router integration in host applications.
-version: 0.0.1
+version: 1.0.0
 homepage:
 
 executables:
