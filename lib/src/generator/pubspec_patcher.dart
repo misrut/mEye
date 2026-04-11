@@ -42,7 +42,7 @@ class PubspecPatcher {
     final toInsert = <String>[
       '  $corePackageName:',
       '    $coreDependencyYaml',
-      '  go_router: ^16.2.1',
+      '  go_router: ^17.2.0',
       '  flutter_bloc: ^9.1.1',
       '  dio: ^5.9.0',
       '',

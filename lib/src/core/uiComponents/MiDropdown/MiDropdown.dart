@@ -314,7 +314,7 @@ class MiDropdown extends MiStatefulWidgetOld {
             selectedItems: get(selectedItems),
             compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
-            onChanged: (newValue) {
+            onSelected: (newValue) {
               update(selectedItems, newValue);
               List valueList = newValue.map((e) => e[valueKey]).toList();
               cubit?.invokeAction(
@@ -337,7 +337,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               }
               return null;
             },
-            popupProps: PopupPropsMultiSelection.menu(
+            popupProps: MultiSelectionPopupProps.menu(
               showSearchBox: resolveParam(searchable) ?? false,
               fit: FlexFit.loose,
             ),
@@ -358,7 +358,7 @@ class MiDropdown extends MiStatefulWidgetOld {
             compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
             autoValidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (newValue) {
+            onSelected: (newValue) {
               update(selectedItem, newValue);
               cubit?.invokeAction(
                 action: [

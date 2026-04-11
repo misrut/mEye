@@ -121,7 +121,7 @@ class ImagePickerUtil {
         maxWidth: maxWidth,
       );
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: allowedExtensions ?? ['jpg', 'png', 'jpeg', 'webp'],
         allowMultiple: allowMultiple,

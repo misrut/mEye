@@ -254,7 +254,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         );
       }
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions:
             resolveParam(widget.allowedExtensions)?.cast<String>() ??

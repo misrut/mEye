@@ -140,7 +140,7 @@ class ChatPageLayout extends PageLayout {
         maxWidth: maxWidth,
       );
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: config['allowedExtensions']?.cast<String>() ??
             ['jpg', 'png', 'jpeg', 'webp'],

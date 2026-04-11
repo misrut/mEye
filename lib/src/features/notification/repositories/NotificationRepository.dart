@@ -51,7 +51,7 @@ class NotificationRepository {
     var android = AndroidInitializationSettings(logoName);
     var settings = InitializationSettings(android: android, iOS: iOS);
     await notificationPlugin.initialize(
-      settings,
+      settings: settings,
       onDidReceiveNotificationResponse: userInteractionCallback,
       onDidReceiveBackgroundNotificationResponse:
           userInteractionBackgroundCallback ??
@@ -154,10 +154,10 @@ class NotificationRepository {
           .firstWhere((e) => e.value == notification.metaData!['PRIORITY']);
     }
     notificationPlugin.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
-      NotificationDetails(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           androidNotificationChannel.id,
           androidNotificationChannel.name,
