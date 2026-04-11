@@ -24,4 +24,6 @@ meye is ideal for developers building applications that require:
 *   **Dynamic Content Displays**
 *   **UIs that adapt to complex logic and changing data**
 
+**Requirements:** Use **Flutter 3.41+** and **Dart 3.11+** with current `meye` releases (see the package `pubspec` on [pub.dev](https://pub.dev/packages/meye)).
+
 **Ready to build next-generation user interfaces?**  Dive into the documentation to explore the full capabilities of meye and unlock the potential of declarative UI development.

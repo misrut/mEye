@@ -64,6 +64,8 @@ class CreateAppCommand {
       stdout.writeln('║  with theming, routing, and app config from the meye    ║');
       stdout.writeln('║  core package.                                          ║');
       stdout.writeln('║                                                         ║');
+      stdout.writeln('║  Requires Flutter >=3.41 and Dart >=3.11 (meye pubspec).  ║');
+      stdout.writeln('║                                                         ║');
       stdout.writeln('║  You will be asked a few questions to set up your app.  ║');
       stdout.writeln('║  Default values are shown in [brackets] — press Enter   ║');
       stdout.writeln('║  to accept them.                                        ║');

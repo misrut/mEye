@@ -5,7 +5,8 @@
 [![pub version](https://img.shields.io/pub/v/meye.svg)](https://pub.dev/packages/meye)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![platform: Android | iOS | Web ](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20macOS%20%7C%20Windows-lightgrey)](https://flutter.dev)
-[![Dart SDK: >=3.0.5 <4.0.0](https://img.shields.io/badge/Dart%20SDK-%3E%3D3.0.5%20%3C4.0.0-0175C2)](https://dart.dev)
+[![Dart SDK: >=3.11 <4](https://img.shields.io/badge/Dart%20SDK-%3E%3D3.11%20%3C4.0-0175C2)](https://dart.dev)
+[![Flutter: >=3.41](https://img.shields.io/badge/Flutter-%3E%3D3.41-02569B)](https://flutter.dev)
 [![docs](https://img.shields.io/badge/docs-docs.misrut.com-informational)](https://docs.misrut.com)
 
 ---
@@ -19,6 +20,15 @@ Host applications provide concrete repository implementations (auth, API, user, 
 A companion **`create_app` CLI** scaffolds a fully-wired host app in a single command so you can be productive from minute one.
 
 **Full component and guide documentation is available at [docs.misrut.com](https://docs.misrut.com).**
+
+---
+
+## Requirements
+
+- **Flutter** `>=3.41.0` (stable or equivalent; matches `meye`’s `pubspec` and transitive plugins such as `pro_image_editor` 12.x).
+- **Dart** `>=3.11.0 <4.0.0` (bundled with the Flutter SDK above).
+
+Use `flutter --version` to confirm before adding `meye` or running `create_app`.
 
 ---
 
@@ -42,10 +52,12 @@ A companion **`create_app` CLI** scaffolds a fully-wired host app in a single co
 
 ### Adding to an existing host app
 
+Use the latest **3.x** line from [pub.dev](https://pub.dev/packages/meye) (adjust if you need an older major):
+
 ```yaml
 # pubspec.yaml
 dependencies:
-  meye: ^0.0.1
+  meye: ^3.1.0
 ```
 
 Or via the command line:
@@ -54,11 +66,13 @@ Or via the command line:
 flutter pub add meye
 ```
 
+Ensure your app’s **SDK constraint** allows Dart `>=3.11.0` and that you are on **Flutter `>=3.41`**.
+
 ### Scaffolding a new host app (recommended)
 
 The fastest path is the `create_app` CLI, which generates and fully wires a new Flutter app for you.
 
-**From a local checkout:**
+**From a local checkout** (run from the cloned `meye` repository root):
 
 ```bash
 dart run meye:create_app
@@ -67,11 +81,19 @@ dart run meye:create_app
 **From pub.dev (global install):**
 
 ```bash
+# Latest published version
 dart pub global activate meye
-create_app
+
+# Or pin a specific version (recommended for reproducible CI/scripts)
+dart pub global activate meye 3.1.0
 ```
 
+Then run the executable as `create_app` (or `dart pub global run meye:create_app`).  
+If `create_app` is not found, add Pub’s global bin directory to your `PATH` (see `dart pub global activate` output, often `~/.pub-cache/bin`).
+
 See [CLI Reference](#cli-reference) below for all flags and options.
+
+More detail: [`docs/create_app.md`](docs/create_app.md).
 
 ---
 
@@ -413,7 +435,7 @@ List<GoRoute> get extraRoutes => [
 
 ## Contributing
 
-Contributions are welcome! Please follow these steps:
+Use **Flutter `>=3.41`** and **Dart `>=3.11`** (see [Requirements](#requirements)). Contributions are welcome! Please follow these steps:
 
 1. **Fork** the repository and clone your fork locally.
 2. **Create a feature branch** from `main`:
@@ -443,7 +465,7 @@ Please ensure:
 ## Additional information
 
 - **Documentation:** Full component reference, guides, and examples at [docs.misrut.com](https://docs.misrut.com).
-- **Issues & bug reports:** [Open an issue](../../issues) on the repository. Please include Flutter version, platform, and a minimal reproduction.
+- **Issues & bug reports:** [Open an issue](../../issues) on the repository. Please include **Flutter** (e.g. `>=3.41`), **Dart**, platform, and a minimal reproduction.
 - **Feature requests:** Open a discussion or issue with the label `enhancement`.
 - **License:** MIT — see [LICENSE](LICENSE) for full terms.
 
