@@ -4,7 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/misrut_core.dart';
+import 'package:meye/meye.dart';
 
 class NotificationRepository {
   NotificationRepository();
@@ -51,7 +51,7 @@ class NotificationRepository {
     var android = AndroidInitializationSettings(logoName);
     var settings = InitializationSettings(android: android, iOS: iOS);
     await notificationPlugin.initialize(
-      settings,
+      settings: settings,
       onDidReceiveNotificationResponse: userInteractionCallback,
       onDidReceiveBackgroundNotificationResponse:
           userInteractionBackgroundCallback ??
@@ -154,10 +154,10 @@ class NotificationRepository {
           .firstWhere((e) => e.value == notification.metaData!['PRIORITY']);
     }
     notificationPlugin.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
-      NotificationDetails(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           androidNotificationChannel.id,
           androidNotificationChannel.name,

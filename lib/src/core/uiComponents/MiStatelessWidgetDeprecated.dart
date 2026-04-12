@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelperDeprecated.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/WidgetHelperDeprecated.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
 
 @Deprecated(
     "Use the new MiStatelessWidget in MiStatelessWidget.dart instead. This class will be removed by the end of February 2025")

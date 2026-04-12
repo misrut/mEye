@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
-import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
+import 'package:meye/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiSelectFromListBottomSheet extends IMiBottomSheet {
   final ParamDeprecated<List, List>? selectedItems;

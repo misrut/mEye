@@ -1,4 +1,4 @@
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
 
 class ImageUrlUtil {
   static String resolve({required String url, required APIRepository? apiRepository}) {

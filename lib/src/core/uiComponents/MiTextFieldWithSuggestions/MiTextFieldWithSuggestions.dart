@@ -3,16 +3,16 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
-import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/core/utils/ImagePickerUtil.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -271,7 +271,7 @@ class MiTextFieldWithSuggestions extends MiStatelessWidget {
         maxWidth: maxWidth,
       );
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: config['allowedExtensions']?.cast<String>() ??
             ['jpg', 'png', 'jpeg', 'webp'],

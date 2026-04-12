@@ -2,11 +2,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiImageCarousal.dart';
 

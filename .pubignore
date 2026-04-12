@@ -1,0 +1,42 @@
+.dart_tool/
+.packages
+.pub/
+build/
+
+# IDE/tooling
+.idea/
+.vscode/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Secrets / private config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+**/GoogleService-Info.plist
+**/google-services.json
+
+# Docs site / non-pub artifacts
+docs/
+app-pov-meye.md
+meye.md
+meye/
+meye.md
+package-lock.json
+**/package-lock.json
+
+# Platform example/build detritus (keep source, drop generated)
+**/DerivedData/
+**/.symlinks/
+**/Pods/
+**/Podfile.lock
+**/.gradle/
+**/gradle/wrapper/gradle-wrapper.jar
+**/*.iml
+
+# OS cruft
+.DS_Store
+Thumbs.db

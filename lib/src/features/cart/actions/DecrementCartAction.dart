@@ -1,7 +1,7 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/features/cart/actions/SetCartItemsAction.dart';
-import 'package:misrut_core/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
+import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
 
 class DecrementCartAction extends MiAction {
   static const String actionType = 'cartAction_decrement';

@@ -1,6 +1,6 @@
 # MiCondition
 
-The mEye UI framework provides a built-in feature for conditional rendering of UI elements directly within component JSON configurations.  This eliminates the need for a dedicated `MiCondition` component in most cases.  Conditional rendering is activated by including a `"condition"` block within *any* component's JSON definition.
+The meye UI framework provides a built-in feature for conditional rendering of UI elements directly within component JSON configurations.  This eliminates the need for a dedicated `MiCondition` component in most cases.  Conditional rendering is activated by including a `"condition"` block within *any* component's JSON definition.
 
 ## Overview
 

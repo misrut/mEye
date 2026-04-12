@@ -1,6 +1,6 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/features/location/model/LatLong.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/features/location/model/LatLong.dart';
 
 class CaptureLocationAction extends MiAction {
   static const String actionType = 'captureLocation';

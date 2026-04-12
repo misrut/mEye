@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:slider_button/slider_button.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
 class MiSliderButton extends MiStatelessWidgetDeprecated {
   final ParamDeprecated<dynamic, dynamic>? action;

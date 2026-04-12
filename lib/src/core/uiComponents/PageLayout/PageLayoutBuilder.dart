@@ -1,10 +1,10 @@
 // import 'package:flutter/material.dart';
 
-// import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
-// import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-// import 'package:misrut_core/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
-// import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayoutBuilder.dart';
-// import 'package:misrut_core/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
+// import 'package:meye/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayoutBuilder.dart';
+// import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+// import 'package:meye/src/core/uiComponents/MapPageLayout/MapPageLayoutBuilder.dart';
+// import 'package:meye/src/features/chat/ui/ChatPageLayout/ChatPageLayoutBuilder.dart';
+// import 'package:meye/src/features/default/ui/DefaultPageLayout/DefaultPageLayoutBuilder.dart';
 
 // class PageLayoutBuilder implements IMiWidgetBuilder {
 //   static const String componentName = 'page';

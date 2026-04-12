@@ -1,7 +1,7 @@
 import 'dart:async';
 // import 'package:fk_user_agent/fk_user_agent.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class CaptureUserAgentMobile extends MiAction {
   static const String actionType = 'captureUserAgentMobile';

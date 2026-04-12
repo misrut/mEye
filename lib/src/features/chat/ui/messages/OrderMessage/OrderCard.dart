@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderCard extends ChatMessageCard {

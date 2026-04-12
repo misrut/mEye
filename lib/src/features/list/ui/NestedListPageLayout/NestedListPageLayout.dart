@@ -2,20 +2,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
-import 'package:misrut_core/src/core/helpers/FontWeight.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
-import 'package:misrut_core/src/core/uiComponents/MiRow/MiRow.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/IconDataHelper.dart';
+import 'package:meye/src/core/helpers/FontWeight.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiColumn/MiColumn.dart';
+import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/drawer/DrawerRepository.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NestedListPageLayout extends PageLayout {
@@ -321,8 +321,10 @@ class NestedListPageLayout extends PageLayout {
     required List listData,
     required int index,
   }) {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Building Group, index: $index');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Building Group, index: $index');
+    }
     final Map newWidgetArgs = DataUtil.updateWidgetArgs(
         widgetArgs, [getRawValue(listKey)!, '\${[$index]}']);
     if (resolveParam(searchable) == true &&
@@ -351,8 +353,10 @@ class NestedListPageLayout extends PageLayout {
     required Map widgetArgs,
     required int index,
   }) {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Building Section Header for index: $index');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Building Section Header for index: $index');
+    }
     final String? resolvedTitle =
         resolveParam(groupTitle, widgetArgs: widgetArgs);
     final bool hasTitle =
@@ -486,7 +490,10 @@ class NestedListPageLayout extends PageLayout {
           'sliver_${outerListIndex}_${identityHashCode(listData[outerListIndex])}'),
       delegate: SliverChildBuilderDelegate(
         (context, index) {
-          debugPrint('outerListIndex: $outerListIndex innerListIndex: $index');
+          if (kDebugMode) {
+            debugPrint(
+                'NestedListPageLayout indices: outer=$outerListIndex inner=$index');
+          }
           if (resolveParam(searchable) == true &&
               innerList[index]?['match'] == false) {
             return const SizedBox.shrink();
@@ -576,8 +583,10 @@ class NestedListPageLayout extends PageLayout {
 
   // This generates fake slivers to mimic the final structure
   List<Widget> _buildShimmerList() {
-    debugPrint(
-        '${DateTime.now().toIso8601String()} Loading, message: Shimmer NestedListPageLayout');
+    if (kDebugMode) {
+      debugPrint(
+          '${DateTime.now().toIso8601String()} Loading: Shimmer NestedListPageLayout');
+    }
     return [
       // Fake Group 1 Header
       SliverToBoxAdapter(child: _buildShimmerListHeader()),

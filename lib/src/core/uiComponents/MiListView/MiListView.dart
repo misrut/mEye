@@ -2,13 +2,13 @@ import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
 
 // Step 1.1: Update imports to use new base classes and models
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 // The MiListView class is updated to extend MiStatelessWidget.
 class MiListView extends MiStatelessWidget {

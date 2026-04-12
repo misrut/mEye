@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class MiShareButtonBuilder implements IMiWidgetBuilder {
   static const componentName = 'shareButton';

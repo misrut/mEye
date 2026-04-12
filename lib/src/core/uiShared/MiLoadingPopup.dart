@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/core/uiShared/MiLoadingPage.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiShared/MiLoadingPage.dart';
 
 class MiLoadingPopup extends MiStatelessWidgetDeprecated {
   const MiLoadingPopup({

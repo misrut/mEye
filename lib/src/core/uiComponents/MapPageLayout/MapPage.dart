@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
 
 class MapPage extends StatefulWidget {
   final String? uiConfig;

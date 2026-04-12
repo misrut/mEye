@@ -1,10 +1,10 @@
 
 # MiSpacing
-The `MiSpacing` component is a Flutter widget for creating empty space in layouts, configurable via JSON to control size and positioning within the mEye Framework.
+The `MiSpacing` component is a Flutter widget for creating empty space in layouts, configurable via JSON to control size and positioning within the meye Framework.
 
 ## Overview
 
-`MiSpacing` extends `MiStatelessWidget`, the base class for mEye Framework components, and renders as a `SizedBox` with no content. It is used to create visual separation between other components in a layout.
+`MiSpacing` extends `MiStatelessWidget`, the base class for meye Framework components, and renders as a `SizedBox` with no content. It is used to create visual separation between other components in a layout.
 
 **Component Name:** `spacing`
 

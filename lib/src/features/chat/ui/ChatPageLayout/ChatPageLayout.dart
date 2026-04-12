@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
-import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
-import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
-import 'package:misrut_core/src/features/chat/cubit/ChatCubit.dart';
-import 'package:misrut_core/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:meye/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/core/utils/ImagePickerUtil.dart';
+import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
+import 'package:meye/src/features/slivers/MiSliverAppBar/MiSliverAppBar.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/src/theme/theme.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -140,7 +140,7 @@ class ChatPageLayout extends PageLayout {
         maxWidth: maxWidth,
       );
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: config['allowedExtensions']?.cast<String>() ??
             ['jpg', 'png', 'jpeg', 'webp'],

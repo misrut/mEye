@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
-import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
 class ChatMessageCard extends MiStatelessWidgetDeprecated {
   final dynamic data;

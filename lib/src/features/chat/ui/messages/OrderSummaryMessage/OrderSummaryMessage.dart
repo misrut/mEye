@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/Message/Message.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
 
 class OrderSummaryMessage extends Message {
   final ParamDeprecated<dynamic, String>? data;

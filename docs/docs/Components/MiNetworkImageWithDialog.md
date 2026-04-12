@@ -24,7 +24,7 @@ JSON key: `"component": "networkImageWithDialog"`
 **Note:**
 - **ImageUrl Resolution:** The `imageUrl` can be a string or a list. If it is a list, the first element will be used as the URL for the initially displayed image. If the image is tapped, all URLs in the list will be displayed in the `ImageViewDialog`.
 - **Dialog Presentation:** Tapping the image triggers the display of a full-screen dialog (`ImageViewDialog`) showing the image(s).
-- **Component Composition:** The component utilizes `MiNetworkImage` for displaying the initial image and `ImageViewDialog` for the full-screen display, showcasing the mEye Framework's component composition capabilities.
+- **Component Composition:** The component utilizes `MiNetworkImage` for displaying the initial image and `ImageViewDialog` for the full-screen display, showcasing the meye Framework's component composition capabilities.
 - **Inherited Parameters:** `color`, `alignment`, `width`, `height`, `padding`, and `margin` are inherited parameters from `MiStatelessWidget` and allow for styling and positioning of the `MiNetworkImageWithDialog` component within its parent.
 - **Helper Classes:** `DoubleHelper.get` and `EdgeInsetsHelper.get` are used internally to assist in converting JSON values to the correct Flutter types for `borderRadius`, `padding` and `margin` respectively.
 

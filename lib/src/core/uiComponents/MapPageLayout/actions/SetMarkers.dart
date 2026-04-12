@@ -1,7 +1,7 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class SetMarkers extends MiAction {
   static const String actionType = 'setMarkers';

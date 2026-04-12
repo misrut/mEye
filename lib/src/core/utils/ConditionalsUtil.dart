@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:meye/src/core/models/MiException.dart';
 
 class ConditionalsUtil {
   static dynamic resolveCondition({

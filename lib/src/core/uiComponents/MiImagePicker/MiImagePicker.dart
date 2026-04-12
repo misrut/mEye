@@ -13,14 +13,14 @@ import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 // Misrut Core Imports
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/utils/ImagePickerUtil.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImagePickerUtil.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
@@ -138,7 +138,9 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
           final originalFile = File(xFile.path);
 
           if (isVideoFile(xFile.path)) {
-            debugPrint("Video detected, skipping compression: ${xFile.path}");
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: video detected, skipping compression: ${xFile.name}');
+            }
             continue;
           }
 
@@ -160,7 +162,9 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
               imagesToUpload[i] = XFile(webpFile.path);
             }
           } catch (e) {
-            debugPrint("Compression warning: $e");
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: compression warning: $e');
+            }
           }
         }
       }
@@ -190,8 +194,10 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         imageMaps = updatedImageMaps;
       });
     } catch (e, stackTrace) {
-      debugPrint("UPLOAD ERROR: $e");
-      debugPrint("Stack: $stackTrace");
+      if (kDebugMode) {
+        debugPrint('MiImagePicker: upload error: $e');
+        debugPrint('MiImagePicker: stack: $stackTrace');
+      }
 
       if (mounted) {
         setState(() {
@@ -248,7 +254,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         );
       }
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions:
             resolveParam(widget.allowedExtensions)?.cast<String>() ??

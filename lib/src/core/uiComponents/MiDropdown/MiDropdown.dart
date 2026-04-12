@@ -1,11 +1,11 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidgetOld.dart';
+import 'package:meye/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class MiDropdown extends MiStatefulWidgetOld {
   final ParamDeprecated<dynamic, String>? value;
@@ -314,7 +314,7 @@ class MiDropdown extends MiStatefulWidgetOld {
             selectedItems: get(selectedItems),
             compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
-            onChanged: (newValue) {
+            onSelected: (newValue) {
               update(selectedItems, newValue);
               List valueList = newValue.map((e) => e[valueKey]).toList();
               cubit?.invokeAction(
@@ -337,7 +337,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               }
               return null;
             },
-            popupProps: PopupPropsMultiSelection.menu(
+            popupProps: MultiSelectionPopupProps.menu(
               showSearchBox: resolveParam(searchable) ?? false,
               fit: FlexFit.loose,
             ),
@@ -358,7 +358,7 @@ class MiDropdown extends MiStatefulWidgetOld {
             compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
             autoValidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (newValue) {
+            onSelected: (newValue) {
               update(selectedItem, newValue);
               cubit?.invokeAction(
                 action: [

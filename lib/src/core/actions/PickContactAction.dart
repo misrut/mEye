@@ -1,8 +1,10 @@
 import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:permission_handler/permission_handler.dart' as ph;
 
 class PickContactAction extends MiAction {
   static const String actionType = 'pickContact';
@@ -16,19 +18,30 @@ class PickContactAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    PermissionStatus status = await Permission.contacts.status;
+    ph.PermissionStatus status = await ph.Permission.contacts.status;
 
     if (!status.isGranted) {
-      await Permission.contacts.request();
+      await ph.Permission.contacts.request();
     }
 
-    status = await Permission.contacts.status;
+    status = await ph.Permission.contacts.status;
 
     if (status.isGranted) {
-      final Contact? contact = await FlutterContacts.openExternalPick();
+      String? contactId;
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
+        contactId = await FlutterContacts.native.showPicker();
+      }
+      final Contact? contact = contactId == null
+          ? null
+          : await FlutterContacts.get(
+              contactId,
+              properties: {ContactProperty.phone},
+            );
 
       if (contact != null) {
-        String name = contact.displayName;
+        String name = contact.displayName ?? '';
         String phone = "";
 
         if (contact.phones.isNotEmpty) {

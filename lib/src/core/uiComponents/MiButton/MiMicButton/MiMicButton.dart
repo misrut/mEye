@@ -1,17 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart' as mi;
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart' as mi;
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
 import 'package:vibration/vibration.dart';
 import 'package:waveform_flutter/waveform_flutter.dart' as wave;
 
@@ -304,8 +305,10 @@ class _MiMicButtonState extends MiWidgetState<MiMicButton> {
           if (resolveParam(showMicButtonApiLoader) == true) {
             showOverlayUI(buildLoadingWidget());
           }
-          print(
-              "value of resolveParam(showMicButtonApiLoader) is: ${resolveParam(showMicButtonApiLoader)}");
+          if (kDebugMode) {
+            debugPrint(
+                'MiMicButton: showMicButtonApiLoader=${resolveParam(showMicButtonApiLoader)}');
+          }
           await cubit?.invokeAction(
             action: [
               {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
 
 import 'MiTableCalendar.dart';
 

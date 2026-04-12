@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
-import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/core/repositories/IUserRepository.dart';
 
 class DataUtil {
   const DataUtil();

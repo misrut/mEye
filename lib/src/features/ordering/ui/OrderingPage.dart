@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/features/ordering/cubit/OrderingCubit.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/features/ordering/cubit/OrderingCubit.dart';
 
 class OrderingPage extends StatefulWidget {
   final String? uiConfig;

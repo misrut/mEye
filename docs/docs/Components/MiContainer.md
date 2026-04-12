@@ -14,7 +14,7 @@ JSON key: `"component": "container"`.
 
 | Parameter Key  | JSON Value Type | Flutter Type        | Description                                                                                                                                                                        | Default Value                                 | Nullable | Requires Build |
 | -------------- | --------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------- | -------------- |
-| `child`        | `Map`           | `Widget`            | The child widget to be displayed inside the container. This can be any widget, including other mEye components. If not provided, the container will render as an empty `SizedBox`. | None (renders as empty `SizedBox` if missing) | Yes      | No             |
+| `child`        | `Map`           | `Widget`            | The child widget to be displayed inside the container. This can be any widget, including other meye components. If not provided, the container will render as an empty `SizedBox`. | None (renders as empty `SizedBox` if missing) | Yes      | No             |
 | `borderRadius` | `num`           | `double`            | The radius of the container's corners. Converted from JSON `num` to Flutter `double` using `DoubleHelper.get` (defined in `DoubleHelper.dart`).                                    | Defaults to `0` (no rounding)                 | Yes      | No             |
 | `color`        | `String`        | `Color`             | The background color of the container. Can be a color name or hex code.                                                                                                            | Theme default color                           | Yes      | No             |
 | `width`        | `num` (Number)  | `double`            | The width of the container.                                                                                                                                                        | None (Intrinsic width)                        | Yes      | No             |
@@ -67,7 +67,7 @@ JSON key: `"component": "container"`.
   "component": "container",
   "child": {
     "component": "text",
-    "text": "Welcome to mEye Framework!",
+    "text": "Welcome to meye Framework!",
     "size": 18,
     "color": "black"
   },
@@ -83,7 +83,7 @@ JSON key: `"component": "container"`.
 - `component: "container"` - Identifies this configuration as being for a `MiContainer` component.
 - `child` - Specifies a nested `MiText` component as the child of the container.
   - `component: "text"` - Indicates that the child is a `MiText` component.
-  - `text: "Welcome to mEye Framework!"` - Sets the text content of the `MiText` component.
+  - `text: "Welcome to meye Framework!"` - Sets the text content of the `MiText` component.
   - `size: 18` - Sets the font size of the `MiText` label to `18`.
   - `color: "black"` - Sets the text color to black.
 - `color: "lightGrey"` - Sets the background color of the container to light grey.

@@ -1,13 +1,13 @@
 // import 'package:flutter/material.dart';
 
-// import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-// import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
-// import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-// import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-// import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-// import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-// import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
-// import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+// import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/DoubleHelper.dart';
+// import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+// import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/models/ParamDeprecated.dart';
+// import 'package:meye/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
+// import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 // class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
 //   static const String componentName = 'cardWithBgPageLayout';

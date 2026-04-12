@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/utils/ConditionalsUtil.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 abstract class MiAction {
   const MiAction();

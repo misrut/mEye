@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/uiShared/MiDefaultError.dart';
-import 'package:misrut_core/src/core/uiShared/MiDefaultLoading.dart';
-import 'package:misrut_core/src/core/uiShared/MiWrapper.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/uiShared/MiDefaultError.dart';
+import 'package:meye/src/core/uiShared/MiDefaultLoading.dart';
+import 'package:meye/src/core/uiShared/MiWrapper.dart';
 
 class MiAppWrapper extends StatelessWidget {
   final Widget child;

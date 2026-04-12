@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiFactory.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
 class TextHelper {
   static Widget? get({

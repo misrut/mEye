@@ -1,14 +1,15 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidget.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 import 'package:waveform_flutter/waveform_flutter.dart' as wave;
 
 /// Wraps [child] so that [onTap] is called when the child area is tapped,
@@ -146,7 +147,9 @@ class _MiAudioRecorderState extends MiWidgetState<MiAudioRecorder> {
         executeStartAndEnd: false,
       );
     } catch (e) {
-      debugPrint('MiAudioRecorder meetingStart failed: $e');
+      if (kDebugMode) {
+        debugPrint('MiAudioRecorder: meetingStart failed: $e');
+      }
       return null;
     }
     final response = tempData['response'];
@@ -223,7 +226,9 @@ class _MiAudioRecorderState extends MiWidgetState<MiAudioRecorder> {
         context: cubit!.context,
       ) as String?;
     } catch (e) {
-      debugPrint('MiAudioRecorder getPartUrl failed: $e');
+      if (kDebugMode) {
+        debugPrint('MiAudioRecorder: getPartUrl failed: $e');
+      }
       return null;
     }
   }

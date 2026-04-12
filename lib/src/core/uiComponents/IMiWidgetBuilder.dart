@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiFactory.dart';
 
-export 'package:misrut_core/src/core/MiFactory.dart';
-export 'package:misrut_core/src/core/cubit/MiCubit.dart';
+export 'package:meye/src/core/MiFactory.dart';
+export 'package:meye/src/core/cubit/MiCubit.dart';
 
 abstract class IMiWidgetBuilder {
   Widget? build(

@@ -1,5 +1,6 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 
 class FocusTextFieldAction extends MiAction {
@@ -21,7 +22,9 @@ class FocusTextFieldAction extends MiAction {
       );
       if (cubit.textFieldFocusNodes.containsKey(textFieldKey)) {
         FocusNode? focusNode = cubit.textFieldFocusNodes[textFieldKey];
-        print(focusNode?.canRequestFocus);
+        if (kDebugMode) {
+          debugPrint('FocusTextFieldAction: canRequestFocus=${focusNode?.canRequestFocus}');
+        }
         if (focusNode?.canRequestFocus == true) {
           focusNode?.requestFocus();
         }

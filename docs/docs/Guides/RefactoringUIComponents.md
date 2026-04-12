@@ -24,14 +24,14 @@ The refactoring involves:
 1. **Update imports**:
    ```dart
    // Remove deprecated imports
-   import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-   import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+   import 'package:meye/src/core/models/ParamDeprecated.dart';
+   import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
    // Add new imports
-   import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-   import 'package:misrut_core/src/core/models/Param.dart';
-   import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-   import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+   import 'package:meye/src/core/models/ComponentConfig.dart';
+   import 'package:meye/src/core/models/Param.dart';
+   import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+   import 'package:meye/src/core/cubit/MiCubit.dart';
    ```
 
 2. **Update class properties**:
@@ -212,7 +212,7 @@ The refactoring involves:
 
 1. **Add import for your component**:
    ```dart
-   import 'package:misrut_core/src/core/uiComponents/YourComponent/YourComponent.dart';
+   import 'package:meye/src/core/uiComponents/YourComponent/YourComponent.dart';
    ```
 
 2. **Register the static builder method**:
@@ -250,8 +250,8 @@ The refactoring involves:
 ```dart
 // YourComponent.dart
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ParamDeprecated.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
 class YourComponent extends MiStatelessWidget {
   final Param<bool, String>? value;
@@ -300,9 +300,9 @@ class YourComponentBuilder implements IMiWidgetBuilder {
 ```dart
 // YourComponent.dart
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/ComponentConfig.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
 class YourComponent extends MiStatelessWidget {
   final Param<bool, String> value = const Param('value');

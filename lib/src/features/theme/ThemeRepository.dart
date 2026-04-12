@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/ColorHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/theme/ITheme.dart';
+import 'package:meye/src/core/helpers/ColorHelper.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/features/theme/ITheme.dart';
 
 class ThemeRepository {
   ITheme theme;
@@ -49,54 +49,42 @@ class ThemeRepository {
   }
 
   ColorScheme getColorScheme() {
-    return ColorScheme(
+    // New apps may provide only a small palette. Fall back to a safe Material
+    // ColorScheme and overlay any provided values.
+    final seed = get('primary') ?? const Color(0xFF1565C0);
+    final base = ColorScheme.fromSeed(
+      seedColor: seed,
       brightness: Brightness.light,
-      primary: get('primary')!,
-      onPrimary: get('onPrimary')!,
-      primaryContainer: get('primaryContainer'),
-      onPrimaryContainer: get('onPrimaryContainer'),
-      primaryFixed: get('primaryFixed'),
-      primaryFixedDim: get('primaryFixedDim'),
-      onPrimaryFixed: get('onPrimaryFixed'),
-      onPrimaryFixedVariant: get('onPrimaryFixedVariant'),
-      secondary: get('secondary')!,
-      onSecondary: get('onSecondary')!,
-      secondaryContainer: get('secondaryContainer'),
-      onSecondaryContainer: get('onSecondaryContainer'),
-      secondaryFixed: get('secondaryFixed'),
-      secondaryFixedDim: get('secondaryFixedDim'),
-      onSecondaryFixed: get('onSecondaryFixed'),
-      onSecondaryFixedVariant: get('onSecondaryFixedVariant'),
-      tertiary: get('tertiary'),
-      onTertiary: get('onTertiary'),
-      tertiaryContainer: get('tertiaryContainer'),
-      onTertiaryContainer: get('onTertiaryContainer'),
-      tertiaryFixed: get('tertiaryFixed'),
-      tertiaryFixedDim: get('tertiaryFixedDim'),
-      onTertiaryFixed: get('onTertiaryFixed'),
-      onTertiaryFixedVariant: get('onTertiaryFixedVariant'),
-      error: get('error')!,
-      onError: get('onError')!,
-      errorContainer: get('errorContainer'),
-      onErrorContainer: get('onErrorContainer'),
-      surface: get('surface')!,
-      onSurface: get('onSurface')!,
-      surfaceDim: get('surfaceDim'),
-      surfaceBright: get('surfaceBright'),
-      surfaceContainerLowest: get('surfaceContainerLowest'),
-      surfaceContainerLow: get('surfaceContainerLow'),
-      surfaceContainer: get('surfaceContainer'),
-      surfaceContainerHigh: get('surfaceContainerHigh'),
-      surfaceContainerHighest: get('surfaceContainerHighest'),
-      onSurfaceVariant: get('onSurfaceVariant'),
-      outline: get('outline'),
-      outlineVariant: get('outlineVariant'),
-      shadow: get('shadow'),
-      scrim: get('scrim'),
-      inverseSurface: get('inverseSurface'),
-      onInverseSurface: get('onInverseSurface'),
-      inversePrimary: get('inversePrimary'),
-      surfaceTint: get('surfaceTint'),
+    );
+
+    return base.copyWith(
+      primary: get('primary') ?? base.primary,
+      onPrimary: get('onPrimary') ?? base.onPrimary,
+      primaryContainer: get('primaryContainer') ?? base.primaryContainer,
+      onPrimaryContainer: get('onPrimaryContainer') ?? base.onPrimaryContainer,
+      secondary: get('secondary') ?? base.secondary,
+      onSecondary: get('onSecondary') ?? base.onSecondary,
+      secondaryContainer: get('secondaryContainer') ?? base.secondaryContainer,
+      onSecondaryContainer: get('onSecondaryContainer') ?? base.onSecondaryContainer,
+      tertiary: get('tertiary') ?? base.tertiary,
+      onTertiary: get('onTertiary') ?? base.onTertiary,
+      tertiaryContainer: get('tertiaryContainer') ?? base.tertiaryContainer,
+      onTertiaryContainer: get('onTertiaryContainer') ?? base.onTertiaryContainer,
+      error: get('error') ?? base.error,
+      onError: get('onError') ?? base.onError,
+      errorContainer: get('errorContainer') ?? base.errorContainer,
+      onErrorContainer: get('onErrorContainer') ?? base.onErrorContainer,
+      surface: get('surface') ?? base.surface,
+      onSurface: get('onSurface') ?? base.onSurface,
+      onSurfaceVariant: get('onSurfaceVariant') ?? base.onSurfaceVariant,
+      outline: get('outline') ?? base.outline,
+      outlineVariant: get('outlineVariant') ?? base.outlineVariant,
+      shadow: get('shadow') ?? base.shadow,
+      scrim: get('scrim') ?? base.scrim,
+      inverseSurface: get('inverseSurface') ?? base.inverseSurface,
+      onInverseSurface: get('onInverseSurface') ?? base.onInverseSurface,
+      inversePrimary: get('inversePrimary') ?? base.inversePrimary,
+      surfaceTint: get('surfaceTint') ?? base.surfaceTint,
     );
   }
 }
