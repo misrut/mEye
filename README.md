@@ -57,7 +57,7 @@ Use the latest **3.x** line from [pub.dev](https://pub.dev/packages/meye) (adjus
 ```yaml
 # pubspec.yaml
 dependencies:
-  meye: ^3.1.0
+  meye: ^3.1.2
 ```
 
 Or via the command line:
@@ -85,7 +85,7 @@ dart run meye:create_app
 dart pub global activate meye
 
 # Or pin a specific version (recommended for reproducible CI/scripts)
-dart pub global activate meye 3.1.0
+dart pub global activate meye 3.1.2
 ```
 
 Then run the executable as `create_app` (or `dart pub global run meye:create_app`).  
@@ -95,11 +95,13 @@ See [CLI Reference](#cli-reference) below for all flags and options.
 
 More detail: [`docs/create_app.md`](docs/create_app.md).
 
+If global `create_app` ever fails to find the package root, upgrade to **meye ≥3.1.1** or set **`MEYE_PACKAGE_ROOT`** to the folder that contains `meye`’s `pubspec.yaml`.
+
 ---
 
 ### Platform-specific setup
 
-Because `meye` bundles a rich set of native plugins (camera, location, notifications, secure storage, contacts, etc.), each platform requires additional configuration. The `create_app` CLI handles **Android** NDK pinning, desugaring, and minSdk patching automatically. The iOS Podfile and deployment target are also patched automatically. Manual additions required for each feature you use are listed below.
+Because `meye` bundles a rich set of native plugins (camera, location, notifications, secure storage, contacts, etc.), each platform requires additional configuration. The `create_app` CLI handles **Android** NDK pinning, desugaring, and minSdk patching automatically. Before scaffolding, it also **preflights** the Android NDK: if the Flutter-pinned NDK is missing or incomplete, it prints **exact** `sdkmanager` paths (under your SDK’s `cmdline-tools`) so copy/paste works without putting `sdkmanager` on `PATH`. See [`docs/create_app.md`](docs/create_app.md#android-ndk-preflight). The iOS Podfile and deployment target are also patched automatically. Manual additions required for each feature you use are listed below.
 
 #### Android
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.2
+
+- **`create_app` Android NDK preflight:** When Android is included, the generator checks that the NDK version pinned by your Flutter SDK is present and valid (`source.properties` under `ndk/<version>/`). Error output now distinguishes **missing** vs **broken** (incomplete) installs and prints **copy/paste commands** using the resolved **`sdkmanager` path** under your Android SDK (`cmdline-tools/.../bin`), since `sdkmanager` is rarely on `PATH`. If command-line tools are missing, the message points at installing them and shows the expected path pattern. On Windows, broken installs suggest `rd /s /q` before reinstall; elsewhere, `rm -rf`.
+
+## 3.1.1
+
+- **`create_app` global install:** Locate the `meye` package root via `.dart_tool/package_config.json` (and optional `MEYE_PACKAGE_ROOT`) when the executable runs from a Pub global snapshot (`global_packages/.../bin/` has no `pubspec.yaml`). Fixes `Error: could not locate package root (pubspec.yaml).` after `dart pub global activate meye`.
+
 ## 3.1.0
 
 - **Pub / `dart pub global activate`:** Bumped **`pro_image_editor` to ^12.3.0**, which no longer depends on `vibration` ^1.x/^2.x, so the graph is compatible with **`vibration` ^3.1.8** (older `pro_image_editor` 5.x required `vibration` &lt;3 and broke resolution).

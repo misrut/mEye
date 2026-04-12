@@ -9,6 +9,21 @@ This package provides a Dart CLI that scaffolds a basic Flutter app wired to thi
 
 The generator shells out to `flutter create`, `flutter pub get`, and `flutter pub upgrade`, so the active `flutter` on your `PATH` must meet the same floor as the published `meye` package (see the root `pubspec.yaml` `environment`).
 
+## Android NDK preflight
+
+If the scaffold includes **Android** (default, or when `--platforms` lists `android`), `create_app` runs a **preflight** before `flutter create`:
+
+1. **Android SDK location** — Uses `ANDROID_SDK_ROOT` or `ANDROID_HOME`, then common defaults (`~/Library/Android/sdk` on macOS, `~/Android/Sdk` on Linux).
+2. **Required NDK version** — Read from your installed Flutter SDK (same pin Gradle uses).
+3. **Install health** — The folder `$ANDROID_SDK_ROOT/ndk/<version>` must exist **and** contain `source.properties`. A directory left over from a failed download counts as **broken**, not installed.
+
+If the check fails, the CLI prints **ready-to-run** commands:
+
+- **Missing NDK:** install with `sdkmanager` using the **full path** resolved under your SDK (e.g. `.../cmdline-tools/latest/bin/sdkmanager`), because `sdkmanager` is usually **not** on `PATH`.
+- **Broken NDK:** remove the incomplete folder first (`rm -rf` on macOS/Linux, `rd /s /q` on Windows), then run the same `sdkmanager --install "ndk;<version>"` line.
+
+You can always install or repair the NDK from **Android Studio → SDK Manager → SDK Tools → NDK (Side by side)** instead. After fixing, run `create_app` again.
+
 ## Install / run
 
 ### From a local checkout (recommended for development)
@@ -26,7 +41,7 @@ dart run meye:create_app
 dart pub global activate meye
 
 # Pin a version (CI, scripts, or matching a host app)
-dart pub global activate meye 3.1.0
+dart pub global activate meye 3.1.2
 ```
 
 Run the scaffold command:
@@ -40,6 +55,8 @@ If `create_app` is not found, add Pub’s global binaries directory to your `PAT
 ```bash
 dart pub global run meye:create_app
 ```
+
+**Troubleshooting:** If you still see `could not locate package root (pubspec.yaml)`, use **meye 3.1.1+**, or set `MEYE_PACKAGE_ROOT` to the directory that contains `meye`’s `pubspec.yaml` (e.g. a git clone path).
 
 ## Prompts (interactive)
 

@@ -58,13 +58,13 @@ class CreateAppCommand {
     if (isInteractive) {
       stdout.writeln('');
       stdout.writeln('╔══════════════════════════════════════════════════════════╗');
-      stdout.writeln('║           Flutter App Generator (powered by meye)       ║');
+      stdout.writeln('║           Flutter App Generator (powered by meye)        ║');
       stdout.writeln('╠══════════════════════════════════════════════════════════╣');
       stdout.writeln('║  This tool creates a new Flutter app pre-configured     ║');
       stdout.writeln('║  with theming, routing, and app config from the meye    ║');
       stdout.writeln('║  core package.                                          ║');
       stdout.writeln('║                                                         ║');
-      stdout.writeln('║  Requires Flutter >=3.41 and Dart >=3.11 (meye pubspec).  ║');
+      stdout.writeln('║  Requires Flutter >=3.41 and Dart >=3.11 (meye pubspec).║');
       stdout.writeln('║                                                         ║');
       stdout.writeln('║  You will be asked a few questions to set up your app.  ║');
       stdout.writeln('║  Default values are shown in [brackets] — press Enter   ║');
@@ -634,6 +634,7 @@ class CreateAppCommand {
       return 0;
     }
 
+    final sdkManager = _resolveSdkManagerExecutable(sdkDir);
     final requiredNdkDir = Directory(p.join(sdkDir, 'ndk', requiredNdkVersion));
     if (!requiredNdkDir.existsSync()) {
       stderr.writeln('');
@@ -642,8 +643,13 @@ class CreateAppCommand {
       stderr.writeln('  Required NDK: $requiredNdkVersion (pinned by your Flutter toolchain)');
       stderr.writeln('  Missing folder: ${requiredNdkDir.path}');
       stderr.writeln('');
-      stderr.writeln('  Fix (copy/paste):');
-      stderr.writeln('    sdkmanager --install "ndk;$requiredNdkVersion"');
+      _writeNdkInstallFix(
+        stderr: stderr,
+        sdkDir: sdkDir,
+        sdkManagerPath: sdkManager,
+        requiredNdkVersion: requiredNdkVersion,
+        removeBrokenNdkDir: null,
+      );
       stderr.writeln('');
       stderr.writeln('  Alternatively: Android Studio → SDK Manager → SDK Tools → NDK (Side by side).');
       stderr.writeln('');
@@ -655,6 +661,7 @@ class CreateAppCommand {
 
     stderr.writeln('');
     stderr.writeln('✗ Android preflight: Broken NDK installation detected.');
+    stderr.writeln('  The NDK folder exists but is incomplete (common after a failed or partial download).');
     stderr.writeln('  Android SDK: $sdkDir');
     stderr.writeln('  Required NDK: $requiredNdkVersion (pinned by your Flutter toolchain)');
     stderr.writeln('  Missing file: ${sourceProps.path}');
@@ -662,9 +669,13 @@ class CreateAppCommand {
     stderr.writeln('  This commonly causes Gradle failures like:');
     stderr.writeln('    [CXX1101] NDK at ... did not have a source.properties file');
     stderr.writeln('');
-    stderr.writeln('  Fix (copy/paste):');
-    stderr.writeln('    rm -rf "${requiredNdkDir.path}"');
-    stderr.writeln('    sdkmanager --install "ndk;$requiredNdkVersion"');
+    _writeNdkInstallFix(
+      stderr: stderr,
+      sdkDir: sdkDir,
+      sdkManagerPath: sdkManager,
+      requiredNdkVersion: requiredNdkVersion,
+      removeBrokenNdkDir: requiredNdkDir.path,
+    );
     stderr.writeln('');
     stderr.writeln('  Alternatively: Android Studio → SDK Manager → SDK Tools → NDK (Side by side).');
     stderr.writeln('');
@@ -672,6 +683,76 @@ class CreateAppCommand {
     stderr.writeln('    dart run meye:create_app');
     stderr.writeln('');
     return 2;
+  }
+
+  /// Resolves [sdkmanager] under [sdkDir] (not usually on PATH).
+  String? _resolveSdkManagerExecutable(String sdkDir) {
+    String? ifFile(String path) {
+      final f = File(path);
+      return f.existsSync() ? f.path : null;
+    }
+
+    final binName = Platform.isWindows ? 'sdkmanager.bat' : 'sdkmanager';
+    final latest = p.join(sdkDir, 'cmdline-tools', 'latest', 'bin', binName);
+    final fromLatest = ifFile(latest);
+    if (fromLatest != null) return fromLatest;
+
+    final toolsRoot = Directory(p.join(sdkDir, 'cmdline-tools'));
+    if (toolsRoot.existsSync()) {
+      final dirs = <String>[];
+      for (final e in toolsRoot.listSync(followLinks: false)) {
+        if (e is! Directory) continue;
+        final name = p.basename(e.path);
+        if (name == 'latest') continue;
+        dirs.add(e.path);
+      }
+      dirs.sort();
+      for (var i = dirs.length - 1; i >= 0; i--) {
+        final candidate = p.join(dirs[i], 'bin', binName);
+        final hit = ifFile(candidate);
+        if (hit != null) return hit;
+      }
+    }
+
+    final legacy = p.join(sdkDir, 'tools', 'bin', binName);
+    return ifFile(legacy);
+  }
+
+  void _writeNdkInstallFix({
+    required IOSink stderr,
+    required String sdkDir,
+    required String? sdkManagerPath,
+    required String requiredNdkVersion,
+    required String? removeBrokenNdkDir,
+  }) {
+    stderr.writeln('  Fix (copy/paste):');
+    if (removeBrokenNdkDir != null) {
+      if (Platform.isWindows) {
+        stderr.writeln('    rd /s /q ${_shellDoubleQuotedPath(removeBrokenNdkDir)}');
+      } else {
+        stderr.writeln('    rm -rf ${_shellDoubleQuotedPath(removeBrokenNdkDir)}');
+      }
+    }
+    final pkg = 'ndk;$requiredNdkVersion';
+    if (sdkManagerPath != null) {
+      stderr.writeln(
+        '    ${_shellDoubleQuotedPath(sdkManagerPath)} --install ${_shellDoubleQuotedPath(pkg)}',
+      );
+    } else {
+      stderr.writeln('    sdkmanager --install ${_shellDoubleQuotedPath(pkg)}');
+      stderr.writeln('');
+      stderr.writeln('  sdkmanager was not found under this SDK. Install "Android SDK Command-line Tools"');
+      stderr.writeln('  (Android Studio → SDK Manager → SDK Tools), then run:');
+      stderr.writeln(
+        '    ${_shellDoubleQuotedPath(p.join(sdkDir, 'cmdline-tools', 'latest', 'bin', Platform.isWindows ? 'sdkmanager.bat' : 'sdkmanager'))} --install ${_shellDoubleQuotedPath(pkg)}',
+      );
+      stderr.writeln('  (Create that path if your tools live under cmdline-tools/<version>/bin/ instead.)');
+    }
+  }
+
+  String _shellDoubleQuotedPath(String path) {
+    final escaped = path.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
+    return '"$escaped"';
   }
 
   String? _detectFlutterPinnedNdkVersion({
@@ -1116,18 +1197,106 @@ class CreateAppCommand {
   }
 
   String? _findPackageRoot() {
-    var dir = Directory(p.fromUri(Platform.script));
-    if (FileSystemEntity.isFileSync(dir.path)) {
-      dir = Directory(p.dirname(dir.path));
+    final envRoot = Platform.environment['MEYE_PACKAGE_ROOT']?.trim();
+    if (envRoot != null && envRoot.isNotEmpty) {
+      final d = Directory(envRoot);
+      if (File(p.join(d.path, 'pubspec.yaml')).existsSync()) {
+        return p.normalize(d.absolute.path);
+      }
     }
-    dir = Directory(p.normalize(p.absolute(dir.path)));
+
+    final scriptDir = _directoryContainingPlatformScript();
+
+    // Prefer package_config.json: works for `dart pub global run` / `create_app`
+    // (snapshot lives under global_packages/meye/bin/ with no pubspec.yaml there)
+    // and for `dart run meye:create_app` from any host project cwd.
+    for (final start in [Directory.current, scriptDir]) {
+      final resolved = _findMeyeRootByWalkingPackageConfigs(start);
+      if (resolved != null) return resolved;
+    }
+
+    // Fallback: walk from script for a directory whose pubspec name is meye (git checkout).
+    return _findMeyeRootLegacyPubspecWalk(scriptDir);
+  }
+
+  Directory _directoryContainingPlatformScript() {
+    final scriptPath = p.fromUri(Platform.script);
+    if (FileSystemEntity.isFileSync(scriptPath)) {
+      return Directory(p.normalize(p.absolute(p.dirname(scriptPath))));
+    }
+    return Directory(p.normalize(p.absolute(scriptPath)));
+  }
+
+  String? _findMeyeRootByWalkingPackageConfigs(Directory start) {
+    var dir = Directory(p.normalize(p.absolute(start.path)));
     for (var depth = 0; depth < _maxParentSearchDepth; depth++) {
-      final pubspec = File(p.join(dir.path, 'pubspec.yaml'));
-      if (pubspec.existsSync()) return dir.path;
+      final configFile = File(p.join(dir.path, '.dart_tool', 'package_config.json'));
+      final root = _meyeRootFromPackageConfigFile(configFile);
+      if (root != null) return root;
+
       final parent = dir.parent;
-      if (parent.path == dir.path) return null;
+      if (parent.path == dir.path) break;
       dir = parent;
     }
+    return null;
+  }
+
+  String? _meyeRootFromPackageConfigFile(File configFile) {
+    if (!configFile.existsSync()) return null;
+    try {
+      final map = jsonDecode(configFile.readAsStringSync()) as Map<String, Object?>;
+      final packages = map['packages'] as List?;
+      if (packages == null) return null;
+      for (final pkg in packages) {
+        if (pkg is! Map) continue;
+        if (pkg['name'] != 'meye') continue;
+        final rootUriStr = pkg['rootUri'] as String?;
+        if (rootUriStr == null || rootUriStr.isEmpty) return null;
+        final rootPath = _packageConfigRootPath(rootUriStr, configFile.parent.path);
+        if (rootPath == null) return null;
+        if (File(p.join(rootPath, 'pubspec.yaml')).existsSync()) {
+          return p.normalize(p.absolute(rootPath));
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  /// Resolves [rootUri] from package_config (absolute `file:` or relative to the config directory).
+  String? _packageConfigRootPath(String rootUriStr, String packageConfigDirectory) {
+    final u = Uri.tryParse(rootUriStr);
+    if (u == null) return null;
+    if (u.hasScheme) {
+      if (u.isScheme('file')) return p.fromUri(u);
+      return null;
+    }
+    return p.normalize(p.join(packageConfigDirectory, rootUriStr));
+  }
+
+  String? _findMeyeRootLegacyPubspecWalk(Directory start) {
+    var dir = Directory(p.normalize(p.absolute(start.path)));
+    for (var depth = 0; depth < _maxParentSearchDepth; depth++) {
+      final pubspecFile = File(p.join(dir.path, 'pubspec.yaml'));
+      if (pubspecFile.existsSync()) {
+        final name = _readPubspecPackageNameSync(pubspecFile);
+        if (name == 'meye') return dir.path;
+      }
+      final parent = dir.parent;
+      if (parent.path == dir.path) break;
+      dir = parent;
+    }
+    return null;
+  }
+
+  String? _readPubspecPackageNameSync(File pubspecFile) {
+    try {
+      for (final line in pubspecFile.readAsLinesSync()) {
+        final trimmed = line.trimLeft();
+        if (trimmed.startsWith('name:')) {
+          return trimmed.substring('name:'.length).trim();
+        }
+      }
+    } catch (_) {}
     return null;
   }
 
