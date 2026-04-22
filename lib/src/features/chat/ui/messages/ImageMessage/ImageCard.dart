@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class ImageCard extends ChatMessageCard {
-  final Param? imageUrl;
+  final ParamDeprecated? imageUrl;
 
   const ImageCard({
     super.key,
@@ -42,15 +42,21 @@ class ImageCard extends ChatMessageCard {
             color: resolveColor('t3'),
           ),
           clipBehavior: Clip.antiAliasWithSaveLayer,
-          height: constraints.maxWidth,
-          width: constraints.maxWidth,
-          child: MiNetworkImage.internal(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            imageUrl: imageUrls[0],
+          constraints: const BoxConstraints(maxWidth: 412, maxHeight: 412),
+          child: FittedBox(
+            fit: BoxFit.cover,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxWidth,
+              child: MiNetworkImage.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                imageUrl: imageUrls[0],
+              ),
+            ),
           ),
         );
-      }
+      },
     );
   }
 }

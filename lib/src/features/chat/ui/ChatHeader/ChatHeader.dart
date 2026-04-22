@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/theme/theme.dart';
 import 'package:shimmer/shimmer.dart';
 
-class ChatHeader extends MiStatelessWidget {
-  final Param<String, String>? image;
-  final Param<String, String>? name;
-  final Param<String, String>? profileTapAction;
-  final Param<String, String>? backButtonRoute;
-  final Param<List, List>? trailingButtons;
+class ChatHeader extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? image;
+  final ParamDeprecated<String, String>? name;
+  final ParamDeprecated<String, String>? profileTapAction;
+  final ParamDeprecated<String, String>? backButtonRoute;
+  final ParamDeprecated<List, List>? trailingButtons;
+  final ParamDeprecated<bool, Map>? availabilityStatus;
 
   const ChatHeader({
     super.key,
@@ -29,6 +30,7 @@ class ChatHeader extends MiStatelessWidget {
     required this.profileTapAction,
     required this.backButtonRoute,
     required this.trailingButtons,
+    required this.availabilityStatus,
   });
 
   @override
@@ -46,6 +48,7 @@ class ChatHeader extends MiStatelessWidget {
             } else {
               resolvedTrailingButtons = [];
             }
+            bool? resolvedAvailabilityStatus = resolveParam(availabilityStatus);
             return GestureDetector(
               onTap: () {
                 if (profileTapAction != null) {
@@ -60,18 +63,18 @@ class ChatHeader extends MiStatelessWidget {
                 decoration: BoxDecoration(
                   color: resolveColor('white'),
                   // boxShadow: CustomTheme.shadow100,
-                  border: Border(
-                    bottom: BorderSide(
-                      color: resolveColor('surfaceContainer') ?? Colors.black,
-                      width: 1,
-                    ),
-                  ),
+                  // border: Border(
+                  //   bottom: BorderSide(
+                  //     color: resolveColor('surfaceContainer') ?? Colors.black,
+                  //     width: 1,
+                  //   ),
+                  // ),
                 ),
                 child: Row(
                   children: [
-                    resolvedBackButtonRoute == null
-                        ? const SizedBox(width: 22)
-                        : Container(
+                    (Navigator.of(context).canPop() ||
+                            resolvedBackButtonRoute != null)
+                        ? Container(
                             height: 40,
                             padding: const EdgeInsets.only(left: 18),
                             child: InkWell(
@@ -81,11 +84,16 @@ class ChatHeader extends MiStatelessWidget {
                                 color: CustomTheme.t1,
                               ),
                               onTap: () {
-                                GoRouter.of(context)
-                                    .go(resolvedBackButtonRoute);
+                                if (resolvedBackButtonRoute != null) {
+                                  GoRouter.of(context)
+                                      .go(resolvedBackButtonRoute);
+                                } else {
+                                  Navigator.of(context).pop();
+                                }
                               },
                             ),
-                          ),
+                          )
+                        : const SizedBox(width: 22),
                     resolveParam(image) == null
                         ? const SizedBox.shrink()
                         : Container(
@@ -117,13 +125,40 @@ class ChatHeader extends MiStatelessWidget {
                                         fontWeight: FontWeight.w500,
                                       ),
                                     )
-                                  : Text(
-                                      resolvedName,
-                                      style: TextStyle(
-                                        color: resolveColor('t1'),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                  : Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          resolvedName,
+                                          style: TextStyle(
+                                            color: resolveColor('t1'),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        if (resolvedAvailabilityStatus != null)
+                                          Row(
+                                            children: [
+                                              Container(
+                                                width: 8,
+                                                height: 8,
+                                                decoration: BoxDecoration(
+                                                  color: resolvedAvailabilityStatus ? Color(0xFF3BC838) : Colors.red,
+                                                  shape: BoxShape.circle,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                resolvedAvailabilityStatus ? 'Online' : 'Offline',
+                                                style: TextStyle(
+                                                  color: resolveColor('t1'),
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                      ],
                                     ),
                             ),
                           )

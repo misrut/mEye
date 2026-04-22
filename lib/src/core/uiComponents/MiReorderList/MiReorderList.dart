@@ -1,18 +1,17 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
 
-class MiReorderList extends MiStatelessWidget {
-  final MiFactory? miFactory;
-  final Param<List, String>? listKey;
-  final Param<String, String>? pageItemCardLine1;
-  final Param<String, String>? pageItemCardLine2;
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+
+class MiReorderList extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<String, String>? pageItemCardLine1;
+  final ParamDeprecated<String, String>? pageItemCardLine2;
 
   const MiReorderList({
     super.key,
@@ -24,7 +23,6 @@ class MiReorderList extends MiStatelessWidget {
     required super.color,
     required super.width,
     required super.height,
-    required this.miFactory,
     required this.listKey,
     required this.pageItemCardLine1,
     required this.pageItemCardLine2,
@@ -40,25 +38,24 @@ class MiReorderList extends MiStatelessWidget {
     List? padding,
     List? margin,
     String? alignment,
-    this.miFactory,
     List? listKey,
     String? pageItemCardLine1,
     String? pageItemCardLine2,
-  })  : listKey = Param(listKey),
-        pageItemCardLine1 = Param(pageItemCardLine1),
-        pageItemCardLine2 = Param(pageItemCardLine2),
+  })  : listKey = ParamDeprecated(listKey),
+        pageItemCardLine1 = ParamDeprecated(pageItemCardLine1),
+        pageItemCardLine2 = ParamDeprecated(pageItemCardLine2),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     Widget proxyDecorator(
@@ -167,29 +164,31 @@ class MiReorderList extends MiStatelessWidget {
                 child: Column(
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              line1 != null
-                                  ? Text(
-                                      line1,
-                                      style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500),
-                                    )
-                                  : const SizedBox.shrink(),
-                              line2 != null
-                                  ? Text(
-                                      line2,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ],
+                        Flexible(
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                line1 != null
+                                    ? Text(
+                                        line1,
+                                        style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    : const SizedBox.shrink(),
+                                line2 != null
+                                    ? Text(
+                                        line2,
+                                      )
+                                    : const SizedBox.shrink(),
+                              ],
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         const Icon(Icons.reorder),
                       ],
                     )

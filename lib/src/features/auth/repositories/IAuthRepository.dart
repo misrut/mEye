@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/features/auth/model/AuthStatus.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 abstract class IAuthRepository {
   final StorageRepository storageRepository;
@@ -17,7 +17,7 @@ abstract class IAuthRepository {
   }
 
   void init() async {
-    // controller.sink.add(AuthStatus.authenticated);
+    // controller.sink.add(AuthStatus.authenticated);p
     if (await isSignedIn()) {
       controller.sink.add(AuthStatus.authenticated);
     } else {

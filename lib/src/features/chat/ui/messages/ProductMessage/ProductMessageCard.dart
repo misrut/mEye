@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:hexcolor/hexcolor.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+import 'package:meye/src/theme/theme.dart';
 
 class ProductMessageCard extends ChatMessageCard {
-  final Param<bool, bool>? showMerchDetails;
+  final ParamDeprecated<bool, bool>? showMerchDetails;
+  final ParamDeprecated<bool, bool>? showCartButton;
 
   const ProductMessageCard({
     super.key,
@@ -23,6 +24,7 @@ class ProductMessageCard extends ChatMessageCard {
     required super.active,
     required super.action,
     required this.showMerchDetails,
+    required this.showCartButton,
   });
 
   @override
@@ -105,7 +107,8 @@ class ProductMessageCard extends ChatMessageCard {
                             maxLines: 3,
                             softWrap: true,
                             style: TextStyle(
-                              fontSize: 18,
+                              fontSize: 15,
+                              height: 1.2,
                               color: resolveColor('t1'),
                               fontWeight: FontWeight.w700,
                             ),
@@ -133,7 +136,7 @@ class ProductMessageCard extends ChatMessageCard {
                                     cubit: cubit,
                                     widgetArgs: widgetArgs,
                                     text: '${product['ITEM_PRICE']}',
-                                    size: 16,
+                                    size: 14,
                                     color: 't1',
                                     weight: 400,
                                   ),
@@ -147,13 +150,13 @@ class ProductMessageCard extends ChatMessageCard {
                                         borderRadius: BorderRadius.circular(25),
                                       ),
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 3),
+                                          horizontal: 6, vertical: 2),
                                       child: MiText.internal(
                                         cubit: cubit,
                                         widgetArgs: widgetArgs,
                                         text: product['TAG_NAME'],
                                         color: 't2',
-                                        size: 12,
+                                        size: 11,
                                         weight: 600,
                                       ),
                                     ),
@@ -186,7 +189,7 @@ class ProductMessageCard extends ChatMessageCard {
                                       widgetArgs: widgetArgs,
                                       text: product['ITEM_DESC'],
                                       color: 't4',
-                                      size: 14,
+                                      size: 13,
                                       collapsible: true,
                                     ),
                                   ),
@@ -284,7 +287,8 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   Widget buildButtons(BuildContext context, var product) {
-    if (cubit?.getData(key: "\${cart.enabled}", widgetArgs: {}) != true) {
+    if (cubit?.getData(key: "\${cart.enabled}", widgetArgs: {}) != true ||
+        resolveParam(showCartButton) == false) {
       return const SizedBox.shrink();
     }
     int quantity = getQuantity(product);

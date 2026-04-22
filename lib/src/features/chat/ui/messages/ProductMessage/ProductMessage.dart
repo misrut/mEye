@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'ProductMessageCard.dart';
 
 class ProductMessage extends ChatMessageCardList {
-  final Param? action;
-  final Param<bool, bool>? showMerchDetails;
+  final ParamDeprecated? action;
+  final ParamDeprecated<bool, bool>? showMerchDetails;
+  final ParamDeprecated<bool, bool>? showCartButton;
 
   @override
   const ProductMessage({
@@ -21,12 +22,14 @@ class ProductMessage extends ChatMessageCardList {
     required super.height,
     required super.index,
     required super.text,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,
     required super.data,
     required this.action,
     required this.showMerchDetails,
+    required this.showCartButton,
   });
 
   @override
@@ -48,6 +51,7 @@ class ProductMessage extends ChatMessageCardList {
       active: active,
       action: action,
       showMerchDetails: showMerchDetails,
+      showCartButton: showCartButton,
     );
   }
 }

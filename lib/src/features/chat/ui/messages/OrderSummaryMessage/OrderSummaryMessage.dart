@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/Message/Message.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryCard.dart';
 
 class OrderSummaryMessage extends Message {
-  final Param<dynamic, String>? data;
+  final ParamDeprecated<dynamic, String>? data;
 
   @override
   const OrderSummaryMessage({
@@ -19,6 +20,7 @@ class OrderSummaryMessage extends Message {
     required super.height,
     required super.index,
     required super.text,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,
@@ -30,17 +32,20 @@ class OrderSummaryMessage extends Message {
     required BuildContext context,
     required bool active,
   }) {
-    return OrderSummaryCardBody(
+    return OrderSummaryCardBody.builder(ComponentConfig(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      padding: padding,
-      margin: margin,
-      alignment: alignment,
-      color: color,
-      width: width,
-      height: height,
-      data: data,
-      active: active,
-    );
+      config: {
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "color": color,
+        "width": width,
+        "height": height,
+        "data": data?.value,
+        "active": active,
+        "index": index,
+      },
+    ));
   }
 }

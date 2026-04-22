@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class OpenDrawerAction extends MiAction {
   static const String actionType = 'openDrawer';
@@ -14,7 +14,9 @@ class OpenDrawerAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    Scaffold.of(cubit.context).openDrawer();
+    if (Scaffold.of(cubit.context).hasDrawer) {
+      Scaffold.of(cubit.context).openDrawer();
+    } 
     return data;
   }
 }

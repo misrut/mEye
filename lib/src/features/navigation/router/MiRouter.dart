@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/MiAppWrapper.dart';
-import 'package:misrut_core/src/core/uiComponents/MiReorderList/MiReorderListPage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/auth/ui/MiAuthWrapper.dart';
-import 'package:misrut_core/src/features/gl/DefaultPage.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/bloc/AppBloc/MiAppWrapper.dart';
+import 'package:meye/src/core/repositories/AppRepository.dart';
+import 'package:meye/src/core/uiComponents/MiReorderList/MiReorderListPage.dart';
+import 'package:meye/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/auth/ui/MiAuthWrapper.dart';
+import 'package:meye/src/features/gl/DefaultPage.dart';
 import 'package:provider/provider.dart';
 
 class MiRouter {
@@ -59,11 +60,14 @@ class MiRouter {
           ShellRoute(
             builder: (context, state, child) {
               routeInit(context, state, child);
-              return OldMiAppWrapper(
+              AppRepository appRepository = context.read<AppRepository>();
+              return MiAppWrapper(
+                loadingWidget: appRepository.loadingWidget,
                 child: context.read<IAuthRepository?>() != null
                     ? MiAuthWrapper(
                         routerState: state,
                         authRedirect: authRedirect,
+                        loadingWidget: appRepository.loadingWidget,
                         child: wrapperBuilder(context, state, child),
                       )
                     : wrapperBuilder(context, state, child),
@@ -94,7 +98,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString() + state.uri.queryParameters.toString()),
                     pageArgs: args,
                   );
                 },
@@ -108,7 +112,7 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString()),
                     pageArgs: args,
                   );
                 },
@@ -122,7 +126,21 @@ class MiRouter {
                   args.addEntries(state.uri.queryParameters.entries);
                   args['route'] = state.matchedLocation;
                   return DefaultPage(
-                    key: Key(args.toString()),
+                    key: Key(state.matchedLocation.toString()),
+                    pageArgs: args,
+                  );
+                },
+              ),
+              GoRoute(
+                name: "route4",
+                path: "/:route1/:route2/:route3/:route4",
+                builder: (context, state) {
+                  Map args = (state.extra as Map?) ?? {};
+                  args.addEntries(state.pathParameters.entries);
+                  args.addEntries(state.uri.queryParameters.entries);
+                  args['route'] = state.matchedLocation;
+                  return DefaultPage(
+                    key: Key(state.matchedLocation.toString()),
                     pageArgs: args,
                   );
                 },

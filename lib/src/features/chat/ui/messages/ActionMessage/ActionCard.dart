@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class ActionCard extends ChatMessageCard {
-  final Param<String, String>? label;
-  final Param<bool, bool>? large;
-  final Param<bool, bool>? center;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? large;
+  final ParamDeprecated<bool, bool>? center;
+  final ParamDeprecated<int, int>? maxLines;
+  final ParamDeprecated<String, String>? textStyle;
 
   const ActionCard({
     super.key,
@@ -22,6 +25,8 @@ class ActionCard extends ChatMessageCard {
     required this.label,
     required this.large,
     required this.center,
+    this.maxLines,
+    this.textStyle,
     required super.action,
   });
 
@@ -32,15 +37,13 @@ class ActionCard extends ChatMessageCard {
 
   @override
   Widget? buildCardBody(BuildContext context) {
-    return Text(
-      resolveParamToString(label) ?? '',
-      textAlign:
-          (resolveParam(center) ?? true) ? TextAlign.center : TextAlign.left,
-      style: TextStyle(
-        fontSize: 15,
-        color: active ? onCardColor : resolveColor('t4'),
-        fontWeight: FontWeight.w700,
-      ),
+    return MiText.internal(
+      cubit: cubit,
+      widgetArgs: widgetArgs,
+      text: resolveParamToString(label) ?? '',
+      style: resolveParamToString(textStyle) ?? 'bodyLarge',
+      maxLines: resolveParam(maxLines) ?? 1,
+      color: 'secondary50',
     );
   }
 }

@@ -1,44 +1,58 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-
-export 'package:misrut_core/src/core/models/Param.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/helpers/WidgetHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
 
 abstract class MiStatefulWidget extends StatefulWidget {
-  final MiCubit? cubit;
-  final Map? widgetArgs;
-  final Param<EdgeInsets, List>? padding;
-  final Param<EdgeInsets, List>? margin;
-  final Param<Alignment, String>? alignment;
-  final Param<Color, String>? color;
-  final Param<double, num>? width;
-  final Param<double, num>? height;
+  final ComponentConfig componentConfig;
+  final Param<EdgeInsets, List> padding =
+      const Param('padding', helper: EdgeInsetsHelper.get);
+  final Param<EdgeInsets, List> margin =
+      const Param('margin', helper: EdgeInsetsHelper.get);
+  final Param<Alignment, String> alignment =
+      const Param('alignment', helper: AlignmentHelper.get);
+  final Param<Color, String> color = const Param('color');
+  final Param<double, num> width =
+      const Param('width', helper: DoubleHelper.get);
+  final Param<double, num> height =
+      const Param('height', helper: DoubleHelper.get);
 
-  String get componentName => 'statefulWidget';
+  static const String componentName = 'statefulWidget';
+  String get getComponentName => componentName;
 
   const MiStatefulWidget({
     super.key,
-    required this.cubit,
-    required this.widgetArgs,
-    required this.padding,
-    required this.margin,
-    required this.alignment,
-    required this.color,
-    required this.width,
-    required this.height,
+    required this.componentConfig,
   });
+
+  MiCubit? get cubit => componentConfig.cubit;
+  Map? get widgetArgs => componentConfig.widgetArgs;
 }
 
-abstract class MiState<W extends MiStatefulWidget> extends State<W> {
+abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
+  MiCubit? get cubit => widget.componentConfig.cubit;
+  Map? get widgetArgs => widget.componentConfig.widgetArgs;
+
   dynamic get defaultThemeValues => WidgetHelper.defaultThemeValues(
-        componentName: widget.componentName,
+        componentName: widget.getComponentName,
         cubit: widget.cubit,
       );
 
   Color? resolveColor(String? color) => WidgetHelper.resolveColor(
         color: color,
         cubit: widget.cubit,
+      );
+
+  E? getRawValue<T, E>(
+    Param<T, E> param,
+  ) =>
+      WidgetHelper.getRawValue(
+        param: param,
+        componentConfig: widget.componentConfig,
       );
 
   dynamic resolve(
@@ -49,46 +63,71 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
       WidgetHelper.resolve(
         value: value,
         cubit: widget.cubit,
-        widgetArgs: widgetArgs ?? widgetArgs,
+        widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
       );
 
   T? resolveParam<T, E>(
-    Param<T, E>? param, {
+    Param<T, E> param, {
     bool root = false,
     Map? widgetArgs,
   }) =>
       WidgetHelper.resolveParam(
         param: param,
-        cubit: widget.cubit,
-        widgetArgs: widgetArgs ?? widgetArgs,
+        componentConfig: widget.componentConfig,
+        widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
+        componentName: widget.getComponentName,
+        priorityDefaultValue: param.defaultValue,
       );
 
   String? resolveParamToString(
-    Param? param, {
+    Param param, {
     bool root = false,
     Map? widgetArgs,
   }) =>
       WidgetHelper.resolveParamToString(
         param: param,
-        cubit: widget.cubit,
-        widgetArgs: widgetArgs ?? widgetArgs,
+        componentConfig: widget.componentConfig,
+        widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
+        componentName: widget.getComponentName,
+        priorityDefaultValue: param.defaultValue,
+      );
+
+
+  Widget? buildComponent(
+    Map? componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.buildComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
+      );
+
+  dynamic resolveComponent(
+    dynamic componentConfig, [
+    Map? widgetArgs,
+  ]) =>
+      WidgetHelper.resolveComponent(
+        config: componentConfig,
+        cubit: cubit!,
+        widgetArgs: widgetArgs ?? this.widgetArgs,
       );
 
   @override
   Widget build(BuildContext context) {
     return WidgetHelper.buildWidget(
       context: context,
-      cubit: widget.cubit,
-      widgetArgs: widget.widgetArgs,
+      componentConfig: widget.componentConfig,
       padding: widget.padding,
       margin: widget.margin,
       alignment: widget.alignment,
       width: widget.width,
       height: widget.height,
       child: buildWidget(context) ?? const SizedBox.shrink(),
+      componentName: widget.getComponentName,
     );
   }
 
@@ -96,29 +135,26 @@ abstract class MiState<W extends MiStatefulWidget> extends State<W> {
 }
 
 class ExampleStatefulWidget extends MiStatefulWidget {
-  final Param<String, String>? exampleParam;
+  final Param<String, String> exampleParam = const Param('exampleParam');
 
   const ExampleStatefulWidget({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.exampleParam,
+    required super.componentConfig,
   });
 
+  const ExampleStatefulWidget.builder(ComponentConfig componentConfig,
+      {super.key})
+      : super(componentConfig: componentConfig);
+
+  static const String componentName = 'exampleStatefulWidget';
   @override
-  String get componentName => 'exampleStatefulWidget';
+  String get getComponentName => componentName;
 
   @override
   State<ExampleStatefulWidget> createState() => _ExampleStatefulWidgetState();
 }
 
-class _ExampleStatefulWidgetState extends MiState<ExampleStatefulWidget> {
+class _ExampleStatefulWidgetState extends MiWidgetState<ExampleStatefulWidget> {
   @override
   void initState() {
     super.initState();

@@ -3,20 +3,21 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/core/repositories/AppRepository.dart';
-import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
-import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
-import 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
-import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
-import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/core/repositories/AppRepository.dart';
+import 'package:meye/src/core/repositories/IMiReportingRepository.dart';
+import 'package:meye/src/core/repositories/IUserRepository.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/features/auth/model/AuthStatus.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/drawer/DrawerRepository.dart';
+import 'package:meye/src/features/location/repositories/IDeliveryRepository.dart';
+import 'package:meye/src/features/location/repositories/ILocationRepository.dart';
+import 'package:meye/src/features/notification/repositories/NotificationRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
 import 'package:path_provider/path_provider.dart';
 
-export 'package:misrut_core/src/features/auth/model/AuthStatus.dart';
+export 'package:meye/src/features/auth/model/AuthStatus.dart';
 
 part 'AppEvent.dart';
 part 'AppState.dart';
@@ -33,6 +34,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   final ILocationRepository? _locationRepository;
   final IDeliveryRepository? _deliveryRepository;
   final IMiReportingRepository? _reportingRepository;
+  final ThemeRepository? _themeRepository;
 
   late StreamSubscription<AppStatus?> _appStatusSubscription;
   late StreamSubscription<AuthStatus?> _authStatusSubscription;
@@ -49,6 +51,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     ILocationRepository? locationRepository,
     IDeliveryRepository? deliveryRepository,
     IMiReportingRepository? reportingRepository,
+    ThemeRepository? themeRepository,
   })  : _appRepository = appRepository,
         _apiRepository = apiRepository,
         _userRepository = userRepository,
@@ -59,6 +62,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
         _locationRepository = locationRepository,
         _deliveryRepository = deliveryRepository,
         _reportingRepository = reportingRepository,
+        _themeRepository = themeRepository,
         super(const AppState.uninitialized()) {
     on<AppStarted>(_onAppStarted);
     on<SignOut>(_onSignOut);
@@ -79,6 +83,8 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       );
     }
   }
+
+  AppRepository get appRepository => _appRepository;
 
   @override
   Future<void> close() {
@@ -136,6 +142,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           await _userRepository.getUserFromAPI();
           _drawerRepository?.init(
               drawerConfig: _appRepository.appConfig?['drawer']);
+          _themeRepository?.setTheme(_appRepository.appConfig?['theme']);
           if (!kIsWeb) {
             await _notificationRepository?.init();
           }
@@ -143,7 +150,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           globalData['user'] = _userRepository.user;
           // TODO: get from env
           if (globalData['user'] != null) {
-            globalData['user']['baseUrl'] = _apiRepository.baseUrl;
+            globalData['user']['baseUrl'] = _apiRepository.apiBaseUrl;
           }
           emit(state.copyWith(
             authStatus: AuthStatus.authenticated,
@@ -195,11 +202,19 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       await FastCachedImageConfig.init(
           subDir: storageLocation, clearCacheAfter: const Duration(days: 7));
     }
+    Map globalData = Map.from(state.globalData);
+    globalData['publicBaseUrl'] = _apiRepository.publicBaseUrl;
+    globalData['assetBaseUrl'] = _apiRepository.assetBaseUrl;
+    globalData['apiBaseUrl'] = _apiRepository.apiBaseUrl;
     if (_authRepository == null) {
       await _appRepository.getAppConfig();
+      _drawerRepository?.init(
+          drawerConfig: _appRepository.appConfig?['drawer']);
+      _themeRepository?.setTheme(_appRepository.appConfig?['theme']);
       emit(state.copyWith(
         authStatus: AuthStatus.unauthenticated,
         appConfig: _appRepository.appConfig,
+        globalData: globalData,
       ));
       _locationRepository?.init();
       _appRepository.working();
@@ -208,6 +223,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       emit(state.copyWith(
         appConfig: _appRepository.appConfig,
         appStatus: AppStatus.working,
+        globalData: globalData,
       ));
       _authRepository?.init();
     }

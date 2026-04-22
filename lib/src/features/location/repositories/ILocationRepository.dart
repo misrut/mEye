@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:misrut_core/src/features/location/model/LatLong.dart';
-import 'package:misrut_core/src/features/location/model/LocationPermission.dart';
-import 'package:misrut_core/src/features/location/model/LocationStatus.dart';
+import 'package:meye/src/features/location/model/LatLong.dart';
+import 'package:meye/src/features/location/model/LocationPermission.dart';
+import 'package:meye/src/features/location/model/LocationStatus.dart';
 
-export 'package:misrut_core/src/features/location/model/LocationPermission.dart';
-export 'package:misrut_core/src/features/location/model/LocationStatus.dart';
+export 'package:meye/src/features/location/model/LocationPermission.dart';
+export 'package:meye/src/features/location/model/LocationStatus.dart';
 
 abstract class ILocationRepository {
   LocationStatus locationStatus;
@@ -98,7 +98,9 @@ abstract class ILocationRepository {
       Position position;
       if (kIsWeb) {
         position = await Geolocator.getCurrentPosition(
-          locationSettings: WebSettings()
+          locationSettings: WebSettings(
+            timeLimit: Duration(seconds: 10),
+          )
         );
       } else {
         position = await Geolocator.getCurrentPosition(

@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/CubitHelper.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
-import 'package:misrut_core/src/features/gl/cubit/GLCubit.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/CubitHelper.dart';
+import 'package:meye/src/core/uiComponents/MiPage/MiPage.dart';
+import 'package:meye/src/features/gl/cubit/GLCubit.dart';
 
 class DefaultPage extends StatefulWidget {
   static const String name = 'default';
@@ -56,6 +56,26 @@ class _DefaultPageState extends State<DefaultPage> {
   }
 
   @override
+  void initState() {
+    // TODO: implement initState
+    Map pageArgs = widget.pageArgs ?? {};
+    if (cubit == null) {
+      Map appConfig = jsonDecode(jsonEncode(context.read<AppBloc>().state.appConfig ?? {}));
+      String? route = pageArgs['route'];
+      if (route != null) {
+        Map resolvedRoute = resolveRoute(appConfig["routes"], route);
+        Map uiConfig = resolvedRoute['uiConfig'];
+        pageArgs.addAll(resolvedRoute['pathParams']);
+        cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
+        pageArgs["uiConfig"] = uiConfig;
+      } else {
+        cubit = GLCubit(context: context);
+      }
+    }
+    super.initState();
+  }
+
+  @override
   void dispose() {
     super.dispose();
     // cubit?.close();
@@ -67,19 +87,19 @@ class _DefaultPageState extends State<DefaultPage> {
     return BlocBuilder<AppBloc, AppState>(
       builder: (context, state) {
         Map pageArgs = widget.pageArgs ?? {};
-        if (cubit == null) {
-          Map appConfig = jsonDecode(jsonEncode(state.appConfig ?? {}));
-          String? route = pageArgs['route'];
-          if (route != null) {
-            Map resolvedRoute = resolveRoute(appConfig["routes"], route);
-            Map uiConfig = resolvedRoute['uiConfig'];
-            pageArgs.addAll(resolvedRoute['pathParams']);
-            cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
-            pageArgs["uiConfig"] = uiConfig;
-          } else {
-            cubit = GLCubit(context: context);
-          }
-        }
+        // if (cubit == null) {
+        //   Map appConfig = jsonDecode(jsonEncode(state.appConfig ?? {}));
+        //   String? route = pageArgs['route'];
+        //   if (route != null) {
+        //     Map resolvedRoute = resolveRoute(appConfig["routes"], route);
+        //     Map uiConfig = resolvedRoute['uiConfig'];
+        //     pageArgs.addAll(resolvedRoute['pathParams']);
+        //     cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
+        //     pageArgs["uiConfig"] = uiConfig;
+        //   } else {
+        //     cubit = GLCubit(context: context);
+        //   }
+        // }
         return MiPage(
           key: widget.key,
           cubit: cubit!,

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'CollapsibleGroupCard.dart';
 
 class CollapsibleGroupMessage extends ChatMessageCardList {
-  final Param<Map, Map>? groupCard;
-  final Param<Map, Map>? childCard;
-  final Param<dynamic, String>? innerChildListKey;
+  final ParamDeprecated<Map, Map>? groupCard;
+  final ParamDeprecated<Map, Map>? childCard;
+  final ParamDeprecated<dynamic, String>? innerChildListKey;
+  final ParamDeprecated<bool, bool>? startAsCollapsed;
 
   @override
   const CollapsibleGroupMessage({
@@ -23,6 +25,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required super.height,
     required super.index,
     required super.text,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,
@@ -30,6 +33,7 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required this.groupCard,
     required this.childCard,
     required this.innerChildListKey,
+    required this.startAsCollapsed,
   });
 
   @override
@@ -109,22 +113,25 @@ class CollapsibleGroupMessage extends ChatMessageCardList {
     required BoxConstraints constraints,
     required int index,
   }) {
-    return CollapsibleGroupCardBody(
+    return CollapsibleGroupCardBody.builder(ComponentConfig(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      padding: padding,
-      margin: margin,
-      alignment: alignment,
-      color: color,
-      width: width,
-      height: height,
-      data: data,
-      active: active,
-      groupCard: groupCard,
-      childCard: childCard,
-      innerChildListKey: innerChildListKey,
-      constraints: constraints,
-      index: index,
-    );
+      config: {
+        "padding": padding,
+        "margin": margin,
+        "alignment": alignment,
+        "color": color,
+        "width": width,
+        "height": height,
+        "data": data,
+        "active": active,
+        "groupCard": groupCard?.value,
+        "childCard": childCard?.value,
+        "innerChildListKey": innerChildListKey?.value,
+        "constraints": constraints,
+        "index": index,
+        "startAsCollapsed": startAsCollapsed?.value,
+      },
+    ));
   }
 }

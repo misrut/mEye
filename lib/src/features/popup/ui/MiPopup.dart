@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiTextFormField/MiTextFormField.dart';
 
-class MiPopup extends MiStatelessWidget {
+class MiPopup extends MiStatelessWidgetDeprecated {
   final Map? config;
 
   const MiPopup({
@@ -72,9 +72,9 @@ class MiPopup extends MiStatelessWidget {
   }
 
   Widget buildPopupBody(Map<dynamic, dynamic> resolvedConfig) {
-    String? title = resolveParam(Param(resolvedConfig['title']));
-    String? bodyText = resolveParam(Param(resolvedConfig['bodyText']));
-    dynamic textField = resolveParam(Param(resolvedConfig['textField']));
+    String? title = resolveParam(ParamDeprecated(resolvedConfig['title']));
+    String? bodyText = resolveParam(ParamDeprecated(resolvedConfig['bodyText']));
+    dynamic textField = resolveParam(ParamDeprecated(resolvedConfig['textField']));
     return Form(
       key: cubit?.formKeySecondary,
       child: Column(
@@ -137,6 +137,12 @@ class MiPopup extends MiStatelessWidget {
                   buttonColor: (resolvedConfig['cancelButtonColor'] != null)
                       ? resolveColor(resolvedConfig['cancelButtonColor'])
                       : resolveColor("red"),
+                  borderColor: (resolvedConfig['cancelButtonBorderColor'] != null)
+                      ? resolveColor(resolvedConfig['cancelButtonBorderColor'])
+                      : null,
+                  labelColor: (resolvedConfig['cancelButtonLabelColor'] != null)
+                      ? resolveColor(resolvedConfig['cancelButtonLabelColor'])
+                      : null,
                   onTap: () {
                     cubit?.invokeAction(
                       action: [
@@ -155,6 +161,12 @@ class MiPopup extends MiStatelessWidget {
                   buttonColor: (resolvedConfig['saveButtonColor'] != null)
                       ? resolveColor(resolvedConfig['saveButtonColor'])
                       : resolveColor("accent"),
+                  borderColor: (resolvedConfig['saveButtonBorderColor'] != null)
+                      ? resolveColor(resolvedConfig['saveButtonBorderColor'])
+                      : null,
+                  labelColor: (resolvedConfig['saveButtonLabelColor'] != null)
+                      ? resolveColor(resolvedConfig['saveButtonLabelColor'])
+                      : null,
                   onTap: () {
                     if (!(cubit?.formKeySecondary.currentState!.validate() ??
                         true)) {
@@ -181,6 +193,8 @@ class MiPopup extends MiStatelessWidget {
   Widget _buildActionButton({
     required String text,
     required Color? buttonColor,
+    Color? borderColor,
+    Color? labelColor,
     required Function() onTap,
   }) {
     return GestureDetector(
@@ -189,10 +203,12 @@ class MiPopup extends MiStatelessWidget {
         width: 150,
         decoration: BoxDecoration(
           color: buttonColor,
-          // border: Border.all(
-          //   width: 1,
-          //   color: CustomTheme.red,
-          // ),
+          border: borderColor != null
+              ? Border.all(
+                  width: 1,
+                  color: borderColor,
+                )
+              : null,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Padding(
@@ -201,7 +217,7 @@ class MiPopup extends MiStatelessWidget {
             child: Text(
               text,
               style: TextStyle(
-                color: resolveColor("white"),
+                color: labelColor ?? resolveColor("white"),
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
               ),

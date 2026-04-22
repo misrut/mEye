@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiListBottomSheet.dart';
 
@@ -18,32 +18,32 @@ class MiListBottomSheetBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiListBottomSheet(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      color: ParamDeprecated.nullable<Color, String>(
+          component['color'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(component['margin']),
-      alignment: Param.nullable<Alignment, String>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(component['margin']),
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      listKey: Param.nullable<List, String>(component['listKey']),
-      searchable: Param.nullable<bool, bool>(component['searchable']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      listKey: ParamDeprecated.nullable<List, String>(component['listKey']),
+      searchable: ParamDeprecated.nullable<bool, bool>(component['searchable']),
       spacing:
-          Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
-      miFactory: factory,
-      childComponent: Param.nullable<Map, Map>(
+          ParamDeprecated.nullable<double, num>(component['spacing'], DoubleHelper.get),
+      childComponent: ParamDeprecated.nullable<Map, Map>(
         component['childComponent'],
       ),
       emptyDisplayText:
-          Param.nullable<String, String>(component['emptyDisplayText']),
-      layoutConfig: Param.nullable<String, String>(component['layoutConfig']),
+          ParamDeprecated.nullable<String, String>(component['emptyDisplayText']),
+      layoutConfig: ParamDeprecated.nullable<String, String>(component['layoutConfig']),
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiButton/MiButton.dart';
 
 class MiDrawerButtonBuilder implements IMiWidgetBuilder {
   static const componentName = 'drawerMenuButton';
@@ -11,6 +11,7 @@ class MiDrawerButtonBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     component = {
@@ -20,6 +21,6 @@ class MiDrawerButtonBuilder implements IMiWidgetBuilder {
       "size": 40,
       "actionName": "openDrawer"
     };
-    return factory.resolve(component, widgetArgs);
+    return factory.resolve(component, cubit, widgetArgs);
   }
 }

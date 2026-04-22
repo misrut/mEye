@@ -1,6 +1,5 @@
-import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class SignInAction extends MiAction {
   static const String actionType = 'signIn';

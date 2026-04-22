@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/helpers/WidgetHelper.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/WidgetHelperDeprecated.dart';
+import 'package:meye/src/theme/theme.dart';
 
 class ChatMessageCardHelper {
   static String? cardColor(bool active) {
@@ -12,7 +12,7 @@ class ChatMessageCardHelper {
     }
   }
 
-  static String? onCardColor(bool active) { 
+  static String? onCardColor(bool active) {
     if (active) {
       return 'primary';
     } else {
@@ -22,7 +22,7 @@ class ChatMessageCardHelper {
 
   static List<BoxShadow>? get cardShadow {
     // return [];
-    return CustomTheme.shadow100;
+    return CustomTheme.shadow200;
   }
 
   static bool get hasBorder {

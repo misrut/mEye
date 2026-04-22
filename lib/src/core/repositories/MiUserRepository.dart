@@ -1,5 +1,5 @@
-import 'package:misrut_core/src/core/constants/Constants.dart';
-import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
+import 'package:meye/src/core/constants/Constants.dart';
+import 'package:meye/src/core/repositories/IUserRepository.dart';
 
 class MiUserRepository extends IUserRepository {
   Map? _user;
@@ -22,7 +22,6 @@ class MiUserRepository extends IUserRepository {
         },
       );
       _user = data['DATA'];
-      _user?['baseUrl'] = apiRepository.baseUrl;
       return _user;
     }
     return null;

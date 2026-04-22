@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/exception/SnackbarException.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/exception/SnackbarException.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 /// if api's status code is not 200
 ///     errorScreen will be shown
@@ -51,7 +51,7 @@ class ApiCallAction extends MiAction {
       if (action['waitForResponse'] != false) {
         response = await cubit.apiRepository.post(
           path: action['path']!,
-          baseUrlName: action['baseUrlName'],
+          apiBaseUrlName: action['apiBaseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
           customHeaders: customHeaders,
@@ -60,7 +60,9 @@ class ApiCallAction extends MiAction {
         String statusCodeKey =
             cubit.apiRepository.exceptionHandler.statusCodeKey;
         String successCode = cubit.apiRepository.exceptionHandler.successCode;
-        if (response[statusCodeKey] == successCode) {
+        final bool isSuccess = response[statusCodeKey] == successCode ||
+            response['success'] == true;
+        if (isSuccess) {
           dynamic finalStateData;
           String? stateKey = action['stateKey'];
           if (action['innerKey'] != null && context.mounted) {
@@ -88,7 +90,7 @@ class ApiCallAction extends MiAction {
       } else {
         cubit.apiRepository.post(
           path: action['path']!,
-          baseUrlName: action['baseUrlName'],
+          apiBaseUrlName: action['apiBaseUrlName'],
           baseUrl: action['baseUrl'],
           data: apiData,
           customHeaders: customHeaders,

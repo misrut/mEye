@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/features/chat/helpers/ChatMessageCardHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/features/chat/helpers/ChatMessageCardHelper.dart';
 
-class ChatMessageCard extends MiStatelessWidget {
+class ChatMessageCard extends MiStatelessWidgetDeprecated {
   final dynamic data;
-  final Param? action;
+  final ParamDeprecated? action;
   final bool active;
 
   const ChatMessageCard({
@@ -56,9 +56,7 @@ class ChatMessageCard extends MiStatelessWidget {
     return ChatMessageCardHelper.cardAlignment;
   }
 
-  dynamic getData() {
-    
-  }
+  dynamic getData() {}
 
   @override
   Widget? buildWidget(BuildContext context) {
@@ -83,6 +81,7 @@ class ChatMessageCard extends MiStatelessWidget {
         child: Container(
           padding: cardPadding,
           alignment: cardAlignment,
+          constraints: const BoxConstraints(maxWidth: 412),
           decoration: BoxDecoration(
             color: cardColor,
             borderRadius: BorderRadius.circular(16),

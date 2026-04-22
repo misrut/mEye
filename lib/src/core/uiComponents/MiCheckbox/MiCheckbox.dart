@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiCheckbox extends MiStatelessWidget {
-  final Param<bool, String>? value;
-  final Param<String, String>? label;
-  final Param? action;
+class MiCheckbox extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<bool, String>? value;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated? action;
 
   @override
   String get componentName => 'checkbox';
@@ -41,16 +41,16 @@ class MiCheckbox extends MiStatelessWidget {
     String? value,
     String? label,
     dynamic action,
-  })  : value = Param(value),
-        label = Param(label),
-        action = Param(action),
+  })  : value = ParamDeprecated(value),
+        label = ParamDeprecated(label),
+        action = ParamDeprecated(action),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

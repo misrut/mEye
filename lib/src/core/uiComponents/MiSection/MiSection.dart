@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiText.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/TextHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class MiSection extends MiStatelessWidget {
-  final Param<Map, Map>? sectionConfig;
+  final Param<Map, Map> sectionConfig = const Param('sectionConfig');
 
   const MiSection({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.sectionConfig,
+    required super.componentConfig,
   });
+
+  static const String componentName = 'section';
+
+  @override
+  String get getComponentName => componentName;
+
+  const MiSection.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiSection.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -37,19 +37,25 @@ class MiSection extends MiStatelessWidget {
     List? margin,
     String? alignment,
     Map? sectionConfig,
-  })  : sectionConfig = Param(sectionConfig),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "sectionConfig": sectionConfig,
+            },
+          ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    var resolvedSectionConfig = resolveParam(sectionConfig);
+    var resolvedSectionConfig = componentConfig.config;
     return _buildSection(resolvedSectionConfig ?? {}, widgetArgs) ??
         const SizedBox.shrink();
   }
@@ -66,11 +72,54 @@ class MiSection extends MiStatelessWidget {
         return _buildTextMatrixSection(section, widgetArgs);
       case 'collapsible':
         return _buildCollapsibleSection(section, widgetArgs);
+      case 'iconAndText':
+        return _buildIconAndTextSection(section, widgetArgs);
     }
     if (section['component'] != null) {
       return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
     return null;
+  }
+
+  Widget _buildIconAndTextSection(Map section, Map? widgetArgs) {
+    Widget? icon;
+    Widget? text;
+    Widget? spacing;
+    var resolvedSpacing = resolve(section['spacing'], widgetArgs: widgetArgs);
+    var resolvedIcon = resolve(section['icon'], widgetArgs: widgetArgs);
+    if (resolvedIcon is String) {
+      icon = MiIcon.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        icon: resolvedIcon,
+      );
+    } else {
+      icon = cubit?.miFactory.build(resolvedIcon, cubit!, widgetArgs);
+    }
+    var resolvedText = resolve(section['text'], widgetArgs: widgetArgs);
+    if (resolvedText is String) {
+      text = MiText.internal(
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+        text: resolvedText,
+        style: section['textStyle'],
+      );
+    } else {
+      text = cubit?.miFactory.build(resolvedText, cubit!, widgetArgs);
+    }
+    if (resolvedSpacing != null) {
+      spacing = SizedBox(width: resolvedSpacing.toDouble());
+    } else if (resolvedIcon != null && resolvedText != null) {
+      spacing = const SizedBox(width: 4);
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        icon ?? const SizedBox.shrink(),
+        if (spacing != null) spacing,
+        Flexible(child: text ?? const SizedBox.shrink()),
+      ],
+    );
   }
 
   Widget _buildLineSection(Map section, Map? widgetArgs) {
@@ -79,7 +128,7 @@ class MiSection extends MiStatelessWidget {
     if (resolvedLine != null) {
       Map? lineConfig = IMiWidgetBuilder.applyDefault(
         item: resolvedLine,
-        componentName: MiTextBuilder.componentName,
+        componentName: MiText.componentName,
         defaults: section['defaults'],
       );
       if (lineConfig != null) {
@@ -92,19 +141,41 @@ class MiSection extends MiStatelessWidget {
   }
 
   Widget _buildButtonSection(Map section, Map? widgetArgs) {
-    dynamic line1 = resolve(section['line1'], widgetArgs: widgetArgs);
-    dynamic resolvedLine1;
-    if (line1 is String) {
-      resolvedLine1 = line1;
-    } else if (line1 is Map) {
-      resolvedLine1 = _buildSection(line1, widgetArgs);
+    dynamic line1;
+    var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
+    if (resolvedLine1 != null) {
+      Map? line1Config = IMiWidgetBuilder.applyDefault(
+        item: resolvedLine1,
+        componentName: MiText.componentName,
+        defaults: {
+          'maxLines': 4,
+          'size': 15,
+          'weight': 700,
+        },
+      );
+      if (line1Config != null) {
+        line1 = buildComponent(line1Config, widgetArgs);
+      } else {
+        line1 = _buildSection(resolvedLine1, widgetArgs);
+      }
     }
-    dynamic line2 = resolve(section['line2'], widgetArgs: widgetArgs);
-    dynamic resolvedLine2;
-    if (line2 is String) {
-      resolvedLine2 = line2;
-    } else if (line2 is Map) {
-      resolvedLine2 = _buildSection(line2, widgetArgs);
+    dynamic line2;
+    var resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
+    if (resolvedLine2 != null) {
+      Map? line2Config = IMiWidgetBuilder.applyDefault(
+        item: resolvedLine2,
+        componentName: MiText.componentName,
+        defaults: {
+          'maxLines': 6,
+          'size': 16,
+          'weight': 400,
+        },
+      );
+      if (line2Config != null) {
+        line2 = buildComponent(line2Config, widgetArgs);
+      } else {
+        line2 = _buildSection(resolvedLine2, widgetArgs);
+      }
     }
     var image = resolve(section['image'], widgetArgs: widgetArgs);
     var imageSize = DoubleHelper.get(
@@ -132,30 +203,12 @@ class MiSection extends MiStatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (resolvedLine1 != null && resolvedLine1 is String)
+                if (line1 is Widget)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 2),
-                    child: MiText.internal(
-                      cubit: cubit,
-                      widgetArgs: widgetArgs,
-                      text: resolvedLine1,
-                      size: 15,
-                      weight: 700,
-                    ),
-                  )
-                else if (resolvedLine1 is Widget)
-                  resolvedLine1,
-                if (resolvedLine2 != null && resolvedLine2 is String)
-                  MiText.internal(
-                    cubit: cubit,
-                    widgetArgs: widgetArgs,
-                    text: resolvedLine2,
-                    maxLines: 6,
-                    size: 16,
-                    weight: 400,
-                  )
-                else if (resolvedLine2 is Widget)
-                  resolvedLine2,
+                    child: line1,
+                  ),
+                if (line2 is Widget) line2,
               ],
             ),
           ),
@@ -208,11 +261,11 @@ class MiSection extends MiStatelessWidget {
                 }
                 dynamic line1;
                 var resolvedLine1 =
-                    resolve(section['line1'], widgetArgs: widgetArgs);
+                    resolve(section['line1'], widgetArgs: newWidgetArgs);
                 if (resolvedLine1 != null) {
                   Map? line1Config = IMiWidgetBuilder.applyDefault(
                     item: resolvedLine1,
-                    componentName: MiTextBuilder.componentName,
+                    componentName: MiText.componentName,
                     defaults: {
                       'size': 16,
                       'weight': 400,
@@ -227,13 +280,20 @@ class MiSection extends MiStatelessWidget {
                 dynamic resolvedLine2;
                 if (section['line2'] is String) {
                   resolvedLine2 =
-                      resolve(section['line2'], widgetArgs: widgetArgs);
+                      resolve(section['line2'], widgetArgs: newWidgetArgs);
                 } else if (section['line2'] is Map) {
                   resolvedLine2 =
                       _buildSection(section['line2'], newWidgetArgs);
                 }
-                var resolvedRightText =
-                    resolve(section['rightText'], widgetArgs: newWidgetArgs);
+                dynamic resolvedRightText;
+                if (section['rightText'] != null) {
+                  var raw = resolve(section['rightText'], widgetArgs: newWidgetArgs);
+                  if (raw is String) {
+                    resolvedRightText = raw;
+                  } else if (raw is Map) {
+                    resolvedRightText = _buildSection(raw, newWidgetArgs);
+                  }
+                }
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -257,13 +317,17 @@ class MiSection extends MiStatelessWidget {
                       ),
                     ),
                     if (resolvedRightText != null)
-                      MiText.internal(
-                        cubit: cubit,
-                        widgetArgs: widgetArgs,
-                        text: resolvedRightText,
-                        size: 18,
-                        weight: 400,
-                      ),
+                      resolvedRightText is String
+                          ? MiText.internal(
+                              cubit: cubit,
+                              widgetArgs: widgetArgs,
+                              text: resolvedRightText,
+                              size: 18,
+                              weight: 400,
+                            )
+                          : resolvedRightText is Widget
+                              ? resolvedRightText
+                              : const SizedBox.shrink(),
                   ],
                 );
               },
@@ -291,8 +355,14 @@ class MiSection extends MiStatelessWidget {
         };
       } else if (item is Map) {
         itemMap = item;
-        itemMap['size'] = item['size'] ?? section['size'] ?? 16;
-        itemMap['weight'] = item['weight'] ?? section['weight'] ?? 400;
+        itemMap['size'] = item['size'] ??
+            TextHelper.getSizeFromStyle(item['style'], cubit) ??
+            section['size'] ??
+            16;
+        itemMap['weight'] = item['weight'] ??
+            TextHelper.getWeightFromStyle(item['style'], cubit) ??
+            section['weight'] ??
+            400;
         itemMap['color'] = item['color'] ?? section['color'] ?? "onSurface";
       }
       Widget? itemWidget = cubit?.miFactory.build(itemMap, cubit!, widgetArgs);

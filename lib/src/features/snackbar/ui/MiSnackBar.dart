@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class MiSnackBar {
   static EdgeInsets _getMargin(BuildContext context) {
@@ -65,8 +65,8 @@ class MiSnackBar {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         margin: _getMargin(cubit.context),
         behavior: SnackBarBehavior.floating,
-        backgroundColor: resolveColor('errorContainer'),
-        // duration: const Duration(seconds: 5),
+        backgroundColor: resolveColor('surface'),
+        duration: const Duration(seconds: 2),
         content: Row(
           children: [
             Icon(

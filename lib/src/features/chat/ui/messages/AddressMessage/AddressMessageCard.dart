@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 
 class AddressMessageCard extends ChatMessageCard {
   const AddressMessageCard({
@@ -23,7 +24,7 @@ class AddressMessageCard extends ChatMessageCard {
     Map? address;
     if (data is Map) {
       address = data;
-    } else if (data is Param) {
+    } else if (data is ParamDeprecated) {
       address = resolveParam(data);
     } else {
       // address = resolve
@@ -36,79 +37,73 @@ class AddressMessageCard extends ChatMessageCard {
       children: [
         address['ADDR_TYPE'] != null
             ? Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  address['ADDR_TYPE'],
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: resolveColor('t1'),
-                    fontWeight: FontWeight.w600,
-                  ),
+                padding: const EdgeInsets.only(bottom: 2),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: address['ADDR_TYPE'],
+                  style: 'titleMedium',
+                  color: 'secondary',
                 ),
               )
             : const SizedBox.shrink(),
         address['ADDR_NAME'] != null
             ? Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  address['ADDR_NAME'],
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: resolveColor('t1'),
-                    fontWeight: FontWeight.w400,
-                  ),
+                padding: const EdgeInsets.only(bottom: 2),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: address['ADDR_NAME'],
+                  style: 'bodyMedium',
+                  color: 't1',
                 ),
               )
             : const SizedBox.shrink(),
         address['ADDR_LN_1'] != null
             ? Padding(
                 padding: const EdgeInsets.only(bottom: 0),
-                child: Text(
-                  "${address['ADDR_LN_1']},",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: resolveColor('t4'),
-                    fontWeight: FontWeight.w400,
-                  ),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: "${address['ADDR_LN_1']},",
+                  style: 'bodySmall',
+                  color: 't4',
                 ),
               )
             : const SizedBox.shrink(),
         address['ADDR_LN_2'] != null
             ? Padding(
                 padding: const EdgeInsets.only(bottom: 0),
-                child: Text(
-                  "${address['ADDR_LN_2']},",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: resolveColor('t4'),
-                    fontWeight: FontWeight.w400,
-                  ),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: "${address['ADDR_LN_2']},",
+                  style: 'bodySmall',
+                  color: 't4',
                 ),
               )
             : const SizedBox.shrink(),
         address['ADDR_LN_3'] != null
             ? Padding(
                 padding: const EdgeInsets.only(bottom: 0),
-                child: Text(
-                  "${address['ADDR_LN_3']},",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: resolveColor('t4'),
-                    fontWeight: FontWeight.w400,
-                  ),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: "${address['ADDR_LN_3']},",
+                  style: 'bodySmall',
+                  color: 't4',
                 ),
               )
             : const SizedBox.shrink(),
         address['POSTAL_CODE'] != null
             ? Padding(
                 padding: const EdgeInsets.only(bottom: 0),
-                child: Text(
-                  "${address['POSTAL_CODE']}",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: resolveColor('t4'),
-                    fontWeight: FontWeight.w400,
-                  ),
+                child: MiText.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  text: "${address['POSTAL_CODE']}",
+                  style: 'bodySmall',
+                  color: 't4',
                 ),
               )
             : const SizedBox.shrink(),

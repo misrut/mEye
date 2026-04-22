@@ -1,29 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/TextInputTypeHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:intl/intl.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/helpers/TextInputTypeHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDatePicker extends MiStatelessWidget {
-  final Param<String, String>? format;
-  final Param<String, String>? label;
-  final Param<String, String>? labelBehavior; // hide, separate, inline
-  final Param<double, num>? fontSize;
-  final Param<String, String>? value;
-  final Param<String, String>? valueType;
-  final Param<TextInputType, String>? keyboardType;
-  final Param<Color, String>? fillColor;
-  final Param<bool, bool>? roundBorders;
-  final Param<double, num>? borderRadius;
-  final Param<Color, String>? borderColor;
-  final Param<Color, String>? focusBorderColor;
-  final Param<bool, bool>? isRequired;
-  final Param<String, String>? validationRegex;
-  final Param<String, String>? validationMessage;
-  final Param<bool, bool>? enabled;
-  final Param? onChangedAction;
+class MiDatePicker extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? format;
+  final ParamDeprecated<String, String>? dateDisplayFormat; 
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>? labelBehavior; // hide, separate, inline
+  final ParamDeprecated<double, num>? fontSize;
+  final ParamDeprecated<String, String>? value;
+  final ParamDeprecated<String, String>? valueType;
+  final ParamDeprecated<TextInputType, String>? keyboardType;
+  final ParamDeprecated<Color, String>? fillColor;
+  final ParamDeprecated<bool, bool>? roundBorders;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<Color, String>? focusBorderColor;
+  final ParamDeprecated<bool, bool>? isRequired;
+  final ParamDeprecated<String, String>? validationRegex;
+  final ParamDeprecated<String, String>? validationMessage;
+  final ParamDeprecated<bool, bool>? enabled;
+  final ParamDeprecated? onChangedAction;
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;
@@ -43,6 +45,7 @@ class MiDatePicker extends MiStatelessWidget {
     super.width,
     super.height,
     this.format,
+    this.dateDisplayFormat,
     this.label,
     this.labelBehavior,
     this.fontSize,
@@ -76,6 +79,7 @@ class MiDatePicker extends MiStatelessWidget {
     List? margin,
     String? alignment,
     String? format,
+    String? dateDisplayFormat,
     String? label,
     String? labelBehavior,
     double? fontSize,
@@ -96,31 +100,32 @@ class MiDatePicker extends MiStatelessWidget {
     this.onChanged,
     this.controller,
     this.focusNode,
-  })  : format = Param(format),
-        label = Param(label),
-        labelBehavior = Param(labelBehavior),
-        fontSize = Param(fontSize, DoubleHelper.get),
-        value = Param(value),
-        valueType = Param(valueType),
-        keyboardType = Param(keyboardType, TextInputTypeHelper.get),
-        fillColor = Param(fillColor, cubit?.themeRepository.helper.get),
-        roundBorders = Param(roundBorders),
-        borderRadius = Param(borderRadius, DoubleHelper.get),
-        borderColor = Param(borderColor, cubit?.themeRepository.helper.get),
+  })  : format = ParamDeprecated(format),
+        dateDisplayFormat = ParamDeprecated(dateDisplayFormat),
+        label = ParamDeprecated(label),
+        labelBehavior = ParamDeprecated(labelBehavior),
+        fontSize = ParamDeprecated(fontSize, DoubleHelper.get),
+        value = ParamDeprecated(value),
+        valueType = ParamDeprecated(valueType),
+        keyboardType = ParamDeprecated(keyboardType, TextInputTypeHelper.get),
+        fillColor = ParamDeprecated(fillColor, cubit?.themeRepository.helper.get),
+        roundBorders = ParamDeprecated(roundBorders),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+        borderColor = ParamDeprecated(borderColor, cubit?.themeRepository.helper.get),
         focusBorderColor =
-            Param(focusBorderColor, cubit?.themeRepository.helper.get),
-        isRequired = Param(isRequired),
-        validationRegex = Param(validationRegex),
-        validationMessage = Param(validationMessage),
-        enabled = Param(enabled),
-        onChangedAction = Param(onChangedAction),
+            ParamDeprecated(focusBorderColor, cubit?.themeRepository.helper.get),
+        isRequired = ParamDeprecated(isRequired),
+        validationRegex = ParamDeprecated(validationRegex),
+        validationMessage = ParamDeprecated(validationMessage),
+        enabled = ParamDeprecated(enabled),
+        onChangedAction = ParamDeprecated(onChangedAction),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   final Map<String, String> formatToLocaleMap = const {
@@ -132,6 +137,10 @@ class MiDatePicker extends MiStatelessWidget {
   Locale get locale {
     String localeStr = formatToLocaleMap[resolveParam(format)] ?? 'en_GB';
     return Locale(localeStr.substring(0, 2), localeStr.substring(3, 5));
+  }
+
+  String formatDate(String date, String format) {
+    return DateFormat(format).format(DateTime.parse(date));
   }
 
   // String getFormattedDate(String date) {
@@ -215,7 +224,12 @@ class MiDatePicker extends MiStatelessWidget {
           stream: cubit?.stream,
           builder: (context, snapshot) {
             if (controller?.text != resolveParamToString(value)) {
-              controller?.text = resolveParamToString(value) ?? '';
+              String resolvedDateDisplayFormat = resolveParam(dateDisplayFormat) ?? 'dd-MM-yyyy';
+              if (resolveParamToString(value) != null) {
+                controller?.text = formatDate(resolveParamToString(value) ?? '', resolvedDateDisplayFormat);
+              } else {
+                controller?.text = '';
+              }
             }
             return Stack(
               children: [

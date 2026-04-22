@@ -1,21 +1,20 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiListBottomSheet extends IMiBottomSheet {
-  final Param<List, String>? listKey;
-  final Param<bool, bool>? searchable;
-  final Param<double, num>? spacing;
-  final MiFactory? miFactory;
-  final Param<String, String>? emptyDisplayText;
-  final Param<String, String>? layoutConfig;
+  final ParamDeprecated<List, String>? listKey;
+  final ParamDeprecated<bool, bool>? searchable;
+  final ParamDeprecated<double, num>? spacing;
+  final ParamDeprecated<String, String>? emptyDisplayText;
+  final ParamDeprecated<String, String>? layoutConfig;
 
   const MiListBottomSheet({
     super.key,
@@ -31,7 +30,6 @@ class MiListBottomSheet extends IMiBottomSheet {
     required this.listKey,
     required this.searchable,
     required this.spacing,
-    required this.miFactory,
     required this.emptyDisplayText,
     required this.layoutConfig,
   });
@@ -50,28 +48,26 @@ class MiListBottomSheet extends IMiBottomSheet {
     String? listKey,
     bool? searchable,
     double? spacing,
-    MiFactory? miFactory,
     String? emptyDisplayText,
     String? layoutConfig,
-  })  : listKey = Param(listKey),
-        searchable = Param(searchable),
-        spacing = Param(spacing, DoubleHelper.get),
-        miFactory = cubit?.miFactory,
-        emptyDisplayText = Param(emptyDisplayText),
-        layoutConfig = Param(layoutConfig),
+  })  : listKey = ParamDeprecated(listKey),
+        searchable = ParamDeprecated(searchable),
+        spacing = ParamDeprecated(spacing, DoubleHelper.get),
+        emptyDisplayText = ParamDeprecated(emptyDisplayText),
+        layoutConfig = ParamDeprecated(layoutConfig),
         super(
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          childComponent: Param(childComponent),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          childComponent: ParamDeprecated(childComponent),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    if (listKey == null) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -143,8 +139,8 @@ class MiListBottomSheet extends IMiBottomSheet {
     var resolvedSpacing = resolveParam(spacing) ?? 20;
     Map newWidgetArgs =
         DataUtil.updateWidgetArgs(widgetArgs, [listKey?.value, '\${[$index]}']);
-    Widget resolvedChildComponent = miFactory?.resolve(
-            resolveParam(childComponent, widgetArgs: newWidgetArgs),
+    Widget resolvedChildComponent = buildComponent(
+            resolveParam(childComponent, widgetArgs: newWidgetArgs) ?? {},
             newWidgetArgs) ??
         const SizedBox.shrink();
     return Padding(

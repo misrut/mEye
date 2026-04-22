@@ -1,40 +1,63 @@
 import 'package:dynamic_height_grid_view/dynamic_height_grid_view.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiCondition/MiCondition.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiCondition/MiCondition.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MiColumn extends MiStatelessWidget {
-  final Param<List, List>? children;
-  final Param<double, num>? spacing;
-  final Param<MainAxisAlignment, String>? mainAxisAlignment;
-  final Param<CrossAxisAlignment, String>? crossAxisAlignment;
-  final Param<String, String>? layoutConfig;
+  final Param<List, List> children = const Param('children');
+  final Param<double, num> spacing =
+      const Param('spacing', helper: DoubleHelper.get, defaultValue: 20);
+  final Param<MainAxisAlignment, String> mainAxisAlignment = const Param(
+      'mainAxisAlignment',
+      helper: MainAxisAlignmentHelper.get,
+      defaultValue: "start");
+  final Param<CrossAxisAlignment, String> crossAxisAlignment = const Param(
+      'crossAxisAlignment',
+      helper: CrossAxisAlignmentHelper.get,
+      defaultValue: "start");
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
+
+  static const String componentName = 'column';
+  @override
+  String get getComponentName => componentName;
 
   const MiColumn({
     super.key,
-    super.cubit,
-    super.widgetArgs,
-    super.padding,
-    super.margin,
-    super.alignment,
-    super.color,
-    super.width,
-    super.height,
-    this.children,
-    this.spacing,
-    this.mainAxisAlignment,
-    this.crossAxisAlignment,
-    this.layoutConfig,
+    required super.componentConfig,
   });
+
+  const MiColumn.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   List<Widget> resolveChildren() {
     List<Widget> finalChildren = [];
-    for (var child in resolveParam((children)) ?? []) {
-      if (child != null && child is Widget) {
+    for (int i = 0; i < (resolveParam((children)) ?? []).length; i++) {
+      dynamic child = resolveParam((children))?[i];
+      if (child is Map) {
+        Widget? builtChild = buildComponent(resolve(child));
+        Map<String, dynamic>? resolvedChild = resolve(child);
+        if (builtChild != null && resolvedChild != null) {
+          if (resolvedChild['flexible'] == true) {
+            finalChildren.add(Flexible(
+              flex: resolvedChild['flex'] ?? 1, 
+              child: builtChild,
+            ));
+          } else if (resolve(child)['expanded'] == true) {
+            finalChildren.add(Expanded(
+              flex: resolve(child)['flex'] ?? 1,
+              child: builtChild,
+            ));
+          } else {
+            finalChildren.add(builtChild);
+          }
+        }
+      } else if (child is Widget) {
         if (child is MiCondition && child.isNull) {
           continue;
         }
@@ -44,15 +67,31 @@ class MiColumn extends MiStatelessWidget {
     return finalChildren;
   }
 
+  Widget? processChild(dynamic child, double? spacing) {
+    if (child is Widget) {
+      return Padding(
+        padding: EdgeInsets.only(bottom: spacing ?? 20),
+        child: child,
+      );
+    }
+    return null;
+  }
+
   List<Widget>? applyPadding(List? children, double? spacing) {
-    return children
-        ?.map((e) => (e is Widget)
-            ? Padding(
-                padding: EdgeInsets.only(bottom: spacing ?? 20),
-                child: e,
-              )
-            : const SizedBox.shrink())
-        .toList();
+    List<Widget> finalChildren = [];
+    if (children != null && children.isNotEmpty) {
+      for (int i = 0; i < children.length - 1; i++) {
+        Widget? processedChild = processChild(resolve(children[i]), spacing);
+        if (processedChild != null) {
+          finalChildren.add(processedChild);
+        }
+      }
+      Widget? processedChild = processChild(resolve(children.last), 0);
+      if (processedChild != null) {
+        finalChildren.add(processedChild);
+      }
+    }
+    return finalChildren;
   }
 
   @override
@@ -66,22 +105,10 @@ class MiColumn extends MiStatelessWidget {
           return SizedBox(
             width: constraints.maxWidth,
             child: Column(
-              mainAxisAlignment: resolveParam(
-                    Param(
-                      mainAxisAlignment?.value,
-                      MainAxisAlignmentHelper.get,
-                      mainAxisAlignment?.defaultValue,
-                    ),
-                  ) ??
-                  MainAxisAlignment.start,
-              crossAxisAlignment: resolveParam(
-                    Param(
-                      crossAxisAlignment?.value,
-                      CrossAxisAlignmentHelper.get,
-                      crossAxisAlignment?.defaultValue,
-                    ),
-                  ) ??
-                  CrossAxisAlignment.start,
+              mainAxisAlignment:
+                  resolveParam(mainAxisAlignment) ?? MainAxisAlignment.start,
+              crossAxisAlignment:
+                  resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
               children: applyPadding(
                     resolveChildren(),
                     resolveParam(spacing),
@@ -98,14 +125,8 @@ class MiColumn extends MiStatelessWidget {
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: resolveParam(spacing) ?? 20,
           crossAxisSpacing: resolveParam(spacing) ?? 20,
-          rowCrossAxisAlignment: resolveParam(
-                Param(
-                  crossAxisAlignment?.value,
-                  CrossAxisAlignmentHelper.get,
-                  crossAxisAlignment?.defaultValue,
-                ),
-              ) ??
-              CrossAxisAlignment.start,
+          rowCrossAxisAlignment:
+              resolveParam(crossAxisAlignment) ?? CrossAxisAlignment.start,
           builder: (context, index) {
             return resolvedList[index];
           },

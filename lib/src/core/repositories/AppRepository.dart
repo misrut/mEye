@@ -1,22 +1,41 @@
 import 'dart:async';
 
-import 'package:misrut_core/misrut_core.dart';
+import 'package:flutter/material.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class AppRepository {
   final APIRepository _apiRepository;
   final _controller = StreamController<AppStatus>.broadcast();
-  final Future<Map?> Function(APIRepository apiRepository) _getAppConfig;
-  Map? _appConfig;
-
   AppStatus status = AppStatus.uninitialized;
+
+  Map? _appConfig;
+  MiFactory miFactory;
+  Map<String, MiAction> customActions;
+  Widget? loadingWidget;
+  Widget? pageLoadingWidget;
+
   Stream<AppStatus> get statusStream => _controller.stream;
+
+  final Future<Map?> Function(APIRepository apiRepository) _getAppConfig;
 
   AppRepository({
     required APIRepository apiRepository,
     required Future<Map?> Function(APIRepository apiRepository) getAppConfig,
+    Map<String, IMiWidgetBuilder> customComponents = const {},
+    Map<String, Widget Function(ComponentConfig)> newBuilders = const {},
+    this.customActions = const {},
+    this.loadingWidget,
+    this.pageLoadingWidget,
   })  : _appConfig = null,
         _getAppConfig = getAppConfig,
-        _apiRepository = apiRepository;
+        _apiRepository = apiRepository,
+        miFactory = MiFactory.custom(
+          additionalBuilders: customComponents,
+          additionalNewBuilders: newBuilders,
+        );
 
   Map? get appConfig => _appConfig;
 

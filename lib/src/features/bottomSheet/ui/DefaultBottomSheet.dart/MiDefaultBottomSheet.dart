@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiDefaultBottomSheet extends IMiBottomSheet {
   const MiDefaultBottomSheet({
@@ -31,17 +31,18 @@ class MiDefaultBottomSheet extends IMiBottomSheet {
     String? alignment,
     Map? childComponent,
   }) : super(
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          childComponent: Param(childComponent),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          childComponent: ParamDeprecated(childComponent),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    return cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ?? const SizedBox.shrink();
+    return cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ??
+        const SizedBox.shrink();
   }
 }

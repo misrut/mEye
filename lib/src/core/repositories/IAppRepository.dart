@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:misrut_core/misrut_core.dart';
+import 'package:meye/meye.dart';
 
 abstract class AppRepository {
   final APIRepository apiRepository;

@@ -1,53 +1,166 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImageWithDialog.dart';
+import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
 class MiSmallCard extends MiStatelessWidget {
-  final Param<Widget, dynamic>? line1;
-  final Param<Widget, dynamic>? line2;
-  final Param<Widget, dynamic>? line3;
-  final Param<Widget, dynamic>? line4;
-  final Param<Widget, Map>? button1;
-  final Param<Widget, Map>? button2;
-  final Param<dynamic, String>? action;
-  final Param<dynamic, String>? image;
-  final Param<double, num>? borderRadius;
-  final Param<double, num>? borderWidth;
-  final Param<Color, String>? borderColor;
+  final Param<dynamic, dynamic> line1 = const Param('line1');
+  final Param<dynamic, dynamic> line2 = const Param('line2');
+  final Param<dynamic, dynamic> line3 = const Param('line3');
+  final Param<dynamic, dynamic> line4 = const Param('line4');
+  final Param<Widget, Map> button1 =
+      const Param('button1', requiresBuild: true);
+  final Param<Widget, Map> button2 =
+      const Param('button2', requiresBuild: true);
+  final Param<dynamic, dynamic> action = const Param('actionName');
+  final Param<dynamic, dynamic> image = const Param('image');
+  final Param<double, num> borderRadius =
+      const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<double, num> borderWidth =
+      const Param('borderWidth', helper: DoubleHelper.get);
+  final Param<Color, String> borderColor = const Param('borderColor');
+  final Param<Widget, Map> leadingButton =
+      const Param('leadingButton', requiresBuild: true);
+
+  static const componentName = 'smallCard';
+
+  @override
+  String get getComponentName => MiSmallCard.componentName;
 
   const MiSmallCard({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.line1,
-    required this.line2,
-    required this.line3,
-    required this.line4,
-    required this.button1,
-    required this.button2,
-    required this.action,
-    required this.image,
-    required this.borderRadius,
-    required this.borderWidth,
-    required this.borderColor,
+    required super.componentConfig,
   });
+
+  const MiSmallCard.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
+
+  MiSmallCard.internal({
+    super.key,
+    MiCubit? cubit,
+    Map? widgetArgs,
+    dynamic line1,
+    dynamic line2,
+    dynamic line3,
+    dynamic line4,
+    dynamic button1,
+    dynamic button2,
+    dynamic action,
+    String? image,
+    double? borderRadius,
+    double? borderWidth,
+    String? borderColor,
+    dynamic leadingButton,
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              'line1': line1,
+              'line2': line2,
+              'line3': line3,
+              'line4': line4,
+              'button1': button1,
+              'button2': button2,
+              'action': action,
+              'image': image,
+              'borderRadius': borderRadius,
+              'borderWidth': borderWidth,
+              'borderColor': borderColor,
+              'leadingButton': leadingButton,
+            },
+          ),
+        );
+
+  Widget? processLine({
+    required dynamic line,
+    required Map lineDefault,
+  }) {
+    if (line != null) {
+      List newLine = [];
+      if (line is List) {
+        newLine = line.map((item) {
+          return IMiWidgetBuilder.applyDefault(
+                item: item,
+                componentName: MiText.componentName,
+                defaults: lineDefault,
+              ) ??
+              item;
+        }).toList();
+      } else {
+        newLine = [
+          IMiWidgetBuilder.applyDefault(
+                item: line,
+                componentName: MiText.componentName,
+                defaults: lineDefault,
+              ) ??
+              line
+        ];
+      }
+      // newLine = newLine
+      //     .map((e) => buildComponent(e, widgetArgs))
+      //     .whereType<Widget>()
+      //     .toList();
+      // newLine = newLine.map((e) => Flexible(child: e)).toList();
+      return MiRow.builder(
+        componentConfig.copyWith(
+          config: {
+            'children': newLine,
+            'flexibleChildren': true,
+            'spacing': 12,
+            'runSpacing': 2,
+          },
+        ),
+      );
+    }
+    return null;
+  }
+
+  final Map _line1TextDefault = const {
+    'size': 16,
+    'weight': 600,
+    'color': 't1',
+    'maxLines': 2,
+  };
+
+  final Map _line2TextDefault = const {
+    'size': 15,
+    'weight': 400,
+    'color': 't4',
+    'maxLines': 2,
+  };
+
+  final Map _line3TextDefault = const {
+    'size': 14,
+    'weight': 300,
+    'color': 't4',
+    'maxLines': 1,
+  };
+
+  final Map _line4TextDefault = const {
+    'size': 15,
+    'weight': 500,
+    'color': 't1',
+  };
 
   @override
   Widget buildWidget(BuildContext context) {
     return StreamBuilder(
       stream: cubit?.stream,
       builder: (context, snapshot) {
-        Widget? resolvedLine1 = resolveParam(line1);
-        Widget? resolvedLine2 = resolveParam(line2);
-        Widget? resolvedLine3 = resolveParam(line3);
-        Widget? resolvedLine4 = resolveParam(line4);
+        Widget? resolvedLine1 = processLine(
+            line: resolveParam(line1), lineDefault: _line1TextDefault);
+        Widget? resolvedLine2 = processLine(
+            line: resolveParam(line2), lineDefault: _line2TextDefault);
+        Widget? resolvedLine3 = processLine(
+            line: resolveParam(line3), lineDefault: _line3TextDefault);
+        Widget? resolvedLine4 = processLine(
+            line: resolveParam(line4), lineDefault: _line4TextDefault);
         Widget? resolvedButton1 = resolveParam(button1);
         Widget? resolvedButton2 = resolveParam(button2);
         List resolvedImage = [];
@@ -62,15 +175,17 @@ class MiSmallCard extends MiStatelessWidget {
         if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
           resolvedBorderColor = resolveColor('primary');
         }
+        Widget? resolvedLeadingButton = resolveParam(leadingButton);
         // if (resolvedBorderColor != null && resolvedBorderWidth == 0) {
         //   resolvedBorderWidth = 1;
         // }
         return LayoutBuilder(
           builder: (context, constraints) {
+            var resolvedAction = resolveParam(action);
             return GestureDetector(
               onTap: () {
                 cubit?.invokeAction(
-                  action: resolveParam(action),
+                  action: resolvedAction,
                   widgetArgs: widgetArgs,
                 );
               },
@@ -116,7 +231,12 @@ class MiSmallCard extends MiStatelessWidget {
                           ),
                         ),
                       ),
-                    Flexible(
+                    if (resolvedLeadingButton != null && resolvedImage.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: resolvedLeadingButton,
+                      ),
+                    Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Column(
@@ -165,7 +285,11 @@ class MiSmallCard extends MiStatelessWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         if (resolvedButton1 != null)
-                                          resolvedButton1,
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.only(left: 12),
+                                            child: resolvedButton1,
+                                          ),
                                         if (resolvedButton2 != null)
                                           Padding(
                                             padding:
@@ -193,37 +317,3 @@ class MiSmallCard extends MiStatelessWidget {
     );
   }
 }
-
-  // factory MismallCard.fromComponent({
-  //   required MiCubit cubit,
-  //   required Map widgetArgs,
-  //   required Map component,
-  //   required Param<Widget, dynamic>? line1,
-  //   required Param<Widget, dynamic>? line2,
-  //   required Param<Widget, dynamic>? line3,
-  //   required Param<Widget, dynamic>? line4,
-  //   required Param<Widget, Map>? button1,
-  //   required Param<Widget, Map>? button2,
-  // }) {
-  //   return MismallCard(
-  //     cubit: cubit,
-  //     widgetArgs: widgetArgs,
-  //     color: Param.nullable<Color, String>(
-  //         component['color'], cubit.themeRepository.helper.get),
-  //     width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-  //     padding: Param.nullable<EdgeInsets, List>(
-  //         component['padding'], EdgeInsetsHelper.get),
-  //     margin: Param.nullable<EdgeInsets, List>(
-  //         component['margin'], EdgeInsetsHelper.get),
-  //     alignment: Param.nullable<Alignment, String>(
-  //         component['alignment'], AlignmentHelper.get),
-  //     height:
-  //         Param.nullable<double, num>(component['height'], DoubleHelper.get),
-  //     line1: line1,
-  //     line2: line2,
-  //     line3: line3,
-  //     line4: line4,
-  //     button1: button1,
-  //     button2: button2,
-  //   );
-  // }

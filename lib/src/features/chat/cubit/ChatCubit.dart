@@ -3,44 +3,44 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/exception/DoNothingException.dart';
-import 'package:misrut_core/src/core/exception/ValidationException.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/chat/actions/ClearSuggestions.dart';
-import 'package:misrut_core/src/features/chat/actions/AddMessage.dart';
-import 'package:misrut_core/src/features/chat/actions/ClearTextField.dart';
-import 'package:misrut_core/src/features/chat/actions/InFlow.dart';
-import 'package:misrut_core/src/features/chat/actions/SelectSuggestion.dart';
-import 'package:misrut_core/src/features/chat/actions/SetSuggestions.dart';
-import 'package:misrut_core/src/features/chat/actions/SetTextField.dart';
-import 'package:misrut_core/src/features/chat/actions/UpdateInactiveIndex.dart';
-import 'package:misrut_core/src/features/chat/ui/ChatHeader/ChatHeaderBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/ChatPageLayout/ChatPageLayoutBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/Message/MessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
-import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
-import 'package:misrut_core/src/features/notification/MiNotification.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/actions/ApiCallAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/exception/DoNothingException.dart';
+import 'package:meye/src/core/exception/ValidationException.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/chat/actions/ClearSuggestions.dart';
+import 'package:meye/src/features/chat/actions/AddMessage.dart';
+import 'package:meye/src/features/chat/actions/ClearTextField.dart';
+import 'package:meye/src/features/chat/actions/InFlow.dart';
+import 'package:meye/src/features/chat/actions/SelectSuggestion.dart';
+import 'package:meye/src/features/chat/actions/SetSuggestions.dart';
+import 'package:meye/src/features/chat/actions/SetTextField.dart';
+import 'package:meye/src/features/chat/actions/UpdateInactiveIndex.dart';
+import 'package:meye/src/features/chat/ui/ChatHeader/ChatHeaderBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ImageUploadMessage/ImageUploadMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/Message/Message.dart';
+import 'package:meye/src/features/chat/ui/messages/Message/MessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
+import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
+import 'package:meye/src/features/location/actions/CaptureLocationAction.dart';
+import 'package:meye/src/features/notification/MiNotification.dart';
 import 'package:universal_html/html.dart' as html;
 
 part 'ChatState.dart';
@@ -114,7 +114,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   @override
   Map<String, IMiWidgetBuilder>? getAdditionalBuilders() {
     Map<String, IMiWidgetBuilder>? additionalBuilders = {
-      ChatPageLayoutBuilder.componentName: const ChatPageLayoutBuilder(),
+      // ChatPageLayoutBuilder.componentName: const ChatPageLayoutBuilder(),
       ChatHeaderBuilder.componentName: const ChatHeaderBuilder(),
       MessageBuilder.componentName: const MessageBuilder(),
       ChatMessageCardListBuilder.componentName:
@@ -136,6 +136,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       CollapsibleGroupMessageBuilder.componentName:
           const CollapsibleGroupMessageBuilder(),
       LargeCardChatBuilder.componentName: const LargeCardChatBuilder(),
+      ImageUploadMessageBuilder.componentName:
+          const ImageUploadMessageBuilder(),
     };
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
@@ -156,6 +158,8 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         return;
       }
     }
+    //TODO: Figure out logic to check if loading msg is actually loading msg is always
+    await removeLastLoadingMessage();
     await invokeAction(action: defaultErrorAction, widgetArgs: null);
   }
 
@@ -166,7 +170,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
         messages: [],
         data: Map.from(state.pageArgs)) as T);
     updateData(key: "\${_MESSAGES}", value: [], widgetArgs: {});
-    updateData(key: inactiveIndexKey, value: 0, widgetArgs: {});
+    updateData(key: inactiveIndexKey, value: -1, widgetArgs: {});
     seenOffset = 0;
     // updateData(key: seenOffsetKey, value: 0.toDouble(), widgetArgs: {});
     updateData(key: "\${$textFieldPropsKey}", value: {
@@ -545,8 +549,18 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
     );
   }
 
-  FutureOr<void> handleTextInput() async {
+  FutureOr<void> handleTextInput(
+      {String? imageStorageKey, Map? widgetArgs}) async {
     String inputText = chatController.text;
+
+    // Use provided key or fallback to default
+    String storageKey = imageStorageKey ?? "\${CHAT_UPLOADED_IMAGES}";
+    // Use provided widgetArgs or null (null means global scope)
+    Map? storageWidgetArgs = widgetArgs;
+
+    // Get current images BEFORE clearing - use same widgetArgs as storage
+    List images = getData(key: storageKey, widgetArgs: storageWidgetArgs) ?? [];
+
     String? textFieldNextAction =
         getData(key: "\${$textFieldPropsKey.nextAction}", widgetArgs: {});
     if (textFieldNextAction == null) {
@@ -575,6 +589,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
                 "component": "message",
                 "text": inputText,
                 "sentByClient": true,
+                "images": images,
               }
             },
             {
@@ -584,16 +599,25 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
                 "text": resolvedValidationMessage,
               }
             },
+            {
+              "actionType": "updateData",
+              "key": storageKey,
+              "value": [],
+            },
           ],
-          widgetArgs: {},
+          widgetArgs: storageWidgetArgs ?? {},
         );
         return;
       }
     }
     String textFieldValueKey =
         getData(key: "\${$textFieldPropsKey.value}", widgetArgs: {});
+
+    // Clear text field first
     chatController.clear();
     focusNode.unfocus();
+
+    // Send message with images, then clear storage after message is sent
     invokeAction(
       action: [
         {
@@ -613,16 +637,22 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
             "component": "message",
             "text": inputText,
             "sentByClient": true,
+            "images": images,
           }
+        },
+        {
+          "actionType": "updateData",
+          "key": storageKey,
+          "value": [],
         },
         textFieldNextAction,
       ],
-      widgetArgs: {},
+      widgetArgs: storageWidgetArgs ?? {},
     );
   }
 
   int getInactiveIndex() {
-    return (getData(key: inactiveIndexKey, widgetArgs: {}) ?? 0);
+    return (getData(key: inactiveIndexKey, widgetArgs: {}) ?? -1);
   }
 
   @override

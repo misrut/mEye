@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiTimePicker extends MiStatelessWidget {
-  final Param<String, String>? format;
-  final Param<String, String>? label;
-  final Param<String, String>? labelBehavior;
-  final Param<double, num>? fontSize;
-  final Param<String, String>? value;
-  final Param<String, String>? valueType;
-  final Param<TextInputType, String>? keyboardType;
-  final Param<Color, String>? fillColor;
-  final Param<bool, bool>? roundBorders;
-  final Param<double, num>? borderRadius;
-  final Param<Color, String>? borderColor;
-  final Param<Color, String>? focusBorderColor;
-  final Param<bool, bool>? isRequired;
-  final Param<String, String>? validationRegex;
-  final Param<String, String>? validationMessage;
-  final Param<bool, bool>? enabled;
-  final Param? onChangedAction;
+class MiTimePicker extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? format;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>? labelBehavior;
+  final ParamDeprecated<double, num>? fontSize;
+  final ParamDeprecated<String, String>? value;
+  final ParamDeprecated<String, String>? valueType;
+  final ParamDeprecated<TextInputType, String>? keyboardType;
+  final ParamDeprecated<Color, String>? fillColor;
+  final ParamDeprecated<bool, bool>? roundBorders;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<Color, String>? focusBorderColor;
+  final ParamDeprecated<bool, bool>? isRequired;
+  final ParamDeprecated<String, String>? validationRegex;
+  final ParamDeprecated<String, String>? validationMessage;
+  final ParamDeprecated<bool, bool>? enabled;
+  final ParamDeprecated? onChangedAction;
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;

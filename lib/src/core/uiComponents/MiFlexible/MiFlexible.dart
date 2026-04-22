@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiFlexible extends MiStatelessWidget {
-  final Param<Widget, Map>? child;
-  final Param<int, int>? flex;
+class MiFlexible extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Widget, Map>? child;
+  final ParamDeprecated<int, int>? flex;
 
   const MiFlexible({
     super.key,
@@ -35,19 +35,24 @@ class MiFlexible extends MiStatelessWidget {
     String? alignment,
     String? child,
     num? flex,
-  })  : child = Param(child),
-        flex = Param(flex),
+  })  : child = ParamDeprecated(child),
+        flex = ParamDeprecated(flex),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
+    return build(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Flexible(
       flex: resolveParam(flex) ?? 1,
       child: resolveParam(child)!,

@@ -11,7 +11,7 @@ class AppState extends Equatable {
     this.globalData = const {},
     this.appConfig,
     this.appStatus = AppStatus.uninitialized,
-    this.authStatus,
+    this.authStatus = AuthStatus.uninitialized,
     this.locationStatus,
   }) : super();
 

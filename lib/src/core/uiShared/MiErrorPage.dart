@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
 
 class MiErrorPage extends StatelessWidget {
   final void Function()? refresh;

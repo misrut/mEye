@@ -1,53 +1,46 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
 
+// Step 1.1: Update imports for the new pattern
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiGroupCard/MiGroupCard.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+
+// The MiGroupCardList class is updated to extend MiStatelessWidget.
 class MiGroupCardList extends MiStatelessWidget {
-  final Param<List, String>? listKey;
-  final Param<List, String>? innerListKey;
-  final Param<double, num>? spacing;
-  final Param<double, num>? innerSpacing;
-  final Param<bool, bool>? searchable;
-  final Param<String, String>? title;
-  final Param<String, String>? titleColor;
-  final Param<double, num>? titleSize;
-  final Param<List, List>? buttons;
-  final MiFactory? miFactory;
-  final Param<Map, Map>? childComponent;
+  // Step 1.2: Update class properties to the new non-nullable Param pattern.
+  final Param<List, String> listKey = const Param('listKey');
+  final Param<String, String> innerListKey = const Param('innerListKey');
+  final Param<double, num> spacing = const Param('spacing');
+  final Param<double, num> innerSpacing = const Param('innerSpacing');
+  final Param<bool, bool> searchable = const Param('searchable');
+  final Param<String, String> title = const Param('title');
+  final Param<String, String> titleColor = const Param('titleColor');
+  final Param<double, num> titleSize = const Param('titleSize');
+  final Param<List, List> buttons = const Param('buttons');
+  final Param<Map, Map> childComponent = const Param('childComponent');
 
+  // Step 1.3: Add static componentName and its getter.
+  static const String componentName = 'groupCardList';
+
+  @override
+  String get getComponentName => componentName;
+
+  // Step 1.4: Update constructors to the new pattern.
   const MiGroupCardList({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.listKey,
-    required this.innerListKey,
-    required this.spacing,
-    required this.innerSpacing,
-    required this.searchable,
-    required this.title,
-    required this.titleColor,
-    required this.titleSize,
-    required this.buttons,
-    required this.miFactory,
-    required this.childComponent,
+    required super.componentConfig,
   });
+
+  const MiGroupCardList.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiGroupCardList.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -63,66 +56,85 @@ class MiGroupCardList extends MiStatelessWidget {
     String? titleColor,
     num? titleSize,
     List? buttons,
-    MiFactory? miFactory,
     Map? childComponent,
-  })  : listKey = Param(listKey),
-        innerListKey = Param(innerListKey),
-        spacing = Param(spacing, DoubleHelper.get),
-        innerSpacing = Param(innerSpacing, DoubleHelper.get),
-        searchable = Param(searchable),
-        title = Param(title),
-        titleColor = Param(titleColor),
-        titleSize = Param(titleSize, DoubleHelper.get),
-        buttons = Param(buttons),
-        miFactory = cubit?.miFactory,
-        childComponent = Param(childComponent),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              'color': color,
+              'width': width,
+              'height': height,
+              'padding': padding,
+              'margin': margin,
+              'alignment': alignment,
+              'listKey': listKey,
+              'innerListKey': innerListKey,
+              'spacing': spacing,
+              'innerSpacing': innerSpacing,
+              'searchable': searchable,
+              'title': title,
+              'titleColor': titleColor,
+              'titleSize': titleSize,
+              'buttons': buttons,
+              'childComponent': childComponent,
+            },
+          ),
         );
 
+  // Step 1.6: Update the buildWidget method.
   @override
   Widget buildWidget(BuildContext context) {
-    if (listKey == null || miFactory == null) {
+    final resolvedList = resolveParam(listKey);
+    // The check for the required 'listKey' is updated.
+    if (resolvedList == null) {
       return const SizedBox.shrink();
     }
-    var resolvedSpacing = resolveParam(spacing) ?? 16;
+    final resolvedSpacing = resolveParam(spacing) ?? 16;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         return SizedBox(
           height: MediaQuery.of(context).size.height,
+          // The cubit is now accessed from componentConfig.
           child: StreamBuilder(
-            stream: cubit?.stream,
+            stream: componentConfig.cubit?.stream,
             builder: (context, snapshot) {
               return ListView.builder(
                 physics: const ClampingScrollPhysics(),
-                itemCount: (resolveParam(listKey) ?? []).length,
+                itemCount: resolvedList.length,
                 itemBuilder: (context, index) {
+                  // The search logic remains the same.
                   if (resolveParam(searchable) == true &&
-                      resolveParam(listKey)?[index]?['match'] == false) {
+                      resolvedList[index]?['match'] == false) {
                     return const SizedBox.shrink();
                   }
-                  Map newWidgetArgs =
-                      DataUtil.updateWidgetArgs(
-                          widgetArgs, [listKey?.value, '\${[$index]}']);
+
+                  // widgetArgs and the raw listKey string are retrieved from the new sources.
+                  final Map newWidgetArgs = DataUtil.updateWidgetArgs(
+                      componentConfig.widgetArgs,
+                      [getRawValue(listKey)!, '\${[$index]}']);
+
                   return Padding(
                     padding: EdgeInsets.only(bottom: resolvedSpacing),
-                    child: MiGroupCard(
-                      cubit: cubit,
+                    // Instantiate the child MiGroupCard using its .internal constructor,
+                    // passing resolved values from this component's props.
+                    // Params that depend on the list item data are resolved using newWidgetArgs.
+                    child: MiGroupCard.internal(
+                      cubit: componentConfig.cubit,
                       widgetArgs: newWidgetArgs,
-                      listKey: innerListKey,
-                      spacing: innerSpacing,
-                      searchable: searchable,
-                      title: title,
-                      titleColor: titleColor,
-                      titleSize: titleSize,
-                      buttons: buttons,
-                      miFactory: miFactory,
-                      childComponent: childComponent,
+                      listKey:
+                          resolveParam(innerListKey, widgetArgs: newWidgetArgs),
+                      spacing: resolveParam(innerSpacing),
+                      searchable: resolveParam(searchable),
+                      title: resolveParam(title, widgetArgs: newWidgetArgs),
+                      titleColor:
+                          resolveParam(titleColor, widgetArgs: newWidgetArgs),
+                      titleSize:
+                          resolveParam(titleSize, widgetArgs: newWidgetArgs),
+                      buttons: resolveParam(buttons, widgetArgs: newWidgetArgs),
+                      childComponent: resolveParam(childComponent,
+                          widgetArgs: newWidgetArgs),
                     ),
                   );
                 },

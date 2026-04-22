@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 import 'SmallCardChat.dart';
 
 class SmallCardMessage extends ChatMessageCardList {
-  final Param<String, String>? line1;
-  final Param<String, String>? line2;
-  final Param<String, String>? line3;
-  final Param? action;
+  final ParamDeprecated<String, String>? line1;
+  final ParamDeprecated<String, String>? line2;
+  final ParamDeprecated<String, String>? line3;
+  final ParamDeprecated? action;
 
   @override
   const SmallCardMessage({
@@ -23,6 +23,7 @@ class SmallCardMessage extends ChatMessageCardList {
     required super.height,
     required super.index,
     required super.text,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,

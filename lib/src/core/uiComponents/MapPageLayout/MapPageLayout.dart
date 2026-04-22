@@ -1,36 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
-import 'package:misrut_core/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MapPageLayout/cubit/MapCubit.dart';
+import 'package:meye/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class MapPageLayout extends PageLayout {
-  final Param<Widget, Map>? bottomSheet;
-  final Param<Widget, Map>? sideSheet;
-  final Param<Widget, Map>? headerLeadingButton;
-  final Param<List, List>? onMapCreated;
-  final Param<Map, Map>? orderData;
+  final Param<Widget, Map> bottomSheet =
+      const Param('bottomSheet', requiresBuild: true);
+  final Param<Widget, Map> sideSheet =
+      const Param('sideSheet', requiresBuild: true);
+  final Param<Widget, Map> headerLeadingButton =
+      const Param('headerLeadingButton', requiresBuild: true);
+  final Param<List, List> onMapCreated = const Param('onMapCreated');
+  final Param<Map, Map> orderData = const Param('orderData');
+
+  static const String componentName = 'mapPageLayout';
+  static const String typeValue = 'map';
+  @override
+  String get getComponentName => componentName;
 
   const MapPageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required super.bgColor,
-    required this.bottomSheet,
-    required this.sideSheet,
-    required this.headerLeadingButton,
-    required this.onMapCreated,
-    this.orderData,
+    required super.componentConfig,
   });
+
+  const MapPageLayout.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   @override
   Widget responsiveSizedBox({required Widget child}) {
@@ -46,7 +45,7 @@ class MapPageLayout extends PageLayout {
   }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
+  Widget buildPageLayout(BuildContext context, MiState state) {
     Map? resolveOrderData = resolveParam(orderData);
     return BlocBuilder<MapCubit, MiState>(
       bloc: cubit as MapCubit,
@@ -116,7 +115,11 @@ class MapPageLayout extends PageLayout {
         return Stack(
           children: [
             Padding(
-              padding: EdgeInsets.only(bottom: constraints.maxHeight * 0.5),
+              padding: EdgeInsets.only(
+                  bottom:
+                      resolveParam(bottomSheet, widgetArgs: widgetArgs) != null
+                          ? constraints.maxHeight * 0.5
+                          : 0),
               child: Stack(
                 children: [
                   _buildMap(state),
@@ -132,7 +135,7 @@ class MapPageLayout extends PageLayout {
                 const SizedBox.shrink()
           ],
         );
-      }
+      },
     );
   }
 
@@ -270,9 +273,10 @@ class MapPageLayout extends PageLayout {
             .cast<Map>();
     if (markersList.isNotEmpty) {
       for (Map marker in markersList) {
-        double? lat = resolveParam(Param(marker['lat']));
-        double? long = resolveParam(Param(marker['long']));
-        String id = resolveParam(Param(marker['name']));
+        double? lat = resolve(marker['lat']);
+        double? long = resolve(marker['long']);
+        String id = resolve(marker['name']);
+        double? markerHue = (resolve(marker['hue']));
         if (lat != null && long != null) {
           markers.add(
             Marker(
@@ -283,6 +287,9 @@ class MapPageLayout extends PageLayout {
                 title: marker['info'],
               ),
               position: LatLng(lat, long),
+              icon: BitmapDescriptor.defaultMarkerWithHue(
+                markerHue ?? BitmapDescriptor.hueRed,
+              ),
             ),
           );
         }
@@ -293,10 +300,9 @@ class MapPageLayout extends PageLayout {
 
   List<LatLng> _getRoute(MiState state) {
     List<LatLng> route = [];
-    dynamic resolvedRoute = resolveParam(Param(state.data['_ROUTE']));
+    dynamic resolvedRoute = resolve(state.data['_ROUTE']);
     if (state.data['_ROUTE'] != null) {
-      route =
-          convertWaypointsToLatLng(resolveParam(Param(resolvedRoute['route'])));
+      route = convertWaypointsToLatLng(resolve(resolvedRoute['route']));
     }
     return route;
   }

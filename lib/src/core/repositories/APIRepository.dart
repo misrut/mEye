@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:misrut_core/src/core/exception/IMiExceptionHandler.dart';
-import 'package:misrut_core/src/core/exception/MiExceptionHandler.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/core/exception/IMiExceptionHandler.dart';
+import 'package:meye/src/core/exception/MiExceptionHandler.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/repositories/IMiReportingRepository.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 class APIRepository {
   final StorageRepository _storageRepository;
@@ -14,15 +14,22 @@ class APIRepository {
   final IMiReportingRepository? _crashRepository;
   final IMiExceptionHandler _exceptionHandler;
 
-  final Map _baseUrls;
-  final String _baseUrlName;
-  final String _baseUrlApiPath;
+  final Map _apiBaseUrls;
+  final String _apiBaseUrlName;
+  final String _apiBaseUrlPath;
+  final Map _assetBaseUrls;
+  final String _assetBaseUrlName;
+  final String _assetBaseUrlPath;
+  final Map _publicBaseUrls;
+  final String _publicBaseUrlName;
+  final String _publicBaseUrlPath;
+
   final Map _extraApiDataKeyMap;
   String _token;
   final String? _tokenKey;
   final int _timeout;
 
-  Dio _dio;
+  Dio dio;
 
   APIRepository({
     required StorageRepository storageRepository,
@@ -30,9 +37,15 @@ class APIRepository {
     IMiReportingRepository? crashRepository,
     IMiExceptionHandler exceptionHandler = const MiExceptionHandler(),
     Map extraApiDataKeyMap = const {},
-    required Map baseUrls,
-    required String baseUrlName,
-    required String baseUrlApiPath,
+    required Map apiBaseUrls,
+    required String apiBaseUrlPath,
+    required String apiBaseUrlName,
+    required Map assetBaseUrls,
+    required String assetBaseUrlPath,
+    required String assetBaseUrlName,
+    required Map publicBaseUrls,
+    required String publicBaseUrlPath,
+    required String publicBaseUrlName,
     String token = '',
     String? tokenKey,
     int timeout = 30,
@@ -40,14 +53,20 @@ class APIRepository {
         _authRepository = authRepository,
         _exceptionHandler = exceptionHandler,
         _extraApiDataKeyMap = extraApiDataKeyMap,
-        _baseUrls = baseUrls,
-        _baseUrlName = baseUrlName,
-        _baseUrlApiPath = baseUrlApiPath,
+        _apiBaseUrls = apiBaseUrls,
+        _apiBaseUrlName = apiBaseUrlName,
+        _apiBaseUrlPath = apiBaseUrlPath,
+        _assetBaseUrls = assetBaseUrls,
+        _assetBaseUrlPath = assetBaseUrlPath,
+        _assetBaseUrlName = assetBaseUrlName,
+        _publicBaseUrls = publicBaseUrls,
+        _publicBaseUrlPath = publicBaseUrlPath,
+        _publicBaseUrlName = publicBaseUrlName,
         _token = token,
         _tokenKey = tokenKey,
         _timeout = timeout,
         _crashRepository = crashRepository,
-        _dio = Dio(
+        dio = Dio(
           BaseOptions(
             headers: tokenKey != null ? {tokenKey: token} : {},
             receiveTimeout: Duration(seconds: timeout),
@@ -57,12 +76,24 @@ class APIRepository {
   String get token => _token;
   Map get extraApiDataKeyMap => _extraApiDataKeyMap;
   IMiExceptionHandler get exceptionHandler => _exceptionHandler;
-  String get baseUrl => _baseUrls[_baseUrlName];
+
+  /// Exposed for subclasses that use super only (e.g. MyAPIRepository).
+  Map get apiBaseUrls => _apiBaseUrls;
+  String get apiBaseUrlName => _apiBaseUrlName;
+  IAuthRepository? get authRepository => _authRepository;
+  IMiReportingRepository? get crashRepository => _crashRepository;
+
+  String get apiBaseUrl => _apiBaseUrls[_apiBaseUrlName];
+  String get apiBaseUrlPath => _apiBaseUrlPath;
+  String get assetBaseUrl => _assetBaseUrls[_assetBaseUrlName];
+  String get assetBaseUrlPath => _assetBaseUrlPath;
+  String get publicBaseUrl => _publicBaseUrls[_publicBaseUrlName];
+  String get publicBaseUrlPath => _publicBaseUrlPath;
 
   Future<void> updateToken(String token) async {
     _token = token;
     await _storageRepository.write(key: 'TOKEN', value: _token);
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -72,7 +103,7 @@ class APIRepository {
 
   Future<void> setTokenFromStorage() async {
     _token = (await _storageRepository.get(key: 'TOKEN'))!;
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -83,7 +114,7 @@ class APIRepository {
   void clear() {
     _storageRepository.delete(key: 'TOKEN');
     _token = '';
-    _dio = Dio(
+    dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
         receiveTimeout: Duration(seconds: _timeout),
@@ -94,19 +125,19 @@ class APIRepository {
   Future<Map> post({
     String? baseUrl,
     required String path,
-    String? baseUrlName,
+    String? apiBaseUrlName,
     Map? data,
     Map? customHeaders,
     bool includeHeadersInResponse = false,
   }) async {
     try {
       if (baseUrl == null) {
-        _dio.options.baseUrl =
-            _baseUrls[baseUrlName ?? _baseUrlName] + _baseUrlApiPath;
+        dio.options.baseUrl =
+            _apiBaseUrls[apiBaseUrlName ?? _apiBaseUrlName] + _apiBaseUrlPath;
       } else {
-        _dio.options.baseUrl = baseUrl;
+        dio.options.baseUrl = baseUrl;
       }
-      Response response = await _dio.post(
+      Response response = await dio.post(
         path,
         data: data,
         options: Options(

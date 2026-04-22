@@ -1,50 +1,48 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiColumn/MiColumn.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPadding/MiPadding.dart';
-import 'package:misrut_core/src/core/uiComponents/PageLayout/PageLayout.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/IconDataHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiColumn/MiColumn.dart';
+import 'package:meye/src/core/uiComponents/PageLayout/PageLayout.dart';
 
 class DefaultPageLayout extends PageLayout {
-  final Param<Widget, Map>? header;
-  final Param<List<Widget>, List>? body;
-  final Param<double, num>? bodySpacing;
-  final Param<Widget, Map>? footer;
-  final Param<bool, bool>? canRefresh;
-  final Param<String, String>? layoutConfig;
-  final Param<List<Widget>, List>? buttons;
-  final Param<Map, Map>? floatingActionButton;
+  final Param<Widget, Map> header = const Param('header', requiresBuild: true);
+  final Param<List, List> body = const Param('body');
+  final Param<double, num> bodySpacing =
+      const Param('bodySpacing', helper: DoubleHelper.get);
+  final Param<Widget, Map> footer = const Param('footer', requiresBuild: true);
+  final Param<bool, bool> canRefresh = const Param('canRefresh');
+  final Param<String, String> layoutConfig = const Param('layoutConfig');
+  final Param<List, List> buttons = const Param('buttons', requiresBuild: true);
+  final Param<dynamic, dynamic> floatingActionButton =
+      const Param('floatingActionButton');
+  final Param<String, String> popRoute = const Param('popRoute');
+  final Param<Widget, Map> bottomBar =
+      const Param('bottomBar', requiresBuild: true);
+
+  static const String componentName = 'defaultPageLayout';
+  static const String typeValue = 'default';
+  @override
+  String get getComponentName => componentName;
 
   const DefaultPageLayout({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required super.bgColor,
-    required this.header,
-    required this.body,
-    required this.bodySpacing,
-    required this.footer,
-    required this.canRefresh,
-    required this.layoutConfig,
-    required this.buttons,
-    required this.floatingActionButton,
+    required super.componentConfig,
   });
 
+  const DefaultPageLayout.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
   DefaultPageLayout.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -59,130 +57,194 @@ class DefaultPageLayout extends PageLayout {
     bool? canRefresh,
     String? layoutConfig,
     List<Widget>? buttons,
-    Map? floatingActionButton,
-  })  : header = Param(header),
-        body = Param(body),
-        bodySpacing = Param(bodySpacing),
-        footer = Param(footer),
-        canRefresh = Param(canRefresh),
-        layoutConfig = Param(layoutConfig),
-        buttons = Param(buttons),
-        floatingActionButton = Param(floatingActionButton),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-          bgColor: Param(bgColor, cubit?.themeRepository.helper.get),
+    dynamic floatingActionButton,
+    String? popRoute,
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "bgColor": bgColor,
+              "header": header,
+              "body": body,
+              "bodySpacing": bodySpacing,
+              "footer": footer,
+              "canRefresh": canRefresh,
+              "layoutConfig": layoutConfig,
+              "buttons": buttons,
+              "floatingActionButton": floatingActionButton,
+              "popRoute": popRoute,
+            },
+          ),
         );
 
   @override
   Widget responsiveWrapper(BuildContext context, Widget page) {
     if (kIsWeb) {
-      return SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: page,
+      return scaffoldWrapper(
+        context: context,
+        body: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: page,
+        ),
       );
     }
     return page;
   }
 
   @override
-  Widget buildPageLayout(BuildContext context) {
-    if ((resolveParam(canRefresh) ?? false) && !kIsWeb) {
-      return scaffoldWrapper(
-        context: context,
-        body: LiquidPullToRefresh(
-          onRefresh: () async {
-            cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
-          },
-          color: resolveColor('accent'),
-          backgroundColor: resolveColor('white'),
-          showChildOpacityTransition: false,
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics()),
-            child: getPage(),
-          ),
+  Widget buildPageLayout(BuildContext context, MiState state) {
+    // Return early for web, since responsiveWrapper handles its scaffold
+    if (kIsWeb) {
+      return getPage();
+    }
+
+    // For mobile, determine the body widget based on canRefresh
+    final Widget bodyContent;
+    if (resolveParam(canRefresh) ?? false) {
+      bodyContent = LiquidPullToRefresh(
+        onRefresh: () async {
+          cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);
+        },
+        color: resolveColor('accent'),
+        backgroundColor: resolveColor('white'),
+        showChildOpacityTransition: false,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics()),
+          child: getPage(),
         ),
       );
-    }
-    if (!kIsWeb) {
-      return SingleChildScrollView(
+    } else {
+      bodyContent = SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: getPage(),
       );
     }
-    return getPage();
+
+    // Now, wrap the determined body in the Scaffold for ALL mobile cases
+    return PopScope(
+      onPopInvokedWithResult: (bool didPop, dynamic result) {
+        if (didPop && resolveParam(popRoute) != null) {
+          GoRouter.of(context).go(resolveParam(popRoute)!);
+        }
+      },
+      child: scaffoldWrapper(
+        context: context,
+        body: bodyContent,
+      ),
+    );
   }
 
   Widget scaffoldWrapper({
     required BuildContext context,
     required Widget body,
   }) {
-    Map? floatingActionButton = resolveParam(this.floatingActionButton);
-    dynamic floatingActionButtonAction =
-        resolve(floatingActionButton?['actionName']);
+    dynamic floatingActionButtons = resolveParam(floatingActionButton);
+
+    List floatingActionButtonList = [];
+    if (floatingActionButtons is Map) {
+      floatingActionButtonList.add(floatingActionButtons);
+    } else if (floatingActionButtons is List) {
+      floatingActionButtonList = floatingActionButtons;
+    }
+
+    final DrawerRepository? drawerRepository =
+        context.read<DrawerRepository?>();
+    final Widget? drawer = drawerRepository?.getDrawer(cubit!);
     return Scaffold(
-      backgroundColor: resolveColor('bgColor'),
-      floatingActionButton: floatingActionButton == null
+      key: Key(resolve(this.body).hashCode.toString()),
+      backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
+      drawer: drawer,
+      floatingActionButton: floatingActionButtons == null
           ? null
-          : FloatingActionButton(
-              onPressed: floatingActionButtonAction == null
-                  ? null
-                  : () {
-                      cubit?.invokeAction(
-                          action: floatingActionButtonAction,
-                          widgetArgs: widgetArgs);
-                    },
-              backgroundColor: resolveColor(
-                  resolve(floatingActionButton['color']) ?? 'primary'),
-              shape: const CircleBorder(),
-              child: Icon(
-                IconDataHelper.get(resolve(floatingActionButton['icon'])),
-                size: resolve(floatingActionButton['size']) ?? 28,
-              ),
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                for (var floatingActionButton in floatingActionButtonList)
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Builder(builder: (context) {
+                      dynamic floatingActionButtonAction =
+                          resolve(floatingActionButton?['actionName']);
+                      return FloatingActionButton(
+                        heroTag: UniqueKey(),
+                        onPressed: floatingActionButtonAction == null
+                            ? null
+                            : () {
+                                cubit?.invokeAction(
+                                    action: floatingActionButtonAction,
+                                    widgetArgs: widgetArgs);
+                              },
+                        backgroundColor: resolveColor(
+                            resolve(floatingActionButton['color']) ??
+                                'primary'),
+                        shape: const CircleBorder(),
+                        child: Icon(
+                          IconDataHelper.get(
+                              resolve(floatingActionButton['icon'])),
+                          size: resolve(floatingActionButton['size']) ?? 28,
+                          color: resolveColor(
+                              floatingActionButton['onSurfaceColor'] ??
+                                  'onPrimary'),
+                        ),
+                      );
+                    }),
+                  ),
+              ],
             ),
       body: body,
+      bottomNavigationBar: _buildBottomBar(),
     );
   }
 
+  Widget? _buildBottomBar() {
+    if (resolveParam(bottomBar) == null) return null;
+    return resolveParam(bottomBar);
+  }
+
   Widget getPage() {
-    return Column(
-      children: [
-        resolveParam(header) ?? const SizedBox.shrink(),
-        const SizedBox(height: 8),
-        if (body != null)
-          MiPadding(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            padding: padding ?? const Param([20, 0], EdgeInsetsHelper.get),
-            child: Param(
-              Column(
+    return Builder(builder: (context) {
+      cubit?.updateContext(context: context);
+      return Column(
+        children: [
+          if (resolveParam(header) != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
+              child: resolveParam(header)!,
+            ),
+          const SizedBox(height: 8),
+          if (resolveParam(body) != null)
+            Padding(
+              padding: resolveParam(padding) ??
+                  const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  MiColumn(
-                    cubit: cubit,
-                    children: body,
-                    spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
-                    layoutConfig: layoutConfig ?? const Param('3-1'),
-                  ),
+                  MiColumn.builder(componentConfig.copyWith(
+                    config: {
+                      "children": resolveParam(body),
+                      "spacing": resolveParam(bodySpacing) ?? 20,
+                      "layoutConfig": resolveParam(layoutConfig) ?? '3-1',
+                    },
+                  )),
                   SizedBox(height: resolveParam(bodySpacing) ?? 20),
-                  MiColumn(
-                    cubit: cubit,
-                    children: buttons,
-                    spacing: bodySpacing ?? const Param(20, DoubleHelper.get),
-                    layoutConfig: layoutConfig ?? const Param('1'),
+                  Column(
+                    children: (resolveParam(buttons))?.cast<Widget>() ?? [],
                   ),
                 ],
               ),
             ),
-          ),
-        const SizedBox(height: 16),
-      ],
-    );
+          const SizedBox(height: 16),
+        ],
+      );
+    });
   }
 }

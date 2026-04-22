@@ -1,5 +1,5 @@
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class ListOfMapManipulatorAction extends MiAction {
   static const String actionType = 'manipulateListOfMap';
@@ -13,13 +13,14 @@ class ListOfMapManipulatorAction extends MiAction {
     Map action,
     Map data,
   ) async {
-    List<Map>? list = (getValue(
-      key: action['listKey'],
-      data: data,
-      widgetArgs: widgetArgs,
-      cubit: cubit,
-    ) as List?)
-        ?.cast<Map>();
+    List<Map>? list = List.from((getValue(
+          key: action['listKey'],
+          data: data,
+          widgetArgs: widgetArgs,
+          cubit: cubit,
+        ) as List?)
+            ?.cast<Map>() ??
+        []);
 
     if (list != null && list.isNotEmpty) {
       var result = switch (action['method']) {
@@ -43,6 +44,7 @@ class ListOfMapManipulatorAction extends MiAction {
         widgetArgs: widgetArgs,
       );
     }
+
     return data;
   }
 
@@ -62,8 +64,11 @@ class ListOfMapManipulatorAction extends MiAction {
   }) {
     return list.where(
       (element) {
-        dynamic resolvedKey =
-            getValue(key: filterCondition['mapKey'], data: element, cubit: cubit, widgetArgs: {});
+        dynamic resolvedKey = getValue(
+            key: filterCondition['mapKey'],
+            data: element,
+            cubit: cubit,
+            widgetArgs: {});
         Map condition = {
           "condition": [
             filterCondition['operator'],

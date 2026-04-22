@@ -1,6 +1,7 @@
 import 'dart:async';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
 
 class IterateListAction extends MiAction {
   static const String actionType = 'iterateList';
@@ -15,7 +16,8 @@ class IterateListAction extends MiAction {
     Map data,
   ) async {
     String? listId = action['listId'];
-    String currentItemKey = action['currentItemKey'] ?? 'currentItem';
+    String currentItemKey =
+        DataUtil.extractKey(key: action['currentItemKey']) ?? 'currentItem';
 
     if (listId == null) {
       throw ArgumentError('listId is required for iterateListAction');

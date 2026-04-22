@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 class MiBackButtonBuilder implements IMiWidgetBuilder {
   static const componentName = 'backButton';
@@ -11,18 +11,18 @@ class MiBackButtonBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     component = {
       "component": "button",
       "type": "text",
       "icon": "arrow_back_ios_new_rounded",
-      "size": 40,
       "actionName": {
         "actionType": "navigate",
         "navigationType": "pop",
       }
     };
-    return factory.resolve(component, widgetArgs);
+    return factory.resolve(component, cubit, widgetArgs);
   }
 }

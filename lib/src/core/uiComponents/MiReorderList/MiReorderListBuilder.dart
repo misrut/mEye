@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiReorderList.dart';
 
@@ -17,25 +17,27 @@ class MiReorderListBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiReorderList(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      color: ParamDeprecated.nullable<Color, String>(
+          component['color'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(component['margin']),
-      alignment: Param.nullable<Alignment, String>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(component['margin']),
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      miFactory: factory,
-      listKey: Param.nullable<List, String>(component['listKey']),
-      pageItemCardLine1: Param.nullable<String, String>(component['pageItemCardLine1']),
-      pageItemCardLine2: Param.nullable<String, String>(component['pageItemCardLine2']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      listKey: ParamDeprecated.nullable<List, String>(component['listKey']),
+      pageItemCardLine1:
+          ParamDeprecated.nullable<String, String>(component['pageItemCardLine1']),
+      pageItemCardLine2:
+          ParamDeprecated.nullable<String, String>(component['pageItemCardLine2']),
     );
   }
 }

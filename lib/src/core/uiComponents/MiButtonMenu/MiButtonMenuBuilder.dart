@@ -1,46 +1,49 @@
-import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/IconDataHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+// import 'package:flutter/material.dart';
 
-import 'MiButtonMenu.dart';
+// import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/DoubleHelper.dart';
+// import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+// import 'package:meye/src/core/helpers/IconDataHelper.dart';
+// import 'package:meye/src/core/models/ParamDeprecated.dart';
+// import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-class MiButtonMenuBuilder implements IMiWidgetBuilder {
-  static const componentName = 'buttonMenu';
+// import 'MiButtonMenu.dart';
 
-  const MiButtonMenuBuilder();
+// class MiButtonMenuBuilder implements IMiWidgetBuilder {
+//   static const componentName = 'buttonMenu';
 
-  @override
-  Widget build(
-    Map component,
-    MiFactory factory,
-    Map widgetArgs,
-  ) {
-    return MiButtonMenu(
-      cubit: factory.cubit,
-      widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
-          component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
-          component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
-          component['alignment'], AlignmentHelper.get),
-      height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      buttonTiles: Param.nullable<List, List>(component["buttonTiles"]),
-      icon: Param.nullable<IconData, String>(
-          component['icon'], IconDataHelper.get),
-      iconSize: Param.nullable<double, num>(
-          component['iconSize'], DoubleHelper.get),
-      iconColor: Param.nullable<Color, String>(
-          component['iconColor'], factory.cubit.themeRepository.helper.get),
-    );
-  }
-}
+//   const MiButtonMenuBuilder();
+
+//   @override
+//   Widget build(
+//     Map component,
+//     MiFactory factory,
+//     MiCubit cubit,
+//     Map widgetArgs,
+//   ) {
+//     return MiButtonMenu(
+//       cubit: cubit,
+//       widgetArgs: widgetArgs,
+//       color: ParamDeprecated.nullable<Color, String>(
+//           component['color'], cubit.themeRepository.helper.get),
+//       width: ParamDeprecated.nullable<double, num>(
+//           component['width'], DoubleHelper.get),
+//       padding: ParamDeprecated.nullable<EdgeInsets, List>(
+//           component['padding'], EdgeInsetsHelper.get),
+//       margin: ParamDeprecated.nullable<EdgeInsets, List>(
+//           component['margin'], EdgeInsetsHelper.get),
+//       alignment: ParamDeprecated.nullable<Alignment, String>(
+//           component['alignment'], AlignmentHelper.get),
+//       height: ParamDeprecated.nullable<double, num>(
+//           component['height'], DoubleHelper.get),
+//       buttonTiles:
+//           ParamDeprecated.nullable<List, List>(component["buttonTiles"]),
+//       icon: ParamDeprecated.nullable<IconData, String>(
+//           component['icon'], IconDataHelper.get),
+//       iconSize: ParamDeprecated.nullable<double, num>(
+//           component['iconSize'], DoubleHelper.get),
+//       iconColor: ParamDeprecated.nullable<Color, String>(
+//           component['iconColor'], cubit.themeRepository.helper.get),
+//     );
+//   }
+// }

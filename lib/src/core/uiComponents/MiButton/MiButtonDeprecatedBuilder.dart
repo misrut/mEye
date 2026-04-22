@@ -1,12 +1,12 @@
- import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/TextHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIconBuilder.dart';
+import 'package:flutter/material.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/helpers/TextHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
 
 import 'MiButtonDeprecated.dart';
 
@@ -33,10 +33,10 @@ class MiButtonBuilder extends IMiWidgetBuilder {
   Widget? build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
-    Map updatedComponent =
-        Map.from(component);
+    Map updatedComponent = Map.from(component);
     updatedComponent['label'] = TextHelper.get(
       item: updatedComponent['label'],
       textDefault: {
@@ -45,11 +45,12 @@ class MiButtonBuilder extends IMiWidgetBuilder {
         'color': getOnSurfaceColor(updatedComponent, updatedComponent['color']),
       },
       factory: factory,
+      cubit: cubit,
       widgetArgs: widgetArgs,
     );
     updatedComponent['icon'] = IMiWidgetBuilder.applyDefault(
       item: updatedComponent['icon'],
-      componentName: MiIconBuilder.componentName,
+      componentName: MiIcon.componentName,
       defaults: {
         'size': getIconSize(updatedComponent),
         'color': getOnSurfaceColor(updatedComponent, updatedComponent['color']),
@@ -61,31 +62,31 @@ class MiButtonBuilder extends IMiWidgetBuilder {
         getSurfaceColor(updatedComponent, updatedComponent['color']);
     updatedComponent['borderRadius'] = getBorderRadius(updatedComponent);
     return MiButton(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          updatedComponent['color'], factory.cubit.themeRepository.helper.get),
-      borderColor: Param.nullable<Color, String>(
-          updatedComponent['borderColor'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(
+      color: ParamDeprecated.nullable<Color, String>(
+          updatedComponent['color'], cubit.themeRepository.helper.get),
+      borderColor: ParamDeprecated.nullable<Color, String>(
+          updatedComponent['borderColor'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(
           updatedComponent['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           updatedComponent['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           updatedComponent['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           updatedComponent['alignment'], AlignmentHelper.get),
-      height: Param.nullable<double, num>(
+      height: ParamDeprecated.nullable<double, num>(
           updatedComponent['height'], DoubleHelper.get),
-      action: Param.nullable<dynamic, String>(updatedComponent['actionName']),
-      label: Param<Widget, Map>(
-          factory.resolve(updatedComponent['label'], widgetArgs)),
-      icon: Param<Widget, Map>(
-          factory.resolve(updatedComponent['icon'], widgetArgs)),
-      borderRadius: Param.nullable<double, num>(
+      action: ParamDeprecated.nullable<dynamic, String>(updatedComponent['actionName']),
+      label: ParamDeprecated<Widget, Map>(
+          factory.resolve(updatedComponent['label'], cubit, widgetArgs)),
+      icon: ParamDeprecated<Widget, Map>(
+          factory.resolve(updatedComponent['icon'], cubit, widgetArgs)),
+      borderRadius: ParamDeprecated.nullable<double, num>(
           updatedComponent['borderRadius'], DoubleHelper.get),
-      large: Param<bool, bool>(
-          factory.resolve(updatedComponent['large'], widgetArgs)),
+      large: ParamDeprecated<bool, bool>(
+          factory.resolve(updatedComponent['large'], cubit, widgetArgs)),
     );
   }
 

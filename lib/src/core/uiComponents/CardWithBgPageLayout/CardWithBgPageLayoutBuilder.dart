@@ -1,81 +1,82 @@
-import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/CrossAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/helpers/MainAxisAlignmentHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+// import 'package:flutter/material.dart';
 
-class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
-  static const String componentName = 'cardWithBgPageLayout';
-  static const String typeValue = 'cardWithBg';
+// import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/DoubleHelper.dart';
+// import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+// import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/models/ParamDeprecated.dart';
+// import 'package:meye/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
+// import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
-  const CardWithBgPageLayoutBuilder();
+// class CardWithBgPageLayoutBuilder implements IMiWidgetBuilder {
+//   static const String componentName = 'cardWithBgPageLayout';
+//   static const String typeValue = 'cardWithBg';
 
-  @override
-  Widget build(
-    Map component,
-    MiFactory factory,
-    Map widgetArgs,
-  ) {
-    return CardWithBgPageLayout(
-      cubit: factory.cubit,
-      widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-        component['color'],
-        factory.cubit.themeRepository.helper.get,
-      ),
-      width: Param.nullable<double, num>(
-        component['width'],
-        DoubleHelper.get,
-      ),
-      padding: Param.nullable<EdgeInsets, List>(
-        component['padding'],
-        EdgeInsetsHelper.get,
-      ),
-      margin: Param.nullable<EdgeInsets, List>(
-        component['margin'],
-        EdgeInsetsHelper.get,
-      ),
-      alignment: Param.nullable<Alignment, String>(
-        component['alignment'],
-        AlignmentHelper.get,
-      ),
-      height: Param.nullable<double, num>(
-        component['height'],
-        DoubleHelper.get,
-      ),
-      bgColor: Param.nullable<Color, String>(
-        component['bgColor'],
-        factory.cubit.themeRepository.helper.get,
-      ),
-      header: Param.nullable<Widget, Map>(
-        factory.resolve(component['header'], widgetArgs),
-      ),
-      body: Param.nullable<List<Widget>, List>(
-        factory.resolve(component['body'], widgetArgs),
-      ),
-      bodySpacing: Param.nullable<double, num>(
-        component['bodySpacing'],
-        DoubleHelper.get,
-      ),
-      footer: Param.nullable<Widget, Map>(
-        factory.resolve(component['footer'], widgetArgs),
-      ),
-      canRefresh: Param.nullable<bool, bool>(
-        factory.resolve(component['canRefresh'], widgetArgs),
-      ),
-      crossAxisAlignment: Param.nullable<CrossAxisAlignment, String>(
-        component['crossAxisAlignment'],
-        CrossAxisAlignmentHelper.get,
-      ),
-      mainAxisAlignment: Param.nullable<MainAxisAlignment, String>(
-        component['mainAxisAlignment'],
-        MainAxisAlignmentHelper.get,
-      )
-    );
-  }
-}
+//   const CardWithBgPageLayoutBuilder();
+
+//   @override
+//   Widget build(
+//     Map component,
+//     MiFactory factory,
+//     MiCubit cubit,
+//     Map widgetArgs,
+//   ) {
+//     return CardWithBgPageLayout(
+//       cubit: cubit,
+//       widgetArgs: widgetArgs,
+//       color: ParamDeprecated.nullable<Color, String>(
+//         component['color'],
+//         cubit.themeRepository.helper.get,
+//       ),
+//       width: ParamDeprecated.nullable<double, num>(
+//         component['width'],
+//         DoubleHelper.get,
+//       ),
+//       padding: ParamDeprecated.nullable<EdgeInsets, List>(
+//         component['padding'],
+//         EdgeInsetsHelper.get,
+//       ),
+//       margin: ParamDeprecated.nullable<EdgeInsets, List>(
+//         component['margin'],
+//         EdgeInsetsHelper.get,
+//       ),
+//       alignment: ParamDeprecated.nullable<Alignment, String>(
+//         component['alignment'],
+//         AlignmentHelper.get,
+//       ),
+//       height: ParamDeprecated.nullable<double, num>(
+//         component['height'],
+//         DoubleHelper.get,
+//       ),
+//       bgColor: ParamDeprecated.nullable<Color, String>(
+//         component['bgColor'],
+//         cubit.themeRepository.helper.get,
+//       ),
+//       header: ParamDeprecated.nullable<Widget, Map>(
+//         factory.resolve(component['header'], cubit, widgetArgs),
+//       ),
+//       body: ParamDeprecated.nullable<List<Widget>, List>(
+//         factory.resolve(component['body'], cubit, widgetArgs),
+//       ),
+//       bodySpacing: ParamDeprecated.nullable<double, num>(
+//         component['bodySpacing'],
+//         DoubleHelper.get,
+//       ),
+//       footer: ParamDeprecated.nullable<Widget, Map>(
+//         factory.resolve(component['footer'], cubit, widgetArgs),
+//       ),
+//       canRefresh: ParamDeprecated.nullable<bool, bool>(
+//         factory.resolve(component['canRefresh'], cubit, widgetArgs),
+//       ),
+//       crossAxisAlignment: ParamDeprecated.nullable<CrossAxisAlignment, String>(
+//         component['crossAxisAlignment'],
+//         CrossAxisAlignmentHelper.get,
+//       ),
+//       mainAxisAlignment: ParamDeprecated.nullable<MainAxisAlignment, String>(
+//         component['mainAxisAlignment'],
+//         MainAxisAlignmentHelper.get,
+//       ),
+//     );
+//   }
+// }

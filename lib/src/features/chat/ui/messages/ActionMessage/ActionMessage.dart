@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionCard.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardList.dart';
 
 class ActionMessage extends ChatMessageCardList {
-  final Param<String, String>? label;
-  final Param<bool, bool>? large;
-  final Param<bool, bool>? center;
-  final Param? action;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? large;
+  final ParamDeprecated<bool, bool>? center;
+  final ParamDeprecated? action;
+  final ParamDeprecated<int, int>? maxLines;
+  final ParamDeprecated<String, String>? textStyle;
 
   @override
   const ActionMessage({
@@ -22,6 +24,7 @@ class ActionMessage extends ChatMessageCardList {
     required super.height,
     required super.index,
     required super.text,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,
@@ -30,6 +33,8 @@ class ActionMessage extends ChatMessageCardList {
     required this.large,
     required this.center,
     required this.action,
+    this.maxLines,
+    this.textStyle,
   });
 
   @override
@@ -69,10 +74,12 @@ class ActionMessage extends ChatMessageCardList {
         height: height,
         data: data,
         active: active,
-        label: Param(data['label']),
-        large: Param(data['large']),
-        center: Param(data['center']),
-        action: Param(data['action']),
+        label: ParamDeprecated(data['label']),
+        large: ParamDeprecated(data['large']),
+        center: ParamDeprecated(data['center']),
+        action: ParamDeprecated(data['action']),
+        maxLines: ParamDeprecated(data['maxLines']),
+        textStyle: ParamDeprecated(data['textStyle']),
       );
     }
     return ActionCard(

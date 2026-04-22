@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/chat/ui/messages/Message/Message.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/chat/ui/messages/Message/Message.dart';
 
 class ChatMessageCardList extends Message {
-  final Param<dynamic, String>? data;
-  final Param<Map, Map>? card;
+  final ParamDeprecated<dynamic, String>? data;
+  final ParamDeprecated<Map, Map>? card;
 
   @override
   const ChatMessageCardList({
@@ -20,6 +21,8 @@ class ChatMessageCardList extends Message {
     required super.height,
     required super.index,
     required super.text,
+    super.textStyle,
+    required super.profilePhoto,
     required super.actions,
     required super.sentByClient,
     required super.delay,
@@ -54,30 +57,35 @@ class ChatMessageCardList extends Message {
     if (resolvedData is List) {
       List list = resolvedData;
       if (list.isNotEmpty) {
-        return LayoutBuilder(
-          builder: (context, constraints) {
+        return ResponsiveBuilder(
+          builder: (context, constraints, layoutType) {
             return Wrap(
               spacing: spacing,
               runSpacing: runSpacing,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 for (int index = 0; index < list.length; index++)
-                  Builder(
-                    builder: (context) {
-                      Map newWidgetArgs = {};
-                      if (resolveParam(data) == list) {
-                        newWidgetArgs = DataUtil.updateWidgetArgs(
-                            widgetArgs, ['\${[$index]}']);
-                      } else {
-                        newWidgetArgs = Map.from(widgetArgs ?? {});
-                      }
-                      return buildCard(
-                            data: list[index],
-                            widgetArgs: newWidgetArgs,
-                            active: active,
-                          ) ??
-                          const SizedBox.shrink();
-                    },
+                  SizedBox(
+                    width: layoutType == LayoutType.compact
+                        ? constraints.maxWidth
+                        : (constraints.maxWidth * 0.5 - spacing / 2),
+                    child: Builder(
+                      builder: (context) {
+                        Map newWidgetArgs = {};
+                        if (resolveParam(data) == list) {
+                          newWidgetArgs = DataUtil.updateWidgetArgs(
+                              widgetArgs, ['\${[$index]}']);
+                        } else {
+                          newWidgetArgs = Map.from(widgetArgs ?? {});
+                        }
+                        return buildCard(
+                              data: list[index],
+                              widgetArgs: newWidgetArgs,
+                              active: active,
+                            ) ??
+                            const SizedBox.shrink();
+                      },
+                    ),
                   ),
               ],
             );
@@ -102,7 +110,7 @@ class ChatMessageCardList extends Message {
     if (resolvedCard != null) {
       resolvedCard['active'] = active;
       resolvedCard['data'] = data;
-      return cubit?.miFactory.resolve(resolvedCard, widgetArgs);
+      return buildComponent(resolvedCard, widgetArgs);
     }
     return null;
   }

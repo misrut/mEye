@@ -1,19 +1,23 @@
+import 'dart:convert';
+
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/misrut_core.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/utils/NetworkImageUtil.dart';
+import 'package:meye/meye.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/utils/NetworkImageUtil.dart';
+import 'package:shimmer/shimmer.dart';
 
-class MiNetworkImage extends MiStatelessWidget {
-  final Param? imageUrl;
-  final Param<String, String>? assetPath;
-  final Param<double, num>? borderRadius;
+class MiNetworkImage extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated? imageUrl;
+  final ParamDeprecated? base64Image;
+  final ParamDeprecated<String, String>? assetPath;
+  final ParamDeprecated<double, num>? borderRadius;
 
   const MiNetworkImage({
     super.key,
@@ -28,6 +32,7 @@ class MiNetworkImage extends MiStatelessWidget {
     this.imageUrl,
     this.assetPath,
     this.borderRadius,
+    this.base64Image,
   });
 
   MiNetworkImage.internal({
@@ -43,16 +48,18 @@ class MiNetworkImage extends MiStatelessWidget {
     String? imageUrl,
     String? assetPath,
     num? borderRadius,
-  })  : imageUrl = Param(imageUrl),
-        assetPath = Param(assetPath),
-        borderRadius = Param(borderRadius, DoubleHelper.get),
+    String? base64Image,
+  })  : imageUrl = ParamDeprecated(imageUrl),
+        assetPath = ParamDeprecated(assetPath),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+        base64Image = ParamDeprecated(base64Image),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override
@@ -60,6 +67,20 @@ class MiNetworkImage extends MiStatelessWidget {
     var resolvedBorderRadius = resolveParam(borderRadius) ?? 0;
     var resolvedImageUrl = resolveParam(imageUrl);
     String? finalUrl;
+
+    var resolvedBase64Image = resolveParam(base64Image);
+    if (resolvedBase64Image is String && resolvedBase64Image.isNotEmpty) {
+      Uint8List imageBytes = base64Decode(resolvedBase64Image);
+      return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.memory(
+          imageBytes,
+          fit: BoxFit.cover,
+          errorBuilder: errorBuilder,
+        ),
+      );
+    }
     if (resolvedImageUrl is List && resolvedImageUrl.isNotEmpty) {
       finalUrl = resolvedImageUrl[0];
     } else if (resolvedImageUrl is String) {
@@ -68,9 +89,10 @@ class MiNetworkImage extends MiStatelessWidget {
     if (finalUrl != null) {
       finalUrl = ImageUrlUtil.resolve(
         url: finalUrl,
-        baseUrl: context.read<APIRepository>().baseUrl,
+        apiRepository: context.read<APIRepository>(),
       );
       return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
         borderRadius: BorderRadius.circular(resolvedBorderRadius),
         child: (kIsWeb)
             ? Image.network(
@@ -81,31 +103,31 @@ class MiNetworkImage extends MiStatelessWidget {
               )
             : FastCachedImage(
                 url: finalUrl,
-                loadingBuilder: (context, progress) => FractionallySizedBox(
-                  widthFactor: 0.5,
-                  heightFactor: 0.5,
-                  child: Center(
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: CircularProgressIndicator(
-                        value: progress.progressPercentage.value,
-                        color: resolveColor('accent'),
-                      ),
-                    ),
+                loadingBuilder: (context, progress) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    color: Colors.white,
                   ),
                 ),
-                errorBuilder: (context, url, error) =>
-                    Image.asset("assets/error.png"),
+                errorBuilder: (context, url, error) => Image.asset(
+                  "assets/error.png",
+                  fit: BoxFit.cover,
+                ),
                 fit: BoxFit.cover,
               ),
       );
     }
     var resolvedAssetPath = resolveParam(assetPath);
     if (resolvedAssetPath != null) {
-      return Image.asset(
-        resolvedAssetPath,
-        errorBuilder: errorBuilder,
-        fit: BoxFit.cover,
+      return ClipRRect(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        borderRadius: BorderRadius.circular(resolvedBorderRadius),
+        child: Image.asset(
+          resolvedAssetPath,
+          errorBuilder: errorBuilder,
+          fit: BoxFit.cover,
+        ),
       );
     }
     // TODO: apply similar logic in other widgets
@@ -117,11 +139,11 @@ class MiNetworkImage extends MiStatelessWidget {
     if (loadingProgress == null) {
       return child;
     } else {
-      return FractionallySizedBox(
-        widthFactor: 0.6,
-        heightFactor: 0.6,
-        child: CircularProgressIndicator(
-          color: resolveColor('accent'),
+      return Shimmer.fromColors(
+        baseColor: Colors.grey[300]!,
+        highlightColor: Colors.grey[100]!,
+        child: Container(
+          color: Colors.white,
         ),
       );
     }
@@ -129,6 +151,13 @@ class MiNetworkImage extends MiStatelessWidget {
 
   Widget errorBuilder(
       BuildContext context, Object? error, StackTrace? stackTrace) {
-    return Image.asset("assets/error.png");
+    return ClipRRect(
+      clipBehavior: Clip.antiAliasWithSaveLayer,
+      borderRadius: BorderRadius.circular(resolveParam(borderRadius) ?? 0),
+      child: Image.asset(
+        "assets/error.png",
+        fit: BoxFit.cover,
+      ),
+    );
   }
 }

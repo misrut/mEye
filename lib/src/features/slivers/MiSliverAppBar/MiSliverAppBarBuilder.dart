@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiSliverAppBar.dart';
 
@@ -17,34 +17,35 @@ class MiSliverAppBarBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiSliverAppBar(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      color: ParamDeprecated.nullable<Color, String>(
+          component['color'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      title: Param.nullable<dynamic, dynamic>(component['title']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      title: ParamDeprecated.nullable<dynamic, dynamic>(component['title']),
       onTapAction:
-          Param.nullable<String, String>(component['profileTapAction']),
+          ParamDeprecated.nullable<String, String>(component['profileTapAction']),
       backButtonRoute:
-          Param.nullable<String, String>(component['backButtonRoute']),
-      trailingButtons: Param.nullable<List, List>(
-          factory.resolve(component['trailingButtons'], widgetArgs)),
-      tabBarButtons: Param.nullable<List, List>(component['tabBarButtons']),
-      pinnedComponent: Param.nullable<Widget, Map>(
-          factory.resolve(component['pinnedComponent'], widgetArgs)),
-      expandedComponent: Param.nullable<Widget, Map>(
-          factory.resolve(component['expandedComponent'], widgetArgs)),
+          ParamDeprecated.nullable<String, String>(component['backButtonRoute']),
+      trailingButtons: ParamDeprecated.nullable<List, List>(
+          factory.resolve(component['trailingButtons'], cubit, widgetArgs)),
+      tabBarButtons: ParamDeprecated.nullable<List, List>(component['tabBarButtons']),
+      pinnedComponent: ParamDeprecated.nullable<Widget, Map>(
+          factory.resolve(component['pinnedComponent'], cubit, widgetArgs)),
+      expandedComponent: ParamDeprecated.nullable<Widget, Map>(
+          factory.resolve(component['expandedComponent'], cubit, widgetArgs)),
     );
   }
 }

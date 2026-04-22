@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
-import 'package:misrut_core/src/core/uiComponents/MiText/MiTextBuilder.dart';
-import 'package:misrut_core/src/theme/theme.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/theme/theme.dart';
 import 'package:sliver_app_bar_builder/sliver_app_bar_builder.dart';
 
-class MiSliverAppBar extends MiStatelessWidget {
-  final Param<dynamic, dynamic>? title;
-  final Param<String, String>? onTapAction;
-  final Param<String, String>? backButtonRoute;
-  final Param<List, List>? trailingButtons;
-  final Param<Widget, Map>? pinnedComponent;
-  final Param<Widget, Map>? expandedComponent;
-  final Param<List, List>? tabBarButtons;
+class MiSliverAppBar extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<dynamic, dynamic>? title;
+  final ParamDeprecated<String, String>? onTapAction;
+  final ParamDeprecated<String, String>? backButtonRoute;
+  final ParamDeprecated<List, List>? trailingButtons;
+  final ParamDeprecated<Widget, Map>? pinnedComponent;
+  final ParamDeprecated<Widget, Map>? expandedComponent;
+  final ParamDeprecated<List, List>? tabBarButtons;
 
   const MiSliverAppBar({
     super.key,
@@ -52,7 +53,7 @@ class MiSliverAppBar extends MiStatelessWidget {
     Widget? resolvedTitle;
     Map? titleConfig = IMiWidgetBuilder.applyDefault(
       item: resolveParam(title),
-      componentName: MiTextBuilder.componentName,
+      componentName: MiText.componentName,
       defaults: {
         'size': 24,
         'weight': 600,
@@ -203,8 +204,7 @@ class MiSliverAppBar extends MiStatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color:
-              focus ? resolveColor('primaryContainer') : resolveColor('white'),
+          color: focus ? resolveColor('tertiary') : resolveColor('white'),
           boxShadow: CustomTheme.shadow100,
           border: Border.all(
             strokeAlign: BorderSide.strokeAlignOutside,
@@ -218,19 +218,18 @@ class MiSliverAppBar extends MiStatelessWidget {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            MiIcon.internal(
-              cubit: cubit,
-              widgetArgs: widgetArgs,
-              icon: icon,
-              color: focus ? "white" : "black",
-              size: 22,
-            ),
+            MiIcon.builder(
+                ComponentConfig(cubit: cubit, widgetArgs: widgetArgs, config: {
+              "icon": icon,
+              "color": focus ? "black" : "primary",
+              "size": 22,
+            })),
             // const SizedBox(height: 6),
             Text(
               label,
               style: GoogleFonts.dmSans(
                 fontSize: 15,
-                color: focus ? resolveColor("white") : resolveColor('primary'),
+                color: focus ? resolveColor("t1") : resolveColor('secondary'),
                 fontWeight: FontWeight.w700,
               ),
             ),

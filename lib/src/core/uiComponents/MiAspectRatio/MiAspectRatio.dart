@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiAspectRatio extends MiStatelessWidget {
-  final Param<Widget, Map>? child;
-  final Param<double, num>? aspectRatio;
+class MiAspectRatio extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Widget, Map>? child;
+  final ParamDeprecated<double, num>? aspectRatio;
 
   const MiAspectRatio({
     super.key,
@@ -35,15 +35,15 @@ class MiAspectRatio extends MiStatelessWidget {
     String? alignment,
     Widget? child,
     double? aspectRatio,
-  })  : child = Param(child),
-        aspectRatio = Param(aspectRatio, DoubleHelper.get),
+  })  : child = ParamDeprecated(child),
+        aspectRatio = ParamDeprecated(aspectRatio, DoubleHelper.get),
         super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   @override

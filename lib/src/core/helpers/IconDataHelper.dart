@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 
 class IconDataHelper {
   static IconData? get(String? icon) {
@@ -38,6 +39,7 @@ class IconDataHelper {
       'policy' => Icons.policy,
       'description' => Icons.description,
       'location_on' => Icons.location_on,
+      'location_on_outlined' => Icons.location_on_outlined,
       'location_city' => Icons.location_city,
       'copy' => Icons.copy,
       'qr' => Icons.qr_code_2_rounded,
@@ -66,7 +68,37 @@ class IconDataHelper {
       "push_pin" => Icons.push_pin,
       "push_pin_outlined" => Icons.push_pin_outlined,
       "chat" => Icons.chat,
+      "mic" => Icons.mic,
+      "analytics" => Icons.analytics,
+      "print" => Icons.print,
+      "clock" => Icons.access_time,
+      "payments_outlined" => Icons.payments_outlined,
+      "refresh_outlined" => Icons.refresh_outlined,
+      "storefront" => Icons.storefront,
+      "schedule" => Icons.schedule,
+      "account_balance_wallet" => Icons.account_balance_wallet,
+      "loyalty" => Icons.loyalty,
+      "list_alt" => Icons.list_alt,
+      "info" => Icons.info,
+      "star" => Icons.star,
+      "error_outline" => Icons.error_outline,
+      "skip_next_outlined" => Icons.skip_next_outlined,
+      "local_activity" => Icons.local_activity,
+      "local_shipping_outlined" => Icons.local_shipping_outlined,
+      "local_offer_outlined" => Icons.local_offer_outlined,
+      "calendar_month" => Icons.calendar_month,
+      "domain_rounded" => Icons.domain_rounded,
+      "school_outlined" => Icons.school_outlined,
+      "emoji_food_beverage_outlined" => Icons.emoji_food_beverage_outlined, 
+      "filter_alt_outlined" => Icons.filter_alt_outlined,
+      "filter_alt_off_outlined" => Icons.filter_alt_off_outlined,
+      "person_search_rounded" => Icons.person_search_rounded,
       _ => null,
     };
+  }
+
+  static String? getIconSvg({required MiCubit cubit, String? icon}) {
+    Map? icons = cubit.themeRepository.themeData['icons']?['customIcons'];
+    return icons?[icon];
   }
 }

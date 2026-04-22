@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
-// import 'package:misrut_core/src/core/models/Param.dart';
-// import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+// import 'package:meye/src/core/models/Param.dart';
+// import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
 // class MiRowWithoutWrap extends MiStatelessWidget {
 //   final Param<List, List>? children;

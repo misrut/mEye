@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/cubit/MiCubit.dart';
-import 'package:misrut_core/src/core/uiComponents/MiPage/MiPage.dart';
-import 'package:misrut_core/src/features/gl/cubit/GLCubit.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/uiComponents/MiPage/MiPage.dart';
+import 'package:meye/src/features/gl/cubit/GLCubit.dart';
 
 class GLPage extends StatefulWidget {
   final String? uiConfig;

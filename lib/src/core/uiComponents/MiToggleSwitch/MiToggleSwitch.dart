@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart';
 
-class MiToggleSwitch extends MiStatelessWidget {
-  final Param<dynamic, String>? value;
-  final Param<bool, bool>? defaultBoolState;
-  final Param<dynamic, String>? trueValue;
-  final Param<dynamic, String>? falseValue;
-  final Param<String, String>? label;
-  final Param<bool, bool>? tile;
-  final Param<Color, String>? activeColor;
-  final Param<Color, String>? inactiveColor;
-  final Param<dynamic, String>? action;
+class MiToggleSwitch extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<dynamic, String>? value;
+  final ParamDeprecated<bool, bool>? defaultBoolState;
+  final ParamDeprecated<dynamic, String>? trueValue;
+  final ParamDeprecated<dynamic, String>? falseValue;
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<bool, bool>? tile;
+  final ParamDeprecated<Color, String>? activeColor;
+  final ParamDeprecated<Color, String>? inactiveColor;
+  final ParamDeprecated<dynamic, String>? action;
+  final ParamDeprecated<String, String>? helperText;
+  final ParamDeprecated<String, String>? helperColor;
+  final ParamDeprecated<dynamic, dynamic>? helperAction;
+  final ParamDeprecated<int, int>? helperFontSize;
+  final ParamDeprecated<bool, bool>? showHelper;
 
   const MiToggleSwitch({
     super.key,
@@ -33,6 +39,11 @@ class MiToggleSwitch extends MiStatelessWidget {
     required this.activeColor,
     required this.inactiveColor,
     required this.action,
+    this.helperText,
+    this.helperColor,
+    this.helperAction,
+    this.helperFontSize,
+    this.showHelper,
   });
 
   @override
@@ -124,9 +135,18 @@ class MiToggleSwitch extends MiStatelessWidget {
         );
         if (isTile) {
           return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
+              if (resolveParam(showHelper) == true)
+                MiTooltipButton.internal(
+                  cubit: cubit,
+                  widgetArgs: widgetArgs,
+                  action: resolveParam(helperAction),
+                  color: resolveParam(helperColor) ?? 't4',
+                ),
+              const SizedBox(width: 6),
               if (resolveParam(label) != null) labelWidget,
+              const Spacer(),
               toggleButton,
             ],
           );

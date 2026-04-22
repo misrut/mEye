@@ -1,182 +1,156 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiIcon/MiIcon.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
 class MiDrawer extends MiStatelessWidget {
-  final Param<String, String>? imageUrl;
-  final Param<String, String>? title;
-  final Param<List, List>? tiles;
-  final Param<List, List>? buttons;
-  final Param<Map, Map>? bottomTile;
-  final Param<Map, Map>? footer;
+  final Param<String, String> imageUrl = const Param('imageUrl');
+  final Param<String, String> title = const Param('title');
+  final Param<String, String> subtitle = const Param('subtitle');
+  final Param<List, List> tiles = const Param('tiles');
+  final Param<List, List> buttons = const Param('buttons');
+  final Param<Map, Map> bottomTile = const Param('bottomTile');
+  final Param<Map, Map> bottomTile2 = const Param('bottomTile2');
+  final Param<Map, Map> footer = const Param('footer');
+  final Param<Color, String> highlightColor = const Param('highlightColor');
+  final Param<Color, String> buttonTextColor = const Param('buttonTextColor');
+
+  static const String componentName = 'drawer';
+
+  @override
+  String get getComponentName => componentName;
 
   const MiDrawer({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.imageUrl,
-    required this.title,
-    required this.tiles,
-    required this.buttons,
-    required this.bottomTile,
-    required this.footer,
+    required super.componentConfig,
   });
 
-  MiDrawer.internal({
-    super.key,
-    super.cubit,
-    super.widgetArgs,
-    String? color,
-    num? width,
-    num? height,
-    List? padding,
-    List? margin,
-    String? alignment,
-    String? imageUrl,
-    String? title,
-    List? tiles,
-    List? buttons,
-    Map? bottomTile,
-    Map? footer,
-  })  : imageUrl = Param(imageUrl),
-        title = Param(title),
-        tiles = Param(tiles),
-        buttons = Param(buttons),
-        bottomTile = Param(bottomTile),
-        footer = Param(footer),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-        );
-
-  MiDrawer.fromConfig({
-    super.key,
-    super.cubit,
-    super.widgetArgs,
-    Map? config,
-  })  : imageUrl = Param(config?['imageUrl']),
-        title = Param(config?['title']),
-        tiles = Param(config?['tiles']),
-        buttons = Param(config?['buttons']),
-        bottomTile = Param(config?['bottomTile']),
-        footer = Param(config?['footer']),
-        super(
-          color: Param(config?['color'], cubit?.themeRepository.helper.get),
-          width: Param(config?['width'], DoubleHelper.get),
-          height: Param(config?['height'], DoubleHelper.get),
-          padding: Param(config?['padding'], EdgeInsetsHelper.get),
-          margin: Param(config?['margin'], EdgeInsetsHelper.get),
-          alignment: Param(config?['alignment'], AlignmentHelper.get),
-        );
+  const MiDrawer.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   @override
   Widget buildWidget(BuildContext context) {
     var resolvedImageUrl = resolveParam(imageUrl);
     var resolvedTitle = resolveParam(title);
+    var resolvedSubtitle = resolveParam(subtitle);
     var resolvedTiles = resolveParam(tiles);
     var resolvedButtons = resolveParam(buttons);
     var resolvedBottomTile = resolveParam(bottomTile);
+    var resolvedBottomTile2 = resolveParam(bottomTile2);
     var resolvedFooter = resolveParam(footer);
     return SafeArea(
-      child: LayoutBuilder(builder: (context, constraints) {
-        return Container(
-          color: resolveColor('white'),
-          width: 310,
-          height: constraints.maxHeight,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 16, right: 16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(width: 20),
-                      resolvedImageUrl == null
-                          ? const SizedBox.shrink()
-                          : SizedBox(
-                              height: 52,
-                              width: 52,
-                              child: MiNetworkImage.internal(
-                                imageUrl: resolvedImageUrl,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Container(
+            color: resolveParam(color) ?? resolveColor('white'),
+            width: 310,
+            height: constraints.maxHeight,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16, right: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 20),
+                        resolvedImageUrl == null
+                            ? const SizedBox.shrink()
+                            : SizedBox(
+                                height: 52,
+                                width: 52,
+                                child: MiNetworkImage.internal(
+                                  imageUrl: resolvedImageUrl,
+                                ),
+                              ),
+                        const Spacer(),
+                        GestureDetector(
+                          onTap: () {
+                            Scaffold.of(context).closeDrawer();
+                          },
+                          child: const Icon(Icons.close, size: 30),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 12),
+                        if (resolvedTitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Text(
+                              resolvedTitle,
+                              maxLines: 3,
+                              style: TextStyle(
+                                color: resolveColor('t1'),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
-                      const Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          Scaffold.of(context).closeDrawer();
-                        },
-                        child: const Icon(Icons.close, size: 30),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 12),
-                      if (resolvedTitle != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Text(
-                            resolvedTitle,
-                            style: TextStyle(
-                              color: resolveColor('t1'),
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                          ),
+                        if (resolvedSubtitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Text(
+                              resolvedSubtitle,
+                              maxLines: 3,
+                              style: TextStyle(
+                                color: resolveColor('t5'),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ),
-                        ),
-                      if (resolvedButtons != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: buildButtons(resolvedButtons),
-                        ),
-                      const Divider(),
-                      const SizedBox(height: 8),
-                      if (resolvedTiles != null)
-                        buildTiles(context: context, tiles: resolvedTiles),
-                    ],
+                        if (resolvedButtons != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: buildButtons(resolvedButtons),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Divider(),
-                const SizedBox(height: 4),
-                if (resolvedBottomTile != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: buildBottomTile(
-                        context: context, tile: resolvedBottomTile),
-                  ),
-                if (resolvedFooter != null) buildFooter(footer: resolvedFooter),
-                const SizedBox(height: 16),
-              ],
+                  const Divider(),
+                  const SizedBox(height: 8),
+                  if (resolvedTiles != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: buildTiles(context: context, tiles: resolvedTiles),
+                    ),
+                  const SizedBox(height: 8),
+                  const Divider(),
+                  const SizedBox(height: 4),
+                  if (resolvedBottomTile != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: buildBottomTile(
+                          context: context, tile: resolvedBottomTile),
+                    ),
+                  if (resolvedBottomTile2 != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: buildBottomTile2(
+                          context: context, tile: resolvedBottomTile2),
+                    ),
+                  if (resolvedFooter != null)
+                    buildFooter(footer: resolvedFooter),
+                  const SizedBox(height: 16),
+                ],
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 
@@ -202,6 +176,10 @@ class MiDrawer extends MiStatelessWidget {
     required Map tile,
   }) {
     Map resolvedTile = resolve(tile) ?? {};
+    bool highlight = resolvedTile['highlight'] ?? false;
+    if (GoRouterState.of(context).matchedLocation == resolvedTile['routeUrl']) {
+      highlight = true;
+    }
     return resolvedTile.isNotEmpty
         ? InkWell(
             onTap: () {
@@ -213,9 +191,9 @@ class MiDrawer extends MiStatelessWidget {
               child: Center(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: (GoRouterState.of(context).matchedLocation ==
-                            resolvedTile['routeUrl'])
-                        ? resolveColor('secondaryContainer')
+                    color: (highlight)
+                        ? resolveParam(highlightColor) ??
+                            resolveColor('secondaryContainer')
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(50),
                   ),
@@ -224,23 +202,29 @@ class MiDrawer extends MiStatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const SizedBox(width: 20),
+                      const SizedBox(width: 16),
                       if (resolvedTile['icon'] != null)
                         Padding(
                           padding: const EdgeInsets.only(right: 16),
-                          child: MiIcon.internal(
+                          child: MiIcon.builder(ComponentConfig(
                             cubit: cubit,
-                            icon: resolvedTile['icon'],
-                            color: 'primary',
-                            size: 24,
-                          ),
+                            config: {
+                              "icon": resolvedTile['icon'],
+                              "color":
+                                  getRawValue(buttonTextColor) ?? 'primary',
+                              "size": 24,
+                            },
+                          )),
                         ),
-                      Text(
-                        resolvedTile['label'],
-                        style: TextStyle(
-                          color: resolveColor('primary'),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          resolvedTile['label'],
+                          style: TextStyle(
+                            color: resolveParam(buttonTextColor) ??
+                                resolveColor('primary'),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -303,17 +287,80 @@ class MiDrawer extends MiStatelessWidget {
           if (tile['icon'] != null)
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: MiIcon.internal(
-                cubit: cubit,
-                icon: tile['icon'],
-                color: 'primary',
-                size: 28,
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": 'secondary40',
+                    "size": 28,
+                  },
+                ),
               ),
             ),
           Text(
             tile['label'],
             style: TextStyle(
-              color: resolveColor('primary'),
+              color: resolveColor('secondary40'),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildBottomTile2({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    String tileColor = tile['color'] ?? 'secondary40';
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
+      ),
+      onPressed: () {
+        Scaffold.of(context).closeDrawer();
+        if (tile['action'] != null && tile['action'] is Map) {
+          cubit?.invokeAction(
+            action: Map<String, dynamic>.from(tile['action'] as Map),
+            widgetArgs: widgetArgs,
+          );
+        } else if (tile['routeUrl'] != null) {
+          String navigationType = tile['navigationType'] ?? 'go';
+          cubit?.invokeAction(
+            action: {
+              "actionType": "navigate",
+              "navigationType": navigationType,
+              "pageUrl": tile['routeUrl'],
+            },
+            widgetArgs: widgetArgs,
+          );
+        }
+      },
+      child: Row(
+        children: [
+          const SizedBox(width: 20),
+          const SizedBox(width: 10),
+          if (tile['icon'] != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": tileColor,
+                    "size": 28,
+                  },
+                ),
+              ),
+            ),
+          Text(
+            tile['label'] ?? '',
+            style: TextStyle(
+              color: resolveColor(tileColor),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

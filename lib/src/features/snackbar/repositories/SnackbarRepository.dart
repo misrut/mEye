@@ -19,7 +19,7 @@ class SnackbarRepository {
     _controller.sink.add(_snackbar);
   }
 
-  void removePopup() async {
+  void removeSnackbar() async {
     _snackbar = null;
     _controller.sink.add(_snackbar);
   }

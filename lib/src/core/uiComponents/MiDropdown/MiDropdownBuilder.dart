@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiDropdown.dart';
 
@@ -17,42 +17,47 @@ class MiDropdownBuilder implements IMiWidgetBuilder {
   Widget build(
     Map component,
     MiFactory factory,
+    MiCubit cubit,
     Map widgetArgs,
   ) {
     return MiDropdown(
-      cubit: factory.cubit,
+      cubit: cubit,
       widgetArgs: widgetArgs,
-      color: Param.nullable<Color, String>(
-          component['color'], factory.cubit.themeRepository.helper.get),
-      width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
-      padding: Param.nullable<EdgeInsets, List>(
+      color: ParamDeprecated.nullable<Color, String>(
+          component['color'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
           component['padding'], EdgeInsetsHelper.get),
-      margin: Param.nullable<EdgeInsets, List>(
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
           component['margin'], EdgeInsetsHelper.get),
-      alignment: Param.nullable<Alignment, String>(
+      alignment: ParamDeprecated.nullable<Alignment, String>(
           component['alignment'], AlignmentHelper.get),
       height:
-          Param.nullable<double, num>(component['height'], DoubleHelper.get),
-      value: Param.nullable(component['value']),
-      label: Param.nullable(component['label']),
-      labelBehavior: Param.nullable(component['labelBehavior']),
-      fontSize: Param.nullable(component['fontSize'], DoubleHelper.get),
-      fillColor: Param.nullable(
-          component['fillColor'], factory.cubit.themeRepository.helper.get),
-      borderRadius: Param.nullable(component['borderRadius'], DoubleHelper.get),
-      borderColor: Param.nullable(
-          component['borderColor'], factory.cubit.themeRepository.helper.get),
-      focusBorderColor: Param.nullable(component['focusBorderColor'],
-          factory.cubit.themeRepository.helper.get),
-      isRequired: Param.nullable(component['isRequired']),
-      items: Param.nullable(component['items']),
-      apiForItems: Param.nullable(component['apiForItems']),
-      itemValueKey: Param.nullable(component['itemValueKey']),
-      itemDisplayKey: Param.nullable(component['itemDisplayKey']),
-      searchable: Param.nullable(component['searchable']),
-      multiSelect: Param.nullable(component['multiSelect']),
-      onChangedAction: Param.nullable(component['onChangedAction']),
-      uniqueId: Param.nullable(component['uniqueId']),
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      value: ParamDeprecated.nullable(component['value']),
+      label: ParamDeprecated.nullable(component['label']),
+      labelBehavior: ParamDeprecated.nullable(component['labelBehavior']),
+      fontSize: ParamDeprecated.nullable(component['fontSize'], DoubleHelper.get),
+      fillColor: ParamDeprecated.nullable(
+          component['fillColor'], cubit.themeRepository.helper.get),
+      borderRadius: ParamDeprecated.nullable(component['borderRadius'], DoubleHelper.get),
+      borderColor: ParamDeprecated.nullable(
+          component['borderColor'], cubit.themeRepository.helper.get),
+      focusBorderColor: ParamDeprecated.nullable(
+          component['focusBorderColor'], cubit.themeRepository.helper.get),
+      isRequired: ParamDeprecated.nullable(component['isRequired']),
+      items: ParamDeprecated.nullable(component['items']),
+      apiForItems: ParamDeprecated.nullable(component['apiForItems']),
+      itemValueKey: ParamDeprecated.nullable(component['itemValueKey']),
+      itemDisplayKey: ParamDeprecated.nullable(component['itemDisplayKey']),
+      searchable: ParamDeprecated.nullable(component['searchable']),
+      multiSelect: ParamDeprecated.nullable(component['multiSelect']),
+      onChangedAction: ParamDeprecated.nullable(component['onChangedAction']),
+      uniqueId: ParamDeprecated.nullable(component['uniqueId']),
+      helperText: ParamDeprecated.nullable(component['helperText']),
+      helperFontSize: ParamDeprecated.nullable(component['helperFontSize'], DoubleHelper.get),
+      helperAction: ParamDeprecated.nullable(component['helperAction']),
+      helperColor: ParamDeprecated.nullable(component['helperColor']),
     );
   }
 }

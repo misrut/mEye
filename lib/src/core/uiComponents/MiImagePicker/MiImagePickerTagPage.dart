@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:misrut_core/misrut_core.dart';
+import 'package:meye/meye.dart';
 
 class MiImagePickerTagPage extends StatelessWidget {
   static const String name = 'image-picker-tag';

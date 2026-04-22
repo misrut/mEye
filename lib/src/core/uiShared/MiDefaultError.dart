@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/bloc/AppBloc/AppBloc.dart';
-import 'package:misrut_core/src/core/uiShared/MiErrorPage.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/uiShared/MiErrorPage.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
 
 class MiDefaultError {
   static Widget defaultErrorWidget(BuildContext context) {

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
+import 'package:meye/src/core/models/MiException.dart';
 
 class ConditionalsUtil {
   static dynamic resolveCondition({
@@ -13,15 +13,42 @@ class ConditionalsUtil {
         condition.map((e) => e is String ? getValue(e) : e).toList();
     String operator = params.removeAt(0);
     if (operator == 'match') {
-      return _handleSwitch(params[0], conditionMap);
+      dynamic returnValue = _handleSwitch(params[0], conditionMap);
+      if (returnValue is Map && returnValue['condition'] != null) {
+        returnValue = resolveCondition(
+          conditionMap: returnValue,
+          getValue: getValue,
+        );
+      }
+      return returnValue;
+    }
+    if (['and', 'or'].contains(operator)) {
+      List<bool> results = [];
+      for (var param in params) {
+        results.add(resolveCondition(conditionMap: {
+          'condition': param,
+          'true': true,
+          'false': false,
+        }, getValue: getValue));
+      }
+      switch (operator) {
+        case 'and':
+          bool finalResult = results.every((result) => result == true);
+          return _returnValue(finalResult, conditionMap, getValue);
+        case 'or':
+          bool finalResult = results.any((result) => result == true);
+          return _returnValue(finalResult, conditionMap, getValue);
+        default:
+          throw MiException(errorCode: 'Invalid operator: $operator');
+      }
     }
     bool result = _getResultOfCondition(operator, params);
-    dynamic returnValue;
-    if (result == true) {
-      returnValue = conditionMap['true'];
-    } else {
-      returnValue = conditionMap['false'];
-    }
+    return _returnValue(result, conditionMap, getValue);
+  }
+
+  static dynamic _returnValue(
+      bool result, Map conditionMap, Function(String key) getValue) {
+    dynamic returnValue = result ? conditionMap['true'] : conditionMap['false'];
     if (returnValue is Map && returnValue['condition'] != null) {
       returnValue = resolveCondition(
         conditionMap: returnValue,
@@ -37,8 +64,6 @@ class ConditionalsUtil {
       'notEqualsTo' => params[0] != params[1],
       'smallerThan' => ((params[0] ?? 0) < (params[1] ?? 0)),
       'greaterThan' => ((params[0] ?? 0) > (params[1] ?? 0)),
-      'and' => params[0] && params[1],
-      'or' => params[0] || params[1],
       'in' => (params[1] as List?)?.contains(params[0]) ?? false,
       'isEmpty' => (params[0] as List?)?.isEmpty ?? true,
       'isNotEmpty' => (params[0] as List?)?.isNotEmpty ?? false,
@@ -75,7 +100,7 @@ class ConditionalsUtil {
   }
 
   static dynamic _handleSwitch(dynamic param, Map cases) {
-    return cases[param.toString()];
+    return cases[param.toString()] ?? cases['default'];
   }
 }
 

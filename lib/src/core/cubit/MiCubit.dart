@@ -1,69 +1,81 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:misrut_core/src/core/MiAction.dart';
-import 'package:misrut_core/src/core/MiFactory.dart';
-import 'package:misrut_core/src/core/actions/ApiCallAction.dart';
-import 'package:misrut_core/src/core/actions/AddItemToListAction.dart';
-import 'package:misrut_core/src/core/actions/CaptureBrowserDataAction.dart';
-import 'package:misrut_core/src/core/actions/CaptureUserAgentMobile.dart';
-import 'package:misrut_core/src/core/actions/CopyAction.dart';
-import 'package:misrut_core/src/core/actions/EnvReadAction.dart';
-import 'package:misrut_core/src/core/actions/InitiateIterator.dart';
-import 'package:misrut_core/src/core/actions/IterateListAction.dart';
-import 'package:misrut_core/src/core/actions/ListManipulatorAction.dart';
-import 'package:misrut_core/src/core/actions/ListOfMapManipulatorAction.dart';
-import 'package:misrut_core/src/core/actions/NavigationAction.dart';
-import 'package:misrut_core/src/core/actions/OpenDrawerAction.dart';
-import 'package:misrut_core/src/core/actions/OpenUrlInWebAction.dart';
-import 'package:misrut_core/src/core/actions/OpenWebViewAction.dart';
-import 'package:misrut_core/src/core/actions/PrintAction.dart';
-import 'package:misrut_core/src/core/actions/ReorderListAction.dart';
-import 'package:misrut_core/src/core/actions/ShareAction.dart';
-import 'package:misrut_core/src/core/actions/StringManipulator.dart';
-import 'package:misrut_core/src/core/actions/TimerActions.dart';
-import 'package:misrut_core/src/core/actions/UpdateDataAction.dart';
-import 'package:misrut_core/src/core/actions/UpdateDataInStorageAction.dart';
-import 'package:misrut_core/src/core/actions/ValidateFormAction.dart';
-import 'package:misrut_core/src/core/exception/DoNothingException.dart';
-import 'package:misrut_core/src/core/exception/SnackbarException.dart';
-import 'package:misrut_core/src/core/exception/ValidationException.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/models/PageState.dart';
-import 'package:misrut_core/src/core/repositories/AppRepository.dart';
-import 'package:misrut_core/src/core/repositories/IMiReportingRepository.dart';
-import 'package:misrut_core/src/core/repositories/StorageRepository.dart';
-import 'package:misrut_core/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:misrut_core/src/core/utils/ConditionalsUtil.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/features/auth/actions/SignInAction.dart';
-import 'package:misrut_core/src/features/auth/actions/SignoutAction.dart';
-import 'package:misrut_core/src/features/auth/repositories/IAuthRepository.dart';
-import 'package:misrut_core/src/features/drawer/DrawerRepository.dart';
-import 'package:misrut_core/src/core/repositories/APIRepository.dart';
-import 'package:misrut_core/src/features/location/actions/AcceptOrderAction.dart';
-import 'package:misrut_core/src/features/location/actions/CaptureLocationAction.dart';
-import 'package:misrut_core/src/features/location/actions/CheckLocationStatusAction.dart';
-import 'package:misrut_core/src/features/location/actions/MarkAsDeliveredAction.dart';
-import 'package:misrut_core/src/features/location/repositories/IDeliveryRepository.dart';
-import 'package:misrut_core/src/features/location/repositories/ILocationRepository.dart';
-import 'package:misrut_core/src/features/notification/MiNotification.dart';
-import 'package:misrut_core/src/features/notification/repositories/NotificationRepository.dart';
-import 'package:misrut_core/src/features/popup/actions/HidePopup.dart';
-import 'package:misrut_core/src/features/popup/actions/ShowPopup.dart';
-import 'package:misrut_core/src/features/popup/repositories/PopupRepository.dart';
-import 'package:misrut_core/src/core/repositories/IUserRepository.dart';
-import 'package:misrut_core/src/features/snackbar/repositories/SnackbarRepository.dart';
-import 'package:misrut_core/src/features/theme/ThemeRepository.dart';
-import 'package:misrut_core/src/core/actions/ScannerAction.dart';
-import 'package:misrut_core/src/features/bottomSheet/actions/ShowBottomSheet.dart';
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/actions/ApiCallAction.dart';
+import 'package:meye/src/core/actions/AddItemToListAction.dart';
+import 'package:meye/src/core/actions/CaptureBrowserDataAction.dart';
+import 'package:meye/src/core/actions/CaptureUserAgentMobile.dart';
+import 'package:meye/src/core/actions/CopyAction.dart';
+import 'package:meye/src/core/actions/EnvReadAction.dart';
+import 'package:meye/src/core/actions/ExecuteJsonAction.dart';
+import 'package:meye/src/core/actions/InitiateIterator.dart';
+import 'package:meye/src/core/actions/IterateListAction.dart';
+import 'package:meye/src/core/actions/ListManipulatorAction.dart';
+import 'package:meye/src/core/actions/ListOfMapManipulatorAction.dart';
+import 'package:meye/src/core/actions/MathAction.dart';
+import 'package:meye/src/core/actions/NavigationAction.dart';
+import 'package:meye/src/core/actions/OpenDrawerAction.dart';
+import 'package:meye/src/core/actions/OpenUrlInWebAction.dart';
+import 'package:meye/src/core/actions/OpenWebViewAction.dart';
+import 'package:meye/src/core/actions/OpenPdfAction.dart';
+import 'package:meye/src/core/actions/PrintAction.dart';
+import 'package:meye/src/core/actions/ReadDeviceInfoAction.dart';
+import 'package:meye/src/core/actions/ReorderListAction.dart';
+import 'package:meye/src/core/actions/ShareAction.dart';
+import 'package:meye/src/core/actions/StringManipulator.dart';
+import 'package:meye/src/core/actions/TimerActions.dart';
+import 'package:meye/src/core/actions/UpdateDataAction.dart';
+import 'package:meye/src/core/actions/UpdateDataInStorageAction.dart';
+import 'package:meye/src/core/actions/UpdateTextFieldValueAction.dart';
+import 'package:meye/src/core/actions/ValidateFormAction.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/exception/DoNothingException.dart';
+import 'package:meye/src/core/exception/SnackbarException.dart';
+import 'package:meye/src/core/exception/ValidationException.dart';
+import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/models/PageState.dart';
+import 'package:meye/src/core/repositories/AppRepository.dart';
+import 'package:meye/src/core/repositories/IMiReportingRepository.dart';
+import 'package:meye/src/core/repositories/StorageRepository.dart';
+import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+import 'package:meye/src/core/utils/ConditionalsUtil.dart';
+import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/features/auth/actions/SignInAction.dart';
+import 'package:meye/src/features/auth/actions/SignoutAction.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/drawer/DrawerRepository.dart';
+import 'package:meye/src/core/repositories/APIRepository.dart';
+import 'package:meye/src/features/location/actions/AcceptOrderAction.dart';
+import 'package:meye/src/features/location/actions/CaptureLocationAction.dart';
+import 'package:meye/src/features/location/actions/CheckLocationStatusAction.dart';
+import 'package:meye/src/features/location/actions/MarkAsDeliveredAction.dart';
+import 'package:meye/src/features/location/repositories/IDeliveryRepository.dart';
+import 'package:meye/src/features/location/repositories/ILocationRepository.dart';
+import 'package:meye/src/features/notification/MiNotification.dart';
+import 'package:meye/src/features/notification/repositories/NotificationRepository.dart';
+import 'package:meye/src/features/popup/actions/HidePopup.dart';
+import 'package:meye/src/features/popup/actions/ShowPopup.dart';
+import 'package:meye/src/features/popup/repositories/PopupRepository.dart';
+import 'package:meye/src/core/repositories/IUserRepository.dart';
+import 'package:meye/src/features/snackbar/actions/ShowSnackbar.dart';
+import 'package:meye/src/features/snackbar/repositories/SnackbarRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
+import 'package:meye/src/core/actions/ScannerAction.dart';
+import 'package:meye/src/features/bottomSheet/actions/ShowBottomSheet.dart';
+import 'package:meye/src/features/snackbar/actions/ThrowSnackBarError.dart';
+import 'package:meye/src/core/actions/PickContactAction.dart';
+import 'package:meye/src/core/actions/ExecuteAfterDelayAction.dart';
+import 'package:meye/src/core/actions/FocusTextFieldAction.dart';
 
 part 'MiState.dart';
 
 abstract class MiCubit<T extends MiState> extends Cubit<T> {
   BuildContext context;
+  AppRepository appRepository;
   APIRepository apiRepository;
   IAuthRepository? authRepository;
   IUserRepository userRepository;
@@ -73,7 +85,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   SnackbarRepository? snackbarRepository;
   NotificationRepository? notificationRepository;
   ILocationRepository? locationRepository;
-  AppRepository? appRepository;
   IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
   IMiReportingRepository? reportingRepository;
@@ -83,11 +94,17 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
   late StreamSubscription<MiNotification> _notificationSubscription;
+  Function(MiState state)? initCallback;
+
+  Map<String, TextEditingController> textFieldControllers = {};
+  Map<String, FocusNode> textFieldFocusNodes = {};
 
   MiCubit(
     T initialState, {
     required this.context,
-  })  : apiRepository = context.read<APIRepository>(),
+  })  : appRepository = context.read<AppRepository?>() ??
+            context.read<AppBloc>().appRepository,
+        apiRepository = context.read<APIRepository>(),
         authRepository = context.read<IAuthRepository?>(),
         userRepository = context.read<IUserRepository>(),
         themeRepository = context.read<ThemeRepository>(),
@@ -95,7 +112,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         popupRepository = context.read<PopupRepository?>(),
         notificationRepository = context.read<NotificationRepository?>(),
         locationRepository = context.read<ILocationRepository?>(),
-        appRepository = context.read<AppRepository?>(),
         deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
         reportingRepository = context.read<IMiReportingRepository?>(),
@@ -104,91 +120,107 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   late MiFactory miFactory;
   Map<String, MiAction> actionProcessors = {};
 
-  Map<String, MiAction>? getAdditionalActionProcessors() {
-    return null;
+  void addActions({Map<String, MiAction>? actions}) {
+    if (actions != null) {
+      actionProcessors.addAll(actions);
+    }
   }
 
-  void initActionProcessors({
-    ApiCallAction apiCallAction = const ApiCallAction(),
-    NavigationAction navigationAction = const NavigationAction(),
-    OpenUrlInWebAction openUrlInWebAction = const OpenUrlInWebAction(),
-    OpenDrawerAction openDrawerAction = const OpenDrawerAction(),
-    ValidateFormAction validateFormAction = const ValidateFormAction(),
-    UpdateDataAction updateDataAction = const UpdateDataAction(),
-    SignoutAction signoutAction = const SignoutAction(),
-    StringManipulatorAction stringManipulatorAction =
-        const StringManipulatorAction(),
-    CaptureLocationAction captureLocationAction = const CaptureLocationAction(),
-    ReorderListAction reorderListAction = const ReorderListAction(),
-    ShowPopup showPopup = const ShowPopup(),
-    HidePopup hidePopup = const HidePopup(),
-    ShareAction shareAction = const ShareAction(),
-    CopyAction copyAction = const CopyAction(),
-    TimerAction timerAction = const TimerAction(),
-    AcceptOrderAction acceptOrderAction = const AcceptOrderAction(),
-    MarkAsDeliveredAction markAsDeliveredAction = const MarkAsDeliveredAction(),
-    UpdateDataInStorageAction updateDataInStorageAction =
-        const UpdateDataInStorageAction(),
-    OpenWebViewAction openWebViewAction = const OpenWebViewAction(),
-    SignInAction signInAction = const SignInAction(),
-    ListManipulatorAction listManipulatorAction = const ListManipulatorAction(),
-    ScannerAction scannerAction = const ScannerAction(),
-    PrintAction printAction = const PrintAction(),
-    CheckLocationStatusAction checkLocationStatusAction =
-        const CheckLocationStatusAction(),
-    EnvReadAction envReadAction = const EnvReadAction(),
-    ShowBottomSheet showBottomSheet = const ShowBottomSheet(),
-    CaptureBrowserData captureBrowserDataAction = const CaptureBrowserData(),
-    CaptureUserAgentMobile captureUserAgentMobileAction =
-        const CaptureUserAgentMobile(),
-    ListOfMapManipulatorAction listOfMapManipulatorAction =
-        const ListOfMapManipulatorAction(),
-    InitiateIterator initiateIteratorAction = const InitiateIterator(),
-    IterateListAction iterateListAction = const IterateListAction(),
-    AddItemToListAction addItemToListAction = const AddItemToListAction(),
+  String getTextFieldKey({
+    required String? key,
+    required Map? widgetArgs,
   }) {
-    actionProcessors[ApiCallAction.actionType] = apiCallAction;
-    actionProcessors[NavigationAction.actionType] = navigationAction;
-    actionProcessors[OpenUrlInWebAction.actionType] = openUrlInWebAction;
-    actionProcessors[OpenDrawerAction.actionType] = openDrawerAction;
-    actionProcessors[ValidateFormAction.actionType] = validateFormAction;
-    actionProcessors[UpdateDataAction.actionType] = updateDataAction;
-    actionProcessors[SignoutAction.actionType] = signoutAction;
-    actionProcessors[StringManipulatorAction.actionType] =
-        stringManipulatorAction;
-    actionProcessors[CaptureLocationAction.actionType] = captureLocationAction;
-    actionProcessors[ReorderListAction.actionType] = reorderListAction;
-    actionProcessors[ShowPopup.actionType] = showPopup;
-    actionProcessors[HidePopup.actionType] = hidePopup;
-    actionProcessors[ShareAction.actionType] = shareAction;
-    actionProcessors[CopyAction.actionType] = copyAction;
-    actionProcessors[TimerAction.actionType] = timerAction;
-    actionProcessors[AcceptOrderAction.actionType] = acceptOrderAction;
-    actionProcessors[MarkAsDeliveredAction.actionType] = markAsDeliveredAction;
-    actionProcessors[UpdateDataInStorageAction.actionType] =
-        updateDataInStorageAction;
-    actionProcessors[OpenWebViewAction.actionType] = openWebViewAction;
-    actionProcessors[SignInAction.actionType] = signInAction;
-    actionProcessors[ListManipulatorAction.actionType] = listManipulatorAction;
-    actionProcessors[ScannerAction.actionType] = scannerAction;
-    actionProcessors[PrintAction.actionType] = printAction;
-    actionProcessors[CheckLocationStatusAction.actionType] =
-        checkLocationStatusAction;
-    actionProcessors[EnvReadAction.actionType] = envReadAction;
-    actionProcessors[ShowBottomSheet.actionType] = showBottomSheet;
-    actionProcessors[CaptureBrowserData.actionType] = captureBrowserDataAction;
-    actionProcessors[CaptureUserAgentMobile.actionType] =
-        captureUserAgentMobileAction;
-    actionProcessors[ListOfMapManipulatorAction.actionType] =
-        listOfMapManipulatorAction;
-    actionProcessors[InitiateIterator.actionType] = initiateIteratorAction;
-    actionProcessors[IterateListAction.actionType] = iterateListAction;
-    actionProcessors[AddItemToListAction.actionType] = addItemToListAction;
-    Map<String, MiAction>? additionalActionProcessors =
-        getAdditionalActionProcessors();
-    if (additionalActionProcessors != null) {
-      actionProcessors.addAll(additionalActionProcessors);
+    return "${key ?? ""}${widgetArgs?["keys"]?.toString() ?? ""}";
+  }
+
+  void registerTextFieldController({
+    required String? key,
+    required Map? widgetArgs,
+    TextEditingController? textFieldController,
+  }) {
+    if (key == null) {
+      return;
     }
+    String textFieldKey = getTextFieldKey(key: key, widgetArgs: widgetArgs);
+    if (textFieldControllers.containsKey(textFieldKey)) {
+      return;
+    }
+    textFieldControllers[textFieldKey] = textFieldController ??
+        TextEditingController(
+            text: getData(key: key, widgetArgs: widgetArgs)?.toString());
+  }
+
+  void registerTextFieldFocusNode({
+    required String? key,
+    required Map? widgetArgs,
+    FocusNode? focusNode,
+  }) {
+    String textFieldKey = getTextFieldKey(key: key, widgetArgs: widgetArgs);
+    if (key == null) {
+      return;
+    }
+    if (textFieldFocusNodes.containsKey(textFieldKey)) {
+      return;
+    }
+    textFieldFocusNodes[textFieldKey] = focusNode ?? FocusNode();
+  }
+
+  final Map<String, MiAction> defaultActionProcessors = const {
+    ApiCallAction.actionType: ApiCallAction(),
+    NavigationAction.actionType: NavigationAction(),
+    OpenUrlInWebAction.actionType: OpenUrlInWebAction(),
+    OpenDrawerAction.actionType: OpenDrawerAction(),
+    ValidateFormAction.actionType: ValidateFormAction(),
+    UpdateDataAction.actionType: UpdateDataAction(),
+    SignoutAction.actionType: SignoutAction(),
+    StringManipulatorAction.actionType: StringManipulatorAction(),
+    CaptureLocationAction.actionType: CaptureLocationAction(),
+    ReorderListAction.actionType: ReorderListAction(),
+    ShowPopup.actionType: ShowPopup(),
+    HidePopup.actionType: HidePopup(),
+    ShareAction.actionType: ShareAction(),
+    CopyAction.actionType: CopyAction(),
+    TimerAction.actionType: TimerAction(),
+    AcceptOrderAction.actionType: AcceptOrderAction(),
+    MarkAsDeliveredAction.actionType: MarkAsDeliveredAction(),
+    UpdateDataInStorageAction.actionType: UpdateDataInStorageAction(),
+    OpenWebViewAction.actionType: OpenWebViewAction(),
+    OpenPdfAction.actionType: OpenPdfAction(),
+    SignInAction.actionType: SignInAction(),
+    ListManipulatorAction.actionType: ListManipulatorAction(),
+    ScannerAction.actionType: ScannerAction(),
+    PrintAction.actionType: PrintAction(),
+    CheckLocationStatusAction.actionType: CheckLocationStatusAction(),
+    EnvReadAction.actionType: EnvReadAction(),
+    ShowBottomSheet.actionType: ShowBottomSheet(),
+    CaptureBrowserData.actionType: CaptureBrowserData(),
+    CaptureUserAgentMobile.actionType: CaptureUserAgentMobile(),
+    ListOfMapManipulatorAction.actionType: ListOfMapManipulatorAction(),
+    InitiateIterator.actionType: InitiateIterator(),
+    IterateListAction.actionType: IterateListAction(),
+    AddItemToListAction.actionType: AddItemToListAction(),
+    ReadDeviceInfo.actionType: ReadDeviceInfo(),
+    MathAction.actionType: MathAction(),
+    UpdateTextFieldValueAction.actionType: UpdateTextFieldValueAction(),
+    ExecuteJsonAction.actionType: ExecuteJsonAction(),
+    ThrowSnackBarError.actionType: ThrowSnackBarError(),
+    PickContactAction.actionType: PickContactAction(),
+    ShowSnackbarAction.actionType: ShowSnackbarAction(),
+    ExecuteAfterDelayAction.actionType: ExecuteAfterDelayAction(),
+    FocusTextFieldAction.actionType: FocusTextFieldAction(),
+  };
+
+  void initActionProcessors() {
+    addActions(actions: defaultActionProcessors);
+    addActions(actions: getAdditionalActionProcessors());
+  }
+
+  void registerInitCallback({required Function(MiState state) callback}) {
+    initCallback = callback;
+  }
+
+  Map<String, MiAction>? getAdditionalActionProcessors() {
+    return null;
   }
 
   void updateContext({required BuildContext context}) async {
@@ -202,32 +234,18 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   void getPageDataFromAPI({Map? pageArgs}) async {
     if (pageArgs != null) {
       Map? uiConfig;
-      // try {
-      //   Map? appConfig = jsonDecode(app_configPageJsonEg);
-      //   String? route = pageArgs['route'];
-      //   if (route != null) {
-      //     uiConfig = appConfig?["data"]?["routes"]?[route];
-      //   }
-      // } catch (_) {}
       if (pageArgs['json'] != null) {
         uiConfig = jsonDecode(pageArgs['json']);
       }
       if (pageArgs['uiConfig'] != null) {
         uiConfig = pageArgs['uiConfig'];
       }
-      // // API CALL
-      // try {
-      //   Map? appConfig = await apiRepository.post(path: '/get-config');
-      //   String? route = pageArgs['route'];
-      //   if (route != null) {
-      //     uiConfig = appConfig["data"]?["routes"]?[route];
-      //   }
-      // } catch (_) {}
-      miFactory = MiFactory();
+      miFactory = appRepository.miFactory;
       Map<String, IMiWidgetBuilder>? additionalBuilders =
           getAdditionalBuilders();
-      miFactory.init(additionalBuilders: additionalBuilders);
+      miFactory.addBuilders(additionalBuilders: additionalBuilders);
       initActionProcessors();
+      addActions(actions: appRepository.customActions);
       Widget? widget =
           miFactory.build(jsonDecode(jsonEncode(uiConfig ?? {})), this);
       if (widget != null) {
@@ -251,6 +269,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         pageState: PageState.loading, data: Map.from(state.pageArgs)) as T);
     await invokeAction(action: 'init', widgetArgs: null);
     emit(state.copyWith(pageState: PageState.success) as T);
+    initCallback?.call(state);
     bool toRefreshOnNotification =
         state.data['uiConfig']['toRefreshOnNotification'] ?? false;
     if (toRefreshOnNotification && notificationRepository != null) {
@@ -380,12 +399,15 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map action,
     required Map data,
     required Map? widgetArgs,
+    bool executeStartAndEnd = true,
   }) async {
-    await onExecuteStart(
-      action: action,
-      data: data,
-      widgetArgs: widgetArgs,
-    );
+    if (executeStartAndEnd) {
+      await onExecuteStart(
+        action: action,
+        data: data,
+        widgetArgs: widgetArgs,
+      );
+    }
     if (actionProcessors[action['actionType']] != null) {
       data = await actionProcessors[action['actionType']]!.execute(
         this,
@@ -402,11 +424,13 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         widgetArgs: widgetArgs,
       );
     }
-    await onExecuteEnd(
-      action: action,
-      data: data,
-      widgetArgs: widgetArgs,
-    );
+    if (executeStartAndEnd) {
+      await onExecuteEnd(
+        action: action,
+        data: data,
+        widgetArgs: widgetArgs,
+      );
+    }
     return data;
   }
 
@@ -415,8 +439,14 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map data,
     required Map? widgetArgs,
   }) async {
-    if (action['actionType'] == 'apiCall') {
-      if (state.pageState != PageState.loading) {
+    if (state.pageState != PageState.loading) {
+      if (action['actionType'] == 'apiCall') {
+        if (action['showLoader'] != false) {
+          emit(state.copyWith(
+            pageState: PageState.silentLoading,
+          ) as T);
+        }
+      } else if (action['actionType'] == 'captureLocation') {
         if (action['showLoader'] != false) {
           emit(state.copyWith(
             pageState: PageState.silentLoading,
@@ -431,10 +461,16 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     required Map data,
     required Map? widgetArgs,
   }) async {
-    if (action['actionType'] == 'apiCall') {
-      emit(state.copyWith(
-        pageState: PageState.silentSuccess,
-      ) as T);
+    if (state.pageState != PageState.loading) {
+      if (action['actionType'] == 'apiCall') {
+        emit(state.copyWith(
+          pageState: PageState.silentSuccess,
+        ) as T);
+      } else if (action['actionType'] == 'captureLocation') {
+        emit(state.copyWith(
+          pageState: PageState.silentSuccess,
+        ) as T);
+      }
     }
   }
 
@@ -451,6 +487,16 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     return DataUtil.getValue(
       key: key,
       data: state.data,
+      extraArgs: widgetArgs,
+      context: context,
+    );
+  }
+
+  dynamic getDataFromCubitConfig(
+      {required String key, required Map? widgetArgs}) {
+    return DataUtil.getValue(
+      key: key,
+      data: state.uiConfig['cubitConfig'],
       extraArgs: widgetArgs,
       context: context,
     );
@@ -577,8 +623,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   @override
   void onError(Object error, StackTrace stackTrace) {
     super.onError(error, stackTrace);
-    debugPrint('--------error-------');
-    debugPrint(error.toString());
+    if (kDebugMode) {
+      debugPrint('MiCubit error: $error');
+    }
     if (state.pageState == PageState.loading) {
       emit(state.copyWith(pageState: PageState.error) as T);
     } else {

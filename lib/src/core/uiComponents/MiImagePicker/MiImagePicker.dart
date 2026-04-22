@@ -1,311 +1,88 @@
 import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart'; // Required for kIsWeb
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart'; // Required for GoRouter
 import 'package:image_picker/image_picker.dart';
-import 'package:misrut_core/src/core/helpers/AlignmentHelper.dart';
-import 'package:misrut_core/src/core/helpers/DoubleHelper.dart';
-import 'package:misrut_core/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:misrut_core/src/core/models/MiException.dart';
-import 'package:misrut_core/src/core/models/Param.dart';
-import 'package:misrut_core/src/core/uiComponents/MiImagePicker/MiImagePickerBuilder.dart';
-import 'package:misrut_core/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
-import 'package:misrut_core/src/core/uiComponents/MiStatefulWidgetOld.dart';
-import 'package:misrut_core/src/core/utils/DataUtil.dart';
-import 'package:misrut_core/src/core/utils/MimeUtil.dart';
-import 'package:misrut_core/src/features/snackbar/ui/MiSnackBar.dart';
+import 'package:pro_image_editor/pro_image_editor.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
+
+// Misrut Core Imports
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
+import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImagePickerUtil.dart';
+import 'package:meye/src/core/utils/ImageUploadUtil.dart';
+import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
 import 'MiImagePickerTagPage.dart';
 
-class MiImagePicker extends MiStatefulWidgetOld {
-  final Param<dynamic, String>? imagePath;
-  final Param<String, String>? folderPath;
-  final Param<bool, bool>? public;
-  final Param<bool, bool>? allowMultiple;
-  final Param<int, int>? maxImages;
-  final Param<Map, Map>? signedUrlApi;
-  final Param<String, String>? label;
-  final Param<String, String>? description;
-  final Param<String, String>? imageTaggingKey;
-  final Param<String, String>? imageTaggingLabel;
-  final Param<String, String>? imageTaggingTextFieldLabel;
-  final Param<bool, bool>? localPreview;
-  final Param<double, num>? maxUploadSize; // In KBs
-  final Param<List, List>? allowedExtensions;
+class MiImagePicker extends MiStatefulWidget {
+  final Param<dynamic, String> imagePath = const Param("imagePath");
+  final Param<String, String> folderPath = const Param("folderPath");
+  final Param<String, String> fileName = const Param("fileName");
+  final Param<bool, bool> public = const Param("public");
+  final Param<bool, bool> allowMultiple = const Param("allowMultiple");
+  final Param<int, int> maxImages = const Param("maxImages");
+  final Param<Map, Map> signedUrlApi = const Param("signedUrlApi");
+  final Param<String, String> label = const Param("label");
+  final Param<String, String> description = const Param("description");
+  final Param<String, String> imageTaggingKey = const Param("imageTaggingKey");
+  final Param<String, String> imageTaggingLabel =
+      const Param("imageTaggingLabel");
+  final Param<String, String> imageTaggingTextFieldLabel =
+      const Param("imageTaggingTextFieldLabel");
+  final Param<bool, bool> localPreview = const Param("localPreview");
+  final Param<double, num> maxUploadSize =
+      const Param("maxUploadSize", helper: DoubleHelper.get); // In KBs
+  final Param<List, List> allowedExtensions = const Param("allowedExtensions");
 
   const MiImagePicker({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.imagePath,
-    required this.folderPath,
-    required this.public,
-    required this.allowMultiple,
-    required this.maxImages,
-    required this.signedUrlApi,
-    required this.label,
-    required this.description,
-    required this.imageTaggingKey,
-    required this.imageTaggingLabel,
-    required this.imageTaggingTextFieldLabel,
-    required this.localPreview,
-    required this.maxUploadSize,
-    required this.allowedExtensions,
+    required super.componentConfig,
   });
 
-  MiImagePicker.internal({
-    super.key,
-    super.cubit,
-    super.widgetArgs,
-    String? color,
-    num? width,
-    num? height,
-    List? padding,
-    List? margin,
-    String? alignment,
-    List? imagePath,
-    String? folderPath,
-    bool? public,
-    bool? allowMultiple,
-    int? maxImages,
-    Map? signedUrlApi,
-    String? label,
-    String? description,
-    String? imageTaggingKey,
-    String? imageTaggingLabel,
-    String? imageTaggingTextFieldLabel,
-    bool? localPreview,
-    num? maxUploadSize,
-    List? allowedExtensions,
-  })  : imagePath = Param(imagePath),
-        folderPath = Param(folderPath),
-        public = Param(public),
-        allowMultiple = Param(allowMultiple),
-        maxImages = Param(maxImages),
-        signedUrlApi = Param(signedUrlApi),
-        label = Param(label),
-        description = Param(description),
-        imageTaggingKey = Param(imageTaggingKey),
-        imageTaggingLabel = Param(imageTaggingLabel),
-        imageTaggingTextFieldLabel = Param(imageTaggingTextFieldLabel),
-        localPreview = Param(localPreview),
-        maxUploadSize = Param(maxUploadSize, DoubleHelper.get),
-        allowedExtensions = Param(allowedExtensions),
-        super(
-          color: Param(color, cubit?.themeRepository.helper.get),
-          width: Param(width, DoubleHelper.get),
-          height: Param(height, DoubleHelper.get),
-          padding: Param(padding, EdgeInsetsHelper.get),
-          margin: Param(margin, EdgeInsetsHelper.get),
-          alignment: Param(alignment, AlignmentHelper.get),
-        );
+  const MiImagePicker.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
+
+  static const String componentName = 'imagePicker';
+  @override
+  String get getComponentName => componentName;
 
   @override
-  String get componentName => MiImagePickerBuilder.componentName;
+  State<MiImagePicker> createState() => _MiImagePickerState();
+}
+
+class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
+  List imageMaps = [];
+
+  // Helper to check if a file is a video based on extension
+  bool isVideoFile(String path) {
+    final ext = path.split('.').last.toLowerCase();
+    return ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(ext);
+  }
 
   @override
-  String get uniqueKey =>
-      "${resolveParam(label)?.hashCode.toString()}|${resolveParamToString(folderPath)?.hashCode.toString()}.";
-
-  final StateVariable<List> imageMaps = const StateVariable('imageMaps', []);
-
-  @override
-  List<StateVariable> get getStateVariables => [imageMaps];
-
-  @override
-  Future<void> initState() async {
+  void initState() {
+    super.initState();
     List updatedImageMaps = [];
-    var resolvedImagePath = resolveParam(imagePath);
+    var resolvedImagePath = resolveParam(widget.imagePath);
     if (resolvedImagePath is List) {
       for (var imagePath in resolvedImagePath) {
-        updatedImageMaps.add(getFilePropsFromPath(imagePath));
+        updatedImageMaps.add(ImageUploadUtil.getImageMapFromPath(imagePath));
       }
     } else if (resolvedImagePath is String) {
-      updatedImageMaps.add(getFilePropsFromPath(resolvedImagePath));
+      updatedImageMaps
+          .add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
     }
-    update(imageMaps, updatedImageMaps);
-  }
-
-  Map getFilePropsFromPath(String path, [bool local = false]) {
-    String fileName = path.split('/').last;
-    return {
-      "name": fileName,
-      "extension": fileName.split('.').last,
-      "nameWithoutExtension": fileName.split('.').first,
-      "localPath": local ? path : null,
-      "s3Path": local ? null : path,
-      "s3FileName": null,
-      "s3SignedUrl": null,
-      "state": local ? "uploading" : "uploaded",
-    };
-  }
-
-  Map getImageMapFromXFile(XFile file) {
-    String path = file.path;
-    String fileName = file.name;
-    return {
-      "name": fileName,
-      "extension": fileName.split('.').last,
-      "nameWithoutExtension": fileName.split('.').first,
-      "localPath": path,
-      "s3Path": null,
-      "s3FileName": null,
-      "s3SignedUrl": null,
-      "state": "uploading",
-    };
-  }
-
-  Future<XFile?> compressAndGetFile(XFile file) async {
-    String fileName = file.path.split('/').last;
-    String targetPath = file.path.replaceAll(fileName,
-        '${fileName.split('.').first}_compressed.${fileName.split('.').last}');
-    var result = await FlutterImageCompress.compressAndGetFile(
-      file.path,
-      targetPath,
-      quality: 40,
-    );
-    return result;
-  }
-
-  Future<String> getSignedUrl({
-    required String filePath,
-    required String contentType,
-  }) async {
-    try {
-      var resolvedSignedUrlApi = resolveParam(signedUrlApi);
-      if (resolvedSignedUrlApi != null) {
-        var apiData = resolvedSignedUrlApi['data'] ?? {};
-        String filePathKey = DataUtil.extractKey(
-            key: resolvedSignedUrlApi['filePathKey'] ?? 'FILE_PATH');
-        apiData[filePathKey] = filePath;
-        String contentTypeKey = DataUtil.extractKey(
-            key: resolvedSignedUrlApi['contentTypeKey'] ?? 'CONTENT_TYPE');
-        apiData[contentTypeKey] = contentType;
-        Map apiCall = {
-          "actionType": "apiCall",
-          "path": resolvedSignedUrlApi['path'],
-          "data": apiData
-        };
-        apiCall['stateKey'] = '\${response}';
-        Map? tempData = {};
-        tempData = await cubit?.executeAction(
-          action: apiCall,
-          data: tempData,
-          widgetArgs: {},
-        );
-        var response = tempData?['response'];
-        if (response == null) {
-          throw MiException(errorCode: 'UploadFailed');
-        }
-        String resultUrlKey =
-            resolvedSignedUrlApi['resultUrlKey'] ?? '\${DATA.URL}';
-        // ignore: use_build_context_synchronously
-        String signedUrl = DataUtil.getValue(
-          key: resultUrlKey,
-          data: response,
-          extraArgs: widgetArgs,
-          context: cubit!.context,
-        );
-        return signedUrl;
-      }
-    } catch (_) {
-      rethrow;
-    }
-    throw MiException(errorCode: 'UploadFailed');
-  }
-
-  Future<void> uploadFileToS3({
-    required String signedUrl,
-    required XFile file,
-    required bool public,
-  }) async {
-    try {
-      String extension = file.name.split('.').last;
-      String type = MimeUtil.fromExtension(extension);
-      int length = await file.length();
-      Map headers = {
-        "Content-Type": type,
-        "Content-Length": length.toString(),
-        "Access-Control-Allow-Origin": '*',
-      };
-      if (public) {
-        headers["x-amz-acl"] = "public-read";
-      }
-      Response response = await Dio().put(
-        signedUrl,
-        options: Options(
-          headers: headers.cast<String, dynamic>(),
-        ),
-        data: file.openRead(),
-      );
-      if (response.statusCode == 200) {
-        return;
-      } else {
-        throw MiException(errorCode: 'UploadFailed');
-      }
-    } catch (_) {
-      throw MiException(errorCode: 'UploadFailed');
-    }
-  }
-
-  Future<Map> uploadImage({
-    required XFile image,
-    required bool public,
-  }) async {
-    try {
-      XFile file = image;
-      if (!kIsWeb) {
-        XFile? compressedFile = await compressAndGetFile(file);
-        if (compressedFile != null) {
-          file = compressedFile;
-        }
-      }
-      Map imageMap = getImageMapFromXFile(file);
-      String resolvedFolderPath = resolveParamToString(folderPath) ?? '';
-      String s3FileName =
-          "${DateTime.now().millisecondsSinceEpoch}.${imageMap['extension']}";
-      String s3Path = "$resolvedFolderPath/$s3FileName";
-      String contentType = MimeUtil.fromExtension(imageMap['extension']);
-      String signedUrl = await getSignedUrl(
-        filePath: s3Path,
-        contentType: contentType,
-      );
-      imageMap['s3FileName'] = s3FileName;
-      imageMap['s3Path'] = s3Path;
-      imageMap['s3SignedUrl'] = signedUrl;
-      await uploadFileToS3(signedUrl: signedUrl, file: file, public: public);
-      return imageMap;
-    } catch (_) {
-      rethrow;
-    }
-  }
-
-  Future<List> uploadLocalImages(List imagePickerResult) async {
-    try {
-      List uploadedImages = [];
-      for (int i = 0; i < imagePickerResult.length; i++) {
-        Map result = await uploadImage(
-          image: imagePickerResult[i],
-          public: resolveParam(public) ?? false,
-        );
-        uploadedImages.add(result);
-      }
-      return uploadedImages;
-    } catch (_) {
-      rethrow;
-    }
+    imageMaps = updatedImageMaps;
   }
 
   Future<void> processImagePickerResult({
@@ -313,144 +90,248 @@ class MiImagePicker extends MiStatefulWidgetOld {
     required dynamic imagePickerResult,
   }) async {
     try {
-      List imagesToUpload = [];
+      if (!mounted) return; // Check if widget is active
+
       if (imagePickerResult is XFile) {
         imagePickerResult = [imagePickerResult];
       }
       if (imagePickerResult == null || imagePickerResult is! List) {
         return;
       }
-      List updatedImageMaps = get(imageMaps).toList();
-      var resolvedMaxUploadSize = resolveParam(maxUploadSize);
+
+      List updatedImageMaps = imageMaps.toList();
+      List imagesToUpload = [];
+      var resolvedMaxUploadSize = resolveParam(widget.maxUploadSize);
+
       for (var xFile in imagePickerResult) {
         if (resolvedMaxUploadSize != null) {
           double sizeInKb = await (xFile as XFile).length() / 1024;
           if (sizeInKb > resolvedMaxUploadSize) {
-            String errorMessage = 'File exceeds max upload size!';
-            Future.delayed(const Duration(milliseconds: 200)).then((value) {
+            if (mounted) {
               MiSnackBar.showErrorSnackBar(
                 cubit: cubit!,
-                message: errorMessage,
+                message:
+                    'File too large! Max: ${(resolvedMaxUploadSize / 1024).toStringAsFixed(1)}MB',
               );
-            });
+            }
             continue;
           }
         }
         imagesToUpload.add(xFile);
-        updatedImageMaps.add(getImageMapFromXFile(xFile));
+        updatedImageMaps.add(ImageUploadUtil.getImageMapFromXFile(xFile));
       }
-      if (imagesToUpload.isNotEmpty && context.mounted) {
+
+      if (imagesToUpload.isNotEmpty) {
         if (!resolvedAllowMultiple) {
           updatedImageMaps = [updatedImageMaps.last];
         }
-        update(imageMaps, updatedImageMaps);
-        // Upload images
-        List uploadedImageMaps = await uploadLocalImages(imagePickerResult);
-        updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
-        for (int i = 0; i < uploadedImageMaps.length; i++) {
-          uploadedImageMaps[i]['state'] = 'uploaded';
-          updatedImageMaps.add(uploadedImageMaps[i]);
+
+        if (mounted) {
+          setState(() {
+            imageMaps = updatedImageMaps;
+          });
         }
-        // Update imagePath
-        updateImagePath(updatedImageMaps);
-        update(imageMaps, updatedImageMaps);
+
+        // Compress images (Skip Videos)
+        for (int i = 0; i < imagesToUpload.length; i++) {
+          final xFile = imagesToUpload[i];
+          final originalFile = File(xFile.path);
+
+          if (isVideoFile(xFile.path)) {
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: video detected, skipping compression: ${xFile.name}');
+            }
+            continue;
+          }
+
+          final webpPath =
+              '${originalFile.parent.path}/${DateTime.now().millisecondsSinceEpoch}.webp';
+
+          try {
+            final webpFile = await FlutterImageCompress.compressAndGetFile(
+              originalFile.path,
+              webpPath,
+              quality: 65,
+              format: CompressFormat.webp,
+              minWidth: 500,
+              minHeight: 800,
+              inSampleSize: 2,
+            );
+
+            if (webpFile != null) {
+              imagesToUpload[i] = XFile(webpFile.path);
+            }
+          } catch (e) {
+            if (kDebugMode) {
+              debugPrint('MiImagePicker: compression warning: $e');
+            }
+          }
+        }
       }
-    } catch (e) {
-      if (cubit?.context.mounted ?? false) {
-        String errorMessage = 'Upload failed, please try again!';
-        Future.delayed(const Duration(milliseconds: 200)).then((value) {
-          MiSnackBar.showErrorSnackBar(
-            cubit: cubit!,
-            message: errorMessage,
-          );
+
+      // Perform Upload
+      List uploadedImageMaps = await ImageUploadUtil.uploadLocalImages(
+        imagesToUpload: imagesToUpload,
+        folderPath: resolveParam(widget.folderPath) ?? '',
+        fileName: resolveParam(widget.fileName),
+        signedUrlApi: resolveParam(widget.signedUrlApi)!,
+        public: resolveParam(widget.public) ?? false,
+        cubit: cubit!,
+        widgetArgs: widgetArgs,
+      );
+
+      // === CRITICAL FIX: Check mounted before updating UI after async upload ===
+      if (!mounted) return;
+
+      updatedImageMaps.removeWhere((e) => e['state'] == 'uploading');
+      for (int i = 0; i < uploadedImageMaps.length; i++) {
+        uploadedImageMaps[i]['state'] = 'uploaded';
+        updatedImageMaps.add(uploadedImageMaps[i]);
+      }
+
+      updateImagePath(updatedImageMaps);
+      setState(() {
+        imageMaps = updatedImageMaps;
+      });
+    } catch (e, stackTrace) {
+      if (kDebugMode) {
+        debugPrint('MiImagePicker: upload error: $e');
+        debugPrint('MiImagePicker: stack: $stackTrace');
+      }
+
+      if (mounted) {
+        setState(() {
+          imageMaps.removeWhere((map) => map['state'] == 'uploading');
         });
+        MiSnackBar.showErrorSnackBar(
+          cubit: cubit!,
+          message: 'Upload failed: $e',
+        );
       }
-      List updatedImageMaps = get(imageMaps).toList();
-      for (int i = 0; i < updatedImageMaps.length; i++) {
-        if (updatedImageMaps[i]['state'] != 'uploaded') {
-          updatedImageMaps.removeAt(i);
-        }
-      }
-      update(imageMaps, updatedImageMaps);
     }
   }
 
   void updateImagePath(dynamic imageMaps, {bool includeNotUploaded = false}) {
-    dynamic updatedImagePath;
-    for (var imageMap in imageMaps) {
-      if (includeNotUploaded || (imageMap['state'] == 'uploaded')) {
-        if (resolvedAllowMultiple) {
-          updatedImagePath ??= [];
-          updatedImagePath.add(imageMap['s3Path']);
-        } else {
-          updatedImagePath = imageMap['s3Path'];
-        }
-      }
-    }
-    cubit?.updateData(
-      key: imagePath?.value,
-      value: updatedImagePath,
+    ImagePickerUtil.updateImagePath(
+      imageMaps: imageMaps,
+      allowMultiple: resolvedAllowMultiple,
+      cubit: cubit,
+      imagePathKey: getRawValue(widget.imagePath)!,
       widgetArgs: widgetArgs,
+      includeNotUploaded: includeNotUploaded,
     );
   }
 
   Future<void> pickImage({
     required BuildContext context,
     required ImageSource source,
+    bool isVideo = false,
   }) async {
     final ImagePicker picker = ImagePicker();
     dynamic imagePickerResult;
     int? imageQuality;
     double? maxHeight;
     double? maxWidth;
-    if (resolveParam(maxUploadSize) == null) {
+
+    if (resolveParam(widget.maxUploadSize) == null) {
       imageQuality = 100;
       maxHeight = 1000;
       maxWidth = 1000;
     }
+
     if (source == ImageSource.camera) {
-      imagePickerResult = await picker.pickImage(
-        source: ImageSource.camera,
-        imageQuality: imageQuality,
-        maxHeight: maxHeight,
-        maxWidth: maxWidth,
-      );
+      if (isVideo) {
+        imagePickerResult = await picker.pickVideo(
+          source: ImageSource.camera,
+          maxDuration: const Duration(minutes: 1),
+        );
+      } else {
+        imagePickerResult = await picker.pickImage(
+          source: ImageSource.camera,
+          imageQuality: imageQuality,
+          maxHeight: maxHeight,
+          maxWidth: maxWidth,
+        );
+      }
     } else {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      FilePickerResult? result = await FilePicker.pickFiles(
         type: FileType.custom,
-        allowedExtensions: resolveParam(allowedExtensions)?.cast<String>() ??
-            ['jpg', 'png', 'jpeg'],
+        allowedExtensions:
+            resolveParam(widget.allowedExtensions)?.cast<String>() ??
+                ['jpg', 'png', 'jpeg', 'webp', 'mp4', 'mov', 'avi', 'mkv'],
         allowMultiple: resolvedAllowMultiple,
       );
       imagePickerResult = result?.xFiles ?? [];
     }
+
+    if (imagePickerResult == null) return;
+
+    List<XFile> files = imagePickerResult is XFile
+        ? [imagePickerResult]
+        : List<XFile>.from(imagePickerResult);
+
+    List<XFile> editedFiles = [];
+
+    for (var file in files) {
+      if (isVideoFile(file.path)) {
+        editedFiles.add(file);
+        continue;
+      }
+
+      Uint8List data = await file.readAsBytes();
+      Uint8List? editedImageBytes = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            body: ProImageEditor.memory(
+              data,
+              callbacks: ProImageEditorCallbacks(
+                onImageEditingComplete: (Uint8List bytes) async {
+                  Navigator.pop(context, bytes);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      if (editedImageBytes != null) {
+        final tempDir = Directory.systemTemp;
+        final tempFile = await File(
+          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
+        ).create();
+        await tempFile.writeAsBytes(editedImageBytes);
+        editedFiles.add(XFile(tempFile.path));
+      } else {
+        editedFiles.add(file);
+      }
+    }
+
     if (context.mounted) {
-      processImagePickerResult(
+      await processImagePickerResult(
         context: context,
-        imagePickerResult: imagePickerResult,
+        imagePickerResult: editedFiles,
       );
     }
   }
 
   void removeImage(int index) {
-    List updatedImageMaps = get(imageMaps);
+    List updatedImageMaps = imageMaps;
     updatedImageMaps.removeAt(index);
     updateImagePath(updatedImageMaps, includeNotUploaded: true);
-    update(imageMaps, updatedImageMaps);
+    setState(() {
+      imageMaps = updatedImageMaps;
+    });
   }
 
-  bool get resolvedAllowMultiple => resolveParam(allowMultiple) ?? true;
-
-  String? get singleImagePath => resolveParam(imagePath) as String?;
-  List<String> get multipleImagePaths =>
-      (resolveParam(imagePath) ?? []).cast<String>();
+  bool get resolvedAllowMultiple => resolveParam(widget.allowMultiple) ?? true;
 
   @override
-  Widget buildStatefulWidget(BuildContext context) {
+  Widget buildWidget(BuildContext context) {
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
-        List imageMaps = get(this.imageMaps);
+        List imageMaps = this.imageMaps;
         return Container(
           decoration: BoxDecoration(
             color: resolveColor('white') ?? Colors.white,
@@ -462,75 +343,68 @@ class MiImagePicker extends MiStatefulWidgetOld {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Center(
-              child: SizedBox(
-                // height: 200,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 12),
+                _buildAddButton(context),
+                _buildTaggingButton(context),
+                _buildMaxSizeLabel(context),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
                   children: [
-                    const SizedBox(height: 12),
-                    _buildAddButton(context),
-                    _buildTaggingButton(context),
-                    _buildMaxSizeLabel(context),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      runSpacing: 16,
-                      spacing: 16,
-                      children: [
-                        for (int i = 0; i < imageMaps.length; i++)
-                          Container(
-                            height: 100,
-                            width: 100,
-                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
+                    for (int i = 0; i < imageMaps.length; i++)
+                      Container(
+                        height: 100,
+                        width: 100,
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade200,
+                        ),
+                        child: Stack(
+                          children: <Widget>[
+                            SizedBox(
+                              height: 100,
+                              width: 100,
+                              child: buildImage(imageMaps[i]),
                             ),
-                            child: Stack(
-                              children: <Widget>[
-                                SizedBox(
-                                  height: 100,
-                                  width: 100,
-                                  child: buildImage(imageMaps[i]),
-                                ),
-                                if (imageMaps[i]['state'] == 'uploading')
-                                  Positioned.fill(
-                                    child: Container(
-                                      color: Colors.black.withOpacity(0.4),
-                                      child: Center(
-                                        child: SizedBox(
-                                          height: 60,
-                                          width: 60,
-                                          child: SpinKitCircle(
-                                            color: resolveColor('white'),
-                                          ),
-                                        ),
+                            if (imageMaps[i]['state'] == 'uploading')
+                              Positioned.fill(
+                                child: Container(
+                                  color: Colors.black.withOpacity(0.4),
+                                  child: Center(
+                                    child: SizedBox(
+                                      height: 60,
+                                      width: 60,
+                                      child: SpinKitCircle(
+                                        color: resolveColor('white'),
                                       ),
                                     ),
                                   ),
-                                Positioned(
-                                  right: 1,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      removeImage(i);
-                                    },
-                                    child: Icon(
-                                      Icons.cancel,
-                                      color: resolveColor('red'),
-                                    ),
-                                  ),
                                 ),
-                              ],
+                              ),
+                            Positioned(
+                              right: 1,
+                              child: GestureDetector(
+                                onTap: () {
+                                  removeImage(i);
+                                },
+                                child: Icon(
+                                  Icons.cancel,
+                                  color: resolveColor('red'),
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                    (imageMaps.isNotEmpty)
-                        ? const SizedBox(height: 24)
-                        : const SizedBox.shrink(),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
-              ),
+                if (imageMaps.isNotEmpty) const SizedBox(height: 24),
+              ],
             ),
           ),
         );
@@ -539,77 +413,71 @@ class MiImagePicker extends MiStatefulWidgetOld {
   }
 
   Widget buildImage(Map imageMap) {
-    if (imageMap['extension'] == 'pdf') {
-      return Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: Colors.grey,
-          ),
-        ),
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: resolveColor('red'),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                'PDF',
-                style: TextStyle(
-                  color: resolveColor('t2'),
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Text(
-                imageMap['name'],
-                style: TextStyle(
-                  color: resolveColor('t1'),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
+    // 1. Determine Extension safely
+    String extension = imageMap['extension'] ?? '';
+    final String? s3Path = imageMap['s3Path'];
+    final String? localPath = imageMap['localPath'];
+
+    // If local extension is missing, guess from the S3 URL
+    if ((extension.isEmpty || extension == 'bin') && s3Path != null) {
+      extension = s3Path.split('.').last;
     }
-    if (imageMap['localPath'] != null) {
-      if (!kIsWeb) {
-        return Image.file(
-          File(
-            imageMap['localPath'],
-          ),
-          fit: BoxFit.cover,
-        );
-      } else {
-        return Image.network(
-          imageMap['localPath'],
-          fit: BoxFit.cover,
+
+    // 2. CHECK FOR VIDEO
+    // We use isVideoFile logic here manually to check extension
+    final lowerExt = extension.toLowerCase();
+    final isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(lowerExt);
+
+    if (isVideo) {
+      // Determine which path to use (Local takes priority for faster preview)
+      final path = localPath ?? s3Path;
+
+      if (path != null) {
+        return VideoThumbnailWidget(
+          path: path,
+          isLocal: localPath != null,
         );
       }
     }
+
+    // 3. Handle Local Preview (Image)
+    if (localPath != null) {
+      return kIsWeb
+          ? Image.network(localPath, fit: BoxFit.cover)
+          : Image.file(File(localPath), fit: BoxFit.cover);
+    }
+
+    // 4. Handle Unsupported Formats (Text fallback)
+    if (!['png', 'jpg', 'jpeg', 'webp'].contains(lowerExt)) {
+      return Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          extension.toUpperCase(),
+          style: TextStyle(
+            color: resolveColor('t2'),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      );
+    }
+
+    // 5. Render Server Image
     return MiNetworkImage.internal(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      imageUrl: imageMap['s3Path'],
+      imageUrl: s3Path,
     );
   }
 
   Widget _buildAddButton(BuildContext context) {
-    var resolvedLabel = resolveParam(label);
-    var resolvedDescription = resolveParam(description);
+    var resolvedLabel = resolveParam(widget.label);
+    var resolvedDescription = resolveParam(widget.description);
     return InkWell(
       onTap: () {
-        // pickImageFromGallery();
         showModalBottomSheet(
           context: context,
           barrierColor: Colors.black.withOpacity(0.25),
@@ -621,61 +489,36 @@ class MiImagePicker extends MiStatefulWidgetOld {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        child: Column(
+        child: Row(
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (resolvedLabel != null)
-                        Text(
-                          resolvedLabel,
-                          style: TextStyle(
-                            color: resolveColor('t1'),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (resolvedLabel != null)
+                    Text(resolvedLabel,
+                        style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      if (resolvedDescription != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            resolvedDescription,
-                            style: TextStyle(
-                              color: resolveColor('t4'),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.cloud_upload_outlined,
-                      size: 24,
-                      color: resolveColor('primary'),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      "Upload",
-                      style: TextStyle(
-                        color: resolveColor('primary'),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                            color: resolveColor('t1'),
+                            fontWeight: FontWeight.w500)),
+                  if (resolvedDescription != null)
+                    Text(resolvedDescription,
+                        style: TextStyle(
+                            fontSize: 14, color: resolveColor('t4'))),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.cloud_upload_outlined,
+                size: 24, color: resolveColor('primary')),
+            const SizedBox(width: 6),
+            Text(
+              "Upload",
+              style: TextStyle(
+                color: resolveColor('primary'),
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
@@ -684,14 +527,14 @@ class MiImagePicker extends MiStatefulWidgetOld {
   }
 
   Widget _buildTaggingButton(BuildContext context) {
-    if (imageTaggingKey?.value == null) {
+    if (getRawValue(widget.imageTaggingKey) == null) {
       return const SizedBox.shrink();
     }
-    var resolvedImageTaggingKey = resolveParam(imageTaggingKey);
+    var resolvedImageTaggingKey = resolveParam(widget.imageTaggingKey);
     var resolvedImageTaggingLabel =
-        resolveParam(imageTaggingLabel) ?? "Add Tag";
+        resolveParam(widget.imageTaggingLabel) ?? "Add Tag";
     var resolvedImageTaggingTextFieldLabel =
-        resolveParam(imageTaggingTextFieldLabel) ?? "Tag";
+        resolveParam(widget.imageTaggingTextFieldLabel) ?? "Tag";
     return InkWell(
       onTap: () async {
         var popData = await Navigator.push(
@@ -709,7 +552,7 @@ class MiImagePicker extends MiStatefulWidgetOld {
         );
         if (popData?['TAG'] != null) {
           cubit?.updateData(
-            key: imageTaggingKey?.value,
+            key: getRawValue(widget.imageTaggingKey)!,
             value: popData['TAG'],
             widgetArgs: widgetArgs,
           );
@@ -717,46 +560,20 @@ class MiImagePicker extends MiStatefulWidgetOld {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        child: Column(
+        child: Row(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                if (resolvedImageTaggingKey != null) ...[
-                  Text(
-                    "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey",
-                    style: TextStyle(
-                      color: resolveColor('t1'),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    Icons.edit,
-                    size: 20,
-                    color: resolveColor('primary'),
-                  ),
-                ] else ...[
-                  Text(
-                    resolvedImageTaggingLabel,
-                    style: TextStyle(
-                      color: resolveColor('primary'),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      // decoration: TextDecoration.underline,
-                    ),
-                  ),
-                  const SizedBox(width: 2),
-                  Icon(
-                    Icons.add,
-                    size: 22,
-                    color: resolveColor('primary'),
-                  ),
-                ]
-              ],
+            Text(
+              resolvedImageTaggingKey != null
+                  ? "$resolvedImageTaggingTextFieldLabel: $resolvedImageTaggingKey"
+                  : resolvedImageTaggingLabel,
+              style: TextStyle(
+                color: resolveColor('primary'),
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+            const SizedBox(width: 4),
+            Icon(Icons.add, size: 22, color: resolveColor('primary')),
           ],
         ),
       ),
@@ -764,42 +581,16 @@ class MiImagePicker extends MiStatefulWidgetOld {
   }
 
   Widget _buildMaxSizeLabel(BuildContext context) {
-    var resolvedMaxUploadSize = resolveParam(maxUploadSize);
-    if (resolvedMaxUploadSize != null) {
-      String label = 'Maximum upload size: ';
-      RegExp regex = RegExp(r'([.]*0)(?!.*\d)');
-      if (resolvedMaxUploadSize >= 1024) {
-        String sizeStr = (resolvedMaxUploadSize / 1024)
-            .toStringAsFixed(1)
-            .replaceAll(regex, '');
-        label += '$sizeStr MB';
-      } else {
-        String sizeStr =
-            resolvedMaxUploadSize.toStringAsFixed(1).replaceAll(regex, '');
-        label += '$sizeStr KB';
-      }
-      return Container(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-        alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            color: resolveColor('t3'),
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-      );
-    }
-    return const SizedBox.shrink();
+    return ImagePickerUtil.buildMaxSizeLabel(
+      maxUploadSize: resolveParam(widget.maxUploadSize),
+      resolveColor: resolveColor,
+    );
   }
 
   Widget _buildBottomPopUp(BuildContext context) {
     return Card(
       margin: const EdgeInsets.all(15),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         child: Column(
@@ -807,43 +598,151 @@ class MiImagePicker extends MiStatefulWidgetOld {
           children: [
             (!kIsWeb)
                 ? ListTile(
-                    contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.camera_alt_outlined,
                         color: resolveColor('t1')),
-                    title: Text(
-                      'Camera',
-                      style: TextStyle(fontSize: 17, color: resolveColor('t1')),
-                    ),
-                    onTap: () async {
-                      await pickImage(
-                        context: context,
-                        source: ImageSource.camera,
-                      );
-                      if (context.mounted) GoRouter.of(context).pop();
+                    title: Text('Camera (Photo)',
+                        style:
+                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      pickImage(context: context, source: ImageSource.camera);
                     },
                   )
                 : const SizedBox.shrink(),
             (!kIsWeb)
-                ? const Divider(
-                    indent: 10,
-                    endIndent: 10,
-                    height: 8,
-                    thickness: 1.5,
+                ? ListTile(
+                    leading: Icon(Icons.videocam_outlined,
+                        color: resolveColor('t1')),
+                    title: Text('Camera (Video)',
+                        style:
+                            TextStyle(fontSize: 17, color: resolveColor('t1'))),
+                    onTap: () {
+                      GoRouter.of(context).pop();
+                      pickImage(
+                          context: context,
+                          source: ImageSource.camera,
+                          isVideo: true);
+                    },
                   )
                 : const SizedBox.shrink(),
+            (!kIsWeb)
+                ? const Divider(indent: 10, endIndent: 10, thickness: 1.5)
+                : const SizedBox.shrink(),
             ListTile(
-              contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.add_photo_alternate_outlined,
                   color: resolveColor('t1')),
-              title: Text(
-                'Gallery',
-                style: TextStyle(fontSize: 17, color: resolveColor('t1')),
-              ),
-              onTap: () async {
-                await pickImage(context: context, source: ImageSource.gallery);
-                if (context.mounted) GoRouter.of(context).pop();
+              title: Text('Gallery',
+                  style:
+                      TextStyle(fontSize: 17, color: resolveColor('t1'))),
+              onTap: () {
+                GoRouter.of(context).pop();
+                pickImage(context: context, source: ImageSource.gallery);
               },
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class VideoThumbnailWidget extends StatefulWidget {
+  final String path;
+  final bool isLocal;
+
+  const VideoThumbnailWidget(
+      {super.key, required this.path, required this.isLocal});
+
+  @override
+  State<VideoThumbnailWidget> createState() => _VideoThumbnailWidgetState();
+}
+
+class _VideoThumbnailWidgetState extends State<VideoThumbnailWidget> {
+  Uint8List? _thumbnailBytes;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _generateThumbnail();
+  }
+
+  Future<void> _generateThumbnail() async {
+    try {
+      if (kIsWeb) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+
+      // Skip Remote URLs (S3) to prevent "setDataSource failed" crashes
+      if (!widget.isLocal) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+
+      final uint8list = await VideoThumbnail.thumbnailData(
+        video: widget.path,
+        imageFormat: ImageFormat.JPEG,
+        maxWidth: 200,
+        quality: 50,
+        timeMs: 1000,
+      );
+
+      if (mounted) {
+        setState(() {
+          _thumbnailBytes = uint8list;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      debugPrint("Error generating thumbnail: $e");
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Container(
+        color: Colors.grey.shade200,
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    }
+
+    if (_thumbnailBytes != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.memory(
+            _thumbnailBytes!,
+            fit: BoxFit.cover,
+          ),
+          Center(
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.5),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.play_arrow,
+                  color: Colors.white, size: 20),
+            ),
+          ),
+        ],
+      );
+    }
+
+    // Fallback if thumbnail fails (or if S3 video where we skipped generation)
+    return Container(
+      color: Colors.grey.shade100,
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.videocam, size: 30, color: Colors.grey),
+            const SizedBox(height: 4),
+            const Text("VIDEO",
+                style: TextStyle(fontSize: 10, color: Colors.grey)),
           ],
         ),
       ),
