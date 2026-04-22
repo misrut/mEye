@@ -3,8 +3,11 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/features/cart/ui/OptionsSheet/ManageItemsSheet.dart';
+import 'package:meye/src/features/cart/utils/CartLineKeyUtil.dart';
 import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
 import 'package:meye/src/theme/theme.dart';
+import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 
 class ProductMessageCard extends ChatMessageCard {
   final ParamDeprecated<bool, bool>? showMerchDetails;
@@ -150,7 +153,9 @@ class ProductMessageCard extends ChatMessageCard {
                                         borderRadius: BorderRadius.circular(25),
                                       ),
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 6, vertical: 2),
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
                                       child: MiText.internal(
                                         cubit: cubit,
                                         widgetArgs: widgetArgs,
@@ -170,8 +175,10 @@ class ProductMessageCard extends ChatMessageCard {
                                   cubit: cubit,
                                   widgetArgs: widgetArgs,
                                   text: (product['COMBO_ITEMS'] as List? ?? [])
-                                      .map((item) =>
-                                          "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}")
+                                      .map(
+                                        (item) =>
+                                            "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}",
+                                      )
                                       .join('\n'),
                                   color: 't4',
                                   size: 14,
@@ -204,14 +211,15 @@ class ProductMessageCard extends ChatMessageCard {
                     child: Stack(
                       alignment:
                           (product['ITEM_PHOTO_PATH'] as List? ?? []).isEmpty
-                              ? Alignment.bottomRight
-                              : Alignment.bottomCenter,
+                          ? Alignment.bottomRight
+                          : Alignment.bottomCenter,
                       children: [
                         buildImage(context, constraints, product),
                         Padding(
                           padding: EdgeInsets.only(
                             bottom: 12,
-                            right: (product['ITEM_PHOTO_PATH'] as List? ?? [])
+                            right:
+                                (product['ITEM_PHOTO_PATH'] as List? ?? [])
                                     .isEmpty
                                 ? 12
                                 : 0,
@@ -231,7 +239,10 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   Widget buildImage(
-      BuildContext context, BoxConstraints constraints, var product) {
+    BuildContext context,
+    BoxConstraints constraints,
+    var product,
+  ) {
     if (product['ITEM_PHOTO_PATH'] == null ||
         (product['ITEM_PHOTO_PATH'] as List).isEmpty) {
       return const SizedBox.shrink();
@@ -253,11 +264,8 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   int getQuantity(var product) {
-    Map productCartMap = cubit?.getData(
-          key: "\${cart.productCartMap}",
-          widgetArgs: {},
-        ) ??
-        {};
+    Map productCartMap =
+        cubit?.getData(key: "\${cart.productCartMap}", widgetArgs: {}) ?? {};
     if (productCartMap.isEmpty) {
       return 0;
     }
@@ -279,11 +287,132 @@ class ProductMessageCard extends ChatMessageCard {
           .key;
     }
     var productId = product[productIdKey];
+    if (product['HAS_OPTIONS'] == 1) {
+      List<Map> entries = CartLineKeyUtil.entriesForItem(
+        productCartMap: productCartMap,
+        itemId: productId,
+        productIdKey: productIdKey!,
+      );
+      return entries.fold<int>(
+        0,
+        (sum, entry) =>
+            sum + (int.tryParse('${entry[productQuantityKey] ?? 0}') ?? 0),
+      );
+    }
     if (productCartMap[productId] == null) {
       return 0;
     }
     int quantity = productCartMap[productId][productQuantityKey];
     return quantity;
+  }
+
+  List<Map> getOptionsEntries(Map product) {
+    Map productCartMap =
+        cubit?.getData(key: "\${cart.productCartMap}", widgetArgs: {}) ?? {};
+    if (productCartMap.isEmpty) return [];
+    String? productIdKey = cubit?.getData(
+      key: "\${cart.productIdKey}",
+      widgetArgs: {},
+    );
+    Map? productKeyMapping = cubit?.getData(
+      key: "\${cart.productKeyMapping}",
+      widgetArgs: {},
+    );
+    if (productKeyMapping != null) {
+      productIdKey = productKeyMapping.entries
+          .firstWhere((e) => e.value == productIdKey)
+          .key;
+    }
+    if (productIdKey == null) return [];
+    dynamic productId = product[productIdKey];
+    return CartLineKeyUtil.entriesForItem(
+      productCartMap: productCartMap,
+      itemId: productId,
+      productIdKey: productIdKey,
+    );
+  }
+
+  void onIncrementTap(Map product) {
+    if (product['HAS_OPTIONS'] == 1) {
+      cubit?.invokeAction(
+        action: {
+          "actionType": "cartAction",
+          "actionName": "showOptions",
+          "product": product,
+        },
+        widgetArgs: widgetArgs,
+      );
+      return;
+    }
+    cubit?.invokeAction(
+      action: {
+        "actionType": "cartAction",
+        "actionName": "increment",
+        "product": product,
+      },
+      widgetArgs: widgetArgs,
+    );
+  }
+
+  void onDecrementTap(Map product) {
+    if (product['HAS_OPTIONS'] == 1) {
+      List<Map> entries = getOptionsEntries(product);
+      if (entries.length <= 1) {
+        cubit?.invokeAction(
+          action: {
+            "actionType": "cartAction",
+            "actionName": "decrement",
+            "product": product,
+            if (entries.isNotEmpty)
+              "cartLineKey": CartLineKeyUtil.fromCartEntry(entries.first),
+          },
+          widgetArgs: widgetArgs,
+        );
+        return;
+      }
+      WoltModalSheet.show(
+        context: cubit!.context,
+        pageListBuilder: (context) => [
+          WoltModalSheetPage(
+            hasTopBarLayer: false,
+            child: ManageItemsSheet(
+              existingConfigs: entries,
+              onIncrement: (config) {
+                cubit?.invokeAction(
+                  action: {
+                    "actionType": "cartAction",
+                    "actionName": "increment",
+                    "product": config,
+                    "cartLineKey": CartLineKeyUtil.fromCartEntry(config),
+                  },
+                  widgetArgs: widgetArgs,
+                );
+              },
+              onDecrement: (config) {
+                cubit?.invokeAction(
+                  action: {
+                    "actionType": "cartAction",
+                    "actionName": "decrement",
+                    "product": config,
+                    "cartLineKey": CartLineKeyUtil.fromCartEntry(config),
+                  },
+                  widgetArgs: widgetArgs,
+                );
+              },
+            ),
+          ),
+        ],
+      );
+      return;
+    }
+    cubit?.invokeAction(
+      action: {
+        "actionType": "cartAction",
+        "actionName": "decrement",
+        "product": product,
+      },
+      widgetArgs: widgetArgs,
+    );
   }
 
   Widget buildButtons(BuildContext context, var product) {
@@ -294,155 +423,6 @@ class ProductMessageCard extends ChatMessageCard {
     int quantity = getQuantity(product);
     if (!active && quantity == 0) {
       return const SizedBox.shrink();
-    }
-    if (product['HAS_VARIANTS'] == 1) {
-      return Container(
-        height: 32,
-        width: 80,
-        decoration: BoxDecoration(
-            color: resolveColor('white'),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: resolveColor("accent") ?? CustomTheme.accent,
-            )),
-        child: quantity <= 0
-            ? InkWell(
-                onTap: () {
-                  Map action = {
-                    "actionType": "showBottomSheet",
-                    "bottomSheet": {
-                      "component": "selectFromListBottomSheet",
-                      "selectedItems": product['VARIANT_OPTIONS'],
-                      "pageTitle": null,
-                      "removeHeader": true,
-                      "pageItemName": "Variants",
-                      "height": 700,
-                      "pageItemsApi": {
-                        "actionType": "apiCall",
-                        "path": "/gl",
-                        "apiWorkflow": "item",
-                        "apiAction": "getVariantByItemId",
-                        "data": {
-                          "ITEM_ID": product['ITEM_ID'],
-                          "limit": 1.79e+308,
-                          "offset": 1
-                        }
-                      },
-                      "pageItemsId": "OPTION_ID",
-                      "pageItemsQuantity": false,
-                      "pageItemSearchProps": ["OPTION_NAME"],
-                      "pageItemCardLine1": "\${OPTION_NAME}",
-                      "pageItemCardLine2": "\${VARIANT_NAME}"
-                    }
-                  };
-                  cubit?.invokeAction(action: action, widgetArgs: widgetArgs);
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Spacer(),
-                    Icon(
-                      Icons.add,
-                      size: 22,
-                      color: resolveColor('green'),
-                    ),
-                    const SizedBox(width: 2),
-                    Text(
-                      'Add',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w500,
-                        color: resolveColor('t1'),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    const Spacer(),
-                  ],
-                ),
-              )
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  quantity <= 0
-                      ? const SizedBox.shrink()
-                      : !active
-                          ? const SizedBox.shrink()
-                          : InkWell(
-                              onTap: () {
-                                Map decrementAction = {
-                                  "actionType": "cartAction",
-                                  "actionName": "decrement",
-                                  "product": product,
-                                };
-                                cubit?.invokeAction(
-                                    action: decrementAction,
-                                    widgetArgs: widgetArgs);
-                              },
-                              child: Container(
-                                alignment: Alignment.center,
-                                child: Icon(
-                                  Icons.remove,
-                                  size: 22,
-                                  color: resolveColor('red'),
-                                ),
-                              ),
-                            ),
-                  active
-                      ? Container(
-                          // height: 30,
-                          // color: Colors.red,
-                          alignment: Alignment.center,
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Text(
-                            '${quantity > 0 ? quantity : ''}',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              color: resolveColor('t1'),
-                            ),
-                          ),
-                        )
-                      : Container(
-                          // height: 34,
-                          // color: Colors.red,
-                          alignment: Alignment.center,
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Text(
-                            quantity > 0 ? 'x$quantity' : '',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                              color: resolveColor('t1'),
-                            ),
-                          ),
-                        ),
-                  !active
-                      ? const SizedBox.shrink()
-                      : InkWell(
-                          onTap: () {
-                            Map incrementAction = {
-                              "actionType": "cartAction",
-                              "actionName": "increment",
-                              "product": product,
-                            };
-                            cubit?.invokeAction(
-                                action: incrementAction,
-                                widgetArgs: widgetArgs);
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.add,
-                              size: 22,
-                              color: resolveColor('green'),
-                            ),
-                          ),
-                        )
-                ],
-              ),
-      );
     }
     if (product['ITEM_REDIRECT'] == "Active") {
       return Container(
@@ -529,30 +509,18 @@ class ProductMessageCard extends ChatMessageCard {
       decoration: BoxDecoration(
         color: resolveColor('white'),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: resolveColor("accent") ?? CustomTheme.accent,
-        ),
+        border: Border.all(color: resolveColor("accent") ?? CustomTheme.accent),
       ),
       child: quantity <= 0
           ? InkWell(
               onTap: () {
-                Map incrementAction = {
-                  "actionType": "cartAction",
-                  "actionName": "increment",
-                  "product": product,
-                };
-                cubit?.invokeAction(
-                    action: incrementAction, widgetArgs: widgetArgs);
+                onIncrementTap(product);
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Spacer(),
-                  Icon(
-                    Icons.add,
-                    size: 22,
-                    color: resolveColor('green'),
-                  ),
+                  Icon(Icons.add, size: 22, color: resolveColor('green')),
                   const SizedBox(width: 2),
                   Text(
                     'Add',
@@ -575,27 +543,20 @@ class ProductMessageCard extends ChatMessageCard {
                 quantity <= 0
                     ? const SizedBox.shrink()
                     : !active
-                        ? const SizedBox.shrink()
-                        : InkWell(
-                            onTap: () {
-                              Map decrementAction = {
-                                "actionType": "cartAction",
-                                "actionName": "decrement",
-                                "product": product,
-                              };
-                              cubit?.invokeAction(
-                                  action: decrementAction,
-                                  widgetArgs: widgetArgs);
-                            },
-                            child: Container(
-                              alignment: Alignment.center,
-                              child: Icon(
-                                Icons.remove,
-                                size: 24,
-                                color: resolveColor('red'),
-                              ),
-                            ),
+                    ? const SizedBox.shrink()
+                    : InkWell(
+                        onTap: () {
+                          onDecrementTap(product);
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.remove,
+                            size: 24,
+                            color: resolveColor('red'),
                           ),
+                        ),
+                      ),
                 const SizedBox(width: 8),
                 active
                     ? Container(
@@ -631,13 +592,7 @@ class ProductMessageCard extends ChatMessageCard {
                     ? const SizedBox.shrink()
                     : InkWell(
                         onTap: () {
-                          Map incrementAction = {
-                            "actionType": "cartAction",
-                            "actionName": "increment",
-                            "product": product,
-                          };
-                          cubit?.invokeAction(
-                              action: incrementAction, widgetArgs: widgetArgs);
+                          onIncrementTap(product);
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -647,7 +602,7 @@ class ProductMessageCard extends ChatMessageCard {
                             color: resolveColor('green'),
                           ),
                         ),
-                      )
+                      ),
               ],
             ),
     );
