@@ -58,6 +58,7 @@ class MiDropdownBuilder implements IMiWidgetBuilder {
       helperFontSize: ParamDeprecated.nullable(component['helperFontSize'], DoubleHelper.get),
       helperAction: ParamDeprecated.nullable(component['helperAction']),
       helperColor: ParamDeprecated.nullable(component['helperColor']),
+      prefixWidget: ParamDeprecated.nullable(component['prefixWidget']),
     );
   }
 }

@@ -29,6 +29,7 @@ class MiDropdown extends MiStatefulWidgetOld {
   final ParamDeprecated<double, num>? helperFontSize;
   final ParamDeprecated<dynamic, dynamic>? helperAction;
   final ParamDeprecated<String, String>? helperColor;
+  final ParamDeprecated<Map, Map>? prefixWidget;
 
   const MiDropdown({
     super.key,
@@ -61,6 +62,7 @@ class MiDropdown extends MiStatefulWidgetOld {
     this.helperFontSize,
     this.helperAction,
     this.helperColor,
+    this.prefixWidget,
   });
 
   @override
@@ -72,6 +74,8 @@ class MiDropdown extends MiStatefulWidgetOld {
 
   static const String valueKey = 'value';
   static const String displayKey = 'display';
+  static const String indexKey = '_index';
+  static const String fullDataKey = '_fullData';
 
   final StateVariable<PageState> status =
       const StateVariable('status', PageState.loading);
@@ -124,36 +128,48 @@ class MiDropdown extends MiStatefulWidgetOld {
       if (resolvedItems != null) {
         if (resolvedItems.isNotEmpty) {
           if (resolvedItems.first is Map) {
-            finalItems = resolvedItems
-                .map((e) => <dynamic, dynamic>{
-                      valueKey: e[resolvedItemValueKey!],
-                      displayKey: e[resolvedItemDisplayKey!],
-                    })
-                .toList();
+            for (int i = 0; i < resolvedItems.length; i++) {
+              final e = resolvedItems[i];
+              finalItems.add({
+                valueKey: e[resolvedItemValueKey!],
+                displayKey: e[resolvedItemDisplayKey!],
+                indexKey: i,
+                fullDataKey: e,
+              });
+            }
           } else {
-            finalItems = resolvedItems
-                .map((e) => <dynamic, dynamic>{
-                      valueKey: e,
-                      displayKey: e,
-                    })
-                .toList();
+            for (int i = 0; i < resolvedItems.length; i++) {
+              final e = resolvedItems[i];
+              finalItems.add({
+                valueKey: e,
+                displayKey: e,
+                indexKey: i,
+                fullDataKey: e,
+              });
+            }
           }
         }
       } else {
         List? apiItems = await getItemsFromApi();
         if (apiItems != null) {
-          if (apiItems.first is Map) {
-            for (Map e in apiItems) {
+          if (apiItems.isNotEmpty && apiItems.first is Map) {
+            for (int i = 0; i < apiItems.length; i++) {
+              final Map e = apiItems[i];
               finalItems.add({
                 valueKey: e[resolvedItemValueKey!],
                 displayKey: e[resolvedItemDisplayKey!],
+                indexKey: i,
+                fullDataKey: e,
               });
             }
           } else {
-            for (var e in apiItems) {
+            for (int i = 0; i < apiItems.length; i++) {
+              final e = apiItems[i];
               finalItems.add({
                 valueKey: e,
                 displayKey: e,
+                indexKey: i,
+                fullDataKey: e,
               });
             }
           }
@@ -168,6 +184,7 @@ class MiDropdown extends MiStatefulWidgetOld {
           finalItems.insert(0, {
             valueKey: null,
             displayKey: 'No ${resolveParam(label)}',
+            fullDataKey: null,
           });
         }
       }
@@ -337,10 +354,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               }
               return null;
             },
-            popupProps: MultiSelectionPopupProps.menu(
-              showSearchBox: resolveParam(searchable) ?? false,
-              fit: FlexFit.loose,
-            ),
+            popupProps: getMultiSelectionPopupProps(),
             decoratorProps: getDropdownDecoratorProps(
               resolvedFontSize,
               resolvedBorderRadius,
@@ -380,10 +394,7 @@ class MiDropdown extends MiStatefulWidgetOld {
               }
               return null;
             },
-            popupProps: PopupProps.menu(
-              showSearchBox: resolveParam(searchable) ?? false,
-              fit: FlexFit.loose,
-            ),
+            popupProps: getSingleSelectionPopupProps(),
             decoratorProps: getDropdownDecoratorProps(
               resolvedFontSize,
               resolvedBorderRadius,
@@ -477,5 +488,71 @@ class MiDropdown extends MiStatefulWidgetOld {
         // ),
       ),
     );
+  }
+
+  String? getRawItemsKey() {
+    return stateKey('items');
+  }
+
+  PopupProps<dynamic> getSingleSelectionPopupProps() {
+    return PopupProps.menu(
+      showSearchBox: resolveParam(searchable) ?? false,
+      fit: FlexFit.loose,
+      itemBuilder: prefixWidget != null ? buildPopupItem : null,
+    );
+  }
+
+  MultiSelectionPopupProps<dynamic> getMultiSelectionPopupProps() {
+    return MultiSelectionPopupProps.menu(
+      showSearchBox: resolveParam(searchable) ?? false,
+      fit: FlexFit.loose,
+      itemBuilder: prefixWidget != null ? buildPopupItem : null,
+    );
+  }
+
+  Widget buildPopupItem(
+    BuildContext context,
+    dynamic item,
+    bool isDisabled,
+    bool isSelected,
+  ) {
+    final displayText = '${item[displayKey]}';
+    final int? itemIndex = item[indexKey];
+    final rawItemsKey = getRawItemsKey();
+    double resolvedFontSize = resolveParam(fontSize) ?? 15;
+
+    Widget label = Text(
+      displayText,
+      style: TextStyle(
+        color: isDisabled ? resolveColor('t4')?.withOpacity(0.5) : null,
+        fontSize: resolvedFontSize,
+        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+      ),
+    );
+
+    if (prefixWidget != null && itemIndex != null && rawItemsKey != null) {
+      final Map newWidgetArgs = DataUtil.updateWidgetArgs(
+        widgetArgs,
+        [rawItemsKey, '\${[$itemIndex]}', '\${$fullDataKey}'],
+      );
+      final Widget? prefix = buildComponent(
+        resolveParam(prefixWidget, widgetArgs: newWidgetArgs),
+        newWidgetArgs,
+      );
+      if (prefix != null) {
+        label = Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              prefix,
+              const SizedBox(width: 12),
+              Expanded(child: label),
+            ],
+          ),
+        );
+      }
+    }
+
+    return label;
   }
 }
