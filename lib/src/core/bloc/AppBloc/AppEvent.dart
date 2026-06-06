@@ -65,3 +65,4 @@ class SignOut extends AppEvent {
   @override
   List<Object?> get props => [];
 }
+
