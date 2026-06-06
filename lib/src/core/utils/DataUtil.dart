@@ -12,11 +12,6 @@ class DataUtil {
   static String extractKey({
     required String key,
   }) {
-    // Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key ?? '');
-    // if (matches.length == 1 && matches.first.group(0) == key) {
-    //   return matches.first.group(1) ?? '';
-    // }
-    // return key;
     if (key.startsWith(r"$")) {
       return key.substring(2, key.length - 1);
     }
@@ -134,18 +129,63 @@ class DataUtil {
     }
   }
 
+  static void updateGlobalValue({
+    required String keyPath,
+    required dynamic value,
+    required BuildContext context,
+  }) {
+    if (!keyPath.startsWith('global.')) {
+      return;
+    }
+    keyPath = keyPath.substring('global.'.length);
+    if (keyPath.isEmpty) {
+      return;
+    }
+
+    AppBloc appBloc = context.read<AppBloc>();
+    Map globalData = appBloc.state.globalData;
+    IUserRepository? userRepository = context.read<IUserRepository?>();
+
+    if (keyPath == 'user' || keyPath.startsWith('user.')) {
+      Map user = Map.from(userRepository?.user ?? globalData['user'] ?? {});
+      final String userKeyPath =
+          keyPath == 'user' ? '' : keyPath.substring('user.'.length);
+      if (userKeyPath.isNotEmpty) {
+        updateValue(
+          key: '\${$userKeyPath}',
+          value: value,
+          data: user,
+          extraArgs: {},
+        );
+      }
+      if (userRepository != null) {
+        userRepository.user = user;
+      }
+      context.read<AppBloc>().state.globalData['user'] = user;
+      return;
+    }
+
+    updateValue(
+      key: '\${$keyPath}',
+      value: value,
+      data: globalData,
+      extraArgs: {},
+    );
+  }
+
   static void updateValue({
     required String? key,
     required dynamic value,
     required Map? data,
     required Map? extraArgs,
+    BuildContext? context,
   }) {
     try {
       if (data != null && key != null) {
         Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key);
         if (matches.length == 1 && matches.first.group(0) == key) {
           String extractedKey = matches.first.group(1) ?? ''; // e.g., 'name'
-          if ((extraArgs?['keys'] as List? ?? []).isNotEmpty) {
+          if ((extraArgs?['keys'] as List? ?? []).isNotEmpty && extractedKey.startsWith('root.') == false) {
             List<String> keyList = (extraArgs!['keys'] as List).cast<String>();
             String combinedKey = '';
             for (String subKey in keyList) {
@@ -153,6 +193,18 @@ class DataUtil {
                   '$combinedKey${_placeholderPattern.firstMatch(subKey)?.group(1)}.';
             }
             extractedKey = combinedKey + extractedKey;
+          }
+          if (extractedKey.startsWith('global.') && context != null) {
+            updateGlobalValue(
+              keyPath: extractedKey,
+              value: value,
+              context: context,
+            );
+            print(context.read<AppBloc>().state.globalData);
+            return;
+          }
+          if (extractedKey.startsWith('root.') == true) {
+            extractedKey = extractedKey.substring(5);
           }
           List<String> separatedKeys = _separateKey(extractedKey);
           _updateKey(keys: separatedKeys, value: value, data: data);
