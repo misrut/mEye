@@ -159,7 +159,7 @@ class MiDrawer extends MiStatelessWidget {
     for (var button in buttons) {
       if (button is Map) {
         Widget? resolvedButton =
-            cubit?.miFactory.build(button, cubit!, widgetArgs);
+            cubit?.miFactory.build(resolve(button), cubit!, widgetArgs);
         if (resolvedButton != null) {
           resolvedButtons.add(resolvedButton);
         }
