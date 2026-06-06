@@ -28,17 +28,26 @@ class ListManipulatorAction extends MiAction {
 
     dynamic result = switch (action['method']) {
       'search' => search(list: list, queryTerm: action['queryTerm']),
-      'add' => add(list: list, item: action['item']),
+      'add' => add(
+        list: list,
+        item: resolve(action['item'], cubit, data, widgetArgs),
+      ),
       'remove' => remove(
         list: list,
-        item: action['item'],
+        item: resolve(action['item'], cubit, data, widgetArgs),
       ),
       'getLastItem' => getLastItem(list: list),
       _ => null,
     };
 
     if (action['refreshTextFields'] == true) {
-      refreshTextFieldsInList(list: list, listKey: action['listKey'], cubit: cubit, widgetArgs: widgetArgs);
+      refreshTextFieldsInList(
+        list: list,
+        result: result,
+        listKey: action['list'],
+        cubit: cubit,
+        widgetArgs: widgetArgs,
+      );
     }
     updateValue(
       key: action['resultKey'],
@@ -65,23 +74,44 @@ class ListManipulatorAction extends MiAction {
     return list;
   }
 
-  List remove({
-    required List list,
-    required dynamic item,
-  }) {
+  List remove({required List list, required dynamic item}) {
     list.remove(item);
     return list;
   }
 
   void refreshTextFieldsInList({
     required List list,
+    required List result,
     required String listKey,
     required MiCubit cubit,
     required Map? widgetArgs,
   }) {
     for (int index = 0; index < list.length; index++) {
-      var item = list[index];
-      Map newWidgetArgs = DataUtil.updateWidgetArgs(widgetArgs, [listKey, '\${[$index]}']);
+      var item = result[index];
+      Map newWidgetArgs = DataUtil.updateWidgetArgs({}, [
+        listKey,
+        '\${[$index]}',
+      ]);
+      if (item is Map) {
+        for (var key in item.keys) {
+          if (key is String) {
+            String textFieldKey = cubit.getTextFieldKey(
+              key: key,
+              widgetArgs: newWidgetArgs,
+            );
+            if (cubit.textFieldControllers.containsKey(textFieldKey)) {
+              cubit.textFieldControllers[textFieldKey]?.text = "";
+            }
+          }
+        }
+      }
+    }
+    for (int index = 0; index < result.length; index++) {
+      var item = result[index];
+      Map newWidgetArgs = DataUtil.updateWidgetArgs({}, [
+        listKey,
+        '\${[$index]}',
+      ]);
       if (item is Map) {
         for (var key in item.keys) {
           if (key is String) {
