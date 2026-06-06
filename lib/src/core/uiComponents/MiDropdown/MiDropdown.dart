@@ -70,7 +70,7 @@ class MiDropdown extends MiStatefulWidgetOld {
 
   @override
   String get uniqueKey =>
-      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.hashCode}${widgetArgs?["keys"]?.toString().hashCode ?? ""}";
+      "${resolveParam(uniqueId)}${resolveParam(label)?.hashCode}${items?.value.hashCode}${apiForItems?.value.toString().substring(0, 20).hashCode}${widgetArgs?["keys"]?.toString().hashCode ?? ""}";
 
   static const String valueKey = 'value';
   static const String displayKey = 'display';
@@ -372,9 +372,8 @@ class MiDropdown extends MiStatefulWidgetOld {
             compareFn: (a, b) => a?[valueKey] == b?[valueKey],
             itemAsString: (item) => '${item[displayKey]}',
             autoValidateMode: AutovalidateMode.onUserInteraction,
-            onSelected: (newValue) {
-              update(selectedItem, newValue);
-              cubit?.invokeAction(
+            onSelected: (newValue) async {
+              await cubit?.invokeAction(
                 action: [
                   {
                     "actionType": "updateData",
@@ -385,6 +384,7 @@ class MiDropdown extends MiStatefulWidgetOld {
                 ],
                 widgetArgs: widgetArgs,
               );
+              update(selectedItem, newValue);
             },
             validator: (value) {
               if (resolveParam(isRequired) ?? false) {
@@ -546,7 +546,7 @@ class MiDropdown extends MiStatefulWidgetOld {
             children: [
               prefix,
               const SizedBox(width: 12),
-              Expanded(child: label),
+              label,
             ],
           ),
         );
