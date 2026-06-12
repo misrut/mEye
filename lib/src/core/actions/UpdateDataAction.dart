@@ -27,6 +27,7 @@ class UpdateDataAction extends MiAction {
         value: resolvedValue,
         data: data,
         widgetArgs: {},
+        context: cubit.context,
       );
     } else {
       updateValue(
@@ -34,6 +35,7 @@ class UpdateDataAction extends MiAction {
         value: resolvedValue,
         data: data,
         widgetArgs: widgetArgs,
+        context: cubit.context,
       );
     }
     return data;

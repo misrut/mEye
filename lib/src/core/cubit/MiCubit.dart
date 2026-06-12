@@ -25,10 +25,12 @@ import 'package:meye/src/core/actions/OpenPdfAction.dart';
 import 'package:meye/src/core/actions/PrintAction.dart';
 import 'package:meye/src/core/actions/ReadDeviceInfoAction.dart';
 import 'package:meye/src/core/actions/ReorderListAction.dart';
+import 'package:meye/src/core/actions/RestartAppAction.dart';
 import 'package:meye/src/core/actions/ShareAction.dart';
 import 'package:meye/src/core/actions/StringManipulator.dart';
 import 'package:meye/src/core/actions/TimerActions.dart';
 import 'package:meye/src/core/actions/UpdateDataAction.dart';
+import 'package:meye/src/core/actions/UpdateGlobalDataAction.dart';
 import 'package:meye/src/core/actions/UpdateDataInStorageAction.dart';
 import 'package:meye/src/core/actions/UpdateTextFieldValueAction.dart';
 import 'package:meye/src/core/actions/ValidateFormAction.dart';
@@ -208,6 +210,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ShowSnackbarAction.actionType: ShowSnackbarAction(),
     ExecuteAfterDelayAction.actionType: ExecuteAfterDelayAction(),
     FocusTextFieldAction.actionType: FocusTextFieldAction(),
+    RestartAppAction.actionType: RestartAppAction(),
+    UpdateGlobalDataAction.actionType: UpdateGlobalDataAction(),
   };
 
   void initActionProcessors() {
@@ -509,7 +513,12 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   }) {
     Map data = Map.from(state.data);
     DataUtil.updateValue(
-        key: key, value: value, data: data, extraArgs: widgetArgs);
+      key: key,
+      value: value,
+      data: data,
+      extraArgs: widgetArgs,
+      context: context,
+    );
     if (!isClosed) {
       emit(state.copyWith(
           data: data,

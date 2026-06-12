@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/material.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/utils/ConditionalsUtil.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
@@ -79,12 +80,14 @@ abstract class MiAction {
     required dynamic value,
     required Map data,
     required Map? widgetArgs,
+    BuildContext? context,
   }) {
     return DataUtil.updateValue(
       key: key,
       value: value,
       data: data,
       extraArgs: widgetArgs,
+      context: context,
     );
   }
 }
