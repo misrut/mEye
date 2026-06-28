@@ -1,6 +1,5 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
-import 'dart:convert';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
@@ -69,41 +68,185 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
     });
   }
 
-  Map? _getSelectedOptions(Map product) {
-    dynamic rawSelectedOptions = product['CUST_ORDER_DETAIL_SELECTED_OPTIONS'];
-    if (rawSelectedOptions is Map) {
-      return rawSelectedOptions;
+  bool _shouldShowListingPrice(dynamic listingPrice, dynamic price) {
+    if (listingPrice == null) return false;
+    final listing = num.tryParse('$listingPrice');
+    final sale = num.tryParse('$price');
+    if (listing == null || sale == null) return false;
+    return listing != sale;
+  }
+
+  Map? get _summary => resolveParam(widget.data) as Map?;
+
+  List _cartItems() {
+    final itemsKey =
+        widget.cubit?.getData(
+          key: "\${cart.cartItemsBaseDataKey}",
+          widgetArgs: {},
+        ) ??
+        'ITEMS';
+    final items =
+        widget.cubit?.getData(
+          key: "\${cart.baseData.$itemsKey}",
+          widgetArgs: {},
+        ) ??
+        [];
+    return items.whereType<Map>().map((item) => Map.from(item)).toList();
+  }
+
+  /// Review response stores line items under [PRODUCTS]; [ITEMS] is null.
+  List _displayProducts() {
+    if (editable) {
+      return _cartItems()
+          .map((line) => _withSummaryDetails(line))
+          .toList();
     }
-    if (rawSelectedOptions is String && rawSelectedOptions.isNotEmpty) {
-      try {
-        dynamic decoded = jsonDecode(rawSelectedOptions);
-        if (decoded is Map) {
-          return decoded;
-        }
-      } catch (_) {
-        return null;
+    final products = _summary?['PRODUCTS'];
+    if (products is List && products.isNotEmpty) {
+      return products.whereType<Map>().map((item) => Map.from(item)).toList();
+    }
+    return _cartItems();
+  }
+
+  Map? _matchingSummaryRow(Map cartLine) {
+    final products = _summary?['PRODUCTS'];
+    if (products is! List) return null;
+
+    final detailsId = cartLine['CUST_ORDER_DETAILS_ID'];
+    if (detailsId != null) {
+      for (final row in products.whereType<Map>()) {
+        if (row['CUST_ORDER_DETAILS_ID'] == detailsId) return row;
       }
+    }
+
+    final itemId = cartLine['CUST_ORDER_DETAIL_ITEM_ID'];
+    final signature = _optionIdsSignature(cartLine);
+    for (final row in products.whereType<Map>()) {
+      if (row['CUST_ORDER_DETAIL_ITEM_ID'] != itemId) continue;
+      if (_optionIdsSignature(row) == signature) return row;
     }
     return null;
   }
 
-  Widget _buildSelectedOptions(Map product) {
-    Map? selectedOptions = _getSelectedOptions(product);
-    if (selectedOptions == null) {
+  Map _withSummaryDetails(Map cartLine) {
+    final summaryRow = _matchingSummaryRow(cartLine);
+    if (summaryRow == null) return cartLine;
+
+    final merged = Map.from(cartLine);
+    if (summaryRow['COMBO_ITEMS'] != null) {
+      merged['COMBO_ITEMS'] = summaryRow['COMBO_ITEMS'];
+    }
+    if (summaryRow['CUST_ORDER_DETAIL_ITEM_LISTING_PRICE'] != null) {
+      merged['CUST_ORDER_DETAIL_ITEM_LISTING_PRICE'] =
+          summaryRow['CUST_ORDER_DETAIL_ITEM_LISTING_PRICE'];
+    }
+    return merged;
+  }
+
+  List<Map> _selections(Map product) {
+    final selectedOptions = product['CUST_ORDER_DETAIL_SELECTED_OPTIONS'];
+    if (selectedOptions is! Map) return [];
+    return (selectedOptions['SELECTIONS'] as List?)?.whereType<Map>().toList() ??
+        [];
+  }
+
+  String _optionIdsSignature(Map product) {
+    final ids = _selections(product)
+        .map((selection) => '${selection['OPTION_ID']}')
+        .toList()
+      ..sort();
+    return ids.join('_');
+  }
+
+  Map _cartLineForEdit(Map displayLine) {
+    final cartLines = _cartItems();
+    if (cartLines.isEmpty) return displayLine;
+
+    final itemId = displayLine['CUST_ORDER_DETAIL_ITEM_ID'];
+    final signature = _optionIdsSignature(displayLine);
+    for (final line in cartLines) {
+      if (line['CUST_ORDER_DETAIL_ITEM_ID'] != itemId) continue;
+      if (_optionIdsSignature(line) == signature) return line;
+    }
+    return displayLine;
+  }
+
+  Widget _buildLineItemPrice(Map product) {
+    final price = product['CUST_ORDER_DETAIL_ITEM_PRICE'];
+    final listingPrice = product['CUST_ORDER_DETAIL_ITEM_LISTING_PRICE'];
+    final showListing = _shouldShowListingPrice(listingPrice, price);
+
+    if (!showListing) {
+      return MiText.internal(
+        cubit: widget.cubit!,
+        widgetArgs: widget.widgetArgs,
+        text: '₹ $price',
+        style: 'bodyMedium',
+        color: 't1',
+      );
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MiText.internal(
+          cubit: widget.cubit!,
+          widgetArgs: widget.widgetArgs,
+          text: '₹ $listingPrice',
+          style: 'bodyMedium',
+          color: 't4',
+          textDecoration: 'lineThrough',
+        ),
+        const SizedBox(width: 4),
+        MiText.internal(
+          cubit: widget.cubit!,
+          widgetArgs: widget.widgetArgs,
+          text: '₹ $price',
+          style: 'bodyMedium',
+          color: 't1',
+        ),
+      ],
+    );
+  }
+
+  Widget _buildComboItems(Map product) {
+    final comboItems =
+        (product['COMBO_ITEMS'] as List?)?.whereType<Map>().toList() ?? [];
+    if (comboItems.isEmpty) {
       return const SizedBox.shrink();
     }
-    List selections = selectedOptions['SELECTIONS'] ?? [];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: comboItems.map((item) {
+        final name = '${item['COMBO_ITEM_NAME'] ?? ''}'.trim();
+        if (name.isEmpty) return const SizedBox.shrink();
+        final qty = item['COMBO_QTY'];
+        final qtySuffix = qty == null ? '' : ' x$qty';
+        return Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: MiText.internal(
+            cubit: widget.cubit!,
+            widgetArgs: widget.widgetArgs,
+            text: '$name$qtySuffix',
+            style: 'bodyMedium',
+            color: 't4',
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildSelectedOptions(Map product) {
+    final selections = _selections(product);
     if (selections.isEmpty) {
       return const SizedBox.shrink();
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: selections.whereType<Map>().map((selection) {
-        String groupName = '${selection['GROUP_NAME'] ?? 'Option'}';
-        String optionName = '${selection['OPTION_NAME'] ?? ''}';
-        if (optionName.isEmpty) {
-          return const SizedBox.shrink();
-        }
+      children: selections.map((selection) {
+        final groupName = '${selection['GROUP_NAME'] ?? 'Option'}';
+        final optionName = '${selection['OPTION_NAME'] ?? ''}'.trim();
+        if (optionName.isEmpty) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsets.only(top: 1),
           child: MiText.internal(
@@ -119,20 +262,16 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
   }
 
   String? _resolveCartLineKey(Map product) {
-    dynamic existing = product[CartLineKeyUtil.cartLineKeyField];
+    final existing = product[CartLineKeyUtil.cartLineKeyField];
     if (existing != null && '$existing'.isNotEmpty) {
       return '$existing';
     }
-    Map? selectedOptions = _getSelectedOptions(product);
-    if (selectedOptions == null) return null;
-    List selections = selectedOptions['SELECTIONS'] ?? [];
-    List optionIds = selections
-        .whereType<Map>()
+    final optionIds = _selections(product)
         .map((selection) => selection['OPTION_ID'])
         .where((id) => id != null)
         .toList();
     if (optionIds.isEmpty) return null;
-    dynamic itemId = product['CUST_ORDER_DETAIL_ITEM_ID'];
+    final itemId = product['CUST_ORDER_DETAIL_ITEM_ID'];
     if (itemId == null) return null;
     return CartLineKeyUtil.build(itemId: itemId, optionIds: optionIds);
   }
@@ -261,18 +400,9 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
     required BoxConstraints constraints,
     required bool editCart,
   }) {
-    String? cartItemsBaseDataKey = widget.cubit?.getData(
-      key: "\${cart.cartItemsBaseDataKey}",
-      widgetArgs: {},
-    );
-    List products =
-        widget.cubit?.getData(
-          key: "\${cart.baseData.$cartItemsBaseDataKey}",
-          widgetArgs: {},
-        ) ??
-        [];
+    List products = _displayProducts();
     if (products.isEmpty) {
-      Center(
+      return Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 50),
           child: MiText.internal(
@@ -290,52 +420,51 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
         for (var product in products)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MiText.internal(
-                        cubit: widget.cubit!,
-                        widgetArgs: widget.widgetArgs,
-                        text: '${product['CUST_ORDER_DETAIL_ITEM_NAME']}',
-                        style: 'bodyLarge',
-                        color: 't1',
+            child: Builder(
+              builder: (context) {
+                final cartLine = editCart ? product : _cartLineForEdit(product);
+                Future<void> changeQty(String actionName) async {
+                  final cartLineKey = _resolveCartLineKey(cartLine);
+                  await widget.cubit?.invokeAction(
+                    action: {
+                      "actionType": "cartAction",
+                      "actionName": actionName,
+                      "product": cartLine,
+                      if (cartLineKey != null) "cartLineKey": cartLineKey,
+                    },
+                    widgetArgs: widget.widgetArgs,
+                  );
+                  if (mounted) setState(() {});
+                }
+
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MiText.internal(
+                            cubit: widget.cubit!,
+                            widgetArgs: widget.widgetArgs,
+                            text: '${product['CUST_ORDER_DETAIL_ITEM_NAME']}',
+                            style: 'bodyLarge',
+                            color: 't1',
+                          ),
+                          _buildComboItems(product),
+                          _buildSelectedOptions(product),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: _buildLineItemPrice(product),
+                          ),
+                        ],
                       ),
-                      // const SizedBox(height: 2),
-                      (product['COMBO_ITEMS'] != null &&
-                              product['COMBO_ITEMS'].isNotEmpty)
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: (product['COMBO_ITEMS'] as List)
-                                  .map(
-                                    (item) => Padding(
-                                      padding: const EdgeInsets.only(top: 0),
-                                      child: MiText.internal(
-                                        cubit: widget.cubit!,
-                                        widgetArgs: widget.widgetArgs,
-                                        text:
-                                            "${item['COMBO_ITEM_NAME']} x${item['COMBO_QTY']}",
-                                        style: 'bodyMedium',
-                                        color: 't4',
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                            )
-                          : const SizedBox.shrink(),
-                      _buildSelectedOptions(product),
-                    ],
-                  ),
-                ),
-                // const Spacer(),
-                const SizedBox(width: 8),
-                editCart &&
+                    ),
+                    const SizedBox(width: 8),
+                    if (editCart &&
                         (product['CUST_ORDER_DETAIL_QTY'] ?? 0) > 0 &&
-                        !saving
-                    ? SizedBox(
+                        !saving)
+                      SizedBox(
                         height: 22,
                         width: 22,
                         child: Container(
@@ -344,22 +473,7 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                             color: resolveColor('red'),
                           ),
                           child: InkWell(
-                            onTap: () {
-                              String? cartLineKey = _resolveCartLineKey(
-                                product,
-                              );
-                              Map decrementAction = {
-                                "actionType": "cartAction",
-                                "actionName": "decrement",
-                                "product": product,
-                                if (cartLineKey != null)
-                                  "cartLineKey": cartLineKey,
-                              };
-                              widget.cubit?.invokeAction(
-                                action: decrementAction,
-                                widgetArgs: widget.widgetArgs,
-                              );
-                            },
+                            onTap: () => changeQty('decrement'),
                             child: Container(
                               alignment: Alignment.center,
                               child: Icon(
@@ -370,20 +484,21 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                             ),
                           ),
                         ),
-                      )
-                    : const SizedBox.shrink(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: MiText.internal(
-                    cubit: widget.cubit!,
-                    widgetArgs: widget.widgetArgs,
-                    text: 'x${product['CUST_ORDER_DETAIL_QTY']}',
-                    style: 'bodyMedium',
-                    color: 'tertiary',
-                  ),
-                ),
-                editCart == true && !saving
-                    ? SizedBox(
+                      ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: editCart ? 6 : 0,
+                      ),
+                      child: MiText.internal(
+                        cubit: widget.cubit!,
+                        widgetArgs: widget.widgetArgs,
+                        text: 'x${product['CUST_ORDER_DETAIL_QTY']}',
+                        style: 'bodyMedium',
+                        color: 'tertiary',
+                      ),
+                    ),
+                    if (editCart && !saving)
+                      SizedBox(
                         height: 22,
                         width: 22,
                         child: Container(
@@ -392,22 +507,7 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                             color: resolveColor('accent'),
                           ),
                           child: InkWell(
-                            onTap: () {
-                              String? cartLineKey = _resolveCartLineKey(
-                                product,
-                              );
-                              Map incrementAction = {
-                                "actionType": "cartAction",
-                                "actionName": "increment",
-                                "product": product,
-                                if (cartLineKey != null)
-                                  "cartLineKey": cartLineKey,
-                              };
-                              widget.cubit?.invokeAction(
-                                action: incrementAction,
-                                widgetArgs: widget.widgetArgs,
-                              );
-                            },
+                            onTap: () => changeQty('increment'),
                             child: Container(
                               alignment: Alignment.center,
                               child: Icon(
@@ -418,17 +518,10 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                             ),
                           ),
                         ),
-                      )
-                    : const SizedBox.shrink(),
-                const SizedBox(width: 6),
-                MiText.internal(
-                  cubit: widget.cubit!,
-                  widgetArgs: widget.widgetArgs,
-                  text: '₹ ${product['CUST_ORDER_DETAIL_ITEM_PRICE']}',
-                  style: 'bodyMedium',
-                  color: 't1',
-                ),
-              ],
+                      ),
+                  ],
+                );
+              },
             ),
           ),
       ],
