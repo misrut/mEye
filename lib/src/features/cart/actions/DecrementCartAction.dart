@@ -1,7 +1,6 @@
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
-import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
-import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:meye/src/features/cart/utils/CartUtil.dart';
 
 class DecrementCartAction extends MiAction {
   static const String actionType = 'cartAction_decrement';
@@ -70,15 +69,11 @@ class DecrementCartAction extends MiAction {
         data: data,
         widgetArgs: {},
       );
-      data = await cubit.resolveAction(
-        action: [
-          {"actionType": SetCartItemsAction.actionType},
-          {"actionType": UpdateCartAction.actionType},
-        ],
-        data: data,
+      return CartUtil.persistCartAfterChange(
+        cubit,
+        data,
         widgetArgs: widgetArgs,
       );
-      return data;
     }
     Map updatedProduct = {};
     product.forEach((key, value) {
@@ -89,8 +84,12 @@ class DecrementCartAction extends MiAction {
     if (updatedProduct.isEmpty && product.containsKey(productIdKey)) {
       updatedProduct = product;
     }
+    final existingLine = productCartMap[updatedProduct[productIdKey]];
+    if (existingLine == null) {
+      return data;
+    }
     int quantity =
-        productCartMap[updatedProduct[productIdKey]][productQuantityKey];
+        int.tryParse('${existingLine[productQuantityKey] ?? 0}') ?? 0;
     quantity -= 1;
     if (quantity != 0) {
       updatedProduct[productQuantityKey] = quantity;
@@ -104,14 +103,10 @@ class DecrementCartAction extends MiAction {
       data: data,
       widgetArgs: {},
     );
-    data = await cubit.resolveAction(
-      action: [
-        {"actionType": SetCartItemsAction.actionType},
-        {"actionType": UpdateCartAction.actionType},
-      ],
-      data: data,
+    return CartUtil.persistCartAfterChange(
+      cubit,
+      data,
       widgetArgs: widgetArgs,
     );
-    return data;
   }
 }

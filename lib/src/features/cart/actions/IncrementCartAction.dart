@@ -1,8 +1,6 @@
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
-import 'package:meye/src/features/cart/actions/CreateCartAction.dart';
-import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
-import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:meye/src/features/cart/utils/CartUtil.dart';
 import 'package:meye/src/features/cart/utils/CartLineKeyUtil.dart';
 
 class IncrementCartAction extends MiAction {
@@ -97,32 +95,11 @@ class IncrementCartAction extends MiAction {
         data: data,
         widgetArgs: {},
       );
-      var orderId = getValue(
-        key: "\${cart.baseData.CUST_ORDER_ID}",
-        cubit: cubit,
-        data: data,
-        widgetArgs: {},
+      return CartUtil.persistCartAfterChange(
+        cubit,
+        data,
+        widgetArgs: widgetArgs,
       );
-      if (orderId == null) {
-        data = await cubit.resolveAction(
-          action: [
-            {"actionType": SetCartItemsAction.actionType},
-            {"actionType": CreateCartAction.actionType},
-          ],
-          data: data,
-          widgetArgs: widgetArgs,
-        );
-      } else {
-        data = await cubit.resolveAction(
-          action: [
-            {"actionType": SetCartItemsAction.actionType},
-            {"actionType": UpdateCartAction.actionType},
-          ],
-          data: data,
-          widgetArgs: widgetArgs,
-        );
-      }
-      return data;
     }
     Map updatedProduct = {};
     product.forEach((key, value) {
@@ -148,31 +125,10 @@ class IncrementCartAction extends MiAction {
       data: data,
       widgetArgs: {},
     );
-    var orderId = getValue(
-      key: "\${cart.baseData.CUST_ORDER_ID}",
-      cubit: cubit,
-      data: data,
-      widgetArgs: {},
+    return CartUtil.persistCartAfterChange(
+      cubit,
+      data,
+      widgetArgs: widgetArgs,
     );
-    if (orderId == null) {
-      data = await cubit.resolveAction(
-        action: [
-          {"actionType": SetCartItemsAction.actionType},
-          {"actionType": CreateCartAction.actionType},
-        ],
-        data: data,
-        widgetArgs: widgetArgs,
-      );
-    } else {
-      data = await cubit.resolveAction(
-        action: [
-          {"actionType": SetCartItemsAction.actionType},
-          {"actionType": UpdateCartAction.actionType},
-        ],
-        data: data,
-        widgetArgs: widgetArgs,
-      );
-    }
-    return data;
   }
 }
