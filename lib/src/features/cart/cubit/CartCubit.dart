@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:meye/src/core/MiAction.dart';
@@ -82,12 +81,6 @@ class CartCubit extends ChatCubit<ChatState> {
       if (cartConfig['enabled'] == null) {
         updateData(key: "\${cart.enabled}", value: true, widgetArgs: {});
       }
-      // else {
-      //   updateData(
-      //       key: "\${cart.enabled}",
-      //       value: resolve("\${cart.enabled}"),
-      //       widgetArgs: {});
-      // }
     }
   }
 
