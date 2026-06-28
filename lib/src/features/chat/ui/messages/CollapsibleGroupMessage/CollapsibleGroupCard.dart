@@ -299,6 +299,37 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                         "component": "row",
                                         "children": [
                                           {
+                                            "condition": [
+                                              "and",
+                                              [
+                                                "isNotNull",
+                                                "\${ITEM_LISTING_PRICE}"
+                                              ],
+                                              [
+                                                "notEqualsTo",
+                                                "\${ITEM_LISTING_PRICE}",
+                                                "\${ITEM_PRICE}"
+                                              ]
+                                            ],
+                                            "true": {
+                                              "component": "row",
+                                              "children": [
+                                                {
+                                                  "component": "text",
+                                                  "text": "₹\${ITEM_LISTING_PRICE}",
+                                                  "size": 16,
+                                                  "weight": 500,
+                                                  "color": "t4",
+                                                  "decoration": "lineThrough"
+                                                },
+                                                {
+                                                  "component": "spacing",
+                                                  "width": 6
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
                                             "component": "text",
                                             "text": "₹\${ITEM_PRICE}",
                                             "size": 16,
