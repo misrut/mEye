@@ -297,6 +297,7 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                       },
                                       {
                                         "component": "row",
+                                        "spacing": 0,
                                         "children": [
                                           {
                                             "condition": [
@@ -313,6 +314,7 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                             ],
                                             "true": {
                                               "component": "row",
+                                              "spacing": 0,
                                               "children": [
                                                 {
                                                   "component": "text",
@@ -376,6 +378,28 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                           "weight": 400,
                                           "color": "outline",
                                           "maxLines": 12,
+                                        },
+                                      },
+                                      {
+                                        "component": "spacing",
+                                        "height": 8,
+                                      },
+                                      {
+                                        "condition": [
+                                          "isNotNull",
+                                          "\${COMBO_ITEMS}",
+                                        ],
+                                        "true": {
+                                          "component": "section",
+                                          "sectionType": "list",
+                                          "listKey": "\${COMBO_ITEMS}",
+                                          "childComponent": {
+                                            "component": "text",
+                                            "text": "\${COMBO_ITEM_NAME} x\${COMBO_QTY}",
+                                            "size": 14,
+                                            "weight": 400,
+                                            "color": "outline",
+                                          },
                                         },
                                       },
                                       {
