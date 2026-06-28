@@ -134,6 +134,9 @@ class OrderingPageLayout extends NestedListPageLayout {
                               ],
                               "true": [
                                 {
+                                  "actionType": "syncCartToOrderBaseData"
+                                },
+                                {
                                   "actionType": "apiCall",
                                   "path": "/gl",
                                   "stateKey": "\${invoiceHTML}",
