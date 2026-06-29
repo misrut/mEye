@@ -1,9 +1,8 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:meye/src/features/cart/utils/CartLineKeyUtil.dart';
+import 'package:meye/src/features/cart/utils/OptionsSheetDataUtil.dart';
 import 'package:shimmer/shimmer.dart';
 
 class OptionsSheet extends MiStatefulWidget {
@@ -42,24 +41,33 @@ class OptionsSheet extends MiStatefulWidget {
 
 class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
   late final Map<int, List<int>> selections;
-  List _optionGroups = [];
-  List _combinations = [];
+  List<Map> _optionGroups = [];
+  List<Map> _combinations = [];
   bool _isLoading = true;
   String? _loadError;
   int _selectedQty = 1;
   String? _lastQtySyncLineKey;
 
-  double _toDouble(dynamic value) {
-    if (value is num) return value.toDouble();
-    return double.tryParse('$value') ?? 0;
-  }
-
-  String _formatPrice(dynamic value) {
-    double number = _toDouble(value);
+  String _formatPrice(num value) {
+    final number = value.toDouble();
     if (number == number.roundToDouble()) {
       return number.toStringAsFixed(0);
     }
     return number.toStringAsFixed(2);
+  }
+
+  int? _groupId(Map group) => OptionsSheetDataUtil.readId(group['GROUP_ID']);
+
+  int? _optionId(Map option) =>
+      OptionsSheetDataUtil.readId(option['OPTION_ID']);
+
+  List<int> _selectedForGroup(int groupId) => selections[groupId] ?? [];
+
+  bool _isOptionSelected(Map group, Map option) {
+    final int? groupId = _groupId(group);
+    final int? optionId = _optionId(option);
+    if (groupId == null || optionId == null) return false;
+    return _selectedForGroup(groupId).contains(optionId);
   }
 
   @override
@@ -85,11 +93,11 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
         return;
       }
       setState(() {
-        _optionGroups = optionData['OPTION_GROUPS'] ?? [];
-        _combinations = optionData['COMBINATIONS'] ?? [];
+        _optionGroups = OptionsSheetDataUtil.readOptionGroups(optionData);
+        _combinations = OptionsSheetDataUtil.readCombinations(optionData);
         _isLoading = false;
+        _applyDefaultSelectionsForRequiredGroups();
       });
-      _applyDefaultSelectionsForRequiredGroups();
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -100,55 +108,34 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
   }
 
   void _applyDefaultSelectionsForRequiredGroups() {
-    for (Map group in _activeGroups().whereType<Map>()) {
-      bool isRequired =
-          group['IS_REQUIRED'] == 1 || (group['MIN_SELECT'] ?? 0) > 0;
-      if (!isRequired) continue;
-      int groupId = group['GROUP_ID'];
-      if ((selections[groupId] ?? []).isNotEmpty) continue;
-      List options = _activeOptions(group);
+    for (final group in _activeGroups()) {
+      if (!OptionsSheetDataUtil.groupRequiresSelection(group)) continue;
+      final int? groupId = _groupId(group);
+      if (groupId == null) continue;
+      if (_selectedForGroup(groupId).isNotEmpty) continue;
+      final options = _activeOptions(group);
       if (options.isEmpty) continue;
-      dynamic firstOptionId = options.first['OPTION_ID'];
-      int? optionId = int.tryParse('$firstOptionId');
+      final int? optionId = _optionId(options.first);
       if (optionId == null) continue;
       selections[groupId] = [optionId];
     }
   }
 
-  List _activeGroups() {
-    List groups = _optionGroups.where((group) {
-      return (group['GROUP_STATUS'] ?? 'Active') == 'Active';
-    }).toList();
-    groups.sort(
-      (a, b) => (a['DISPLAY_ORDER'] ?? 0).compareTo((b['DISPLAY_ORDER'] ?? 0)),
-    );
-    return groups;
-  }
+  List<Map> _activeGroups() =>
+      OptionsSheetDataUtil.activeGroups(_optionGroups);
 
-  List _activeOptions(Map group) {
-    List options = (group['OPTIONS'] as List? ?? []).where((option) {
-      return (option['OPTION_STATUS'] ?? 'Active') == 'Active';
-    }).toList();
-    options.sort(
-      (a, b) => (a['OPTION_DISPLAY_ORDER'] ?? 0).compareTo(
-        (b['OPTION_DISPLAY_ORDER'] ?? 0),
-      ),
-    );
-    return options;
-  }
-
-  bool _isRequiredSatisfied(Map group) {
-    int groupId = group['GROUP_ID'];
-    int minSelect =
-        group['MIN_SELECT'] ?? ((group['IS_REQUIRED'] == 1) ? 1 : 0);
-    int selectedCount = (selections[groupId] ?? []).length;
-    return selectedCount >= minSelect;
-  }
+  List<Map> _activeOptions(Map group) =>
+      OptionsSheetDataUtil.activeOptions(group);
 
   bool _allRequiredSatisfied() {
-    for (Map group in _activeGroups().whereType<Map>()) {
-      if ((group['IS_REQUIRED'] == 1 || (group['MIN_SELECT'] ?? 0) > 0) &&
-          !_isRequiredSatisfied(group)) {
+    for (final group in _activeGroups()) {
+      if (!OptionsSheetDataUtil.groupRequiresSelection(group)) continue;
+      final int? groupId = _groupId(group);
+      if (groupId == null) return false;
+      if (!OptionsSheetDataUtil.isSelectionSatisfied(
+        group,
+        _selectedForGroup(groupId).length,
+      )) {
         return false;
       }
     }
@@ -157,9 +144,11 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
 
   List<int> _selectedVariantIds() {
     List<int> variantIds = [];
-    for (Map group in _activeGroups().whereType<Map>()) {
-      if (group['GROUP_TYPE'] != 'variant') continue;
-      variantIds.addAll((selections[group['GROUP_ID']] ?? []).cast<int>());
+    for (final group in _activeGroups()) {
+      if (!OptionsSheetDataUtil.contributesToVariantPricing(group)) continue;
+      final int? groupId = _groupId(group);
+      if (groupId == null) continue;
+      variantIds.addAll(_selectedForGroup(groupId));
     }
     variantIds.sort();
     return variantIds;
@@ -167,44 +156,28 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
 
   double _addonTotal() {
     double total = 0;
-    for (Map group in _activeGroups().whereType<Map>()) {
-      if (group['GROUP_TYPE'] != 'addon') continue;
-      Set<int> selected = (selections[group['GROUP_ID']] ?? []).toSet();
-      for (Map option in _activeOptions(group).whereType<Map>()) {
-        if (selected.contains(option['OPTION_ID'])) {
-          total += _toDouble(option['OPTION_PRICE']);
+    for (final group in _activeGroups()) {
+      if (!OptionsSheetDataUtil.isAddonGroup(group)) continue;
+      final int? groupId = _groupId(group);
+      if (groupId == null) continue;
+      Set<int> selected = _selectedForGroup(groupId).toSet();
+      for (final option in _activeOptions(group)) {
+        final int? optionId = _optionId(option);
+        if (optionId != null && selected.contains(optionId)) {
+          total += OptionsSheetDataUtil.readDouble(option['OPTION_PRICE']);
         }
       }
     }
     return total;
   }
 
-  List<int> _parseOptionIds(dynamic rawValue) {
-    if (rawValue is List) {
-      return rawValue
-          .map((id) => int.tryParse('$id'))
-          .where((id) => id != null)
-          .cast<int>()
-          .toList()
-        ..sort();
-    }
-    if (rawValue is String && rawValue.isNotEmpty) {
-      try {
-        dynamic parsed = jsonDecode(rawValue);
-        return _parseOptionIds(parsed);
-      } catch (_) {
-        return [];
-      }
-    }
-    return [];
-  }
-
   Map? _matchedCombination() {
     if (_combinations.isEmpty) return null;
     List<int> selectedIds = _selectedVariantIds();
-    for (Map combination in _combinations.whereType<Map>()) {
-      if ((combination['STATUS'] ?? 'Active') != 'Active') continue;
-      List<int> combinationIds = _parseOptionIds(combination['OPTION_IDS']);
+    for (final combination in _combinations) {
+      if (!OptionsSheetDataUtil.isActiveStatus(combination['STATUS'])) continue;
+      List<int> combinationIds =
+          OptionsSheetDataUtil.combinationOptionIds(combination['OPTION_IDS']);
       if (selectedIds.length == combinationIds.length &&
           selectedIds.toSet().containsAll(combinationIds)) {
         return combination;
@@ -214,23 +187,26 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
   }
 
   double? _variantPrice() {
-    List variantGroups = _activeGroups()
-        .where((group) => group['GROUP_TYPE'] == 'variant')
+    List<Map> variantGroups = _activeGroups()
+        .where(OptionsSheetDataUtil.contributesToVariantPricing)
         .toList();
     if (variantGroups.isEmpty) return 0;
 
     if (_combinations.isNotEmpty) {
       Map? combination = _matchedCombination();
       if (combination == null) return null;
-      return _toDouble(combination['PRICE']);
+      return OptionsSheetDataUtil.readDouble(combination['PRICE']);
     }
 
     double total = 0;
-    for (Map group in variantGroups.whereType<Map>()) {
-      Set<int> selected = (selections[group['GROUP_ID']] ?? []).toSet();
-      for (Map option in _activeOptions(group).whereType<Map>()) {
-        if (selected.contains(option['OPTION_ID'])) {
-          total += _toDouble(option['OPTION_PRICE']);
+    for (final group in variantGroups) {
+      final int? groupId = _groupId(group);
+      if (groupId == null) continue;
+      Set<int> selected = _selectedForGroup(groupId).toSet();
+      for (final option in _activeOptions(group)) {
+        final int? optionId = _optionId(option);
+        if (optionId != null && selected.contains(optionId)) {
+          total += OptionsSheetDataUtil.readDouble(option['OPTION_PRICE']);
         }
       }
     }
@@ -246,18 +222,23 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
 
   List<Map<String, dynamic>> _selectionRows() {
     List<Map<String, dynamic>> rows = [];
-    for (Map group in _activeGroups().whereType<Map>()) {
-      Set<int> selected = (selections[group['GROUP_ID']] ?? []).toSet();
-      for (Map option in _activeOptions(group).whereType<Map>()) {
-        if (!selected.contains(option['OPTION_ID'])) continue;
+    for (final group in _activeGroups()) {
+      final int? groupId = _groupId(group);
+      if (groupId == null) continue;
+      Set<int> selected = _selectedForGroup(groupId).toSet();
+      for (final option in _activeOptions(group)) {
+        final int? optionId = _optionId(option);
+        if (optionId == null || !selected.contains(optionId)) continue;
         rows.add({
-          "GROUP_ID": group['GROUP_ID'],
-          "GROUP_NAME": group['GROUP_NAME'],
-          "GROUP_TYPE": group['GROUP_TYPE'],
-          "OPTION_ID": option['OPTION_ID'],
-          "OPTION_NAME": option['OPTION_NAME'],
-          if (group['GROUP_TYPE'] == 'addon')
-            "OPTION_PRICE": option['OPTION_PRICE'],
+          "GROUP_ID": groupId,
+          "GROUP_NAME": OptionsSheetDataUtil.readString(group['GROUP_NAME']),
+          "GROUP_TYPE": OptionsSheetDataUtil.groupType(group),
+          "OPTION_ID": optionId,
+          "OPTION_NAME": OptionsSheetDataUtil.readString(option['OPTION_NAME']),
+          if (OptionsSheetDataUtil.isAddonGroup(group))
+            "OPTION_PRICE": OptionsSheetDataUtil.readDouble(
+              option['OPTION_PRICE'],
+            ),
         });
       }
     }
@@ -323,26 +304,16 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
   }
 
   void _onOptionTap(Map group, Map option) {
-    int groupId = group['GROUP_ID'];
-    String groupType = group['GROUP_TYPE'] ?? '';
-    int optionId = option['OPTION_ID'];
-    List<int> selected = [...(selections[groupId] ?? [])];
-    int maxSelect = group['MAX_SELECT'] is num
-        ? (group['MAX_SELECT'] as num).toInt()
-        : int.tryParse('${group['MAX_SELECT'] ?? 1}') ?? 1;
-
-    if (groupType == 'variant') {
-      selected = [optionId];
-    } else {
-      if (selected.contains(optionId)) {
-        selected.remove(optionId);
-      } else if (selected.length < maxSelect) {
-        selected.add(optionId);
-      }
-    }
+    final int? groupId = _groupId(group);
+    final int? optionId = _optionId(option);
+    if (groupId == null || optionId == null) return;
 
     setState(() {
-      selections[groupId] = selected;
+      selections[groupId] = OptionsSheetDataUtil.applyOptionTap(
+        group: group,
+        optionId: optionId,
+        selected: _selectedForGroup(groupId),
+      );
     });
   }
 
@@ -364,15 +335,13 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
   }
 
   Widget _groupWidget(Map group) {
-    String groupName = group['GROUP_NAME'] ?? '';
-    String groupType = group['GROUP_TYPE'] ?? '';
-    int minSelect = group['MIN_SELECT'] is num
-        ? (group['MIN_SELECT'] as num).toInt()
-        : int.tryParse('${group['MIN_SELECT'] ?? 0}') ?? 0;
-    int maxSelect = group['MAX_SELECT'] is num
-        ? (group['MAX_SELECT'] as num).toInt()
-        : int.tryParse('${group['MAX_SELECT'] ?? 0}') ?? 0;
-    Set<int> selected = (selections[group['GROUP_ID']] ?? []).toSet();
+    String groupName = OptionsSheetDataUtil.readString(group['GROUP_NAME']);
+    String groupType = OptionsSheetDataUtil.groupType(group);
+    int minSelect = OptionsSheetDataUtil.effectiveMinSelect(group);
+    int maxSelect = OptionsSheetDataUtil.maxSelect(group);
+    final int? groupId = _groupId(group);
+    Set<int> selected =
+        groupId == null ? {} : _selectedForGroup(groupId).toSet();
 
     String selectionHint = '';
     if (minSelect > 0 && maxSelect > 0) {
@@ -444,9 +413,10 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
           Wrap(
             spacing: 12,
             runSpacing: 12,
-            children: _activeOptions(group).whereType<Map>().map((option) {
-              bool isSelected = selected.contains(option['OPTION_ID']);
-              double optionPrice = _toDouble(option['OPTION_PRICE']);
+            children: _activeOptions(group).map((option) {
+              bool isSelected = _isOptionSelected(group, option);
+              final optionPrice =
+                  OptionsSheetDataUtil.readDouble(option['OPTION_PRICE']);
               String subtitle = '';
               if (groupType == 'addon' && optionPrice > 0) {
                 subtitle = ' (+₹${_formatPrice(optionPrice)})';
@@ -478,7 +448,7 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
                       ),
                     ),
                     child: Text(
-                      '${option['OPTION_NAME']}$subtitle',
+                      '${OptionsSheetDataUtil.readString(option['OPTION_NAME'])}$subtitle',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight:
@@ -791,7 +761,7 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ..._activeGroups().whereType<Map>().map(_groupWidget),
+                    ..._activeGroups().map(_groupWidget),
                     const SizedBox(height: 4),
                   ],
                 ),

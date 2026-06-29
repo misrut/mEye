@@ -44,8 +44,7 @@ class ShowOptionsSheetAction extends MiAction {
         preFilledCartLineKey ??
         CartLineKeyUtil.build(itemId: itemId, optionIds: optionIds);
     Map selectedOptions = {
-      if (selectionData['combinationId'] != null)
-        "COMBINATION_ID": selectionData['combinationId'],
+      "COMBINATION_ID": selectionData['combinationId'],
       "SELECTIONS": selectionRows,
       "VARIANT_PRICE": selectionData['variantPrice'],
       "ADDONS_TOTAL": selectionData['addonsTotal'],
@@ -262,11 +261,20 @@ class ShowOptionsSheetAction extends MiAction {
       key: "\${root.cart.fetchOptions}",
       widgetArgs: rootArgs,
     );
+    fetchOptionsAction ??= cubit.getData(
+        key: "\${cart.fetchOptions}",
+        widgetArgs: {},
+      );
     if (fetchOptionsAction == null) return null;
+
+    Map fetchAction = Map.from(fetchOptionsAction as Map);
+    Map fetchData = Map.from(fetchAction['data'] ?? {});
+    fetchData['ITEM_ID'] = itemId;
+    fetchAction['data'] = fetchData;
 
     Map runtimeData = Map.from(cubit.state.data);
     runtimeData = await cubit.resolveAction(
-      action: fetchOptionsAction,
+      action: fetchAction,
       data: runtimeData,
       widgetArgs: rootArgs,
     );
@@ -279,11 +287,14 @@ class ShowOptionsSheetAction extends MiAction {
     if (optionData == null) return null;
 
     optionsCache[itemId] = optionData;
-    cubit.updateData(
-      key: "\${menuOptions}",
-      value: optionsCache,
-      widgetArgs: {},
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.isClosed) return;
+      cubit.updateData(
+        key: "\${menuOptions}",
+        value: optionsCache,
+        widgetArgs: {},
+      );
+    });
     return optionData;
   }
 
@@ -335,6 +346,11 @@ class ShowOptionsSheetAction extends MiAction {
     dynamic itemId = product[resolvedProductIdKey];
     if (itemId == null) return data;
 
+    cubit.updateData(
+      key: "\${cart.currentItemId}",
+      value: itemId,
+      widgetArgs: {},
+    );
     updateValue(
       key: "\${cart.currentItemId}",
       value: itemId,

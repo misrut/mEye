@@ -50,6 +50,103 @@ class ProductMessageCard extends ChatMessageCard {
     return constraints.maxWidth * 0.6;
   }
 
+  bool _shouldShowListingPrice(dynamic listingPrice, dynamic price) {
+    if (listingPrice == null) return false;
+    final listing = num.tryParse('$listingPrice');
+    final sale = num.tryParse('$price');
+    if (listing == null || sale == null) return false;
+    return listing != sale;
+  }
+
+  Widget _buildProductPrice(Map product) {
+    final price = product['ITEM_PRICE'];
+    final listingPrice = product['ITEM_LISTING_PRICE'];
+    final showListing = _shouldShowListingPrice(listingPrice, price);
+
+    if (!showListing) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Text(
+              '₹',
+              style: TextStyle(
+                fontSize: 12,
+                color: resolveColor('t1'),
+              ),
+            ),
+          ),
+          const SizedBox(width: 3),
+          MiText.internal(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            text: '$price',
+            size: 14,
+            color: 't1',
+            weight: 400,
+          ),
+        ],
+      );
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Text(
+            '₹',
+            style: TextStyle(
+              fontSize: 12,
+              color: resolveColor('t4'),
+              decoration: TextDecoration.lineThrough,
+            ),
+          ),
+        ),
+        const SizedBox(width: 3),
+        MiText.internal(
+          cubit: cubit,
+          widgetArgs: widgetArgs,
+          text: '$listingPrice',
+          size: 14,
+          color: 't4',
+          weight: 400,
+          textDecoration: 'lineThrough',
+        ),
+        const SizedBox(width: 8),
+        Container(
+          decoration: BoxDecoration(
+            color: resolveColor('tertiary'),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '₹',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: resolveColor('onSurface'),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 2),
+              MiText.internal(
+                cubit: cubit,
+                widgetArgs: widgetArgs,
+                text: '$price',
+                size: 14,
+                color: 'onSurface',
+                weight: 600,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget? buildCardBody(BuildContext context) {
     var product = data;
@@ -120,31 +217,9 @@ class ProductMessageCard extends ChatMessageCard {
                           Wrap(
                             crossAxisAlignment: WrapCrossAlignment.center,
                             spacing: 10,
+                            runSpacing: 6,
                             children: [
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 1),
-                                    child: Text(
-                                      '₹',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: resolveColor('t1'),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 3),
-                                  MiText.internal(
-                                    cubit: cubit,
-                                    widgetArgs: widgetArgs,
-                                    text: '${product['ITEM_PRICE']}',
-                                    size: 14,
-                                    color: 't1',
-                                    weight: 400,
-                                  ),
-                                ],
-                              ),
+                              _buildProductPrice(product),
                               product["TAG_NAME"] == null
                                   ? const SizedBox.shrink()
                                   : Container(

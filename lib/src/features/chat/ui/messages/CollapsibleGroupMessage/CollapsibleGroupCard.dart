@@ -297,7 +297,40 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                       },
                                       {
                                         "component": "row",
+                                        "spacing": 0,
                                         "children": [
+                                          {
+                                            "condition": [
+                                              "and",
+                                              [
+                                                "isNotNull",
+                                                "\${ITEM_LISTING_PRICE}"
+                                              ],
+                                              [
+                                                "notEqualsTo",
+                                                "\${ITEM_LISTING_PRICE}",
+                                                "\${ITEM_PRICE}"
+                                              ]
+                                            ],
+                                            "true": {
+                                              "component": "row",
+                                              "spacing": 0,
+                                              "children": [
+                                                {
+                                                  "component": "text",
+                                                  "text": "₹\${ITEM_LISTING_PRICE}",
+                                                  "size": 16,
+                                                  "weight": 500,
+                                                  "color": "t4",
+                                                  "decoration": "lineThrough"
+                                                },
+                                                {
+                                                  "component": "spacing",
+                                                  "width": 6
+                                                }
+                                              ]
+                                            }
+                                          },
                                           {
                                             "component": "text",
                                             "text": "₹\${ITEM_PRICE}",
@@ -345,6 +378,28 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                                           "weight": 400,
                                           "color": "outline",
                                           "maxLines": 12,
+                                        },
+                                      },
+                                      {
+                                        "component": "spacing",
+                                        "height": 8,
+                                      },
+                                      {
+                                        "condition": [
+                                          "isNotNull",
+                                          "\${COMBO_ITEMS}",
+                                        ],
+                                        "true": {
+                                          "component": "section",
+                                          "sectionType": "list",
+                                          "listKey": "\${COMBO_ITEMS}",
+                                          "childComponent": {
+                                            "component": "text",
+                                            "text": "\${COMBO_ITEM_NAME} x\${COMBO_QTY}",
+                                            "size": 14,
+                                            "weight": 400,
+                                            "color": "outline",
+                                          },
                                         },
                                       },
                                       {
