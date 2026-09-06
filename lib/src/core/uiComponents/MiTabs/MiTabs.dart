@@ -119,6 +119,7 @@ class MiTabs extends MiStatelessWidget {
             fontSize: resolveParam(labelFontSize) ?? 14,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
+          textAlign: TextAlign.center,
         ),
       ),
     );

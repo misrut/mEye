@@ -362,7 +362,7 @@ class ProductMessageCard extends ChatMessageCard {
           .key;
     }
     var productId = product[productIdKey];
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true) {
       List<Map> entries = CartLineKeyUtil.entriesForItem(
         productCartMap: productCartMap,
         itemId: productId,
@@ -408,7 +408,7 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   void onIncrementTap(Map product) {
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true) {
       cubit?.invokeAction(
         action: {
           "actionType": "cartAction",
@@ -430,7 +430,7 @@ class ProductMessageCard extends ChatMessageCard {
   }
 
   void onDecrementTap(Map product) {
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true) {
       List<Map> entries = getOptionsEntries(product);
       if (entries.length <= 1) {
         cubit?.invokeAction(

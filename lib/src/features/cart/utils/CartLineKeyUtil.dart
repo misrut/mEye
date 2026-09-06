@@ -6,6 +6,7 @@ class CartLineKeyUtil {
   static String build({
     required dynamic itemId,
     required List<dynamic> optionIds,
+    dynamic batchId,
   }) {
     List<int> parsedOptionIds =
         optionIds
@@ -14,7 +15,11 @@ class CartLineKeyUtil {
             .cast<int>()
             .toList()
           ..sort();
-    return '${itemId}_${parsedOptionIds.join('_')}';
+    String baseKey = '${itemId}_${parsedOptionIds.join('_')}';
+    if (batchId != null && '$batchId'.isNotEmpty) {
+      baseKey += '_b$batchId';
+    }
+    return baseKey;
   }
 
   static String? fromCartEntry(Map entry) {
@@ -35,11 +40,10 @@ class CartLineKeyUtil {
       if (lineKey != null && '$lineKey'.startsWith('${itemId}_')) {
         return true;
       }
-      if (entry[productIdKey] == itemId) {
+      if (entry[productIdKey] != null && '${entry[productIdKey]}' == '$itemId') {
         return true;
       }
-      // Normalized order lines use CUST_ORDER_DETAIL_ITEM_ID; menu cards use ITEM_ID.
-      if (entry['CUST_ORDER_DETAIL_ITEM_ID'] == itemId) {
+      if (entry['CUST_ORDER_DETAIL_ITEM_ID'] != null && '${entry['CUST_ORDER_DETAIL_ITEM_ID']}' == '$itemId') {
         return true;
       }
       return false;

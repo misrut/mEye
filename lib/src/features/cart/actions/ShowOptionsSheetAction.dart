@@ -214,15 +214,36 @@ class ShowOptionsSheetAction extends MiAction {
                 );
               },
               onIncrementSelection: (selectionData) async {
-                await _commitIncrementBatch(
-                  cubit: cubit,
-                  product: product,
-                  productIdKey: productIdKey,
-                  productQuantityKey: productQuantityKey,
-                  selectionData: selectionData,
-                  preFilledCartLineKey: preFilledCartLineKey,
-                  widgetArgs: resolvedWidgetArgs,
-                );
+                if (product['HAS_BATCHES'] == true) {
+                  Map selectedOptions = {
+                    "COMBINATION_ID": selectionData['combinationId'],
+                    "SELECTIONS": selectionData['selections'],
+                    "VARIANT_PRICE": selectionData['variantPrice'],
+                    "ADDONS_TOTAL": selectionData['addonsTotal'],
+                    "COMPUTED_PRICE": selectionData['computedPrice'],
+                  };
+                  Map enrichedProduct = Map.from(product)
+                    ..['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] = selectedOptions
+                    ..['CUST_ORDER_DETAIL_ITEM_PRICE'] = selectionData['computedPrice'];
+                  await cubit.invokeAction(
+                    action: {
+                      "actionType": "cartAction",
+                      "actionName": "showBatchSelection",
+                      "product": enrichedProduct,
+                    },
+                    widgetArgs: resolvedWidgetArgs,
+                  );
+                } else {
+                  await _commitIncrementBatch(
+                    cubit: cubit,
+                    product: product,
+                    productIdKey: productIdKey,
+                    productQuantityKey: productQuantityKey,
+                    selectionData: selectionData,
+                    preFilledCartLineKey: preFilledCartLineKey,
+                    widgetArgs: resolvedWidgetArgs,
+                  );
+                }
               },
               onDecrementLine: (lineKey) async {
                 await _decrementLine(
