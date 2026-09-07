@@ -79,6 +79,14 @@ class IncrementCartAction extends MiAction {
         updatedProduct['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] =
             product['CUST_ORDER_DETAIL_SELECTED_OPTIONS'];
       }
+      final dynamic batchIdVal = product['BATCH_ID'] ?? product['CUST_ORDER_DETAIL_BATCH_ID'];
+      if (batchIdVal != null) {
+        updatedProduct['CUST_ORDER_DETAIL_BATCH_ID'] = batchIdVal;
+      }
+      final dynamic batchCodeVal = product['BATCH_CODE'] ?? product['CUST_ORDER_DETAIL_BATCH_CODE'];
+      if (batchCodeVal != null) {
+        updatedProduct['CUST_ORDER_DETAIL_BATCH_CODE'] = batchCodeVal;
+      }
       applyComputedUnitPriceFromOptions(updatedProduct, product);
       updatedProduct[CartLineKeyUtil.cartLineKeyField] = cartLineKey;
       int quantity =
@@ -107,8 +115,13 @@ class IncrementCartAction extends MiAction {
         updatedProduct[productKeyMapping[key]] = value;
       }
     });
-    if (updatedProduct.isEmpty && product.containsKey(productIdKey)) {
-      updatedProduct = product;
+    final dynamic batchIdVal = product['BATCH_ID'] ?? product['CUST_ORDER_DETAIL_BATCH_ID'];
+    if (batchIdVal != null) {
+      updatedProduct['CUST_ORDER_DETAIL_BATCH_ID'] = batchIdVal;
+    }
+    final dynamic batchCodeVal = product['BATCH_CODE'] ?? product['CUST_ORDER_DETAIL_BATCH_CODE'];
+    if (batchCodeVal != null) {
+      updatedProduct['CUST_ORDER_DETAIL_BATCH_CODE'] = batchCodeVal;
     }
     applyComputedUnitPriceFromOptions(updatedProduct, product);
     int quantity = 0;

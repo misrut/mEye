@@ -73,7 +73,8 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
           .key;
     }
     var productId = product[productIdKey];
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true ||
+        product['HAS_BATCHES'] == true) {
       List<Map> entries = CartLineKeyUtil.entriesForItem(
         productCartMap: productCartMap,
         itemId: productId,
@@ -123,13 +124,22 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
   }
 
   void onIncrementTap(Map product) {
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true) {
       Map showOptionsAction = {
         "actionType": "cartAction",
         "actionName": "showOptions",
         "product": product,
       };
       cubit?.invokeAction(action: showOptionsAction, widgetArgs: widgetArgs);
+      return;
+    }
+    if (product['HAS_BATCHES'] == true) {
+      Map showBatchAction = {
+        "actionType": "cartAction",
+        "actionName": "showBatchSelection",
+        "product": product,
+      };
+      cubit?.invokeAction(action: showBatchAction, widgetArgs: widgetArgs);
       return;
     }
     Map incrementAction = {
@@ -141,7 +151,8 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
   }
 
   void onDecrementTap(Map product) {
-    if (product['HAS_OPTIONS'] == 1) {
+    if (product['HAS_OPTIONS'] == true ||
+        product['HAS_BATCHES'] == true) {
       List<Map> entries = getOptionsEntries(product);
       if (entries.length <= 1) {
         String? cartLineKey = entries.isEmpty
@@ -151,7 +162,7 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
           "actionType": "cartAction",
           "actionName": "decrement",
           "product": product,
-          if (cartLineKey != null) "cartLineKey": cartLineKey,
+          "cartLineKey":? cartLineKey,
         };
         cubit?.invokeAction(action: decrementAction, widgetArgs: widgetArgs);
         return;

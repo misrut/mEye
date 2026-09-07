@@ -13,6 +13,7 @@ import 'package:meye/src/features/cart/actions/ReviewCartAction.dart';
 import 'package:meye/src/features/cart/actions/SaveCartAction.dart';
 import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
 import 'package:meye/src/features/cart/actions/SetProductCartMapAction.dart';
+import 'package:meye/src/features/cart/actions/ShowBatchSelectionSheetAction.dart';
 import 'package:meye/src/features/cart/actions/ShowOptionsSheetAction.dart';
 import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
 import 'package:meye/src/features/cart/ui/CartAddButton/CartAddButtonBuilder.dart';
@@ -31,6 +32,7 @@ class OrderingCubit<T extends MiState> extends MiCubit<T> {
       SetCartItemsAction.actionType: const SetCartItemsAction(),
       SetProductCartMapAction.actionType: const SetProductCartMapAction(),
       ShowOptionsSheetAction.actionType: const ShowOptionsSheetAction(),
+      ShowBatchSelectionSheetAction.actionType: const ShowBatchSelectionSheetAction(),
       IncrementCartAction.actionType: const IncrementCartAction(),
       DecrementCartAction.actionType: const DecrementCartAction(),
       ReviewCartAction.actionType: const ReviewCartAction(),
