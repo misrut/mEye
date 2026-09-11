@@ -74,6 +74,7 @@ import 'package:meye/src/features/drawer/MiSidebar.dart';
 import 'package:meye/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:meye/src/features/ordering/ui/OrderingPageLayout.dart';
+import 'package:meye/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart';
 import 'package:meye/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:meye/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -190,6 +191,7 @@ class MiFactory {
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
     OrderingPageLayout.componentName: OrderingPageLayout.builder,
+    PurchaseOrderingPageLayout.componentName: PurchaseOrderingPageLayout.builder,
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
     MiImagePicker.componentName: MiImagePicker.builder,
