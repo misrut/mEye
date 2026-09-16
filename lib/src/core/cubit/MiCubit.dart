@@ -70,6 +70,7 @@ import 'package:meye/src/core/actions/ScannerAction.dart';
 import 'package:meye/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 import 'package:meye/src/features/snackbar/actions/ThrowSnackBarError.dart';
 import 'package:meye/src/core/actions/PickContactAction.dart';
+import 'package:meye/src/core/actions/PickDateAction.dart';
 import 'package:meye/src/core/actions/ExecuteAfterDelayAction.dart';
 import 'package:meye/src/core/actions/FocusTextFieldAction.dart';
 
@@ -212,6 +213,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     FocusTextFieldAction.actionType: FocusTextFieldAction(),
     RestartAppAction.actionType: RestartAppAction(),
     UpdateGlobalDataAction.actionType: UpdateGlobalDataAction(),
+    PickDateAction.actionType: const PickDateAction(),
   };
 
   void initActionProcessors() {

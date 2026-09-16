@@ -20,6 +20,9 @@ import 'package:meye/src/core/uiComponents/MiCollapsibleCard/MiCollapsibleCardBu
 import 'package:meye/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:meye/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiContainer/MiContainer.dart';
+import 'package:meye/src/core/uiComponents/MiCheckbox/MiCheckbox.dart';
+import 'package:meye/src/core/uiComponents/MiDatePicker/MiDatePicker.dart';
+import 'package:meye/src/core/uiComponents/MiDropdown/MiDropdown.dart';
 import 'package:meye/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiDiscoveryCard/MiDiscoveryCard.dart';
 import 'package:meye/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
@@ -224,6 +227,9 @@ class MiFactory {
     FilterPageLayout.componentName: FilterPageLayout.builder,
     MiTabs.componentName: MiTabs.builder,
     MiTableCalendarBuilder.componentName: MiTableCalendarBuilder.builder,
+    MiDatePicker.componentName: MiDatePicker.builder,
+    MiCheckbox.componentName: MiCheckbox.builder,
+    MiDropdown.componentName: MiDropdown.builder,
   };
 
   Widget? build(

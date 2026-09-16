@@ -204,6 +204,7 @@ class PurchaseOrderingCubit<T extends MiState> extends MiCubit<T> {
       "ADDITIONAL_DISCOUNT": 0.0,
       "IS_IGST": false,
       "NOTES": '',
+      "INVOICE_IMAGE": [],
       "SUBTOTAL": subtotal,
       "TOTAL_VALUE": subtotal,
       "ITEMS": formattedItems,

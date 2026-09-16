@@ -47,6 +47,7 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<String, String> helperColor = const Param('helperColor');
   final Param<EdgeInsets, List> contentPadding =
       const Param('contentPadding', helper: EdgeInsetsHelper.get);
+  final Param<bool, bool> isDense = const Param('isDense');
 
   static const String componentName = 'textField';
 
@@ -100,6 +101,7 @@ class MiTextFormField extends MiStatelessWidget {
     this.controller,
     this.focusNode,
     List? contentPadding,
+    bool? isDense,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -135,6 +137,7 @@ class MiTextFormField extends MiStatelessWidget {
               "helperAction": helperAction,
               "helperColor": helperColor,
               "contentPadding": contentPadding,
+              "isDense": isDense,
             },
           ),
         );
@@ -225,6 +228,7 @@ class MiTextFormField extends MiStatelessWidget {
     var resolvedEnabled = resolveParam(enabled) ?? true;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (resolveParam(label) != null && resolvedLabelBehaviour == "top")
           Padding(
@@ -319,6 +323,7 @@ class MiTextFormField extends MiStatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           decoration: InputDecoration(
+            isDense: resolveParam(isDense),
             alignLabelWithHint: true,
             helper: resolveParam(helperText) != null
                 ? MiTooltipButton.internal(
