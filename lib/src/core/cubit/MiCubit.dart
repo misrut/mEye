@@ -96,7 +96,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
-  late StreamSubscription<MiNotification> _notificationSubscription;
+  StreamSubscription<MiNotification>? _notificationSubscription;
   Function(MiState state)? initCallback;
 
   Map<String, TextEditingController> textFieldControllers = {};
@@ -650,7 +650,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   @override
   Future<void> close() {
-    _notificationSubscription.cancel();
+    _notificationSubscription?.cancel();
     return super.close();
   }
 }
