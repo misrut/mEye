@@ -8,6 +8,7 @@ import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
 class MiButtonMenu extends MiStatelessWidget {
+  final Param<Map, Map> child = const Param('child');
   final Param<List, List> buttonTiles = const Param('buttonTiles');
   final Param<IconData, String> icon = const Param('icon',
       helper: IconDataHelper.get, defaultValue: 'more_vert');
@@ -35,43 +36,41 @@ class MiButtonMenu extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
+    Widget? customChild;
+    if (getRawValue(child) != null) {
+      customChild = buildComponent(resolveParam(child));
+    }
     return PopupMenuButton<Map>(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
       color: resolveColor('surface'),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        // child: MiIcon.internal(
-        //   cubit: cubit,
-        //   widgetArgs: widgetArgs,
-        //   icon: icon?.value ?? 'more_vert',
-        //   color: iconColor?.value ?? 'onSurface',
-        //   size: iconSize?.value ?? 28,
-        // ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            MiIcon.builder(componentConfig.copyWith(
-              config: {
-                "icon": resolveParam(icon),
-                "color": resolveParam(iconColor),
-                "size": resolveParam(iconSize),
-              },
-            )),
-            if (resolveParam(text) != null) const SizedBox(width: 8),
-            MiText.builder(componentConfig.copyWith(
-              config: {
-                "text": resolveParam(text),
-                "color": resolveParam(textColor),
-                "size": resolveParam(textSize),
-                "style": resolveParam(textStyle),
-                "weight": 600,
-              },
-            )),
-          ],
-        ),
-      ),
+      child: customChild ??
+          Padding(
+            padding: const EdgeInsets.all(4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MiIcon.builder(componentConfig.copyWith(
+                  config: {
+                    "icon": resolveParam(icon),
+                    "color": resolveParam(iconColor),
+                    "size": resolveParam(iconSize),
+                  },
+                )),
+                if (resolveParam(text) != null) const SizedBox(width: 8),
+                MiText.builder(componentConfig.copyWith(
+                  config: {
+                    "text": resolveParam(text),
+                    "color": resolveParam(textColor),
+                    "size": resolveParam(textSize),
+                    "style": resolveParam(textStyle),
+                    "weight": 600,
+                  },
+                )),
+              ],
+            ),
+          ),
       itemBuilder: (context) {
         List resolvedButtonTiles = resolveParam(buttonTiles) ?? [];
         List finalButtons = [];
@@ -88,19 +87,21 @@ class MiButtonMenu extends MiStatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: resolveColor('primary')?.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(6),
+                      if (e['icon'] != null) ...[
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: resolveColor('primary')?.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Icon(
+                            resolve(IconDataHelper.get(e['icon'])),
+                            color: resolveColor('primary'),
+                            size: 16,
+                          ),
                         ),
-                        child: Icon(
-                          resolve(IconDataHelper.get(e['icon'])),
-                          color: resolveColor('primary'),
-                          size: 16,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
+                        const SizedBox(width: 12),
+                      ],
                       MiText.builder(componentConfig.copyWith(config: {
                         "text": e['label'],
                         "color": 'onSurface',
@@ -114,7 +115,7 @@ class MiButtonMenu extends MiStatelessWidget {
       },
       onSelected: (position) async {
         cubit?.invokeAction(
-          action: position['actionName'],
+          action: position['action'] ?? position['actionName'],
           widgetArgs: widgetArgs,
         );
       },

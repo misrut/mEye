@@ -13,37 +13,60 @@ class MiLargeCard extends MiStatefulWidget {
   final Param<String, String> highlightLine2 = const Param('highlightLine2');
   final Param<List, List> sections = const Param('sections');
   final Param<dynamic, dynamic> action = const Param('action');
-  final Param<double, num> borderRadius =
-      const Param('borderRadius', defaultValue: 16, helper: DoubleHelper.get);
-  final Param<double, num> borderWidth =
-      const Param('borderWidth', defaultValue: 0, helper: DoubleHelper.get);
-  final Param<Color, String> borderColor = const Param('borderColor', defaultValue: 'neutral90');
+  final Param<double, num> borderRadius = const Param(
+    'borderRadius',
+    defaultValue: 16,
+    helper: DoubleHelper.get,
+  );
+  final Param<double, num> borderWidth = const Param(
+    'borderWidth',
+    defaultValue: 0,
+    helper: DoubleHelper.get,
+  );
+  final Param<Color, String> borderColor = const Param(
+    'borderColor',
+    defaultValue: 'neutral90',
+  );
   final Param<bool, bool> print = const Param('print');
   final Param<dynamic, dynamic> printAction = const Param('printAction');
   final Param<String, String> collapsibleText = const Param('collapsibleText');
-  final Param<bool, bool> collapsible =
-      const Param('collapsible', defaultValue: false);
-  final Param<bool, bool> reverseCollapsible =
-      const Param('reverseCollapsible', defaultValue: false);
-  final Param<bool, bool> showCollapsibleText =
-      const Param('showCollapsibleText', defaultValue: false);
+  final Param<bool, bool> collapsible = const Param(
+    'collapsible',
+    defaultValue: false,
+  );
+  final Param<bool, bool> reverseCollapsible = const Param(
+    'reverseCollapsible',
+    defaultValue: false,
+  );
+  final Param<bool, bool> showCollapsibleText = const Param(
+    'showCollapsibleText',
+    defaultValue: false,
+  );
   final Param<List, List> headerSection = const Param('headerSection');
   final Param<Color, String> cardHeaderColor = const Param('cardHeaderColor');
   final Param<dynamic, String> headerMainAxisAlignment = const Param(
-      'headerMainAxisAlignment',
-      defaultValue: 'start',
-      helper: MainAxisAlignmentHelper.get);
+    'headerMainAxisAlignment',
+    defaultValue: 'start',
+    helper: MainAxisAlignmentHelper.get,
+  );
   final Param<dynamic, String> headerCrossAxisAlignment = const Param(
-      'headerCrossAxisAlignment',
-      defaultValue: 'center',
-      helper: CrossAxisAlignmentHelper.get);
+    'headerCrossAxisAlignment',
+    defaultValue: 'center',
+    helper: CrossAxisAlignmentHelper.get,
+  );
+  final Param<bool, bool> headerSectionFixedHeight = const Param(
+    'headerSectionFixedHeight',
+    defaultValue: false,
+  );
+  final Param<double, num> headerSectionHeight = const Param(
+    'headerSectionHeight',
+    defaultValue: 40,
+    helper: DoubleHelper.get,
+  );
 
-  const MiLargeCard({
-    super.key,
-    required super.componentConfig,
-  });
+  const MiLargeCard({super.key, required super.componentConfig});
   const MiLargeCard.builder(ComponentConfig componentConfig, {super.key})
-      : super(componentConfig: componentConfig);
+    : super(componentConfig: componentConfig);
 
   static const String componentName = 'largeCard';
   @override
@@ -63,7 +86,8 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     var resolvedBorderColor = resolveParam(widget.borderColor);
     var resolvedBorderWidth = resolveParam(widget.borderWidth)!;
     final isCollapsible = resolveParam(widget.collapsible) == true;
-    final isReverseCollapsible = resolveParam(widget.reverseCollapsible) == true;
+    final isReverseCollapsible =
+        resolveParam(widget.reverseCollapsible) == true;
 
     _isCollapsed ??= isCollapsible ? !isReverseCollapsible : false;
 
@@ -78,13 +102,13 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
                   setState(() => _isCollapsed = !_isCollapsed!);
                 }
               : resolvedAction == null
-                  ? null
-                  : () {
-                      cubit?.invokeAction(
-                        action: resolvedAction,
-                        widgetArgs: widgetArgs,
-                      );
-                    },
+              ? null
+              : () {
+                  cubit?.invokeAction(
+                    action: resolvedAction,
+                    widgetArgs: widgetArgs,
+                  );
+                },
           child: Container(
             width: constraints.maxWidth,
             decoration: BoxDecoration(
@@ -92,7 +116,8 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
               borderRadius: BorderRadius.circular(resolvedBorderRadius),
               border: resolvedBorderColor != null || resolvedBorderWidth > 0
                   ? Border.all(
-                      color: resolvedBorderColor ??
+                      color:
+                          resolvedBorderColor ??
                           resolveColor('primary') ??
                           Colors.black,
                       width: resolvedBorderWidth,
@@ -100,7 +125,8 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
                   : null,
               boxShadow: [
                 BoxShadow(
-                  color: resolveColor('cardShadow') ??
+                  color:
+                      resolveColor('cardShadow') ??
                       Colors.black.withOpacity(0.1),
                   blurRadius: 8,
                   offset: const Offset(1, 1),
@@ -108,12 +134,17 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
               ],
             ),
             child: Column(
+              // crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (resolveParam(widget.headerSection) != null)
                   Container(
-                    height: 40,
+                    height:
+                        resolveParam(widget.headerSectionFixedHeight) == true
+                        ? resolveParam(widget.headerSectionHeight) ?? 40
+                        : null,
                     decoration: BoxDecoration(
-                      color: resolveParam(widget.cardHeaderColor) ??
+                      color:
+                          resolveParam(widget.cardHeaderColor) ??
                           resolveColor('white'),
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(12),
@@ -123,13 +154,18 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
                     child: Padding(
                       padding: const EdgeInsets.all(10),
                       child: Row(
-                        mainAxisAlignment:
-                            resolveParam(widget.headerMainAxisAlignment),
-                        crossAxisAlignment:
-                            resolveParam(widget.headerCrossAxisAlignment),
+                        mainAxisAlignment: resolveParam(
+                          widget.headerMainAxisAlignment,
+                        ),
+                        crossAxisAlignment: resolveParam(
+                          widget.headerCrossAxisAlignment,
+                        ),
                         children: [
-                          ..._resolvedHeaderSection(constraints,
-                              resolveParam(widget.headerSection), isCollapsible)
+                          ..._resolvedHeaderSection(
+                            constraints,
+                            resolveParam(widget.headerSection),
+                            isCollapsible,
+                          ),
                         ],
                       ),
                     ),
@@ -145,31 +181,38 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
                         if (resolveParam(widget.highlightLine1) != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: MiText.builder(ComponentConfig(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              config: {
-                                'text': resolveParam(widget.highlightLine1),
-                                'size': 16,
-                                'weight': 700,
-                              },
-                            )),
+                            child: MiText.builder(
+                              ComponentConfig(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                config: {
+                                  'text': resolveParam(widget.highlightLine1),
+                                  'size': 16,
+                                  'weight': 700,
+                                },
+                              ),
+                            ),
                           ),
                         if (resolveParam(widget.highlightLine2) != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: MiText.builder(ComponentConfig(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              config: {
-                                'text': resolveParam(widget.highlightLine2),
-                                'weight': 600,
-                                'size': 14,
-                              },
-                            )),
+                            child: MiText.builder(
+                              ComponentConfig(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                config: {
+                                  'text': resolveParam(widget.highlightLine2),
+                                  'weight': 600,
+                                  'size': 14,
+                                },
+                              ),
+                            ),
                           ),
-                        ..._resolvedSections(constraints,
-                            resolveParam(widget.sections), isCollapsible),
+                        ..._resolvedSections(
+                          constraints,
+                          resolveParam(widget.sections),
+                          isCollapsible,
+                        ),
                         if (isCollapsible &&
                             resolveParam(widget.showCollapsibleText) == true)
                           _buildShowHideRow(),
@@ -217,7 +260,10 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
   }
 
   List<Widget> _resolvedSections(
-      BoxConstraints constraints, List? sections, bool isCollapsible) {
+    BoxConstraints constraints,
+    List? sections,
+    bool isCollapsible,
+  ) {
     if (sections == null) {
       return [];
     }
@@ -235,8 +281,11 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     return finalSections.whereType<Widget>().toList();
   }
 
-  List<Widget> _resolvedHeaderSection(BoxConstraints constraints,
-      List? headerSection, bool isCollapsible) {
+  List<Widget> _resolvedHeaderSection(
+    BoxConstraints constraints,
+    List? headerSection,
+    bool isCollapsible,
+  ) {
     if (headerSection == null) {
       return [];
     }
@@ -248,15 +297,19 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
         if (showOnlyPinned && (sectionMap['pin'] ?? true) != true) {
           continue;
         }
-        finalheaderSection
-            .add(_buildSection(constraints, sectionMap, widgetArgs));
+        finalheaderSection.add(
+          _buildSection(constraints, sectionMap, widgetArgs),
+        );
       }
     }
     return finalheaderSection.whereType<Widget>().toList();
   }
 
   Widget? _buildSection(
-      BoxConstraints constraints, Map section, Map? widgetArgs) {
+    BoxConstraints constraints,
+    Map section,
+    Map? widgetArgs,
+  ) {
     if (section['component'] != null) {
       return cubit?.miFactory.build(section, cubit!, widgetArgs);
     }
@@ -272,7 +325,10 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
   }
 
   Widget _buildButtonSection(
-      BoxConstraints constraints, Map section, Map? widgetArgs) {
+    BoxConstraints constraints,
+    Map section,
+    Map? widgetArgs,
+  ) {
     var resolvedLine1 = resolve(section['line1'], widgetArgs: widgetArgs);
     dynamic resolvedLine2;
     if (section['line2'] is String) {
@@ -315,19 +371,22 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
           ),
           if (section['button'] != null)
             cubit?.miFactory.build(section['button'], cubit!, widgetArgs) ??
-                const SizedBox.shrink()
+                const SizedBox.shrink(),
         ],
       ),
     );
   }
 
-  List<Widget> _listSectionItems(BoxConstraints constraints, Map section,
-      List list, Map? widgetArgs) {
+  List<Widget> _listSectionItems(
+    BoxConstraints constraints,
+    Map section,
+    List list,
+    Map? widgetArgs,
+  ) {
     final rawSpacing = section['spacing'] ?? 8;
     final itemSpacing = (rawSpacing is num ? rawSpacing.toDouble() : 8.0);
     final separatorConfig = section['separatorComponent'];
-    final hasSeparator =
-        separatorConfig is Map && separatorConfig.isNotEmpty;
+    final hasSeparator = separatorConfig is Map && separatorConfig.isNotEmpty;
 
     List<Widget> children = [];
     for (int i = 0; i < list.length; i++) {
@@ -335,8 +394,8 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
         Padding(
           padding: EdgeInsets.only(bottom: itemSpacing),
           child: Builder(
-            builder: (context) => _listSectionItemBuilder(
-                constraints, section, widgetArgs, i),
+            builder: (context) =>
+                _listSectionItemBuilder(constraints, section, widgetArgs, i),
           ),
         ),
       );
@@ -344,8 +403,8 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
         children.add(
           Padding(
             padding: EdgeInsets.only(bottom: itemSpacing),
-            child: cubit?.miFactory.build(
-                    separatorConfig, cubit!, widgetArgs) ??
+            child:
+                cubit?.miFactory.build(separatorConfig, cubit!, widgetArgs) ??
                 const SizedBox.shrink(),
           ),
         );
@@ -354,36 +413,44 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     return children;
   }
 
-  Widget _listSectionItemBuilder(BoxConstraints constraints, Map section,
-      Map? widgetArgs, int i) {
-    Map newWidgetArgs = DataUtil.updateWidgetArgs(
-        Map.from(widgetArgs ?? {}), [section['listKey'], '\${[$i]}']);
+  Widget _listSectionItemBuilder(
+    BoxConstraints constraints,
+    Map section,
+    Map? widgetArgs,
+    int i,
+  ) {
+    Map newWidgetArgs = DataUtil.updateWidgetArgs(Map.from(widgetArgs ?? {}), [
+      section['listKey'],
+      '\${[$i]}',
+    ]);
     if (section['childComponent'] != null) {
-      var childComponent =
-          resolve(section['childComponent'], widgetArgs: newWidgetArgs);
+      var childComponent = resolve(
+        section['childComponent'],
+        widgetArgs: newWidgetArgs,
+      );
       if (childComponent != null) {
         return _buildSection(constraints, childComponent, newWidgetArgs) ??
             const SizedBox.shrink();
       }
     }
-    var resolvedLine1 =
-        resolve(section['line1'], widgetArgs: newWidgetArgs);
+    var resolvedLine1 = resolve(section['line1'], widgetArgs: newWidgetArgs);
     dynamic resolvedLine2;
     if (section['line2'] is String) {
-      resolvedLine2 = resolve(section['line2'], widgetArgs: widgetArgs);
+      resolvedLine2 = resolve(section['line2'], widgetArgs: newWidgetArgs);
     } else if (section['line2'] is Map) {
-      resolvedLine2 =
-          _buildSection(constraints, section['line2'], newWidgetArgs);
+      resolvedLine2 = _buildSection(
+        constraints,
+        section['line2'],
+        newWidgetArgs,
+      );
     }
     dynamic resolvedRightText;
     if (section['rightText'] != null) {
-      var raw =
-          resolve(section['rightText'], widgetArgs: newWidgetArgs);
+      var raw = resolve(section['rightText'], widgetArgs: newWidgetArgs);
       if (raw is String) {
         resolvedRightText = raw;
       } else if (raw is Map) {
-        resolvedRightText =
-            _buildSection(constraints, raw, newWidgetArgs);
+        resolvedRightText = _buildSection(constraints, raw, newWidgetArgs);
       }
     }
     return Row(
@@ -399,7 +466,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
                   padding: const EdgeInsets.only(bottom: 2),
                   child: MiText.internal(
                     cubit: cubit,
-                    widgetArgs: widgetArgs,
+                    widgetArgs: newWidgetArgs,
                     text: resolvedLine1,
                     size: 16,
                     weight: 400,
@@ -408,7 +475,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
               if (resolvedLine2 != null && resolvedLine2 is String)
                 MiText.internal(
                   cubit: cubit,
-                  widgetArgs: widgetArgs,
+                  widgetArgs: newWidgetArgs,
                   text: resolvedLine2,
                   size: 15,
                   weight: 400,
@@ -422,20 +489,23 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
           resolvedRightText is String
               ? MiText.internal(
                   cubit: cubit,
-                  widgetArgs: widgetArgs,
+                  widgetArgs: newWidgetArgs,
                   text: resolvedRightText,
                   size: 18,
                   weight: 400,
                 )
               : resolvedRightText is Widget
-                  ? resolvedRightText
-                  : const SizedBox.shrink(),
+              ? resolvedRightText
+              : const SizedBox.shrink(),
       ],
     );
   }
 
   Widget _buildListSection(
-      BoxConstraints constraints, Map section, Map? widgetArgs) {
+    BoxConstraints constraints,
+    Map section,
+    Map? widgetArgs,
+  ) {
     List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
     if (list == null || list.isEmpty) {
       return const SizedBox.shrink();
@@ -460,7 +530,10 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
   }
 
   Widget _buildTextMatrixSection(
-      BoxConstraints constraints, Map section, Map? widgetArgs) {
+    BoxConstraints constraints,
+    Map section,
+    Map? widgetArgs,
+  ) {
     List<Widget> list = [];
     if ((section['array'] as List? ?? []).isEmpty) {
       return const SizedBox.shrink();
@@ -490,12 +563,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        for (var item in list)
-          Flexible(
-            child: item,
-          ),
-      ],
+      children: [for (var item in list) Flexible(child: item)],
     );
   }
 }

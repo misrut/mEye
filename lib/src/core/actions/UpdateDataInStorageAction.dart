@@ -1,6 +1,8 @@
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
 
 class UpdateDataInStorageAction extends MiAction {
   static const String actionType = 'updateDataInStorage';
@@ -22,11 +24,12 @@ class UpdateDataInStorageAction extends MiAction {
       deep: true,
       canReturnNull: true,
     );
-    String key = DataUtil.extractKey(key: action['key']);
+    print(cubit.context.read<AppBloc>().state.globalData);
+    String key = DataUtil.extractKey(key: action['key'].toString());
     if (resolvedValue != null) {
       await cubit.storageRepository?.write(
         key: key,
-        value: resolvedValue,
+        value: resolvedValue.toString(),
       );
     } else {
       await cubit.storageRepository?.delete(key: key);

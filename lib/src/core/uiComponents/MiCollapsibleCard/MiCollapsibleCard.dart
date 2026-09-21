@@ -342,7 +342,7 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
                 dynamic resolvedLine2;
                 if (section['line2'] is String) {
                   resolvedLine2 =
-                      resolve(section['line2'], widgetArgs: widgetArgs);
+                      resolve(section['line2'], widgetArgs: newWidgetArgs);
                 } else if (section['line2'] is Map) {
                   resolvedLine2 = _buildSection(
                       constraints, section['line2'], newWidgetArgs);
@@ -362,7 +362,7 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
                               padding: const EdgeInsets.only(bottom: 2),
                               child: MiText.internal(
                                 cubit: cubit,
-                                widgetArgs: widgetArgs,
+                                widgetArgs: newWidgetArgs,
                                 text: resolvedLine1,
                                 size: 16,
                                 weight: 400,
@@ -371,7 +371,7 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
                           if (resolvedLine2 != null && resolvedLine2 is String)
                             MiText.internal(
                               cubit: cubit,
-                              widgetArgs: widgetArgs,
+                              widgetArgs: newWidgetArgs,
                               text: resolvedLine2,
                               size: 15,
                               weight: 400,
@@ -384,7 +384,7 @@ class MiCollapsibleCard extends MiStatefulWidgetOld {
                     if (resolvedRightText != null)
                       MiText.internal(
                         cubit: cubit,
-                        widgetArgs: widgetArgs,
+                        widgetArgs: newWidgetArgs,
                         text: resolvedRightText,
                         size: 18,
                         weight: 400,

@@ -17,6 +17,7 @@ class MiDrawer extends MiStatelessWidget {
   final Param<Map, Map> footer = const Param('footer');
   final Param<Color, String> highlightColor = const Param('highlightColor');
   final Param<Color, String> buttonTextColor = const Param('buttonTextColor');
+  final Param<bool, bool> permanent = const Param('permanent');
 
   static const String componentName = 'drawer';
 
@@ -41,13 +42,24 @@ class MiDrawer extends MiStatelessWidget {
     var resolvedBottomTile = resolveParam(bottomTile);
     var resolvedBottomTile2 = resolveParam(bottomTile2);
     var resolvedFooter = resolveParam(footer);
+    final bool isPermanent = resolveParam(permanent) ?? false;
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Container(
-            color: resolveParam(color) ?? resolveColor('white'),
             width: 310,
             height: constraints.maxHeight,
+            decoration: BoxDecoration(
+              color: resolveParam(color) ?? resolveColor('white'),
+              border: isPermanent
+                  ? Border(
+                      right: BorderSide(
+                        color: resolveColor('surfaceContainerHigh') ??
+                            Colors.grey,
+                      ),
+                    )
+                  : null,
+            ),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -70,12 +82,13 @@ class MiDrawer extends MiStatelessWidget {
                                 ),
                               ),
                         const Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            Scaffold.of(context).closeDrawer();
-                          },
-                          child: const Icon(Icons.close, size: 30),
-                        ),
+                        if (!isPermanent)
+                          GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).closeDrawer();
+                            },
+                            child: const Icon(Icons.close, size: 30),
+                          ),
                       ],
                     ),
                   ),
@@ -125,7 +138,11 @@ class MiDrawer extends MiStatelessWidget {
                   if (resolvedTiles != null)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: buildTiles(context: context, tiles: resolvedTiles),
+                      child: buildTiles(
+                        context: context,
+                        tiles: resolvedTiles,
+                        isPermanent: isPermanent,
+                      ),
                     ),
                   const SizedBox(height: 8),
                   const Divider(),
@@ -134,13 +151,19 @@ class MiDrawer extends MiStatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: buildBottomTile(
-                          context: context, tile: resolvedBottomTile),
+                        context: context,
+                        tile: resolvedBottomTile,
+                        isPermanent: isPermanent,
+                      ),
                     ),
                   if (resolvedBottomTile2 != null)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 20),
                       child: buildBottomTile2(
-                          context: context, tile: resolvedBottomTile2),
+                        context: context,
+                        tile: resolvedBottomTile2,
+                        isPermanent: isPermanent,
+                      ),
                     ),
                   if (resolvedFooter != null)
                     buildFooter(footer: resolvedFooter),
@@ -159,7 +182,7 @@ class MiDrawer extends MiStatelessWidget {
     for (var button in buttons) {
       if (button is Map) {
         Widget? resolvedButton =
-            cubit?.miFactory.build(button, cubit!, widgetArgs);
+            cubit?.miFactory.build(resolve(button), cubit!, widgetArgs);
         if (resolvedButton != null) {
           resolvedButtons.add(resolvedButton);
         }
@@ -174,6 +197,7 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildTile({
     required BuildContext context,
     required Map tile,
+    bool isPermanent = false,
   }) {
     Map resolvedTile = resolve(tile) ?? {};
     bool highlight = resolvedTile['highlight'] ?? false;
@@ -183,7 +207,9 @@ class MiDrawer extends MiStatelessWidget {
     return resolvedTile.isNotEmpty
         ? InkWell(
             onTap: () {
-              Scaffold.of(context).closeDrawer();
+              if (!isPermanent) {
+                Scaffold.of(context).closeDrawer();
+              }
               GoRouter.of(context).go(resolvedTile['routeUrl']);
             },
             child: Padding(
@@ -239,6 +265,7 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildTiles({
     required BuildContext context,
     required List tiles,
+    bool isPermanent = false,
   }) {
     List<Widget> resolvedTiles = [];
     for (var tile in tiles) {
@@ -250,7 +277,11 @@ class MiDrawer extends MiStatelessWidget {
             resolvedTiles.add(resolvedTile);
           }
         } else {
-          resolvedTiles.add(buildTile(context: context, tile: tile));
+          resolvedTiles.add(buildTile(
+            context: context,
+            tile: tile,
+            isPermanent: isPermanent,
+          ));
         }
       }
     }
@@ -263,13 +294,16 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildBottomTile({
     required BuildContext context,
     required Map tile,
+    bool isPermanent = false,
   }) {
     return TextButton(
       style: TextButton.styleFrom(
         padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
       ),
       onPressed: () {
-        Scaffold.of(context).closeDrawer();
+        if (!isPermanent) {
+          Scaffold.of(context).closeDrawer();
+        }
         String navigationType = tile['navigationType'] ?? 'go';
         cubit?.invokeAction(
           action: {
@@ -314,6 +348,7 @@ class MiDrawer extends MiStatelessWidget {
   Widget buildBottomTile2({
     required BuildContext context,
     required Map tile,
+    bool isPermanent = false,
   }) {
     String tileColor = tile['color'] ?? 'secondary40';
     return TextButton(
@@ -321,7 +356,9 @@ class MiDrawer extends MiStatelessWidget {
         padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
       ),
       onPressed: () {
-        Scaffold.of(context).closeDrawer();
+        if (!isPermanent) {
+          Scaffold.of(context).closeDrawer();
+        }
         if (tile['action'] != null && tile['action'] is Map) {
           cubit?.invokeAction(
             action: Map<String, dynamic>.from(tile['action'] as Map),
