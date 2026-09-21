@@ -10,4 +10,8 @@
 | [inputs-and-pickers.md](./inputs-and-pickers.md) | Form and input widgets: MiTextFormField, MiSearchField, MiDropdown, MiCheckbox, MiDatePicker, MiTimePicker, MiRadio, toggles, etc. |
 | [media-data-misc.md](./media-data-misc.md) | Media (MiNetworkImage, MiImageCarousel), data (MiTable, MiLineChart, MiTableCalendar), and utility widgets (MiTabs, MiText, MiIcon, webview, listener, tooltip). |
 
+**Deep docs:** dispatch mechanism, prop-binding/data internals, and extension steps now live under
+[1-functional-guide/](./1-functional-guide/README.md), [2-developer-guide/](./2-developer-guide/README.md),
+[3-implementation/](./3-implementation/README.md) — the category files above stay as the quick-lookup layer.
+
 **Note:** mEye maintains a Docusaurus component documentation site at `docs/docs/Components/` for historical reference and designer browsing, though this file is the current technical reference.

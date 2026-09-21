@@ -170,7 +170,16 @@ Single-purpose notifications setup and streaming.
 - Stream<MiNotification> `stream` — emits all incoming notifications
 - `init()` — request Android notification permissions if needed
 - `initPlugin()` — initialize FlutterLocalNotifications with callbacks
-- `androidNotificationChannels` — map of notification channels (high-importance app channel)
+- `androidNotificationChannels` — map of notification channels (default: empty/base set)
+
+**Extension contract (host apps subclass this):** the following are no-op/empty-body by default and
+are meant to be overridden — `androidNotificationChannels` (add app-specific channels, e.g. a
+high-priority order-alert channel), `handleNotificationTap(notification)`, `handleNotificationAction(...)`
+(user tapped a notification action button), `handleForegroundMessage(message)` (customize in-foreground
+display), `sendCustomNotification(notification)` (override the actual send mechanism, e.g. add
+full-screen intents or a ringtone for critical alerts). `sendNotification()` and `clear()` are also
+overridable. See `lib/src/features/notification/repositories/NotificationRepository.dart` for exact
+signatures.
 - Handles both foreground and background notification responses
 
 ---

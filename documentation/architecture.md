@@ -35,7 +35,7 @@ Abstract base class for all action execution. Actions are Dart instances that im
 
 ## Action Dispatch
 
-Actions are looked up by `actionType` key (or `action` key if `actionType` absent). `MiCubit.invokeAction()` matches the string to a registered `MiAction` subclass (e.g., "navigate" → `NavigationAction`, "apiCall" → `ApiCallAction`). The action executes, may update the `data` map in-place, and returns. See [actions.md](../core/actions.md) for all ~30 built-in actions.
+Actions are looked up by `actionType` key (or `action` key if `actionType` absent). `MiCubit.invokeAction()` matches the string to a registered `MiAction` subclass (e.g., "navigate" → `NavigationAction`, "apiCall" → `ApiCallAction`). The action executes, may update the `data` map in-place, and returns. See [actions.md](../core/actions.md) for all ~30 built-in actions, and [json-authoring-guide.md](../json-authoring-guide.md) for the full dispatch-priority rules (page-level named actions vs. registered classes), `${...}` data binding, and conditionals grammar.
 
 ## Package Entry Point
 
