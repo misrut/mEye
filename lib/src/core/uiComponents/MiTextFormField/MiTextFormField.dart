@@ -10,39 +10,27 @@ import 'package:meye/src/core/uiComponents/MiTooltipButton/MiTooltipButton.dart'
 
 class MiTextFormField extends MiStatelessWidget {
   final Param<String, String> label = const Param('label');
-  final Param<String, String> labelBehavior = const Param(
-    'labelBehavior',
-  ); // hide, separate, inline
-  final Param<double, num> fontSize = const Param(
-    'fontSize',
-    helper: DoubleHelper.get,
-  );
+  final Param<String, String> labelBehavior =
+      const Param('labelBehavior'); // hide, separate, inline
+  final Param<double, num> fontSize =
+      const Param('fontSize', helper: DoubleHelper.get);
   final Param<String, String> value = const Param('value');
-  final Param<String, String> valueType = const Param(
-    'valueType',
-  ); // double, int
-  final Param<TextInputType, String> keyboardType = const Param(
-    'keyboardType',
-    helper: TextInputTypeHelper.get,
-  );
+  final Param<String, String> valueType =
+      const Param('valueType'); // double, int
+  final Param<TextInputType, String> keyboardType =
+      const Param('keyboardType', helper: TextInputTypeHelper.get);
   final Param<Color, String> fillColor = const Param('fillColor');
   final Param<bool, bool> roundBorders = const Param('roundBorders');
-  final Param<double, num> borderRadius = const Param(
-    'borderRadius',
-    helper: DoubleHelper.get,
-  );
-  final Param<double, num> borderWidth = const Param(
-    'borderWidth',
-    helper: DoubleHelper.get,
-    defaultValue: 0.5,
-  );
+  final Param<double, num> borderRadius =
+      const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<double, num> borderWidth =
+      const Param('borderWidth', helper: DoubleHelper.get, defaultValue: 0.5);
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<Color, String> focusBorderColor = const Param('focusBorderColor');
   final Param<bool, bool> isRequired = const Param('isRequired');
   final Param<String, String> validationRegex = const Param('validationRegex');
-  final Param<String, String> validationMessage = const Param(
-    'validationMessage',
-  );
+  final Param<String, String> validationMessage =
+      const Param('validationMessage');
   final Param<bool, bool> enabled = const Param('enabled');
   final Param onChangedAction = const Param('onChangedAction');
   final Param<int, int> maxLines = const Param('maxLines');
@@ -53,17 +41,12 @@ class MiTextFormField extends MiStatelessWidget {
   final Param<String, String> controllerKey = const Param('controllerKey');
   final FocusNode? focusNode;
   final Param<String, String> helperText = const Param('helperText');
-  final Param<double, num> helperFontSize = const Param(
-    'helperFontSize',
-    helper: DoubleHelper.get,
-  );
+  final Param<double, num> helperFontSize =
+      const Param('helperFontSize', helper: DoubleHelper.get);
   final Param<dynamic, dynamic> helperAction = const Param('helperAction');
   final Param<String, String> helperColor = const Param('helperColor');
-  final Param<EdgeInsets, List> contentPadding = const Param(
-    'contentPadding',
-    helper: EdgeInsetsHelper.get,
-  );
-  final Param<bool, bool> isDense = const Param('isDense');
+  final Param<EdgeInsets, List> contentPadding =
+      const Param('contentPadding', helper: EdgeInsetsHelper.get);
 
   static const String componentName = 'textField';
 
@@ -117,53 +100,51 @@ class MiTextFormField extends MiStatelessWidget {
     this.controller,
     this.focusNode,
     List? contentPadding,
-    bool? isDense,
   }) : super(
-         componentConfig: ComponentConfig(
-           cubit: cubit,
-           widgetArgs: widgetArgs,
-           config: {
-             "color": color,
-             "width": width,
-             "height": height,
-             "padding": padding,
-             "margin": margin,
-             "alignment": alignment,
-             "label": label,
-             "labelBehavior": labelBehavior,
-             "fontSize": fontSize,
-             "value": value,
-             "valueType": valueType,
-             "keyboardType": keyboardType,
-             "maxLines": maxLines,
-             "maxLength": maxLength,
-             "fillColor": fillColor,
-             "roundBorders": roundBorders,
-             "borderRadius": borderRadius,
-             "borderWidth": borderWidth,
-             "borderColor": borderColor,
-             "focusBorderColor": focusBorderColor,
-             "isRequired": isRequired,
-             "validationRegex": validationRegex,
-             "validationMessage": validationMessage,
-             "enabled": enabled,
-             "onChangedAction": onChangedAction,
-             "helperText": helperText,
-             "helperFontSize": helperFontSize,
-             "helperAction": helperAction,
-             "helperColor": helperColor,
-             "contentPadding": contentPadding,
-             "isDense": isDense,
-           },
-         ),
-       );
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "label": label,
+              "labelBehavior": labelBehavior,
+              "fontSize": fontSize,
+              "value": value,
+              "valueType": valueType,
+              "keyboardType": keyboardType,
+              "maxLines": maxLines,
+              "maxLength": maxLength,
+              "fillColor": fillColor,
+              "roundBorders": roundBorders,
+              "borderRadius": borderRadius,
+              "borderWidth": borderWidth,
+              "borderColor": borderColor,
+              "focusBorderColor": focusBorderColor,
+              "isRequired": isRequired,
+              "validationRegex": validationRegex,
+              "validationMessage": validationMessage,
+              "enabled": enabled,
+              "onChangedAction": onChangedAction,
+              "helperText": helperText,
+              "helperFontSize": helperFontSize,
+              "helperAction": helperAction,
+              "helperColor": helperColor,
+              "contentPadding": contentPadding,
+            },
+          ),
+        );
 
   const MiTextFormField.builder(ComponentConfig componentConfig, {super.key})
-    : validator = null,
-      onChanged = null,
-      controller = null,
-      focusNode = null,
-      super(componentConfig: componentConfig);
+      : validator = null,
+        onChanged = null,
+        controller = null,
+        focusNode = null,
+        super(componentConfig: componentConfig);
 
   dynamic convertToType(String? value) {
     if (value == null) {
@@ -220,8 +201,7 @@ class MiTextFormField extends MiStatelessWidget {
     double resolvedBorderWidth = resolveParam(borderWidth) ?? 1;
     Color resolvedBorderColor =
         resolveParam(borderColor) ?? resolveColor('outline') ?? Colors.black;
-    Color resolvedFocusBorderColor =
-        resolveParam(focusBorderColor) ??
+    Color resolvedFocusBorderColor = resolveParam(focusBorderColor) ??
         resolveColor('accent') ??
         Colors.black;
     Color? resolvedFillColor = resolveParam(fillColor);
@@ -245,7 +225,6 @@ class MiTextFormField extends MiStatelessWidget {
     var resolvedEnabled = resolveParam(enabled) ?? true;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
       children: [
         if (resolveParam(label) != null && resolvedLabelBehaviour == "top")
           Padding(
@@ -278,10 +257,8 @@ class MiTextFormField extends MiStatelessWidget {
           ),
         TextFormField(
           key: Key(
-            "textFormField${resolveParam(label)}${widgetArgs?.toString()}",
-          ),
-          controller:
-              controller ??
+              "textFormField${resolveParam(label)}${widgetArgs?.toString()}"),
+          controller: controller ??
               cubit?.textFieldControllers[cubit?.getTextFieldKey(
                 key: getRawValue(value),
                 widgetArgs: widgetArgs,
@@ -296,8 +273,7 @@ class MiTextFormField extends MiStatelessWidget {
               ? AutovalidateMode.onUserInteraction
               : AutovalidateMode.disabled,
           validator: validate,
-          onChanged:
-              onChanged ??
+          onChanged: onChanged ??
               (newValue) {
                 // TODO: figure out if this is okay
                 dynamic updatedValue = newValue;
@@ -343,7 +319,6 @@ class MiTextFormField extends MiStatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           decoration: InputDecoration(
-            isDense: resolveParam(isDense),
             alignLabelWithHint: true,
             helper: resolveParam(helperText) != null
                 ? MiTooltipButton.internal(
@@ -386,9 +361,7 @@ class MiTextFormField extends MiStatelessWidget {
               fontWeight: FontWeight.w400,
               color: resolveColor('t4'),
             ),
-            floatingLabelBehavior:
-                (resolveParam(labelBehavior) == "hide" ||
-                    resolvedLabelBehaviour == "top")
+            floatingLabelBehavior: resolveParam(labelBehavior) == "hide"
                 ? FloatingLabelBehavior.never
                 : FloatingLabelBehavior.auto,
             enabledBorder: OutlineInputBorder(
@@ -400,16 +373,16 @@ class MiTextFormField extends MiStatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(resolvedBorderRadius),
-              borderSide: BorderSide(color: resolvedFocusBorderColor),
+              borderSide: BorderSide(
+                color: resolvedFocusBorderColor,
+              ),
             ),
-            filled: (!resolvedEnabled || resolvedFillColor != null)
-                ? true
-                : false,
+            filled:
+                (!resolvedEnabled || resolvedFillColor != null) ? true : false,
             fillColor: resolvedEnabled
                 ? resolvedFillColor
                 : Colors.grey.withOpacity(0.15),
-            contentPadding:
-                resolveParam(contentPadding) ??
+            contentPadding: resolveParam(contentPadding) ??
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(resolvedBorderRadius),

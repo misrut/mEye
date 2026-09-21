@@ -12,6 +12,11 @@ class DataUtil {
   static String extractKey({
     required String key,
   }) {
+    // Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key ?? '');
+    // if (matches.length == 1 && matches.first.group(0) == key) {
+    //   return matches.first.group(1) ?? '';
+    // }
+    // return key;
     if (key.startsWith(r"$")) {
       return key.substring(2, key.length - 1);
     }
@@ -129,63 +134,18 @@ class DataUtil {
     }
   }
 
-  static void updateGlobalValue({
-    required String keyPath,
-    required dynamic value,
-    required BuildContext context,
-  }) {
-    if (!keyPath.startsWith('global.')) {
-      return;
-    }
-    keyPath = keyPath.substring('global.'.length);
-    if (keyPath.isEmpty) {
-      return;
-    }
-
-    AppBloc appBloc = context.read<AppBloc>();
-    Map globalData = appBloc.state.globalData;
-    IUserRepository? userRepository = context.read<IUserRepository?>();
-
-    if (keyPath == 'user' || keyPath.startsWith('user.')) {
-      Map user = Map.from(userRepository?.user ?? globalData['user'] ?? {});
-      final String userKeyPath =
-          keyPath == 'user' ? '' : keyPath.substring('user.'.length);
-      if (userKeyPath.isNotEmpty) {
-        updateValue(
-          key: '\${$userKeyPath}',
-          value: value,
-          data: user,
-          extraArgs: {},
-        );
-      }
-      if (userRepository != null) {
-        userRepository.user = user;
-      }
-      context.read<AppBloc>().state.globalData['user'] = user;
-      return;
-    }
-
-    updateValue(
-      key: '\${$keyPath}',
-      value: value,
-      data: globalData,
-      extraArgs: {},
-    );
-  }
-
   static void updateValue({
     required String? key,
     required dynamic value,
     required Map? data,
     required Map? extraArgs,
-    BuildContext? context,
   }) {
     try {
       if (data != null && key != null) {
         Iterable<RegExpMatch> matches = _placeholderPattern.allMatches(key);
         if (matches.length == 1 && matches.first.group(0) == key) {
           String extractedKey = matches.first.group(1) ?? ''; // e.g., 'name'
-          if ((extraArgs?['keys'] as List? ?? []).isNotEmpty && extractedKey.startsWith('root.') == false) {
+          if ((extraArgs?['keys'] as List? ?? []).isNotEmpty) {
             List<String> keyList = (extraArgs!['keys'] as List).cast<String>();
             String combinedKey = '';
             for (String subKey in keyList) {
@@ -193,18 +153,6 @@ class DataUtil {
                   '$combinedKey${_placeholderPattern.firstMatch(subKey)?.group(1)}.';
             }
             extractedKey = combinedKey + extractedKey;
-          }
-          if (extractedKey.startsWith('global.') && context != null) {
-            updateGlobalValue(
-              keyPath: extractedKey,
-              value: value,
-              context: context,
-            );
-            print(context.read<AppBloc>().state.globalData);
-            return;
-          }
-          if (extractedKey.startsWith('root.') == true) {
-            extractedKey = extractedKey.substring(5);
           }
           List<String> separatedKeys = _separateKey(extractedKey);
           _updateKey(keys: separatedKeys, value: value, data: data);
@@ -221,44 +169,17 @@ class DataUtil {
     required dynamic data,
   }) {
     try {
-      if (keys.isEmpty) return data;
       if (keys.length == 1) {
-        String lastKey = keys.removeAt(0);
         if (data is Map) {
-          data[lastKey] = value;
+          data[keys.removeAt(0)] = value;
         } else if (data is List) {
-          int? index = int.tryParse(lastKey);
-          if (index != null && index >= 0 && index < data.length) {
-            data[index] = value;
-          }
+          data[int.tryParse(keys.removeAt(0))!] = value;
         }
-        return data;
       } else {
-        String currentKey = keys.removeAt(0);
         if (data is Map) {
-          if (data[currentKey] == null ||
-              (data[currentKey] is! Map && data[currentKey] is! List)) {
-            data[currentKey] = <dynamic, dynamic>{};
-          } else if (data[currentKey] is Map &&
-              data[currentKey] is! Map<dynamic, dynamic>) {
-            try {
-              data[currentKey] = Map<dynamic, dynamic>.from(data[currentKey]);
-            } catch (_) {}
-          }
-          data = data[currentKey];
+          data = data[keys.removeAt(0)];
         } else if (data is List) {
-          int? index = int.tryParse(currentKey);
-          if (index != null && index >= 0 && index < data.length) {
-            if (data[index] == null ||
-                (data[index] is! Map && data[index] is! List)) {
-              data[index] = <dynamic, dynamic>{};
-            }
-            data = data[index];
-          } else {
-            return data;
-          }
-        } else {
-          return data;
+          data = data[int.tryParse(keys.removeAt(0))!];
         }
       }
       if (keys.isNotEmpty) {

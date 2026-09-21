@@ -1,70 +1,77 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:meye/src/core/helpers/TextInputTypeHelper.dart';
-import 'package:meye/src/core/models/ComponentConfig.dart';
-import 'package:meye/src/core/models/Param.dart';
-import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
 
-class MiDatePicker extends MiStatelessWidget {
-  final Param<String, String> format = const Param('format');
-  final Param<String, String> dateDisplayFormat =
-      const Param('dateDisplayFormat');
-  final Param<String, String> label = const Param('label');
-  final Param<String, String> labelBehavior =
-      const Param('labelBehavior'); // hide, separate, inline
-  final Param<double, num> fontSize =
-      const Param('fontSize', helper: DoubleHelper.get, defaultValue: 15.0);
-  final Param<String, String> value = const Param('value');
-  final Param<String, String> valueType = const Param('valueType');
-  final Param<TextInputType, String> keyboardType =
-      const Param('keyboardType', helper: TextInputTypeHelper.get);
-  final Param<Color, String> fillColor = const Param('fillColor');
-  final Param<bool, bool> roundBorders = const Param('roundBorders');
-  final Param<double, num> borderRadius =
-      const Param('borderRadius', helper: DoubleHelper.get, defaultValue: 8.0);
-  final Param<Color, String> borderColor =
-      const Param('borderColor', defaultValue: 't3');
-  final Param<Color, String> focusBorderColor =
-      const Param('focusBorderColor', defaultValue: 'accent');
-  final Param<bool, bool> isRequired = const Param('isRequired');
-  final Param<String, String> validationRegex = const Param('validationRegex');
-  final Param<String, String> validationMessage =
-      const Param('validationMessage');
-  final Param<bool, bool> enabled = const Param('enabled');
-  final Param<dynamic, dynamic> onChangedAction =
-      const Param('onChangedAction');
-
+class MiDatePicker extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<String, String>? format;
+  final ParamDeprecated<String, String>? dateDisplayFormat; 
+  final ParamDeprecated<String, String>? label;
+  final ParamDeprecated<String, String>? labelBehavior; // hide, separate, inline
+  final ParamDeprecated<double, num>? fontSize;
+  final ParamDeprecated<String, String>? value;
+  final ParamDeprecated<String, String>? valueType;
+  final ParamDeprecated<TextInputType, String>? keyboardType;
+  final ParamDeprecated<Color, String>? fillColor;
+  final ParamDeprecated<bool, bool>? roundBorders;
+  final ParamDeprecated<double, num>? borderRadius;
+  final ParamDeprecated<Color, String>? borderColor;
+  final ParamDeprecated<Color, String>? focusBorderColor;
+  final ParamDeprecated<bool, bool>? isRequired;
+  final ParamDeprecated<String, String>? validationRegex;
+  final ParamDeprecated<String, String>? validationMessage;
+  final ParamDeprecated<bool, bool>? enabled;
+  final ParamDeprecated? onChangedAction;
   final String? Function(String?)? validator;
   final void Function(String?)? onChanged;
   final TextEditingController? controller;
   final FocusNode? focusNode;
 
-  static const String componentName = 'datePicker';
   @override
-  String get getComponentName => componentName;
+  String get componentName => 'datePicker';
 
   const MiDatePicker({
     super.key,
-    required super.componentConfig,
+    required super.cubit,
+    required super.widgetArgs,
+    super.padding,
+    super.margin,
+    super.alignment,
+    super.color,
+    super.width,
+    super.height,
+    this.format,
+    this.dateDisplayFormat,
+    this.label,
+    this.labelBehavior,
+    this.fontSize,
+    this.value,
+    this.valueType,
+    this.keyboardType,
+    this.fillColor,
+    this.roundBorders,
+    this.borderRadius,
+    this.borderColor,
+    this.focusBorderColor,
+    this.isRequired,
+    this.validationRegex,
+    this.validationMessage,
+    this.enabled,
+    this.onChangedAction,
     this.validator,
     this.onChanged,
     this.controller,
     this.focusNode,
   });
 
-  const MiDatePicker.builder(ComponentConfig componentConfig, {super.key})
-      : validator = null,
-        onChanged = null,
-        controller = null,
-        focusNode = null,
-        super(componentConfig: componentConfig);
-
   MiDatePicker.internal({
     super.key,
-    MiCubit? cubit,
-    Map? widgetArgs,
+    super.cubit,
+    super.widgetArgs,
     String? color,
     num? width,
     num? height,
@@ -88,42 +95,37 @@ class MiDatePicker extends MiStatelessWidget {
     String? validationRegex,
     String? validationMessage,
     bool? enabled,
-    dynamic onChangedAction,
+    String? onChangedAction,
     this.validator,
     this.onChanged,
     this.controller,
     this.focusNode,
-  }) : super(
-          componentConfig: ComponentConfig(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            config: {
-              "color": color,
-              "width": width,
-              "height": height,
-              "padding": padding,
-              "margin": margin,
-              "alignment": alignment,
-              "format": format,
-              "dateDisplayFormat": dateDisplayFormat,
-              "label": label,
-              "labelBehavior": labelBehavior,
-              "fontSize": fontSize,
-              "value": value,
-              "valueType": valueType,
-              "keyboardType": keyboardType,
-              "fillColor": fillColor,
-              "roundBorders": roundBorders,
-              "borderRadius": borderRadius,
-              "borderColor": borderColor,
-              "focusBorderColor": focusBorderColor,
-              "isRequired": isRequired,
-              "validationRegex": validationRegex,
-              "validationMessage": validationMessage,
-              "enabled": enabled,
-              "onChangedAction": onChangedAction,
-            },
-          ),
+  })  : format = ParamDeprecated(format),
+        dateDisplayFormat = ParamDeprecated(dateDisplayFormat),
+        label = ParamDeprecated(label),
+        labelBehavior = ParamDeprecated(labelBehavior),
+        fontSize = ParamDeprecated(fontSize, DoubleHelper.get),
+        value = ParamDeprecated(value),
+        valueType = ParamDeprecated(valueType),
+        keyboardType = ParamDeprecated(keyboardType, TextInputTypeHelper.get),
+        fillColor = ParamDeprecated(fillColor, cubit?.themeRepository.helper.get),
+        roundBorders = ParamDeprecated(roundBorders),
+        borderRadius = ParamDeprecated(borderRadius, DoubleHelper.get),
+        borderColor = ParamDeprecated(borderColor, cubit?.themeRepository.helper.get),
+        focusBorderColor =
+            ParamDeprecated(focusBorderColor, cubit?.themeRepository.helper.get),
+        isRequired = ParamDeprecated(isRequired),
+        validationRegex = ParamDeprecated(validationRegex),
+        validationMessage = ParamDeprecated(validationMessage),
+        enabled = ParamDeprecated(enabled),
+        onChangedAction = ParamDeprecated(onChangedAction),
+        super(
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
         );
 
   final Map<String, String> formatToLocaleMap = const {
@@ -141,6 +143,10 @@ class MiDatePicker extends MiStatelessWidget {
     return DateFormat(format).format(DateTime.parse(date));
   }
 
+  // String getFormattedDate(String date) {
+  //   return DateFormat.yMMMEd(locale).format(DateTime.parse(date));
+  // }
+
   void pickDate(BuildContext context) async {
     DateTime? selectedDate = await showDatePicker(
       context: context,
@@ -150,15 +156,15 @@ class MiDatePicker extends MiStatelessWidget {
       locale: locale,
     );
     if (selectedDate != null) {
-      final key = getRawValue(value);
-      if (key != null) {
+      if (value?.value != null) {
         String updatedValue = selectedDate.toIso8601String().substring(0, 10);
+        // controller?.text = updatedValue;
         var resolvedOnChangedAction = resolveParam(onChangedAction);
         cubit?.invokeAction(
           action: [
             {
               "actionType": "updateData",
-              "key": key,
+              "key": value?.value,
               "value": updatedValue,
             },
             if (resolvedOnChangedAction != null) resolvedOnChangedAction
@@ -171,34 +177,21 @@ class MiDatePicker extends MiStatelessWidget {
 
   @override
   Widget buildWidget(BuildContext context) {
-    cubit?.registerTextFieldController(
-      key: getRawValue(value),
-      widgetArgs: widgetArgs,
-    );
-    final effectiveController = controller ??
-        cubit?.textFieldControllers[cubit?.getTextFieldKey(
-          key: getRawValue(value),
-          widgetArgs: widgetArgs,
-        )];
-
     double resolvedFontSize = resolveParam(fontSize) ?? 15;
     String resolvedLabelBehaviour = resolveParam(labelBehavior) ?? "inline";
     double resolvedBorderRadius = resolveParam(roundBorders) == true
         ? 50
         : resolveParam(borderRadius) ?? 8;
-    Color resolvedBorderColor = resolveParam(borderColor) ??
-        resolveColor('t3') ??
-        resolveColor('outline') ??
-        Colors.black;
+    Color resolvedBorderColor =
+        resolveParam(borderColor) ?? resolveColor('outline') ?? Colors.black;
     Color resolvedFocusBorderColor = resolveParam(focusBorderColor) ??
         resolveColor('accent') ??
-        resolveColor('primary') ??
         Colors.black;
     Color? resolvedFillColor = resolveParam(fillColor);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (resolveParam(label) != null && resolvedLabelBehaviour == "top")
+        if (label != null && resolvedLabelBehaviour == "top")
           Padding(
             padding: const EdgeInsets.only(left: 8, bottom: 8),
             child: Row(
@@ -230,20 +223,18 @@ class MiDatePicker extends MiStatelessWidget {
         StreamBuilder(
           stream: cubit?.stream,
           builder: (context, snapshot) {
-            if (effectiveController?.text != resolveParamToString(value)) {
-              String resolvedDateDisplayFormat =
-                  resolveParam(dateDisplayFormat) ?? 'dd-MM-yyyy';
+            if (controller?.text != resolveParamToString(value)) {
+              String resolvedDateDisplayFormat = resolveParam(dateDisplayFormat) ?? 'dd-MM-yyyy';
               if (resolveParamToString(value) != null) {
-                effectiveController?.text = formatDate(
-                    resolveParamToString(value)!, resolvedDateDisplayFormat);
+                controller?.text = formatDate(resolveParamToString(value) ?? '', resolvedDateDisplayFormat);
               } else {
-                effectiveController?.text = '';
+                controller?.text = '';
               }
             }
             return Stack(
               children: [
                 TextFormField(
-                  controller: effectiveController,
+                  controller: controller,
                   cursorColor: resolveColor('accent'),
                   keyboardType: resolveParam(keyboardType),
                   validator: (value) {
@@ -252,6 +243,11 @@ class MiDatePicker extends MiStatelessWidget {
                         return 'This field is required';
                       }
                     }
+                    // if (resolveParam(valueType) != null && value != null) {
+                    //   if (convertToType(value) == null) {
+                    //     return 'Invalid ${resolveParam(label) ?? 'value'}!';
+                    //   }
+                    // }
                     if (value != null) {
                       var resolvedValidationRegex =
                           resolveParam(validationRegex);
@@ -280,34 +276,32 @@ class MiDatePicker extends MiStatelessWidget {
                     fontWeight: FontWeight.w400,
                   ),
                   decoration: InputDecoration(
-                    label: resolveParam(label) != null
-                        ? Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                resolveParam(label)!,
-                                style: TextStyle(
-                                  fontSize: resolvedFontSize,
-                                  fontWeight: FontWeight.w400,
-                                  color: resolveColor('t4'),
+                    label: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          resolveParam(label)!,
+                          style: TextStyle(
+                            fontSize: resolvedFontSize,
+                            fontWeight: FontWeight.w400,
+                            color: resolveColor('t4'),
+                          ),
+                        ),
+                        !(resolveParam(isRequired) ?? false)
+                            ? const SizedBox.shrink()
+                            : Padding(
+                                padding: const EdgeInsets.only(left: 2),
+                                child: Text(
+                                  '*',
+                                  style: TextStyle(
+                                    fontSize: resolvedFontSize,
+                                    fontWeight: FontWeight.w400,
+                                    color: resolveColor('red'),
+                                  ),
                                 ),
                               ),
-                              !(resolveParam(isRequired) ?? false)
-                                  ? const SizedBox.shrink()
-                                  : Padding(
-                                      padding: const EdgeInsets.only(left: 2),
-                                      child: Text(
-                                        '*',
-                                        style: TextStyle(
-                                          fontSize: resolvedFontSize,
-                                          fontWeight: FontWeight.w400,
-                                          color: resolveColor('red'),
-                                        ),
-                                      ),
-                                    ),
-                            ],
-                          )
-                        : null,
+                      ],
+                    ),
                     labelStyle: TextStyle(
                       fontSize: resolvedFontSize,
                       fontWeight: FontWeight.w400,
@@ -333,7 +327,16 @@ class MiDatePicker extends MiStatelessWidget {
                         horizontal: 16, vertical: 16),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(resolvedBorderRadius),
+                      // borderSide: BorderSide.none,
                     ),
+                    // enabledBorder: OutlineInputBorder(
+                    //   borderRadius: BorderRadius.circular(15),
+                    //   borderSide: BorderSide.none,
+                    // ),
+                    // focusedBorder: OutlineInputBorder(
+                    //   borderRadius: BorderRadius.circular(15),
+                    //   borderSide: BorderSide(color: CustomTheme.red, width: 2),
+                    // ),
                   ),
                 ),
                 Positioned.fill(

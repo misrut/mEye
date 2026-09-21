@@ -27,30 +27,9 @@ class SetCartItemsAction extends MiAction {
     );
     if (cartItemsBaseDataKey != null) {
       if (productCartMap != null && productCartMap.isNotEmpty) {
-        final List sanitizedItems = productCartMap.values.map((item) {
-          if (item is Map) {
-            final Map sanitized = Map.from(item);
-            final opts = sanitized['CUST_ORDER_DETAIL_SELECTED_OPTIONS'];
-            if (opts is Map && opts.isEmpty) {
-              sanitized['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] = null;
-            }
-            final dynamic bId = sanitized['CUST_ORDER_DETAIL_BATCH_ID'] ?? sanitized['BATCH_ID'];
-            if (bId != null) {
-              sanitized['CUST_ORDER_DETAIL_BATCH_ID'] = bId;
-              sanitized.remove('BATCH_ID');
-            }
-            final dynamic bCode = sanitized['CUST_ORDER_DETAIL_BATCH_CODE'] ?? sanitized['BATCH_CODE'];
-            if (bCode != null) {
-              sanitized['CUST_ORDER_DETAIL_BATCH_CODE'] = bCode;
-              sanitized.remove('BATCH_CODE');
-            }
-            return sanitized;
-          }
-          return item;
-        }).toList();
         updateValue(
           key: "\${cart.baseData.$cartItemsBaseDataKey}",
-          value: sanitizedItems,
+          value: productCartMap.values.toList(),
           data: data,
           widgetArgs: {},
         );

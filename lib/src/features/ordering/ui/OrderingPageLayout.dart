@@ -5,7 +5,6 @@ import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiButton/MiButton.dart';
 import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
-import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 
 class OrderingPageLayout extends NestedListPageLayout {
@@ -51,55 +50,7 @@ class OrderingPageLayout extends NestedListPageLayout {
   // }
 
   @override
-  double get bottomPadding {
-    final double width = MediaQuery.sizeOf(cubit!.context).width;
-    if (DrawerRepository.usePermanentSidebar(
-        ResponsiveBuilder.getLayoutType(width))) {
-      return 40;
-    }
-    return 600;
-  }
-
-  @override
-  Widget responsiveWrapper(BuildContext context, Widget page) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final layout = ResponsiveBuilder.getLayoutType(constraints.maxWidth);
-        final dynamic resolvedPageConfig = resolveParam(pageConfig);
-        if (layout == LayoutType.compact ||
-            resolvedPageConfig == null ||
-            resolvedPageConfig['orderSummaryConfig'] == null) {
-          return page;
-        }
-        final Widget pane = _buildOrderSummaryPane(
-          resolvedPageConfig['orderSummaryConfig']['body'],
-          resolvedPageConfig['completeAction'],
-          _paneWidthFor(layout),
-        );
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: page),
-            pane,
-          ],
-        );
-      },
-    );
-  }
-
-  double _paneWidthFor(LayoutType layout) {
-    switch (layout) {
-      case LayoutType.medium:
-        return 260;
-      case LayoutType.expanded:
-        return 320;
-      case LayoutType.large:
-      case LayoutType.extraLarge:
-        return 380;
-      default:
-        return 380;
-    }
-  }
+  double get bottomPadding => 600;
 
   @override
   List<Widget> buildPopups({
@@ -107,10 +58,6 @@ class OrderingPageLayout extends NestedListPageLayout {
     required MiState state,
     required BoxConstraints constraints,
   }) {
-    final layout = ResponsiveBuilder.getLayoutType(constraints.maxWidth);
-    if (layout != LayoutType.compact) {
-      return [];
-    }
     dynamic resolvedPageConfig = resolveParam(pageConfig);
     return [
       // Order Summary with key for height measurement
@@ -141,151 +88,131 @@ class OrderingPageLayout extends NestedListPageLayout {
           color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
         ),
       ),
-      child: _buildOrderSummaryContent(body, actionName),
-    );
-  }
-
-  Widget _buildOrderSummaryPane(Map body, dynamic actionName, double width) {
-    return Container(
-      width: width,
-      decoration: BoxDecoration(
-        color: resolveColor('surface'),
-        border: Border.all(
-          color: resolveColor('surfaceContainerHigh') ?? Colors.grey,
-        ),
-      ),
-      child: _buildOrderSummaryContent(body, actionName),
-    );
-  }
-
-  Widget _buildOrderSummaryContent(Map body, dynamic actionName) {
-    return SingleChildScrollView(
-      // controller: scrollController,
-      child: Column(
-        children: [
-          Container(
-            height: 40,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: resolveColor('primary98'),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12),
-                topRight: Radius.circular(12),
+      child: SingleChildScrollView(
+        // controller: scrollController,
+        child: Column(
+          children: [
+            Container(
+              height: 40,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: resolveColor('primary98'),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  topRight: Radius.circular(12),
+                ),
               ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-              child: Row(
-                children: [
-                  MiIcon.internal(
-                    cubit: cubit,
-                    widgetArgs: widgetArgs,
-                    icon: "receipt_long_rounded",
-                    size: 20,
-                  ),
-                  const SizedBox(width: 4),
-                  MiText.internal(
-                    cubit: cubit,
-                    widgetArgs: widgetArgs,
-                    text: "Order",
-                    style: "titleSmall",
-                  ),
-                  const Spacer(),
-                  if (cubit?.getData(
-                          key: "\${cartBaseData.ITEMS.length}",
-                          widgetArgs: widgetArgs) >
-                      0)
-                    GestureDetector(
-                      onTap: () {
-                        cubit?.invokeAction(action: [
-                          {
-                            "condition": [
-                              "isNotEmpty",
-                              "\${cartBaseData.ITEMS}"
-                            ],
-                            "true": [
-                              {
-                                "actionType": "syncCartToOrderBaseData"
-                              },
-                              {
-                                "actionType": "apiCall",
-                                "path": "/gl",
-                                "stateKey": "\${invoiceHTML}",
-                                "innerKey": "\${DATA}",
-                                "apiWorkflow": "order",
-                                "apiAction": "getKOTHTML",
-                                "data": {
-                                  "ORDER_ID": "\${cartBaseData.CUST_ORDER_ID}"
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    MiIcon.internal(
+                      cubit: cubit,
+                      widgetArgs: widgetArgs,
+                      icon: "receipt_long_rounded",
+                      size: 20,
+                    ),
+                    const SizedBox(width: 4),
+                    MiText.internal(
+                      cubit: cubit,
+                      widgetArgs: widgetArgs,
+                      text: "Order Summary",
+                      style: "titleSmall",
+                    ),
+                    const Spacer(),
+                    if (cubit?.getData(
+                            key: "\${cartBaseData.ITEMS.length}",
+                            widgetArgs: widgetArgs) >
+                        0)
+                      GestureDetector(
+                        onTap: () {
+                          cubit?.invokeAction(action: [
+                            {
+                              "condition": [
+                                "isNotEmpty",
+                                "\${cartBaseData.ITEMS}"
+                              ],
+                              "true": [
+                                {
+                                  "actionType": "apiCall",
+                                  "path": "/gl",
+                                  "stateKey": "\${invoiceHTML}",
+                                  "innerKey": "\${DATA}",
+                                  "apiWorkflow": "order",
+                                  "apiAction": "getKOTHTML",
+                                  "data": {
+                                    "ORDER_ID": "\${cartBaseData.CUST_ORDER_ID}"
+                                  }
+                                },
+                                {
+                                  "actionType": "openWebView",
+                                  "html": "\${invoiceHTML}"
                                 }
-                              },
-                              {
-                                "actionType": "openWebView",
-                                "html": "\${invoiceHTML}"
-                              }
-                            ],
-                            "false": {
-                              "actionType": "showPopup",
-                              "popup": {
-                                "title": "Empty Order",
-                                "bodyText":
-                                    "Please add items to the order before printing the KOT.",
-                                "cancelButtonLabel": "Ok!",
-                                "cancelButtonColor": "green"
+                              ],
+                              "false": {
+                                "actionType": "showPopup",
+                                "popup": {
+                                  "title": "Empty Order",
+                                  "bodyText":
+                                      "Please add items to the order before printing the KOT.",
+                                  "cancelButtonLabel": "Ok!",
+                                  "cancelButtonColor": "green"
+                                }
                               }
                             }
-                          }
-                        ], widgetArgs: widgetArgs);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          color: resolveColor('tertiary'),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Row(
-                          children: [
-                            MiText.internal(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              text: "KOT",
-                              style: "titleSmall",
-                            ),
-                            const SizedBox(width: 4),
-                            MiIcon.internal(
-                              cubit: cubit,
-                              widgetArgs: widgetArgs,
-                              icon: "print",
-                              size: 20,
-                            ),
-                          ],
+                          ], widgetArgs: widgetArgs);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: resolveColor('tertiary'),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Row(
+                            children: [
+                              MiText.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                text: "Print KOT",
+                                style: "titleSmall",
+                              ),
+                              const SizedBox(width: 4),
+                              MiIcon.internal(
+                                cubit: cubit,
+                                widgetArgs: widgetArgs,
+                                icon: "print",
+                                size: 20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  buildComponent(body) ?? const SizedBox.shrink(),
+                  MiButton.internal(
+                    cubit: cubit,
+                    widgetArgs: widgetArgs,
+                    label: "Continue",
+                    large: true,
+                    actionName: actionName,
+                    type: "filled",
+                    color: "brandPink",
+                  ),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 16),
-                buildComponent(body) ?? const SizedBox.shrink(),
-                MiButton.internal(
-                  cubit: cubit,
-                  widgetArgs: widgetArgs,
-                  label: "Continue",
-                  large: true,
-                  actionName: actionName,
-                  type: "filled",
-                  color: "brandPink",
-                ),
-                const SizedBox(height: 24),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

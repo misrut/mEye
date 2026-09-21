@@ -77,10 +77,4 @@ class TextHelper {
     var themeRepository = cubit.themeRepository;
     return themeRepository.themeData['textStyles'][style]['casing'];
   }
-
-  static dynamic getDecorationFromStyle(String? style, MiCubit? cubit) {
-    if (style == null || cubit == null) return null;
-    var themeRepository = cubit.themeRepository;
-    return themeRepository.themeData['textStyles'][style]['decoration'];
-  }
 }

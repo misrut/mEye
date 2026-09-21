@@ -88,13 +88,9 @@ class MiHorizontalListView extends MiStatelessWidget {
       builder: (context, snapshot) {
         final resolvedList = resolveParam(listKey) ?? [];
         if (resolvedList.isEmpty) {
-          final emptyText = resolveParam(emptyDisplayText);
-          if (emptyText == null || emptyText.isEmpty) {
-            return const SizedBox.shrink();
-          }
           return Center(
             child: Text(
-              emptyText,
+              resolveParam(emptyDisplayText)!,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,

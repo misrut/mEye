@@ -27,20 +27,6 @@ class MiHeader extends MiStatelessWidget {
   final Param<String, String> titleStyle = const Param('titleStyle');
   final Param<String, String> titleCasing = const Param('titleCasing');
   final Param<String, String> titleAlignment = const Param('titleAlignment');
-  final Param<String, String> subtitle = const Param('subtitle');
-  final Param<int, num> subtitleSize =
-      const Param('subtitleSize', defaultValue: 12);
-  final Param<FontWeight, int> subtitleWeight = const Param(
-    'subtitleWeight',
-    helper: FontWeightHelper.get,
-    defaultValue: 400,
-  );
-  final Param<Color, String> subtitleColor = const Param(
-    'subtitleColor',
-    defaultValue: 'grey',
-  );
-  final Param<String, String> subtitleStyle = const Param('subtitleStyle');
-  final Param<String, String> subtitleCasing = const Param('subtitleCasing');
 
   static const String componentName = 'header';
   @override
@@ -68,12 +54,6 @@ class MiHeader extends MiStatelessWidget {
     String? titleStyle,
     String? titleCasing,
     String? titleAlignment,
-    String? subtitle,
-    int? subtitleSize,
-    FontWeight? subtitleWeight,
-    Color? subtitleColor,
-    String? subtitleStyle,
-    String? subtitleCasing,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -89,12 +69,6 @@ class MiHeader extends MiStatelessWidget {
               'titleStyle': titleStyle,
               'titleCasing': titleCasing,
               'titleAlignment': titleAlignment,
-              'subtitle': subtitle,
-              'subtitleSize': subtitleSize,
-              'subtitleWeight': subtitleWeight,
-              'subtitleColor': subtitleColor,
-              'subtitleStyle': subtitleStyle,
-              'subtitleCasing': subtitleCasing,
             },
           ),
         );
@@ -106,8 +80,7 @@ class MiHeader extends MiStatelessWidget {
   }
 
   Widget _buildTitleWidget() {
-    final hasSubtitle = resolveParam(subtitle) != null;
-    final titleWidget = MiText(
+    return MiText(
       componentConfig: componentConfig.copyWith(
         config: {
           'text': resolveParam(title),
@@ -119,36 +92,6 @@ class MiHeader extends MiStatelessWidget {
           'casing': resolveParam(titleCasing),
         },
       ),
-    );
-
-    if (!hasSubtitle) {
-      return titleWidget;
-    }
-
-    final subtitleWidget = MiText(
-      componentConfig: componentConfig.copyWith(
-        config: {
-          'text': resolveParam(subtitle),
-          'margin': [0, 0],
-          'size': resolveParam(subtitleSize),
-          'weight': resolveParam(subtitleWeight),
-          'color': resolveParam(subtitleColor),
-          'style': resolveParam(subtitleStyle),
-          'casing': resolveParam(subtitleCasing),
-        },
-      ),
-    );
-
-    return Column(
-      crossAxisAlignment: _isTitleAlignmentCenter
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        titleWidget,
-        subtitleWidget,
-      ],
     );
   }
 

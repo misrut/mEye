@@ -156,7 +156,7 @@ class MiListView extends MiStatelessWidget {
       return resolvedChildComponent;
     }
     return Padding(
-      padding: EdgeInsets.only(bottom: index == resolvedList.length - 1 ? 0 : resolvedSpacing),
+      padding: EdgeInsets.only(bottom: resolvedSpacing),
       child: resolvedChildComponent,
     );
   }

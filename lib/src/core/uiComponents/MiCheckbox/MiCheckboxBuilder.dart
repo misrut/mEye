@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:meye/src/core/cubit/MiCubit.dart';
-import 'package:meye/src/core/models/ComponentConfig.dart';
+
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 
 import 'MiCheckbox.dart';
@@ -17,10 +20,23 @@ class MiCheckboxBuilder implements IMiWidgetBuilder {
     MiCubit cubit,
     Map widgetArgs,
   ) {
-    return MiCheckbox.builder(ComponentConfig(
+    return MiCheckbox(
       cubit: cubit,
       widgetArgs: widgetArgs,
-      config: component,
-    ));
+      color: ParamDeprecated.nullable<Color, String>(
+          component['color'], cubit.themeRepository.helper.get),
+      width: ParamDeprecated.nullable<double, num>(component['width'], DoubleHelper.get),
+      padding: ParamDeprecated.nullable<EdgeInsets, List>(
+          component['padding'], EdgeInsetsHelper.get),
+      margin: ParamDeprecated.nullable<EdgeInsets, List>(
+          component['margin'], EdgeInsetsHelper.get),
+      alignment: ParamDeprecated.nullable<Alignment, String>(
+          component['alignment'], AlignmentHelper.get),
+      height:
+          ParamDeprecated.nullable<double, num>(component['height'], DoubleHelper.get),
+      value: ParamDeprecated.nullable<bool, String>(component['value']),
+      label: ParamDeprecated.nullable<String, String>(component['label']),
+      action: ParamDeprecated.nullable<dynamic, String>(component['actionName']),
+    );
   }
 }

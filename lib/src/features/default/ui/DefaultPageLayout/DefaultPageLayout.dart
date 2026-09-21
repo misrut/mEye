@@ -11,7 +11,6 @@ import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:meye/src/core/uiComponents/PageLayout/PageLayout.dart';
-import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 
 class DefaultPageLayout extends PageLayout {
   final Param<Widget, Map> header = const Param('header', requiresBuild: true);
@@ -86,9 +85,6 @@ class DefaultPageLayout extends PageLayout {
         );
 
   @override
-  double getPageBodyWidth(double maxWidth) => maxWidth;
-
-  @override
   Widget responsiveWrapper(BuildContext context, Widget page) {
     if (kIsWeb) {
       return scaffoldWrapper(
@@ -161,94 +157,50 @@ class DefaultPageLayout extends PageLayout {
 
     final DrawerRepository? drawerRepository =
         context.read<DrawerRepository?>();
-
-    return ResponsiveBuilder(
-      builder: (context, constraints, layout) {
-        final bool permanent = DrawerRepository.usePermanentSidebar(layout);
-        final Widget? nav =
-            drawerRepository?.getDrawer(cubit!, permanent: permanent);
-
-        final Widget? bottomBar = _buildBottomBar();
-        final Widget? fabColumn = floatingActionButtons == null
-            ? null
-            : Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    for (var floatingActionButton in floatingActionButtonList)
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Builder(builder: (context) {
-                          dynamic floatingActionButtonAction =
-                              resolve(floatingActionButton?['actionName']);
-                          return FloatingActionButton(
-                            heroTag: UniqueKey(),
-                            onPressed: floatingActionButtonAction == null
-                                ? null
-                                : () {
-                                    cubit?.invokeAction(
-                                        action: floatingActionButtonAction,
-                                        widgetArgs: widgetArgs);
-                                  },
-                            backgroundColor: resolveColor(
-                                resolve(floatingActionButton['color']) ??
-                                    'primary'),
-                            shape: const CircleBorder(),
-                            child: Icon(
-                              IconDataHelper.get(
-                                  resolve(floatingActionButton['icon'])),
-                              size: resolve(floatingActionButton['size']) ?? 28,
-                              color: resolveColor(
-                                  floatingActionButton['onSurfaceColor'] ??
-                                      'onPrimary'),
-                            ),
-                          );
-                        }),
-                      ),
-                  ],
-                ),
-              );
-
-        final Widget bodyWithBottomBar =
-            (permanent && nav != null && (bottomBar != null || fabColumn != null))
-                ? Column(
-                    children: [
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            body,
-                            if (fabColumn != null)
-                              Positioned(
-                                bottom: 8,
-                                right: 8,
-                                child: fabColumn,
-                              ),
-                          ],
+    final Widget? drawer = drawerRepository?.getDrawer(cubit!);
+    return Scaffold(
+      key: Key(resolve(this.body).hashCode.toString()),
+      backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
+      drawer: drawer,
+      floatingActionButton: floatingActionButtons == null
+          ? null
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                for (var floatingActionButton in floatingActionButtonList)
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Builder(builder: (context) {
+                      dynamic floatingActionButtonAction =
+                          resolve(floatingActionButton?['actionName']);
+                      return FloatingActionButton(
+                        heroTag: UniqueKey(),
+                        onPressed: floatingActionButtonAction == null
+                            ? null
+                            : () {
+                                cubit?.invokeAction(
+                                    action: floatingActionButtonAction,
+                                    widgetArgs: widgetArgs);
+                              },
+                        backgroundColor: resolveColor(
+                            resolve(floatingActionButton['color']) ??
+                                'primary'),
+                        shape: const CircleBorder(),
+                        child: Icon(
+                          IconDataHelper.get(
+                              resolve(floatingActionButton['icon'])),
+                          size: resolve(floatingActionButton['size']) ?? 28,
+                          color: resolveColor(
+                              floatingActionButton['onSurfaceColor'] ??
+                                  'onPrimary'),
                         ),
-                      ),
-                      if (bottomBar != null) bottomBar,
-                    ],
-                  )
-                : body;
-
-        return Scaffold(
-          key: Key(resolve(this.body).hashCode.toString()),
-          backgroundColor: resolveParam(bgColor) ?? resolveColor('bgColor'),
-          drawer: permanent ? null : nav,
-          floatingActionButton: permanent ? null : fabColumn,
-          body: permanent && nav != null
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    nav,
-                    Expanded(child: bodyWithBottomBar),
-                  ],
-                )
-              : bodyWithBottomBar,
-          bottomNavigationBar: permanent ? null : bottomBar,
-        );
-      },
+                      );
+                    }),
+                  ),
+              ],
+            ),
+      body: body,
+      bottomNavigationBar: _buildBottomBar(),
     );
   }
 
