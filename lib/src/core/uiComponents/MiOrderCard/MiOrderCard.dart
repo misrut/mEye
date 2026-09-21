@@ -55,10 +55,6 @@ class MiOrderCard extends MiStatefulWidgetOld {
   @override
   Widget buildStatefulWidget(BuildContext context) {
     Map resolvedOrderData = resolveParam(orderData) ?? {};
-    final String displayOrderId = (resolvedOrderData['CUSTOM_INVOICE_ID'] ??
-            resolvedOrderData['custom_invoice_id'] ??
-            resolvedOrderData['CUST_ORDER_ID'])
-        .toString();
     List<Widget> buttons = [];
     if (resolveParam(isDeliveryCard) == true) {
       Map body = {
@@ -701,7 +697,7 @@ class MiOrderCard extends MiStatefulWidgetOld {
                 MiText.internal(
                   cubit: cubit,
                   widgetArgs: widgetArgs,
-                  text: "Order ID: $displayOrderId",
+                  text: "Order ID: ${resolvedOrderData['CUST_ORDER_ID']}",
                   weight: 700,
                   size: 16,
                 ),

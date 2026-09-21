@@ -55,7 +55,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
   static const String textFieldPropsKey = "_TEXT_FIELD_PROPS";
   static const String inactiveIndexKey = "\${_INACTIVE_INDEX}";
   static const String seenOffsetKey = "\${_SEEN_OFFSET}";
-  StreamSubscription<MiNotification>? _notificationSubscription;
+  late StreamSubscription<MiNotification> _notificationSubscription;
 
   double seenOffset = 0;
 
@@ -657,7 +657,7 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
 
   @override
   Future<void> close() {
-    _notificationSubscription?.cancel();
+    _notificationSubscription.cancel();
     return super.close();
   }
 }
