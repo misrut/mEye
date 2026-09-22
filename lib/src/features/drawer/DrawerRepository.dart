@@ -31,11 +31,12 @@ class DrawerRepository {
       if (permanent) {
         config['permanent'] = true;
       }
-      return MiDrawer.builder(ComponentConfig(
-        cubit: cubit,
-        widgetArgs: const {},
-        config: config,
-      ));
+      return cubit.miFactory.build(config, cubit) ??
+          MiDrawer.builder(ComponentConfig(
+            cubit: cubit,
+            widgetArgs: const {},
+            config: config,
+          ));
     }
     return null;
   }

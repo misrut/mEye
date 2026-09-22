@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "mode": "enforce",
+  "leaf_filename": "AGENTS.md",
+  "critical_folders": [
+    "<one row per critical folder from TC_PLAN; nearest match wins; reads of source here are gated until the folder's AGENTS.md is loaded>"
+  ],
+  "verbs": [
+    {
+      "verb": "<tc verb>",
+      "keywords": [
+        "<words that signal this task>"
+      ],
+      "leaf": "<folder>/AGENTS.md",
+      "guide": "docs/guides/<optional>.md"
+    }
+  ],
+  "sync_rules": [
+    {
+      "label": "adding a <unit>",
+      "when": "<glob of the new-unit file>",
+      "also_update": [
+        "<glob: enforcement target>",
+        "<glob: capability/help/inventory surface>"
+      ]
+    }
+  ]
+}

@@ -20,6 +20,9 @@ import 'package:meye/src/core/uiComponents/MiCollapsibleCard/MiCollapsibleCardBu
 import 'package:meye/src/core/uiComponents/MiColumn/MiColumn.dart';
 import 'package:meye/src/core/uiComponents/MiCondition/MiConditionBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiContainer/MiContainer.dart';
+import 'package:meye/src/core/uiComponents/MiCheckbox/MiCheckbox.dart';
+import 'package:meye/src/core/uiComponents/MiDatePicker/MiDatePicker.dart';
+import 'package:meye/src/core/uiComponents/MiDropdown/MiDropdown.dart';
 import 'package:meye/src/core/uiComponents/MiDatePicker/MiDatePickerBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiDiscoveryCard/MiDiscoveryCard.dart';
 import 'package:meye/src/core/uiComponents/MiDivider/MiDividerBuilder.dart';
@@ -74,6 +77,7 @@ import 'package:meye/src/features/drawer/MiSidebar.dart';
 import 'package:meye/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:meye/src/features/ordering/ui/OrderingPageLayout.dart';
+import 'package:meye/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart';
 import 'package:meye/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:meye/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -190,6 +194,7 @@ class MiFactory {
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
     OrderingPageLayout.componentName: OrderingPageLayout.builder,
+    PurchaseOrderingPageLayout.componentName: PurchaseOrderingPageLayout.builder,
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
     MiImagePicker.componentName: MiImagePicker.builder,
@@ -222,6 +227,9 @@ class MiFactory {
     FilterPageLayout.componentName: FilterPageLayout.builder,
     MiTabs.componentName: MiTabs.builder,
     MiTableCalendarBuilder.componentName: MiTableCalendarBuilder.builder,
+    MiDatePicker.componentName: MiDatePicker.builder,
+    MiCheckbox.componentName: MiCheckbox.builder,
+    MiDropdown.componentName: MiDropdown.builder,
   };
 
   Widget? build(

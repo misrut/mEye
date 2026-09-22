@@ -15,6 +15,7 @@ import 'package:meye/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:meye/src/features/filter/ui/FilterPageLayout/FilterPageLayout.dart';
 import 'package:meye/src/features/ordering/ui/OrderingPageLayout.dart';
+import 'package:meye/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart';
 import 'package:meye/src/features/popup/ui/MiPopup.dart';
 import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
@@ -45,6 +46,8 @@ abstract class PageLayout extends MiStatelessWidget {
         ChatPageLayout.builder(componentConfig, key: key),
       OrderingPageLayout.typeValue =>
         OrderingPageLayout.builder(componentConfig, key: key),
+      PurchaseOrderingPageLayout.typeValue =>
+        PurchaseOrderingPageLayout.builder(componentConfig, key: key),
       ListPageLayout.typeValue =>
         ListPageLayout.builder(componentConfig, key: key),
       NestedListPageLayout.typeValue =>

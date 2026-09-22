@@ -221,17 +221,44 @@ class DataUtil {
     required dynamic data,
   }) {
     try {
+      if (keys.isEmpty) return data;
       if (keys.length == 1) {
+        String lastKey = keys.removeAt(0);
         if (data is Map) {
-          data[keys.removeAt(0)] = value;
+          data[lastKey] = value;
         } else if (data is List) {
-          data[int.tryParse(keys.removeAt(0))!] = value;
+          int? index = int.tryParse(lastKey);
+          if (index != null && index >= 0 && index < data.length) {
+            data[index] = value;
+          }
         }
+        return data;
       } else {
+        String currentKey = keys.removeAt(0);
         if (data is Map) {
-          data = data[keys.removeAt(0)];
+          if (data[currentKey] == null ||
+              (data[currentKey] is! Map && data[currentKey] is! List)) {
+            data[currentKey] = <dynamic, dynamic>{};
+          } else if (data[currentKey] is Map &&
+              data[currentKey] is! Map<dynamic, dynamic>) {
+            try {
+              data[currentKey] = Map<dynamic, dynamic>.from(data[currentKey]);
+            } catch (_) {}
+          }
+          data = data[currentKey];
         } else if (data is List) {
-          data = data[int.tryParse(keys.removeAt(0))!];
+          int? index = int.tryParse(currentKey);
+          if (index != null && index >= 0 && index < data.length) {
+            if (data[index] == null ||
+                (data[index] is! Map && data[index] is! List)) {
+              data[index] = <dynamic, dynamic>{};
+            }
+            data = data[index];
+          } else {
+            return data;
+          }
+        } else {
+          return data;
         }
       }
       if (keys.isNotEmpty) {
