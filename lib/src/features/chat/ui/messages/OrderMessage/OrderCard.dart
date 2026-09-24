@@ -21,6 +21,16 @@ class OrderCard extends ChatMessageCard {
 
   @override
   Widget? buildCardBody(BuildContext context) {
+    final String displayOrderId = (data['CUSTOM_INVOICE_ID'] ??
+            data['custom_invoice_id'] ??
+            data['CUST_ORDER_ID'])
+        .toString();
+    final bool hasCustomInvoiceId = (data['CUSTOM_INVOICE_ID'] ??
+                data['custom_invoice_id'])
+            ?.toString()
+            .trim()
+            .isNotEmpty ==
+        true;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -28,7 +38,7 @@ class OrderCard extends ChatMessageCard {
         Row(
           children: [
             Text(
-              '#${data['CUST_ORDER_ID']}',
+              hasCustomInvoiceId ? displayOrderId : '#$displayOrderId',
               style: TextStyle(
                 fontSize: 16,
                 color: resolveColor('t1'),

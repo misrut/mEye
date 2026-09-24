@@ -68,6 +68,8 @@ class MiSection extends MiStatelessWidget {
         return _buildLineSection(section, widgetArgs);
       case 'list':
         return _buildListSection(section, widgetArgs);
+      case 'horizontalList':
+        return _buildHorizontalListSection(section, widgetArgs);
       case 'textMatrix':
         return _buildTextMatrixSection(section, widgetArgs);
       case 'collapsible':
@@ -334,6 +336,144 @@ class MiSection extends MiStatelessWidget {
             ),
           )
       ],
+    );
+  }
+
+  Widget _buildHorizontalListSection(Map section, Map? widgetArgs) {
+    List? list = resolve(section['listKey'], widgetArgs: widgetArgs);
+    if (list == null || list.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final double spacing =
+        DoubleHelper.get(resolve(section['spacing'], widgetArgs: widgetArgs)) ?? 6.0;
+    final double runSpacing =
+        DoubleHelper.get(resolve(section['runSpacing'], widgetArgs: widgetArgs)) ?? 4.0;
+    final bool wrap =
+        resolve(section['wrap'], widgetArgs: widgetArgs) ?? true;
+    final dynamic rawMaxItems =
+        resolve(section['maxItems'] ?? section['maxFoldCount'], widgetArgs: widgetArgs);
+    final int? maxItems =
+        rawMaxItems is int ? rawMaxItems : int.tryParse(rawMaxItems?.toString() ?? '');
+    bool isExpanded = false;
+
+    return StatefulBuilder(
+      builder: (context, setState) {
+        int visibleCount = list.length;
+        int remainingCount = 0;
+        if (!isExpanded && maxItems != null && maxItems > 0 && list.length > maxItems) {
+          visibleCount = maxItems - 1;
+          remainingCount = list.length - visibleCount;
+        }
+
+        List<Widget> children = [];
+        for (int i = 0; i < visibleCount; i++) {
+          Map newWidgetArgs = DataUtil.updateWidgetArgs(
+            Map.from(widgetArgs ?? {}),
+            [section['listKey'], '\${[$i]}'],
+          );
+          if (section['childComponent'] != null) {
+            var childComp = resolve(section['childComponent'], widgetArgs: newWidgetArgs);
+            if (childComp != null) {
+              Widget? built = _buildSection(childComp, newWidgetArgs);
+              if (built != null) {
+                children.add(built);
+              }
+            }
+          }
+        }
+
+        if (remainingCount > 0) {
+          Widget? foldedBadge;
+          if (section['foldedComponent'] != null) {
+            Map foldedWidgetArgs = Map.from(widgetArgs ?? {});
+            foldedWidgetArgs['remainingCount'] = remainingCount;
+            var foldedComp = resolve(section['foldedComponent'], widgetArgs: foldedWidgetArgs);
+            if (foldedComp != null) {
+              foldedBadge = _buildSection(foldedComp, foldedWidgetArgs);
+            }
+          } else {
+            foldedBadge = Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF3F4F6),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1),
+              ),
+              child: Text(
+                '+$remainingCount',
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+            );
+          }
+          if (foldedBadge != null) {
+            children.add(
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    isExpanded = true;
+                  });
+                },
+                behavior: HitTestBehavior.opaque,
+                child: foldedBadge,
+              ),
+            );
+          }
+        } else if (isExpanded && maxItems != null && list.length > maxItems) {
+          // Allow tapping to collapse back
+          children.add(
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  isExpanded = false;
+                });
+              },
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3F4F6),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: const Color(0xFFE5E7EB), width: 1),
+                ),
+                child: const Text(
+                  'less',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF6B7280),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        if (wrap) {
+          return Wrap(
+            spacing: spacing,
+            runSpacing: runSpacing,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: children,
+          );
+        } else {
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (int i = 0; i < children.length; i++) ...[
+                  children[i],
+                  if (i < children.length - 1) SizedBox(width: spacing),
+                ],
+              ],
+            ),
+          );
+        }
+      },
     );
   }
 

@@ -25,10 +25,12 @@ import 'package:meye/src/core/actions/OpenPdfAction.dart';
 import 'package:meye/src/core/actions/PrintAction.dart';
 import 'package:meye/src/core/actions/ReadDeviceInfoAction.dart';
 import 'package:meye/src/core/actions/ReorderListAction.dart';
+import 'package:meye/src/core/actions/RestartAppAction.dart';
 import 'package:meye/src/core/actions/ShareAction.dart';
 import 'package:meye/src/core/actions/StringManipulator.dart';
 import 'package:meye/src/core/actions/TimerActions.dart';
 import 'package:meye/src/core/actions/UpdateDataAction.dart';
+import 'package:meye/src/core/actions/UpdateGlobalDataAction.dart';
 import 'package:meye/src/core/actions/UpdateDataInStorageAction.dart';
 import 'package:meye/src/core/actions/UpdateTextFieldValueAction.dart';
 import 'package:meye/src/core/actions/ValidateFormAction.dart';
@@ -68,6 +70,7 @@ import 'package:meye/src/core/actions/ScannerAction.dart';
 import 'package:meye/src/features/bottomSheet/actions/ShowBottomSheet.dart';
 import 'package:meye/src/features/snackbar/actions/ThrowSnackBarError.dart';
 import 'package:meye/src/core/actions/PickContactAction.dart';
+import 'package:meye/src/core/actions/PickDateAction.dart';
 import 'package:meye/src/core/actions/ExecuteAfterDelayAction.dart';
 import 'package:meye/src/core/actions/FocusTextFieldAction.dart';
 
@@ -93,7 +96,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
-  late StreamSubscription<MiNotification> _notificationSubscription;
+  StreamSubscription<MiNotification>? _notificationSubscription;
   Function(MiState state)? initCallback;
 
   Map<String, TextEditingController> textFieldControllers = {};
@@ -208,6 +211,9 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ShowSnackbarAction.actionType: ShowSnackbarAction(),
     ExecuteAfterDelayAction.actionType: ExecuteAfterDelayAction(),
     FocusTextFieldAction.actionType: FocusTextFieldAction(),
+    RestartAppAction.actionType: RestartAppAction(),
+    UpdateGlobalDataAction.actionType: UpdateGlobalDataAction(),
+    PickDateAction.actionType: const PickDateAction(),
   };
 
   void initActionProcessors() {
@@ -509,7 +515,12 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   }) {
     Map data = Map.from(state.data);
     DataUtil.updateValue(
-        key: key, value: value, data: data, extraArgs: widgetArgs);
+      key: key,
+      value: value,
+      data: data,
+      extraArgs: widgetArgs,
+      context: context,
+    );
     if (!isClosed) {
       emit(state.copyWith(
           data: data,
@@ -639,7 +650,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   @override
   Future<void> close() {
-    _notificationSubscription.cancel();
+    _notificationSubscription?.cancel();
     return super.close();
   }
 }

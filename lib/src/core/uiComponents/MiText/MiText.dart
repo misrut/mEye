@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
 import 'package:meye/src/core/helpers/FontWeight.dart';
+import 'package:meye/src/core/helpers/TextDecorationHelper.dart';
 import 'package:meye/src/core/helpers/TextHelper.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
@@ -25,6 +26,8 @@ class MiText extends MiStatelessWidget {
       const Param('letterSpacing', helper: DoubleHelper.get);
   final Param<String, String> style = const Param('style');
   final Param<String, String> casing = const Param('casing');
+  final Param<TextDecoration, dynamic> decoration =
+      const Param('decoration', helper: TextDecorationHelper.get);
 
   static const String componentName = 'text';
   @override
@@ -59,6 +62,7 @@ class MiText extends MiStatelessWidget {
     String? style,
     String? casing,
     num? letterSpacing,
+    dynamic textDecoration,
   }) : super(
           componentConfig: ComponentConfig(
             cubit: cubit,
@@ -81,6 +85,7 @@ class MiText extends MiStatelessWidget {
               "style": style,
               "casing": casing,
               "letterSpacing": letterSpacing,
+              "decoration": textDecoration,
             },
           ),
         );
@@ -125,6 +130,11 @@ class MiText extends MiStatelessWidget {
     String? resolvedCasing = resolveParam(casing,
         priorityDefaultValue: TextHelper.getCasingFromStyle(
             resolvedStyle, componentConfig.cubit));
+    TextDecoration? resolvedDecoration = resolveParam(
+      decoration,
+      priorityDefaultValue: TextHelper.getDecorationFromStyle(
+          resolvedStyle, componentConfig.cubit),
+    );
     if (resolvedLocalFontFamily == 'Manrope') {
       resolvedLetterSpacing = 0.8;
     }
@@ -136,6 +146,7 @@ class MiText extends MiStatelessWidget {
         fontWeight: resolvedWeight,
         height: resolvedLineHeight,
         letterSpacing: resolvedLetterSpacing,
+        decoration: resolvedDecoration,
       );
     } else {
       textStyle = TextStyle(
@@ -145,6 +156,7 @@ class MiText extends MiStatelessWidget {
         fontFamily: resolvedLocalFontFamily,
         height: resolvedLineHeight,
         letterSpacing: resolvedLetterSpacing,
+        decoration: resolvedDecoration,
       );
     }
     String resolvedText = resolveParamToString(text) ?? '';

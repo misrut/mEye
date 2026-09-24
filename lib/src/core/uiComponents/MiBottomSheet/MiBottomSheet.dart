@@ -85,6 +85,9 @@ class MiButtomSheet extends MiStatefulWidgetOld {
     required String? currentUserType,
     required String? merchType,
   }) {
+    final String displayOrderId =
+        (data['CUSTOM_INVOICE_ID'] ?? data['custom_invoice_id'] ?? data['CUST_ORDER_ID'])
+            .toString();
     return Container(
       decoration: BoxDecoration(
         color: CustomTheme.bgColor,
@@ -129,8 +132,7 @@ class MiButtomSheet extends MiStatefulWidgetOld {
               ),
             ),
             const SizedBox(height: 18),
-            _buildBoldText(
-                text: "Order ID: ${data["CUST_ORDER_ID"].toString()}"),
+            _buildBoldText(text: "Order ID: $displayOrderId"),
             if (currentUserType != Constants.userTypeCustomer)
               Padding(
                 padding: const EdgeInsets.only(top: 12),

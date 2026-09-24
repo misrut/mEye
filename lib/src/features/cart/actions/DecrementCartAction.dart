@@ -1,7 +1,6 @@
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
-import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
-import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
+import 'package:meye/src/features/cart/utils/CartUtil.dart';
 
 class DecrementCartAction extends MiAction {
   static const String actionType = 'cartAction_decrement';
@@ -16,7 +15,9 @@ class DecrementCartAction extends MiAction {
     Map data,
   ) async {
     Map? product = action['product'];
-    Map productCartMap = getValue(
+    String? cartLineKey = action['cartLineKey'];
+    Map productCartMap =
+        getValue(
           key: "\${cart.productCartMap}",
           cubit: cubit,
           data: data,
@@ -47,6 +48,33 @@ class DecrementCartAction extends MiAction {
         productQuantityKey == null) {
       return data;
     }
+    if (cartLineKey != null && cartLineKey.isNotEmpty) {
+      int quantity =
+          int.tryParse('${productCartMap[cartLineKey]?[productQuantityKey]}') ??
+          0;
+      if (quantity <= 0) {
+        return data;
+      }
+      quantity -= 1;
+      if (quantity != 0) {
+        Map updatedProduct = Map.from(productCartMap[cartLineKey] ?? product);
+        updatedProduct[productQuantityKey] = quantity;
+        productCartMap[cartLineKey] = updatedProduct;
+      } else {
+        productCartMap.remove(cartLineKey);
+      }
+      updateValue(
+        key: "\${cart.productCartMap}",
+        value: productCartMap,
+        data: data,
+        widgetArgs: {},
+      );
+      return CartUtil.persistCartAfterChange(
+        cubit,
+        data,
+        widgetArgs: widgetArgs,
+      );
+    }
     Map updatedProduct = {};
     product.forEach((key, value) {
       if (productKeyMapping[key] != null) {
@@ -56,8 +84,12 @@ class DecrementCartAction extends MiAction {
     if (updatedProduct.isEmpty && product.containsKey(productIdKey)) {
       updatedProduct = product;
     }
+    final existingLine = productCartMap[updatedProduct[productIdKey]];
+    if (existingLine == null) {
+      return data;
+    }
     int quantity =
-        productCartMap[updatedProduct[productIdKey]][productQuantityKey];
+        int.tryParse('${existingLine[productQuantityKey] ?? 0}') ?? 0;
     quantity -= 1;
     if (quantity != 0) {
       updatedProduct[productQuantityKey] = quantity;
@@ -71,18 +103,10 @@ class DecrementCartAction extends MiAction {
       data: data,
       widgetArgs: {},
     );
-    data = await cubit.resolveAction(
-      action: [
-        {
-          "actionType": SetCartItemsAction.actionType,
-        },
-        {
-          "actionType": UpdateCartAction.actionType,
-        },
-      ],
-      data: data,
+    return CartUtil.persistCartAfterChange(
+      cubit,
+      data,
       widgetArgs: widgetArgs,
     );
-    return data;
   }
 }

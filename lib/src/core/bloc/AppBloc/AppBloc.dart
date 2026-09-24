@@ -197,6 +197,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   FutureOr<void> _onAppStarted(AppStarted event, Emitter<AppState> emit) async {
+    emit(const AppState.uninitialized());
     if (!kIsWeb) {
       String storageLocation = (await getApplicationDocumentsDirectory()).path;
       await FastCachedImageConfig.init(
@@ -232,4 +233,5 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   FutureOr<void> _onSignOut(SignOut event, Emitter<AppState> emit) async {
     _authRepository?.signOut();
   }
+
 }
