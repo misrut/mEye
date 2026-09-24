@@ -22,7 +22,7 @@ class ListOfMapManipulatorAction extends MiAction {
             ?.cast<Map>() ??
         []);
 
-    if (list != null && list.isNotEmpty) {
+    if (list.isNotEmpty) {
       var result = switch (action['method']) {
         'search' => search(
             list: list,

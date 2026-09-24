@@ -57,13 +57,18 @@ class NotificationRepository {
           userInteractionBackgroundCallback ??
               NotificationRepository.userInteractionBackgroundCallback,
     );
-    final platform = notificationPlugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    List<AndroidNotificationChannel>? existingChannels =
-        await platform?.getNotificationChannels();
-    for (final channel in androidNotificationChannels.values) {
-      if (!existingChannels!.contains(channel)) {
-        await platform?.createNotificationChannel(channel);
+    final androidImplementation = notificationPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    if (androidImplementation != null) {
+      final List<AndroidNotificationChannel>? existingChannels =
+          await androidImplementation.getNotificationChannels();
+      for (final channel in androidNotificationChannels.values) {
+        final bool missing = existingChannels == null ||
+            !existingChannels.contains(channel);
+        if (missing) {
+          await androidImplementation.createNotificationChannel(channel);
+        }
       }
     }
     // FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);

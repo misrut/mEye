@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:meye/src/core/MiAction.dart';
@@ -12,14 +11,14 @@ import 'package:meye/src/features/cart/actions/ReviewCartAction.dart';
 import 'package:meye/src/features/cart/actions/SaveCartAction.dart';
 import 'package:meye/src/features/cart/actions/SetCartItemsAction.dart';
 import 'package:meye/src/features/cart/actions/SetProductCartMapAction.dart';
+import 'package:meye/src/features/cart/actions/ShowBatchSelectionSheetAction.dart';
+import 'package:meye/src/features/cart/actions/ShowOptionsSheetAction.dart';
 import 'package:meye/src/features/cart/actions/UpdateCartAction.dart';
 import 'package:meye/src/features/cart/ui/CartAddButton/CartAddButtonBuilder.dart';
 import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
 
 class CartCubit extends ChatCubit<ChatState> {
-  CartCubit({
-    required super.context,
-  }) : super(initialState: ChatState.init());
+  CartCubit({required super.context}) : super(initialState: ChatState.init());
 
   @override
   Map<String, MiAction>? getAdditionalChatActionProcessors() {
@@ -29,6 +28,8 @@ class CartCubit extends ChatCubit<ChatState> {
       UpdateCartAction.actionType: const UpdateCartAction(),
       SetCartItemsAction.actionType: const SetCartItemsAction(),
       SetProductCartMapAction.actionType: const SetProductCartMapAction(),
+      ShowOptionsSheetAction.actionType: const ShowOptionsSheetAction(),
+      ShowBatchSelectionSheetAction.actionType: const ShowBatchSelectionSheetAction(),
       IncrementCartAction.actionType: const IncrementCartAction(),
       DecrementCartAction.actionType: const DecrementCartAction(),
       ReviewCartAction.actionType: const ReviewCartAction(),
@@ -39,42 +40,40 @@ class CartCubit extends ChatCubit<ChatState> {
 
   @override
   Map<String, IMiWidgetBuilder>? getAdditionalChatBuilders() {
-    return {
-      CartAddButtonBuilder.componentName: const CartAddButtonBuilder(),
-    };
+    return {CartAddButtonBuilder.componentName: const CartAddButtonBuilder()};
   }
 
   @override
   dynamic get defaultErrorAction => [
+    {
+      "actionType": "addMessage",
+      "message": {
+        "component": "message",
+        "text": "Whoops! Something went wrong!",
+      },
+    },
+    {
+      "actionType": "setSuggestions",
+      "suggestions": [
         {
-          "actionType": "addMessage",
-          "message": {
-            "component": "message",
-            "text": "Whoops! Something went wrong!",
-          }
+          "text": "View Menu",
+          "action": {
+            "actionType": "inFlow",
+            "nextAction": "viewMenu",
+            "inputMessage": "View Menu",
+          },
         },
         {
-          "actionType": "setSuggestions",
-          "suggestions": [
-            {
-              "text": "View Menu",
-              "action": {
-                "actionType": "inFlow",
-                "nextAction": "viewMenu",
-                "inputMessage": "View Menu"
-              }
-            },
-            {
-              "text": "View Cart",
-              "action": {
-                "actionType": "inFlow",
-                "nextAction": "viewCart",
-                "inputMessage": "View Cart"
-              }
-            }
-          ]
-        }
-      ];
+          "text": "View Cart",
+          "action": {
+            "actionType": "inFlow",
+            "nextAction": "viewCart",
+            "inputMessage": "View Cart",
+          },
+        },
+      ],
+    },
+  ];
 
   @override
   void initChat() {
@@ -84,12 +83,6 @@ class CartCubit extends ChatCubit<ChatState> {
       if (cartConfig['enabled'] == null) {
         updateData(key: "\${cart.enabled}", value: true, widgetArgs: {});
       }
-      // else {
-      //   updateData(
-      //       key: "\${cart.enabled}",
-      //       value: resolve("\${cart.enabled}"),
-      //       widgetArgs: {});
-      // }
     }
   }
 

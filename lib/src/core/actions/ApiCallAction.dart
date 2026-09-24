@@ -32,9 +32,17 @@ class ApiCallAction extends MiAction {
   ) async {
     try {
       BuildContext context = cubit.context;
-      Map apiData = resolve(action['data'], cubit, data, widgetArgs,
+      Map rawApiData = resolve(action['data'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) ??
           {};
+      Map apiData = {};
+      rawApiData.forEach((k, v) {
+        String keyStr = k.toString();
+        if (keyStr.startsWith(r'${') && keyStr.endsWith('}')) {
+          keyStr = keyStr.substring(2, keyStr.length - 1);
+        }
+        apiData[keyStr] = v;
+      });
       Map? customHeaders = (resolve(
               action['customHeaders'], cubit, data, widgetArgs,
               deep: true, canReturnNull: true) as Map<dynamic, dynamic>?)

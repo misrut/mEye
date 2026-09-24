@@ -71,6 +71,7 @@ abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
     Param<T, E> param, {
     bool root = false,
     Map? widgetArgs,
+    E? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParam(
         param: param,
@@ -78,13 +79,14 @@ abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
         widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
         componentName: widget.getComponentName,
-        priorityDefaultValue: param.defaultValue,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
   String? resolveParamToString(
     Param param, {
     bool root = false,
     Map? widgetArgs,
+    String? priorityDefaultValue,
   }) =>
       WidgetHelper.resolveParamToString(
         param: param,
@@ -92,7 +94,7 @@ abstract class MiWidgetState<W extends MiStatefulWidget> extends State<W> {
         widgetArgs: widgetArgs ?? widget.widgetArgs,
         root: root,
         componentName: widget.getComponentName,
-        priorityDefaultValue: param.defaultValue,
+        priorityDefaultValue: priorityDefaultValue,
       );
 
 

@@ -1,84 +1,122 @@
 import 'package:flutter/material.dart';
-import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
-import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
-import 'package:meye/src/core/models/ParamDeprecated.dart';
-import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
-class MiCheckbox extends MiStatelessWidgetDeprecated {
-  final ParamDeprecated<bool, String>? value;
-  final ParamDeprecated<String, String>? label;
-  final ParamDeprecated? action;
+class MiCheckbox extends MiStatelessWidget {
+  final Param<bool, dynamic> value = const Param('value');
+  final Param<String, String> label = const Param('label');
+  final Param<dynamic, dynamic> action = const Param('action');
+  final Param<dynamic, dynamic> actionName = const Param('actionName');
+  final Param<double, num> borderRadius = const Param(
+    'borderRadius',
+    helper: DoubleHelper.get,
+    defaultValue: 6.0,
+  );
+  final Param<Color, String> checkboxColor = const Param(
+    'color',
+    defaultValue: 'primary',
+  );
+  final Param<double, num> checkboxWidth = const Param(
+    'width',
+    helper: DoubleHelper.get,
+    defaultValue: 24.0,
+  );
+  final Param<double, num> checkboxHeight = const Param(
+    'height',
+    helper: DoubleHelper.get,
+    defaultValue: 24.0,
+  );
 
+  static const String componentName = 'checkbox';
   @override
-  String get componentName => 'checkbox';
+  String get getComponentName => componentName;
 
   const MiCheckbox({
     super.key,
-    required super.cubit,
-    required super.widgetArgs,
-    required super.padding,
-    required super.margin,
-    required super.alignment,
-    required super.color,
-    required super.width,
-    required super.height,
-    required this.value,
-    required this.label,
-    required this.action,
+    required super.componentConfig,
   });
+
+  const MiCheckbox.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
 
   MiCheckbox.internal({
     super.key,
-    super.cubit,
-    super.widgetArgs,
+    MiCubit? cubit,
+    Map? widgetArgs,
     String? color,
     num? width,
     num? height,
     List? padding,
     List? margin,
     String? alignment,
-    String? value,
+    dynamic value,
     String? label,
     dynamic action,
-  })  : value = ParamDeprecated(value),
-        label = ParamDeprecated(label),
-        action = ParamDeprecated(action),
-        super(
-          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
-          width: ParamDeprecated(width, DoubleHelper.get),
-          height: ParamDeprecated(height, DoubleHelper.get),
-          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
-          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
-          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+    double? borderRadius,
+  }) : super(
+          componentConfig: ComponentConfig(
+            cubit: cubit,
+            widgetArgs: widgetArgs,
+            config: {
+              "color": color,
+              "width": width,
+              "height": height,
+              "padding": padding,
+              "margin": margin,
+              "alignment": alignment,
+              "value": value,
+              "label": label,
+              "action": action,
+              "borderRadius": borderRadius,
+            },
+          ),
         );
 
   @override
   Widget buildWidget(BuildContext context) {
-    if (resolveParam(value) == null && value?.value != null) {
+    final rawKey = getRawValue(value);
+    if (resolveParam(value) == null && rawKey != null) {
       cubit?.updateData(
-        key: value?.value,
+        key: rawKey,
         value: false,
         widgetArgs: widgetArgs,
       );
     }
+
+    final double resolvedWidth = resolveParam(checkboxWidth) ?? 24.0;
+    final double resolvedHeight = resolveParam(checkboxHeight) ?? 24.0;
+    final double resolvedBorderRadius = resolveParam(borderRadius) ?? 6.0;
+    final Color resolvedColor = resolveParam(checkboxColor) ??
+        resolveColor('primary') ??
+        resolveColor('accent') ??
+        Colors.black;
+    final resolvedAction =
+        resolveParam(action) ?? resolveParam(actionName);
+
     Widget checkbox = SizedBox(
-      height: 40,
-      width: 40,
+      height: resolvedHeight,
+      width: resolvedWidth,
       child: FittedBox(
         child: Checkbox(
-          activeColor: resolveParam(color) ?? resolveColor('accent'),
+          activeColor: resolvedColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(resolvedBorderRadius),
+          ),
           value: resolveParam(value) ?? false,
           onChanged: (newValue) {
             if (newValue != null) {
               cubit?.invokeAction(
                 action: [
-                  {
-                    "actionType": "updateData",
-                    "key": value?.value,
-                    "value": newValue,
-                  },
-                  resolveParam(action),
+                  if (rawKey != null)
+                    {
+                      "actionType": "updateData",
+                      "key": rawKey,
+                      "value": newValue,
+                    },
+                  if (resolvedAction != null) resolvedAction,
                 ],
                 widgetArgs: widgetArgs,
               );
@@ -87,24 +125,29 @@ class MiCheckbox extends MiStatelessWidgetDeprecated {
         ),
       ),
     );
+
     if (resolveParam(label) == null) {
       return checkbox;
     }
+
     return GestureDetector(
       onTap: () {
+        final currentVal = resolveParam(value) ?? false;
         cubit?.invokeAction(
           action: [
-            {
-              "actionType": "updateData",
-              "key": value?.value,
-              "value": !(resolveParam(value) ?? false),
-            },
-            resolveParam(action),
+            if (rawKey != null)
+              {
+                "actionType": "updateData",
+                "key": rawKey,
+                "value": !currentVal,
+              },
+            if (resolvedAction != null) resolvedAction,
           ],
           widgetArgs: widgetArgs,
         );
       },
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           checkbox,
           const SizedBox(width: 8),
