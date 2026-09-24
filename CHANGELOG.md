@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.2.0
+
+- **Purchase ordering (new feature):** New `purchase_ordering` feature with its own page layout, cubit, and cart-style batch entry flow — `PurchaseOrderingPageLayout`, `PurchaseOrderingCubit`, `PurchaseCartAddButton`, `BatchEntrySheet`, and `ShowBatchEntrySheetAction`.
+- **Cart batch selection:** New `BatchSelectionSheet` UI and `ShowBatchSelectionSheetAction` for selecting cart items in batches; `CartCubit`, `IncrementCartAction`/`DecrementCartAction`, `SetCartItemsAction`, and `ShowOptionsSheetAction` updated to support it. New `EditCartAction`, `CartUtil`, and `OptionsSheetDataUtil` helpers.
+- **Listing price support:** Cart/options-sheet pricing now supports listing (strike-through) prices, with a redesigned `OptionsSheet` and order summary (`OrderSummaryCard`).
+- **Chat:** `ProductMessageCard` gains richer rendering; new `CollapsibleGroupCard` message grouping component; `OrderCard` and `ChatCubit` tweaks.
+- **New core actions:** `PickDateAction`, `RestartAppAction`, `UpdateGlobalDataAction`.
+- **New core component:** `MiSection`.
+- **UI component overhauls:** `MiDropdown`, `MiLargeCard`, `MiTextFormField`, `MiDatePicker`, `MiCheckbox`, and `MiButtonMenu` reworked for layout/behavior fixes; `MiDrawerButtonBuilder`, `MiText`, and `PageLayout` updated.
+- **Ordering:** `OrderingCubit` and `OrderingPageLayout` updated for line-item and layout fixes; `NestedListPageLayout` layout optimizations.
+- **`ListManipulatorAction`:** Reworked list manipulation logic; custom order-id support added.
+- **Drawer:** `DrawerRepository`/`MiDrawer` bug fixes; global data change propagation added (`UpdateGlobalDataAction`, `CubitHelper`).
+- **Docs/tooling:** Full `AGENTS.md`/`CLAUDE.md` routing-map documentation added across `lib/src` and `documentation/`, plus `.claude/commands` and `.claude/agents` for Claude Code task dispatch.
+
 ## 3.1.2
 
 - **`create_app` Android NDK preflight:** When Android is included, the generator checks that the NDK version pinned by your Flutter SDK is present and valid (`source.properties` under `ndk/<version>/`). Error output now distinguishes **missing** vs **broken** (incomplete) installs and prints **copy/paste commands** using the resolved **`sdkmanager` path** under your Android SDK (`cmdline-tools/.../bin`), since `sdkmanager` is rarely on `PATH`. If command-line tools are missing, the message points at installing them and shows the expected path pattern. On Windows, broken installs suggest `rd /s /q` before reinstall; elsewhere, `rm -rf`.
