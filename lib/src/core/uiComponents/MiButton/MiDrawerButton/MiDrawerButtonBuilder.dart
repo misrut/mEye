@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
-import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
+import 'package:meye/src/features/drawer/DrawerRepository.dart';
 
 class MiDrawerButtonBuilder implements IMiWidgetBuilder {
   static const componentName = 'drawerMenuButton';
@@ -16,10 +16,9 @@ class MiDrawerButtonBuilder implements IMiWidgetBuilder {
   ) {
     return Builder(
       builder: (context) {
-        final layout = ResponsiveBuilder.getLayoutType(
-          MediaQuery.sizeOf(context).width,
-        );
-        if (layout != LayoutType.compact) {
+        // Inverse of the page layouts' own check, so the button is present
+        // exactly when the nav is a dismissible drawer rather than pinned open.
+        if (DrawerRepository.usePermanentSidebarIn(context)) {
           return const SizedBox.shrink();
         }
         component = {

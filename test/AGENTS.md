@@ -25,6 +25,12 @@ Tests for DataUtil nested map operations (mentioned in documentation/testing.md 
 
 **Location:** `test/data_util_test.dart`
 
+### responsive_sidebar_test.dart
+
+Covers `ResponsiveBuilder.hasRoomForPermanentSidebar`, the shared predicate deciding permanent side nav vs. modal drawer. Guards the regression where a landscape phone (wide but short) read as a tablet and pinned the nav open with no way to dismiss it.
+
+**Location:** `test/responsive_sidebar_test.dart`
+
 ### meye_test.dart
 
 Placeholder test file; currently holds a single trivial `expect(true, isTrue)` test reserved for future mEye core package tests.

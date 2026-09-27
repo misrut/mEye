@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.0
+
+- **Drawer on short screens (bug fix):** A phone in landscape (~932×430) was wide enough to be classified `LayoutType.expanded`, so page layouts pinned the nav open as a permanent sidebar and set `Scaffold.drawer` to `null` — leaving it with no way to close — while `drawerMenuButton` hid itself because the layout wasn't `compact`. The permanent-sidebar decision is now height-aware: new `ResponsiveBuilder.hasRoomForPermanentSidebar(Size)` additionally requires `ResponsiveBuilder.minPermanentSidebarHeight` (600px), so short screens keep the dismissible drawer and its menu button. Tablets and desktop are unaffected.
+- **`ListPageLayout` drawer parity:** `ListPageLayout` never passed `permanent` to `DrawerRepository.getDrawer` and never built a side nav, unlike `DefaultPageLayout`/`NestedListPageLayout`. On non-compact widths its menu button vanished while its drawer stayed modal, making the nav unreachable. It now follows the same pattern (side nav in a `Row`, FAB/bottom bar recomposed into the body when permanent) and overrides `getPageBodyWidth` so the sidebar isn't squeezed by the base breakpoint box.
+- **Single source of truth for the nav:** `MiDrawerButtonBuilder` previously ran its own width check independent of each page layout's check; the two could disagree and strand the user with a drawer and no button. New `DrawerRepository.usePermanentSidebarIn(BuildContext)` is now used by `DefaultPageLayout`, `NestedListPageLayout`, and `ListPageLayout`, with the menu button rendering as its exact inverse. `DrawerRepository.usePermanentSidebar(LayoutType)` is retained for width-only callers (`OrderingPageLayout`/`PurchaseOrderingPageLayout` bottom-sheet padding).
+- **Tests:** New `test/responsive_sidebar_test.dart` covers phone portrait/landscape, tablet portrait/landscape, and narrow-tall windows.
+
 ## 3.2.0
 
 - **Purchase ordering (new feature):** New `purchase_ordering` feature with its own page layout, cubit, and cart-style batch entry flow — `PurchaseOrderingPageLayout`, `PurchaseOrderingCubit`, `PurchaseCartAddButton`, `BatchEntrySheet`, and `ShowBatchEntrySheetAction`.
