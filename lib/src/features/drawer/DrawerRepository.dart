@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
-import 'package:meye/src/core/uiComponents/ResponsiveBuilder/LayoutType.dart';
+import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.dart';
 import 'package:meye/src/features/drawer/MiDrawer.dart';
 
 class DrawerRepository {
@@ -22,6 +22,12 @@ class DrawerRepository {
 
   static bool usePermanentSidebar(LayoutType layout) =>
       layout != LayoutType.compact;
+
+  /// Height-aware variant of [usePermanentSidebar], and the one page layouts
+  /// should use. [usePermanentSidebar] only sees width, so it treats a phone in
+  /// landscape as a tablet and pins the nav open with no way to dismiss it.
+  static bool usePermanentSidebarIn(BuildContext context) =>
+      ResponsiveBuilder.hasRoomForPermanentSidebar(MediaQuery.sizeOf(context));
 
   Widget? getDrawer(MiCubit cubit, {bool permanent = false}) {
     if (_drawerWidget != null) {

@@ -164,7 +164,7 @@ class DefaultPageLayout extends PageLayout {
 
     return ResponsiveBuilder(
       builder: (context, constraints, layout) {
-        final bool permanent = DrawerRepository.usePermanentSidebar(layout);
+        final bool permanent = DrawerRepository.usePermanentSidebarIn(context);
         final Widget? nav =
             drawerRepository?.getDrawer(cubit!, permanent: permanent);
 

@@ -81,6 +81,19 @@ class ResponsiveBuilder extends StatelessWidget {
     );
   }
 
+  /// Minimum height needed before a permanent side nav is worth the vertical
+  /// space it costs. A phone in landscape is wide enough to look like a tablet
+  /// (~932px) but is only ~430px tall, so width alone must not decide this.
+  static const double minPermanentSidebarHeight = 600;
+
+  /// Whether [size] has room for a permanent side nav rather than a modal
+  /// drawer. Single source of truth: page layouts use it to place the nav, and
+  /// the drawer menu button uses its inverse to decide whether to render, so
+  /// the two can never disagree and strand the user with no way to open it.
+  static bool hasRoomForPermanentSidebar(Size size) =>
+      getLayoutType(size.width) != LayoutType.compact &&
+      size.height >= minPermanentSidebarHeight;
+
   static LayoutType getLayoutType(double width) {
     if (width < 600) {
       return LayoutType.compact;
