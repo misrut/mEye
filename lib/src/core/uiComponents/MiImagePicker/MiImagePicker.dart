@@ -69,6 +69,12 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
     return ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(ext);
   }
 
+  // Helper to check if a file is an image based on extension
+  bool isImageFile(String path) {
+    final ext = path.split('.').last.toLowerCase();
+    return ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'].contains(ext);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -137,9 +143,9 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
           final xFile = imagesToUpload[i];
           final originalFile = File(xFile.path);
 
-          if (isVideoFile(xFile.path)) {
+          if (isVideoFile(xFile.path) || !isImageFile(xFile.path)) {
             if (kDebugMode) {
-              debugPrint('MiImagePicker: video detected, skipping compression: ${xFile.name}');
+              debugPrint('MiImagePicker: non-image detected, skipping compression: ${xFile.name}');
             }
             continue;
           }
@@ -273,7 +279,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
     List<XFile> editedFiles = [];
 
     for (var file in files) {
-      if (isVideoFile(file.path)) {
+      if (isVideoFile(file.path) || !isImageFile(file.path)) {
         editedFiles.add(file);
         continue;
       }
@@ -440,29 +446,47 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
       }
     }
 
-    // 3. Handle Local Preview (Image)
+    // 3. Handle Unsupported / Document Formats (Text & Icon fallback)
+    if (!['png', 'jpg', 'jpeg', 'webp'].contains(lowerExt)) {
+      return Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(8),
+          color: Colors.grey.shade100,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              lowerExt == 'xlsx' || lowerExt == 'xls' || lowerExt == 'csv'
+                  ? Icons.table_chart
+                  : lowerExt == 'pdf'
+                      ? Icons.picture_as_pdf
+                      : Icons.insert_drive_file,
+              color: resolveColor('primary') ?? Colors.teal,
+              size: 32,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              extension.toUpperCase(),
+              style: TextStyle(
+                color: resolveColor('t2') ?? Colors.black87,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // 4. Handle Local Preview (Image)
     if (localPath != null) {
       return kIsWeb
           ? Image.network(localPath, fit: BoxFit.cover)
           : Image.file(File(localPath), fit: BoxFit.cover);
-    }
-
-    // 4. Handle Unsupported Formats (Text fallback)
-    if (!['png', 'jpg', 'jpeg', 'webp'].contains(lowerExt)) {
-      return Container(
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          extension.toUpperCase(),
-          style: TextStyle(
-            color: resolveColor('t2'),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
     }
 
     // 5. Render Server Image
