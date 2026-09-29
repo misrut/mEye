@@ -193,8 +193,8 @@ Upload images/videos with optional editing, compression, tagging, and local prev
 - `label`, `description` — text shown in upload button area
 - `imageTaggingKey`, `imageTaggingLabel`, `imageTaggingTextFieldLabel` — optional tag modal config
 - `localPreview` — boolean (param defined, behavior unclear)
-- Images auto-compressed to webp (65% quality) unless video detected; ProImageEditor opens for each image
-- **Gotcha:** video files skip compression and image editor; local files take priority for preview over S3 paths; "uploading" state removed after upload completes; mounted checks prevent setState after unmount
+- Images auto-compressed to webp (65% quality) unless video or non-image document detected; ProImageEditor opens only for image formats
+- **Gotcha:** non-image files (e.g., xlsx, xls, pdf, csv) and videos skip image editor and compression; non-image documents display a document icon and uppercase extension badge in preview; local files take priority for preview over S3 paths; "uploading" state removed after upload completes; mounted checks prevent setState after unmount
 
 ---
 
