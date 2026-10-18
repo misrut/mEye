@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/core/utils/ImageFileUtil.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 
 class ImagePickerUtil {
@@ -121,12 +121,10 @@ class ImagePickerUtil {
         maxWidth: maxWidth,
       );
     } else {
-      FilePickerResult? result = await FilePicker.pickFiles(
-        type: FileType.custom,
+      imagePickerResult = await ImageFileUtil.pickFiles(
         allowedExtensions: allowedExtensions ?? ['jpg', 'png', 'jpeg', 'webp'],
         allowMultiple: allowMultiple,
       );
-      imagePickerResult = result?.xFiles ?? [];
     }
     if (context.mounted) {
       processImagePickerResult(context: context, imagePickerResult: imagePickerResult);

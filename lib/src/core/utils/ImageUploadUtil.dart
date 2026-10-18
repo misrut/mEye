@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/models/MiException.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/utils/ImageFileUtil.dart';
 import 'package:meye/src/core/utils/MimeUtil.dart';
 
 class ImageUploadUtil {
@@ -38,6 +39,7 @@ class ImageUploadUtil {
   }
 
   static Future<XFile?> compressAndGetFile(XFile file) async {
+    if (!ImageFileUtil.supportsFileCompression) return null;
     String fileName = file.path.split('/').last;
     String targetPath = file.path.replaceAll(fileName,
         '${fileName.split('.').first}_compressed.${fileName.split('.').last}');
@@ -118,7 +120,6 @@ class ImageUploadUtil {
       Map<String, dynamic> headers = {
         "Content-Type": type,
         "Content-Length": length.toString(),
-        "Access-Control-Allow-Origin": '*',
       };
 
       if (public) {
@@ -180,11 +181,9 @@ class ImageUploadUtil {
       XFile file = image;
       final extension = file.name.split('.').last.toLowerCase();
 
-      // === FIX: Check if it is a video to skip compression ===
-      final isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(extension);
-
-      // Only compress if NOT web, NOT webp, and NOT a video
-      if (!kIsWeb && (['jpg', 'jpeg'].contains(extension))) {
+      // File compression is available on Android, iOS, and macOS.
+      if (ImageFileUtil.supportsFileCompression &&
+          ['jpg', 'jpeg'].contains(extension)) {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
           file = compressedFile;
