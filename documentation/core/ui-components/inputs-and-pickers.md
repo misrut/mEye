@@ -119,6 +119,33 @@ Multi-line/single-line text input with validation, type coercion, and custom sty
 - `controllerKey` — (param defined but not used in constructor)
 - **Gotcha:** empty string auto-converts to null; valueType coercion happens on onChange; auto-validates on user interaction if onChangedAction set
 
+## MiRichTextEditor
+
+WYSIWYG rich-text editor (fleather) whose bound value is a **Markdown string**. Toolbar: bold, italic, `###` heading, bulleted list, numbered list, link, undo/redo.
+
+**Location:** `lib/src/core/uiComponents/MiRichTextEditor/`
+
+**JSON key:** `"component": "richTextEditor"`
+
+- `value` — state key for the Markdown string (written on every edit; empty document → `null`)
+- `label` — label shown above the editor
+- `isRequired` — fails `validateForm` when the document is empty
+- `enabled` — `false` makes it read-only and hides the toolbar
+- `editorHeight` — editing area height (default 220)
+- `onChangedAction` — optional action run after each edit
+- Stored Markdown subset (`RichTextMarkdown.dart`): paragraphs, `**bold**`, `_italic_` (`*italic*` is read too), `###` headings, `-` / `1.` lists, `[text](url)` links. Anything else the editor can hold (underline, code, quotes, other heading levels, embeds) is reduced to that subset when saving.
+- **Gotcha:** reloads its document only when the bound value changes to something it did not write itself (e.g. a list row was removed), so fast typing never resets the cursor (`RichTextValueSync.dart`).
+- **Gotcha:** fleather is capped below 1.27 in `pubspec.yaml` until Flutter is upgraded past 3.41 (1.27+ needs `TextInputStyle`).
+
+```json
+{
+  "component": "richTextEditor",
+  "label": "About this product",
+  "value": "${sectionData.content}",
+  "isRequired": true
+}
+```
+
 ## MiTextFieldWithSuggestions
 
 Text input with camera/gallery picker, image upload, suggestion chips, and optional mic button.

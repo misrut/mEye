@@ -82,6 +82,10 @@ dependencies:
   table_calendar: ^3.2.0
   path: ^1.9.1
   vibration: ^3.1.8
+  # fleather 1.27+ calls TextInputConnection.updateStyle(TextInputStyle),
+  # which Flutter 3.41 does not have. Lift the cap after a Flutter upgrade.
+  fleather: ">=1.26.0 <1.27.0"
+  parchment: ^1.25.1
 
 dependency_overrides:
   archive: ^4.0.7
