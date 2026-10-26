@@ -102,6 +102,7 @@ class MiNetworkImage extends MiStatelessWidgetDeprecated {
                 fit: BoxFit.cover,
               )
             : FastCachedImage(
+                key: ValueKey(finalUrl),
                 url: finalUrl,
                 loadingBuilder: (context, progress) => Shimmer.fromColors(
                   baseColor: Colors.grey[300]!,
