@@ -118,6 +118,18 @@ Evaluates conditional expressions (`'equalsTo'`, `'smallerThan'`, `'in'`, `'isEm
 
 ## Image
 
+### ImageFileUtil
+
+Platform-aware file handling shared by the image picker and upload utilities.
+
+**Location:** `lib/src/core/utils/ImageFileUtil.dart`
+
+- `pickFiles()` — request bytes on web for `XFile` conversion, paths on native platforms
+- `isImage()` — detect image formats from file names, including browser files with blob URLs
+- `createEditedImage()` — keep edited JPEG bytes in memory on web or save a temporary file on native platforms
+- `compressImage()` — attempt WebP compression at quality 65 using bytes on web or files on Android/iOS/macOS; retain the input on failure, and retain it on web when compression does not reduce size or the browser does not return WebP
+- `supportsFileCompression` — enable file-based compression on Android/iOS/macOS
+
 ### ImagePickerUtil
 
 Camera/gallery picker, preview widget builder, image validation.

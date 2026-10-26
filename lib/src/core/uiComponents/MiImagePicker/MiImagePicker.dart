@@ -1,11 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart'; // Required for kIsWeb
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart'; // Required for GoRouter
 import 'package:image_picker/image_picker.dart';
@@ -18,6 +16,7 @@ import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImageFileUtil.dart';
 import 'package:meye/src/core/utils/ImagePickerUtil.dart';
 import 'package:meye/src/core/utils/ImageUploadUtil.dart';
 import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
@@ -62,18 +61,6 @@ class MiImagePicker extends MiStatefulWidget {
 
 class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
   List imageMaps = [];
-
-  // Helper to check if a file is a video based on extension
-  bool isVideoFile(String path) {
-    final ext = path.split('.').last.toLowerCase();
-    return ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(ext);
-  }
-
-  // Helper to check if a file is an image based on extension
-  bool isImageFile(String path) {
-    final ext = path.split('.').last.toLowerCase();
-    return ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'].contains(ext);
-  }
 
   @override
   void initState() {
@@ -138,40 +125,10 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
           });
         }
 
-        // Compress images (Skip Videos)
+        // Videos and documents pass through; web compression stays in memory.
         for (int i = 0; i < imagesToUpload.length; i++) {
-          final xFile = imagesToUpload[i];
-          final originalFile = File(xFile.path);
-
-          if (isVideoFile(xFile.path) || !isImageFile(xFile.path)) {
-            if (kDebugMode) {
-              debugPrint('MiImagePicker: non-image detected, skipping compression: ${xFile.name}');
-            }
-            continue;
-          }
-
-          final webpPath =
-              '${originalFile.parent.path}/${DateTime.now().millisecondsSinceEpoch}.webp';
-
-          try {
-            final webpFile = await FlutterImageCompress.compressAndGetFile(
-              originalFile.path,
-              webpPath,
-              quality: 65,
-              format: CompressFormat.webp,
-              minWidth: 500,
-              minHeight: 800,
-              inSampleSize: 2,
-            );
-
-            if (webpFile != null) {
-              imagesToUpload[i] = XFile(webpFile.path);
-            }
-          } catch (e) {
-            if (kDebugMode) {
-              debugPrint('MiImagePicker: compression warning: $e');
-            }
-          }
+          imagesToUpload[i] =
+              await ImageFileUtil.compressImage(imagesToUpload[i]);
         }
       }
 
@@ -260,31 +217,31 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         );
       }
     } else {
-      FilePickerResult? result = await FilePicker.pickFiles(
-        type: FileType.custom,
+      imagePickerResult = await ImageFileUtil.pickFiles(
         allowedExtensions:
             resolveParam(widget.allowedExtensions)?.cast<String>() ??
                 ['jpg', 'png', 'jpeg', 'webp', 'mp4', 'mov', 'avi', 'mkv'],
         allowMultiple: resolvedAllowMultiple,
       );
-      imagePickerResult = result?.xFiles ?? [];
     }
 
-    if (imagePickerResult == null) return;
+    if (imagePickerResult == null || !context.mounted) return;
 
     List<XFile> files = imagePickerResult is XFile
         ? [imagePickerResult]
         : List<XFile>.from(imagePickerResult);
 
+    if (files.isEmpty) return;
     List<XFile> editedFiles = [];
 
     for (var file in files) {
-      if (isVideoFile(file.path) || !isImageFile(file.path)) {
+      if (!ImageFileUtil.isImage(file)) {
         editedFiles.add(file);
         continue;
       }
 
       Uint8List data = await file.readAsBytes();
+      if (!context.mounted) return;
       Uint8List? editedImageBytes = await Navigator.push(
         context,
         MaterialPageRoute(
@@ -302,12 +259,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
       );
 
       if (editedImageBytes != null) {
-        final tempDir = Directory.systemTemp;
-        final tempFile = await File(
-          '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg',
-        ).create();
-        await tempFile.writeAsBytes(editedImageBytes);
-        editedFiles.add(XFile(tempFile.path));
+        editedFiles.add(await ImageFileUtil.createEditedImage(editedImageBytes));
       } else {
         editedFiles.add(file);
       }

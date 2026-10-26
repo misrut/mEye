@@ -43,6 +43,7 @@ import 'package:meye/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiReorderList/MiReorderListBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
+import 'package:meye/src/core/uiComponents/MiRichTextEditor/MiRichTextEditor.dart';
 import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:meye/src/core/uiComponents/MiScrollableRow/MiScrollableRow.dart';
 import 'package:meye/src/core/uiComponents/MiSearchField/MiSearchField.dart';
@@ -230,6 +231,7 @@ class MiFactory {
     MiDatePicker.componentName: MiDatePicker.builder,
     MiCheckbox.componentName: MiCheckbox.builder,
     MiDropdown.componentName: MiDropdown.builder,
+    MiRichTextEditor.componentName: MiRichTextEditor.builder,
   };
 
   Widget? build(
