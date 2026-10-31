@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Lock, don't hide (new):** `MiSmallCard`, `MiLargeCard`, `MiGroupCard` and drawer/sidebar tiles (`MiDrawer`, `MiSidebar`) accept optional `locked` (bool or condition map) and `lockedAction` (any action). When `locked` is true the card is faded, its taps are blocked, a lock icon is shown, and a tap runs `lockedAction` instead of the normal action or navigation; tiles still close the drawer first. Unlocked components render exactly as before. Shared rendering lives in `MiLockedOverlay` (new). The host app supplies any popup via `lockedAction`; mEye ships no default message. See `documentation/json-authoring-guide.md` § Locked components.
+- **Nested global paths (bug fix):** `${global.<key>.<a>.<b>…}` used to return the whole `global.<key>` value and ignore the rest of the path (e.g. `${global.access.ORG.inventory.access}` returned the `access` map). `DataUtil` now resolves the remaining segments. `${global.<key>}` and `${global.user.<key>}` are unchanged.
+- **Tests:** New `test/locked_overlay_test.dart` (runs) and `test/locked_components_test.dart` (card lock icon and locked-tile no-navigation; needs the full package to compile).
+
 ## 3.3.0
 
 - **Drawer on short screens (bug fix):** A phone in landscape (~932×430) was wide enough to be classified `LayoutType.expanded`, so page layouts pinned the nav open as a permanent sidebar and set `Scaffold.drawer` to `null` — leaving it with no way to close — while `drawerMenuButton` hid itself because the layout wasn't `compact`. The permanent-sidebar decision is now height-aware: new `ResponsiveBuilder.hasRoomForPermanentSidebar(Size)` additionally requires `ResponsiveBuilder.minPermanentSidebarHeight` (600px), so short screens keep the dismissible drawer and its menu button. Tablets and desktop are unaffected.

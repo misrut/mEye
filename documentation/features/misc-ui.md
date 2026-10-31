@@ -106,6 +106,7 @@ Modal/permanent drawer component with header, tiles, buttons, and footer section
 - `bottomTile`, `bottomTile2` — footer navigation items; bottomTile2 accepts inline `action` map or routes
 - `footer` — custom footer widget
 - `highlightColor` — accent for active tile (default: secondaryContainer)
+- Tile keys `locked` / `lockedAction` — a locked tile is faded with a lock icon at its right end; tapping it runs `lockedAction` (after closing the drawer) instead of navigating; see [Locked components](../json-authoring-guide.md#locked-components)
 - `permanent: true/false` — show close button on non-permanent, skip drawer.close() on permanent
 - **Gotcha:** tile highlight auto-detected from `GoRouterState.matchedLocation`; routeUrl is matched as-is, case-sensitive
 
@@ -120,6 +121,7 @@ Persistent sidebar (desktop) variant: narrower than drawer, always visible, simi
 - `imageUrl`, `title`, `tiles`, `buttons`, `bottomTile`, `footer` — same as MiDrawer
 - Width: fixed 260px (vs. drawer's 310px)
 - No close button; always calls `drawer.close()` on tile tap (app-level close logic)
+- Tile keys `locked` / `lockedAction` behave as on MiDrawer: a locked tile runs `lockedAction` instead of navigating
 - **Gotcha:** no `permanent` param; assumes always-visible (MiSidebar doesn't support toggle)
 
 ## Navigation & Routing
