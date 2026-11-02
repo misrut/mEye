@@ -13,17 +13,28 @@ import 'package:meye/src/core/utils/DataUtil.dart';
 class MiDropdown extends MiStatefulWidget {
   final Param<dynamic, String> value = const Param('value');
   final Param<String, String> label = const Param('label');
-  final Param<String, String> labelBehavior =
-      const Param('labelBehavior'); // hide, separate, inline
-  final Param<double, num> fontSize =
-      const Param('fontSize', helper: DoubleHelper.get, defaultValue: 15.0);
+  final Param<String, String> labelBehavior = const Param(
+    'labelBehavior',
+  ); // hide, separate, inline
+  final Param<double, num> fontSize = const Param(
+    'fontSize',
+    helper: DoubleHelper.get,
+    defaultValue: 15.0,
+  );
   final Param<Color, String> fillColor = const Param('fillColor');
-  final Param<double, num> borderRadius =
-      const Param('borderRadius', helper: DoubleHelper.get, defaultValue: 8.0);
-  final Param<Color, String> borderColor =
-      const Param('borderColor', defaultValue: 't3');
-  final Param<Color, String> focusBorderColor =
-      const Param('focusBorderColor', defaultValue: 'primary');
+  final Param<double, num> borderRadius = const Param(
+    'borderRadius',
+    helper: DoubleHelper.get,
+    defaultValue: 8.0,
+  );
+  final Param<Color, String> borderColor = const Param(
+    'borderColor',
+    defaultValue: 't3',
+  );
+  final Param<Color, String> focusBorderColor = const Param(
+    'focusBorderColor',
+    defaultValue: 'primary',
+  );
   final Param<bool, bool> isRequired = const Param('isRequired');
   final Param<bool, bool> searchable = const Param('searchable');
   final Param<bool, bool> multiSelect = const Param('multiSelect');
@@ -31,12 +42,15 @@ class MiDropdown extends MiStatefulWidget {
   final Param<Map, Map> apiForItems = const Param('apiForItems');
   final Param<String, String> itemValueKey = const Param('itemValueKey');
   final Param<String, String> itemDisplayKey = const Param('itemDisplayKey');
-  final Param<dynamic, dynamic> onChangedAction =
-      const Param('onChangedAction');
+  final Param<dynamic, dynamic> onChangedAction = const Param(
+    'onChangedAction',
+  );
   final Param<String, String> uniqueId = const Param('uniqueId');
   final Param<String, String> helperText = const Param('helperText');
-  final Param<double, num> helperFontSize =
-      const Param('helperFontSize', helper: DoubleHelper.get);
+  final Param<double, num> helperFontSize = const Param(
+    'helperFontSize',
+    helper: DoubleHelper.get,
+  );
   final Param<dynamic, dynamic> helperAction = const Param('helperAction');
   final Param<String, String> helperColor = const Param('helperColor');
   final Param<Map, Map> prefixWidget = const Param('prefixWidget');
@@ -50,13 +64,10 @@ class MiDropdown extends MiStatefulWidget {
   static const String indexKey = '_index';
   static const String fullDataKey = '_fullData';
 
-  const MiDropdown({
-    super.key,
-    required super.componentConfig,
-  });
+  const MiDropdown({super.key, required super.componentConfig});
 
   const MiDropdown.builder(ComponentConfig componentConfig, {super.key})
-      : super(componentConfig: componentConfig);
+    : super(componentConfig: componentConfig);
 
   MiDropdown.internal({
     super.key,
@@ -91,41 +102,41 @@ class MiDropdown extends MiStatefulWidget {
     String? helperColor,
     Map? prefixWidget,
   }) : super(
-          componentConfig: ComponentConfig(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            config: {
-              "color": color,
-              "width": width,
-              "height": height,
-              "padding": padding,
-              "margin": margin,
-              "alignment": alignment,
-              "value": value,
-              "label": label,
-              "labelBehavior": labelBehavior,
-              "fontSize": fontSize,
-              "fillColor": fillColor,
-              "borderRadius": borderRadius,
-              "borderColor": borderColor,
-              "focusBorderColor": focusBorderColor,
-              "isRequired": isRequired,
-              "searchable": searchable,
-              "multiSelect": multiSelect,
-              "items": items,
-              "apiForItems": apiForItems,
-              "itemValueKey": itemValueKey,
-              "itemDisplayKey": itemDisplayKey,
-              "onChangedAction": onChangedAction,
-              "uniqueId": uniqueId,
-              "helperText": helperText,
-              "helperFontSize": helperFontSize,
-              "helperAction": helperAction,
-              "helperColor": helperColor,
-              "prefixWidget": prefixWidget,
-            },
-          ),
-        );
+         componentConfig: ComponentConfig(
+           cubit: cubit,
+           widgetArgs: widgetArgs,
+           config: {
+             "color": color,
+             "width": width,
+             "height": height,
+             "padding": padding,
+             "margin": margin,
+             "alignment": alignment,
+             "value": value,
+             "label": label,
+             "labelBehavior": labelBehavior,
+             "fontSize": fontSize,
+             "fillColor": fillColor,
+             "borderRadius": borderRadius,
+             "borderColor": borderColor,
+             "focusBorderColor": focusBorderColor,
+             "isRequired": isRequired,
+             "searchable": searchable,
+             "multiSelect": multiSelect,
+             "items": items,
+             "apiForItems": apiForItems,
+             "itemValueKey": itemValueKey,
+             "itemDisplayKey": itemDisplayKey,
+             "onChangedAction": onChangedAction,
+             "uniqueId": uniqueId,
+             "helperText": helperText,
+             "helperFontSize": helperFontSize,
+             "helperAction": helperAction,
+             "helperColor": helperColor,
+             "prefixWidget": prefixWidget,
+           },
+         ),
+       );
 
   @override
   State<MiDropdown> createState() => _MiDropdownState();
@@ -136,11 +147,41 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
   List<Map> dropdownItems = [];
   Map? selectedItem;
   List<Map> selectedItems = [];
+  List? loadedItems;
 
   @override
   void initState() {
     super.initState();
     loadItems();
+  }
+
+  @override
+  void didUpdateWidget(covariant MiDropdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // State is reused when a conditional swaps one dropdown config for another
+    // at the same position (e.g. items depend on another field) — reload items.
+    if (!_deepEquals(resolveParam(widget.items), loadedItems)) {
+      loadItems(clearInvalidValue: true);
+    }
+  }
+
+  static bool _deepEquals(dynamic a, dynamic b) {
+    if (identical(a, b)) return true;
+    if (a is List && b is List) {
+      if (a.length != b.length) return false;
+      for (int i = 0; i < a.length; i++) {
+        if (!_deepEquals(a[i], b[i])) return false;
+      }
+      return true;
+    }
+    if (a is Map && b is Map) {
+      if (a.length != b.length) return false;
+      for (final key in a.keys) {
+        if (!b.containsKey(key) || !_deepEquals(a[key], b[key])) return false;
+      }
+      return true;
+    }
+    return a == b;
   }
 
   Future<List<Map>?> getItemsFromApi() async {
@@ -166,19 +207,18 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     }
   }
 
-  Future<void> loadItems() async {
+  Future<void> loadItems({bool clearInvalidValue = false}) async {
     try {
       List<Map> finalItems = [];
       List? resolvedItems = resolveParam(widget.items);
+      loadedItems = resolvedItems;
       String? resolvedItemValueKey;
       String? resolvedItemDisplayKey;
       final rawItemDisplayKey = getRawValue(widget.itemDisplayKey);
       final rawItemValueKey = getRawValue(widget.itemValueKey);
       if (rawItemDisplayKey != null && rawItemValueKey != null) {
-        resolvedItemValueKey =
-            DataUtil.extractKey(key: rawItemValueKey);
-        resolvedItemDisplayKey =
-            DataUtil.extractKey(key: rawItemDisplayKey);
+        resolvedItemValueKey = DataUtil.extractKey(key: rawItemValueKey);
+        resolvedItemDisplayKey = DataUtil.extractKey(key: rawItemDisplayKey);
       }
       if (resolvedItems != null) {
         if (resolvedItems.isNotEmpty) {
@@ -253,7 +293,7 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
           dropdownItems = finalItems;
           status = PageState.success;
         });
-        setSelectedItem();
+        setSelectedItem(clearInvalidValue: clearInvalidValue);
       }
     } catch (_) {
       if (mounted) {
@@ -264,7 +304,7 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     }
   }
 
-  void setSelectedItem() {
+  void setSelectedItem({bool clearInvalidValue = false}) {
     List<Map> itemsList = dropdownItems.map((e) => Map.from(e)).toList();
     var resolvedValue = resolveParam(widget.value);
     final rawValueKey = getRawValue(widget.value);
@@ -278,10 +318,14 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
                 (element) =>
                     resolvedValue!.contains(element[MiDropdown.valueKey]) ||
                     resolvedValue
-                        .where((e) =>
-                            (e is Map) &&
-                            (e[DataUtil.extractKey(key: rawItemValueKey ?? '')] ==
-                                element[MiDropdown.valueKey]))
+                        .where(
+                          (e) =>
+                              (e is Map) &&
+                              (e[DataUtil.extractKey(
+                                    key: rawItemValueKey ?? '',
+                                  )] ==
+                                  element[MiDropdown.valueKey]),
+                        )
                         .isNotEmpty,
               )
               .toList();
@@ -317,11 +361,20 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
             widgetArgs: widgetArgs,
           );
         }
-        if (mounted) {
-          setState(() {
-            selectedItem = selected;
-          });
-        }
+      } else if (clearInvalidValue &&
+          resolvedValue != null &&
+          rawValueKey != null) {
+        // Items changed and the old value is no longer one of them.
+        cubit?.updateData(
+          key: rawValueKey,
+          value: null,
+          widgetArgs: widgetArgs,
+        );
+      }
+      if (mounted) {
+        setState(() {
+          selectedItem = selected;
+        });
       }
     }
   }
@@ -339,11 +392,13 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     String resolvedLabelBehaviour =
         resolveParam(widget.labelBehavior) ?? "inline";
     double resolvedBorderRadius = resolveParam(widget.borderRadius) ?? 8;
-    Color resolvedBorderColor = resolveParam(widget.borderColor) ??
+    Color resolvedBorderColor =
+        resolveParam(widget.borderColor) ??
         resolveColor('t3') ??
         resolveColor('outline') ??
         Colors.black;
-    Color resolvedFocusBorderColor = resolveParam(widget.focusBorderColor) ??
+    Color resolvedFocusBorderColor =
+        resolveParam(widget.focusBorderColor) ??
         resolveColor('primary') ??
         resolveColor('accent') ??
         Colors.black;
@@ -353,8 +408,9 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
       refreshItems();
     }
     if (resolveParam(widget.multiSelect) == true) {
-      List valueList =
-          selectedItems.map((e) => e[MiDropdown.valueKey]).toList();
+      List valueList = selectedItems
+          .map((e) => e[MiDropdown.valueKey])
+          .toList();
       var resolvedValue = resolveParam(widget.value);
       if (!listEquals(valueList, resolvedValue as List? ?? [])) {
         setSelectedItem();
@@ -411,8 +467,9 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
               setState(() {
                 selectedItems = newValue.cast<Map>();
               });
-              List valueList =
-                  newValue.map((e) => e[MiDropdown.valueKey]).toList();
+              List valueList = newValue
+                  .map((e) => e[MiDropdown.valueKey])
+                  .toList();
               final rawVal = getRawValue(widget.value);
               cubit?.invokeAction(
                 action: [
@@ -496,11 +553,12 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
   }
 
   DropDownDecoratorProps getDropdownDecoratorProps(
-      double resolvedFontSize,
-      double resolvedBorderRadius,
-      Color resolvedBorderColor,
-      Color resolvedFocusBorderColor,
-      Color? resolvedFillColor) {
+    double resolvedFontSize,
+    double resolvedBorderRadius,
+    Color resolvedBorderColor,
+    Color resolvedFocusBorderColor,
+    Color? resolvedFillColor,
+  ) {
     return DropDownDecoratorProps(
       decoration: InputDecoration(
         helper: resolveParam(widget.helperText) != null
@@ -547,21 +605,18 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
         floatingLabelBehavior: FloatingLabelBehavior.auto,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(resolvedBorderRadius),
-          borderSide: BorderSide(
-            color: resolvedBorderColor,
-            width: 0.5,
-          ),
+          borderSide: BorderSide(color: resolvedBorderColor, width: 0.5),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(resolvedBorderRadius),
-          borderSide: BorderSide(
-            color: resolvedFocusBorderColor,
-          ),
+          borderSide: BorderSide(color: resolvedFocusBorderColor),
         ),
         filled: resolvedFillColor != null,
         fillColor: resolvedFillColor,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(resolvedBorderRadius),
         ),
@@ -573,7 +628,9 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     return PopupProps.menu(
       showSearchBox: resolveParam(widget.searchable) ?? false,
       fit: FlexFit.loose,
-      itemBuilder: getRawValue(widget.prefixWidget) != null ? buildPopupItem : null,
+      itemBuilder: getRawValue(widget.prefixWidget) != null
+          ? buildPopupItem
+          : null,
     );
   }
 
@@ -581,7 +638,9 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     return MultiSelectionPopupProps.menu(
       showSearchBox: resolveParam(widget.searchable) ?? false,
       fit: FlexFit.loose,
-      itemBuilder: getRawValue(widget.prefixWidget) != null ? buildPopupItem : null,
+      itemBuilder: getRawValue(widget.prefixWidget) != null
+          ? buildPopupItem
+          : null,
     );
   }
 
@@ -605,10 +664,11 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
     );
 
     if (getRawValue(widget.prefixWidget) != null && itemIndex != null) {
-      final Map newWidgetArgs = DataUtil.updateWidgetArgs(
-        widgetArgs,
-        ['items', r'${[' + itemIndex.toString() + ']}', r'${' + MiDropdown.fullDataKey + '}'],
-      );
+      final Map newWidgetArgs = DataUtil.updateWidgetArgs(widgetArgs, [
+        'items',
+        r'${[' + itemIndex.toString() + ']}',
+        r'${' + MiDropdown.fullDataKey + '}',
+      ]);
       final Widget? prefix = buildComponent(
         resolveParam(widget.prefixWidget, widgetArgs: newWidgetArgs),
         newWidgetArgs,
@@ -616,13 +676,7 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
       if (prefix != null) {
         label = Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              prefix,
-              const SizedBox(width: 12),
-              label,
-            ],
-          ),
+          child: Row(children: [prefix, const SizedBox(width: 12), label]),
         );
       }
     }
