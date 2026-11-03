@@ -42,8 +42,8 @@ Implemented in `lib/src/core/utils/DataUtil.dart` (`_placeholderPattern = RegExp
 **Path prefixes** (checked before the plain dot-path walk):
 | Prefix | Resolves against |
 |---|---|
-| `global.user.<key>` | `IUserRepository.user[<key>]` |
-| `global.<key>` (not `user`) | `AppBloc.state.globalData[<key>]` |
+| `global.user.<key>[.<sub>…]` | `IUserRepository.user[<key>]`, then dot-path walk (e.g. `global.user.MY_PRIVILEGES.USER.order.accept`) |
+| `global.<key>[.<sub>…]` (not `user`) | `AppBloc.state.globalData[<key>]`, then dot-path walk |
 | `storage.<key>` | `StorageRepository.readSync(key: <key>)` |
 | `root` (alone) | the entire current `data` map |
 | `root.<key>` | `<key>` resolved against the current `data` map (skips widgetArgs scoping below) |

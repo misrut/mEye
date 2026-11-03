@@ -54,6 +54,7 @@ Searchable single or multi-select dropdown with API support and optional prefix 
 - `prefixWidget` — component config rendered as prefix in dropdown items
 - `onChangedAction` — custom action on selection change
 - **Gotcha:** multi-select always inserts "No selection" null option unless isRequired=true; compareFn uses `valueKey` field
+- **Gotcha:** when the resolved static `items` change on rebuild (e.g. a `condition` swaps dropdown configs based on another field), items reload and a single-select `value` no longer in the list is reset to null. `apiForItems` is not re-fetched on rebuild
 
 ## MiRadio
 
