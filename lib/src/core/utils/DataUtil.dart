@@ -74,8 +74,12 @@ class DataUtil {
         if (separatedKeys[1] == 'user') {
           Map user =
               context.read<IUserRepository>().user ?? {};
-          // Nested paths, e.g. ${global.user.MY_PRIVILEGES.USER.order.accept}.
-          return _resolveKey(keys: separatedKeys.sublist(2), data: user);
+          dynamic value = user[separatedKeys[2]];
+          // Nested paths, e.g. ${global.user.MY_PRIVILEGES.ORG.inventory.access}.
+          if (separatedKeys.length > 3) {
+            return _resolveKey(keys: separatedKeys.sublist(3), data: value);
+          }
+          return value;
         } else {
           AppBloc appBloc = context.read<AppBloc>();
           dynamic value = appBloc.state.globalData[separatedKeys[1]];
