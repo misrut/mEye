@@ -261,6 +261,7 @@ class PurchaseOrderingPageLayout extends NestedListPageLayout {
                                 const SizedBox(height: 4),
                                 Row(
                                   children: [
+                                    if (batchCode != 'DEFAULT')
                                     Container(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 6, vertical: 2),

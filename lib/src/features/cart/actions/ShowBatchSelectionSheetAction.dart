@@ -35,13 +35,6 @@ class ShowBatchSelectionSheetAction extends MiAction {
       return null;
     }
 
-    dynamic orgId = resolveValue([
-      "global.user.ORGANIZATION_ID",
-      "global.user.organization_id",
-      "ORGANIZATION_ID",
-      "organization_id",
-    ], map: product);
-
     dynamic merchId = resolveValue([
       "global.user.MERCH_ID",
       "global.user.app_merchant_id",
@@ -49,68 +42,16 @@ class ShowBatchSelectionSheetAction extends MiAction {
       "app_merchant_id",
     ], map: product);
 
-    dynamic userId = resolveValue([
-      "global.user.USER_ID",
-      "global.user.user_id",
-      "USER_ID",
-      "user_id",
-    ], map: product);
-
-    Map? accessInfo;
-    var cachedAccess = cubit.getData(key: "\${INVENTORY_ACCESS}", widgetArgs: rootArgs) ??
-        cubit.getData(key: "\${root.INVENTORY_ACCESS}", widgetArgs: rootArgs);
-
-    if (cachedAccess is Map && cachedAccess['org_role'] != null) {
-      accessInfo = cachedAccess;
-    } else {
-      final resolveAccessAction = {
-        "actionType": "apiCall",
-        "stateKey": "\${INVENTORY_ACCESS}",
-        "innerKey": "\${DATA}",
-        "path": "/gl",
-        "apiWorkflow": "merchant",
-        "apiAction": "resolveInventoryAccess",
-        "data": {
-          "organization_id": orgId,
-          "app_merchant_id": merchId,
-          "app_user_id": userId,
-        }
-      };
-
-      runtimeData = await cubit.resolveAction(
-        action: resolveAccessAction,
-        data: runtimeData,
-        widgetArgs: rootArgs,
-      );
-
-      if (runtimeData['INVENTORY_ACCESS'] is Map) {
-        accessInfo = runtimeData['INVENTORY_ACCESS'] as Map;
-      } else {
-        // ignore: use_build_context_synchronously
-        var val = DataUtil.getValue(
-          key: "\${INVENTORY_ACCESS}",
-          data: runtimeData,
-          extraArgs: rootArgs,
-          context: buildContext,
-        );
-        if (val is Map) accessInfo = val;
-      }
-    }
-
     final fetchAction = {
       "actionType": "apiCall",
       "stateKey": "\${BATCH_LIST_RESP}",
       "innerKey": "\${DATA.ITEMS}",
       "path": "/gl",
-      "apiWorkflow": "inventory",
-      "apiAction": "getBatchesByMenuItem",
+      "apiWorkflow": "order",
+      "apiAction": "getSaleBatches",
       "data": {
         "menu_item_id": itemId,
-        "organization_id": orgId,
-        "app_merchant_id": merchId,
-        if (accessInfo != null) "org_role": accessInfo['org_role'],
-        if (accessInfo != null) "merchant_inventory_role": accessInfo['merchant_inventory_role'],
-        if (accessInfo != null) "merchant_inventory_enabled": accessInfo['merchant_inventory_enabled'],
+        "MERCH_ID": merchId,
       }
     };
 

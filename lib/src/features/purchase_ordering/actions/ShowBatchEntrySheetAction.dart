@@ -60,6 +60,12 @@ class ShowBatchEntrySheetAction extends MiAction {
         product['expiry'];
 
     final String? oldKey = existingCartLineKey;
+    // Batches off (setting inventory.track_batches): no batch code / expiry; stock lands on the item's DEFAULT batch.
+    final bool showBatchFields = cubit.getData(
+          key: "\${global.user.MY_PRIVILEGES.SETTINGS.inventory.track_batches}",
+          widgetArgs: {},
+        ) ==
+        true;
 
     WoltModalSheet.show(
       context: cubit.context,
@@ -76,6 +82,7 @@ class ShowBatchEntrySheetAction extends MiAction {
             initialQuantity: prefillQty,
             initialExpiryDate: prefillExpiry,
             oldCartLineKey: oldKey,
+            showBatchFields: showBatchFields,
             onConfirmSelection: (String batchCode, int quantity, String? expiryDate) async {
               String cartLineKey = '${itemId}_b_${batchCode.replaceAll(' ', '_')}';
 

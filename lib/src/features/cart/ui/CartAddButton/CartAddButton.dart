@@ -124,6 +124,10 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
   }
 
   void onIncrementTap(Map product) {
+    // Sold-out items stay listed but cannot be added (the server also rejects them).
+    if (product['SOLD_OUT'] == true) {
+      return;
+    }
     if (product['HAS_OPTIONS'] == true) {
       Map showOptionsAction = {
         "actionType": "cartAction",
@@ -286,7 +290,7 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
               ),
               const SizedBox(width: 2),
               Text(
-                'Out of stock',
+                'Unavailable',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
@@ -296,6 +300,35 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
               const Spacer(),
             ],
           ),
+        ),
+      );
+    }
+    final bool soldOut = product['SOLD_OUT'] == true;
+    if (soldOut && quantity <= 0) {
+      return Container(
+        height: 38,
+        width: 128,
+        decoration: BoxDecoration(
+          color: resolveColor('white'),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.grey),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Spacer(),
+            Icon(Icons.remove_shopping_cart_outlined, size: 18, color: Colors.grey),
+            const SizedBox(width: 4),
+            const Text(
+              'Sold out',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey,
+              ),
+            ),
+            const Spacer(),
+          ],
         ),
       );
     }
@@ -384,7 +417,7 @@ class CartAddButton extends MiStatelessWidgetDeprecated {
                         ),
                       ),
                 const SizedBox(width: 8),
-                !active
+                (!active || soldOut)
                     ? const SizedBox.shrink()
                     : InkWell(
                         onTap: () {
