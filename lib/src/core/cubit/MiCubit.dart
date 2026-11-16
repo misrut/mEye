@@ -20,6 +20,7 @@ import 'package:meye/src/core/actions/MathAction.dart';
 import 'package:meye/src/core/actions/NavigationAction.dart';
 import 'package:meye/src/core/actions/OpenDrawerAction.dart';
 import 'package:meye/src/core/actions/OpenUrlInWebAction.dart';
+import 'package:meye/src/core/actions/CallJsFunctionAction.dart';
 import 'package:meye/src/core/actions/OpenWebViewAction.dart';
 import 'package:meye/src/core/actions/OpenPdfAction.dart';
 import 'package:meye/src/core/actions/PrintAction.dart';
@@ -188,6 +189,7 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     MarkAsDeliveredAction.actionType: MarkAsDeliveredAction(),
     UpdateDataInStorageAction.actionType: UpdateDataInStorageAction(),
     OpenWebViewAction.actionType: OpenWebViewAction(),
+    CallJsFunctionAction.actionType: CallJsFunctionAction(),
     OpenPdfAction.actionType: OpenPdfAction(),
     SignInAction.actionType: SignInAction(),
     ListManipulatorAction.actionType: ListManipulatorAction(),

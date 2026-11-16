@@ -40,6 +40,9 @@ class _MiWebViewWidgetState extends State<MiWebViewWidget> {
     allowsInlineMediaPlayback: true,
     iframeAllow: "camera; microphone",
     iframeAllowFullscreen: true,
+    // Web only: send our origin as Referer to payment gateways (PhonePe
+    // blocks checkout when the redirect origin can't be detected).
+    iframeReferrerPolicy: ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
   );
 
   PullToRefreshController? pullToRefreshController;
