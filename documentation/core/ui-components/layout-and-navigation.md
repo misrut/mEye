@@ -102,6 +102,10 @@ Vertical layout that switches between Column (single-column config) and DynamicH
 - Children map entries can have `flexible: true`, `expanded: true` (wraps in Flexible/Expanded)
 - Applies constraints via `applyConstraint()` to ensure items fit column width evenly
 - **Gotcha:** last child gets 0 padding (no trailing spacing); flexible/expanded flex defaults to 1
+- **Known issue (crash):** `applyPadding()` wraps every child in a `Padding` *after* `resolveChildren()` has already wrapped `flexible`/`expanded` children in `Flexible`/`Expanded`. In the single-column path this produces `Column > Padding > Expanded`, which throws `Incorrect use of ParentDataWidget` ("Expanded(flex: 1) wants to apply ParentData of type FlexParentData ... BoxParentData") at runtime. Flexible/Expanded only work directly inside a `Row` or `Column`, and in a `Column` they add nothing for a full-width child.
+  - **Config rule:** never set `"expanded": true` or `"flexible": true` on a child of a `"column"` component. Use it only on children of a `"row"`.
+  - **Framework fix (not yet applied):** in `MiColumn.applyPadding`, skip the outer `Padding` for `Flexible`/`Expanded` children and push the bottom padding inside them instead (`Expanded(child: Padding(...))`).
+  - **Seen in:** `merchant-app/lib/app_config/routes/manage-orders/page.json` ("En Route" status branch). Fixed by removing `"expanded": true` from that button, in both `merchant-app` and `merchant-app-web`.
 
 ## MiRow
 

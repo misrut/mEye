@@ -209,6 +209,7 @@ Stateful modal for product variants and add-ons selection; builds qty-adjusted c
 - Loads `OPTION_GROUPS` and `COMBINATIONS` (parses OptionIds from JSON-encoded strings if needed)
 - Renders option groups; tracks selections in Map<groupId, List<optionId>>
 - Qty spinner; apply / cancel buttons trigger `onIncrementSelection` or `onDecrementLine` callbacks
+- **Gotcha:** the confirm button pops the sheet BEFORE awaiting `onIncrementSelection`. For items with both options and batches the callback opens `BatchSelectionSheet`; popping afterwards would close that new sheet before it builds (so `getSaleBatches` is never called) and the item would silently not be added.
 - **Registration:** none; shown via `WoltModalSheet` from `ShowOptionsSheetAction`
 
 ### BatchSelectionSheet
