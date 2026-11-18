@@ -532,7 +532,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: EdgeInsets.only(bottom: section['titleSpacing'] ?? 8),
+          padding: EdgeInsets.only(bottom: (section['titleSpacing'] as num?)?.toDouble() ?? 8),
           child: MiText.internal(
             cubit: cubit,
             widgetArgs: widgetArgs,

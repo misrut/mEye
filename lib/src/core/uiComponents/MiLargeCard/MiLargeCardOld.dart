@@ -279,7 +279,7 @@ class MiLargeCardOld extends MiStatefulWidgetOld {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: EdgeInsets.only(bottom: section['titleSpacing'] ?? 8),
+          padding: EdgeInsets.only(bottom: (section['titleSpacing'] as num?)?.toDouble() ?? 8),
           child: MiText.internal(
             cubit: cubit,
             widgetArgs: widgetArgs,
@@ -691,7 +691,7 @@ class MiLargeCardOld extends MiStatefulWidgetOld {
       mainAxisSize: pw.MainAxisSize.min,
       children: [
         pw.Padding(
-          padding: pw.EdgeInsets.only(bottom: section['titleSpacing'] ?? 8),
+          padding: pw.EdgeInsets.only(bottom: (section['titleSpacing'] as num?)?.toDouble() ?? 8),
           child: pw.Text(
             resolve(section['title'], widgetArgs: widgetArgs) ?? '',
             style: pw.TextStyle(
