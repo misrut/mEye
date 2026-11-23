@@ -349,7 +349,8 @@ class _MiDropdownState extends MiWidgetState<MiDropdown> {
         Colors.black;
     Color? resolvedFillColor = resolveParam(widget.fillColor);
 
-    if (getRawValue(widget.items) is Map) {
+    // Read the raw config without getRawValue: it casts to List, which throws for a "${...}" binding in debug builds.
+    if (widget.componentConfig.config?[widget.items.key] is Map) {
       refreshItems();
     }
     if (resolveParam(widget.multiSelect) == true) {
