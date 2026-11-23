@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 
@@ -204,11 +205,22 @@ class MiDrawer extends MiStatelessWidget {
     if (GoRouterState.of(context).matchedLocation == resolvedTile['routeUrl']) {
       highlight = true;
     }
+    final bool isLocked = resolve(resolvedTile['locked']) == true;
+    final lockedAction = resolve(resolvedTile['lockedAction']);
     return resolvedTile.isNotEmpty
         ? InkWell(
             onTap: () {
               if (!isPermanent) {
                 Scaffold.of(context).closeDrawer();
+              }
+              if (isLocked) {
+                if (lockedAction != null) {
+                  cubit?.invokeAction(
+                    action: lockedAction,
+                    widgetArgs: widgetArgs,
+                  );
+                }
+                return;
               }
               GoRouter.of(context).go(resolvedTile['routeUrl']);
             },
@@ -224,7 +236,9 @@ class MiDrawer extends MiStatelessWidget {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   height: 52,
-                  child: Row(
+                  child: MiLockedOverlay.fadeIfLocked(
+                    locked: isLocked,
+                    child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -253,7 +267,14 @@ class MiDrawer extends MiStatelessWidget {
                           ),
                         ),
                       ),
+                      if (isLocked) ...[
+                        const Spacer(),
+                        MiLockedOverlay.rowIcon(
+                          color: resolveColor('onSurface'),
+                        ),
+                      ],
                     ],
+                  ),
                   ),
                 ),
               ),

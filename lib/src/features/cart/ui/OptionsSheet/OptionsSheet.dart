@@ -584,18 +584,19 @@ class _OptionsSheetState extends MiWidgetState<OptionsSheet> {
             child: ElevatedButton(
               onPressed: canConfirm
                   ? () async {
-                      await widget.onIncrementSelection(
-                        _payload(
-                          computedPrice: computedPrice,
-                          variantPrice: variantPrice,
-                          addonsTotal: addonsTotal,
-                          matchedCombination: matchedCombination,
-                          quantity: _selectedQty,
-                        ),
+                      final selection = _payload(
+                        computedPrice: computedPrice,
+                        variantPrice: variantPrice,
+                        addonsTotal: addonsTotal,
+                        matchedCombination: matchedCombination,
+                        quantity: _selectedQty,
                       );
-                      if (context.mounted) {
-                        Navigator.of(context).pop();
-                      }
+                      // Close this sheet BEFORE running the callback. For items that have both
+                      // options and batches the callback opens the batch-selection sheet; popping
+                      // afterwards would close that new sheet (before it builds, so getSaleBatches
+                      // is never called) instead of this one.
+                      Navigator.of(context).pop();
+                      await widget.onIncrementSelection(selection);
                     }
                   : null,
               style: ElevatedButton.styleFrom(

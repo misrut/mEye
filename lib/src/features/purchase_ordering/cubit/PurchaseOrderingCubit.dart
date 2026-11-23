@@ -208,14 +208,9 @@ class PurchaseOrderingCubit<T extends MiState> extends MiCubit<T> {
       "SUBTOTAL": subtotal,
       "TOTAL_VALUE": subtotal,
       "ITEMS": formattedItems,
-      "org_role": getData(key: "\${INVENTORY_ACCESS.org_role}", widgetArgs: null),
-      "merchant_inventory_role": getData(key: "\${INVENTORY_ACCESS.merchant_inventory_role}", widgetArgs: null),
-      "merchant_inventory_enabled": getData(key: "\${INVENTORY_ACCESS.merchant_inventory_enabled}", widgetArgs: null),
     };
 
     updateData(key: "\${ORDER_BASE_DATA}", value: orderBaseData, widgetArgs: null);
-
-    final dynamic inventoryAccess = getData(key: "\${INVENTORY_ACCESS}", widgetArgs: null);
 
     await resolveAction(
       action: {
@@ -224,7 +219,6 @@ class PurchaseOrderingCubit<T extends MiState> extends MiCubit<T> {
         "pageUrl": "/purchase-ordering-confirm-order",
         "pageArgs": {
           "ORDER_BASE_DATA": orderBaseData,
-          "INVENTORY_ACCESS": inventoryAccess,
         },
       },
       data: state.data,

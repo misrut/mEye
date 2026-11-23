@@ -42,8 +42,8 @@ Implemented in `lib/src/core/utils/DataUtil.dart` (`_placeholderPattern = RegExp
 **Path prefixes** (checked before the plain dot-path walk):
 | Prefix | Resolves against |
 |---|---|
-| `global.user.<key>` | `IUserRepository.user[<key>]` |
-| `global.<key>` (not `user`) | `AppBloc.state.globalData[<key>]` |
+| `global.user.<key>` (+ optional `.<a>.<b>…`) | `IUserRepository.user[<key>]`, then the rest of the path (e.g. `global.user.MY_PRIVILEGES.ORG.inventory.access`); a missing leaf is `null` |
+| `global.<key>` (not `user`) (+ optional `.<a>.<b>…`) | `AppBloc.state.globalData[<key>]`, then the rest of the path |
 | `storage.<key>` | `StorageRepository.readSync(key: <key>)` |
 | `root` (alone) | the entire current `data` map |
 | `root.<key>` | `<key>` resolved against the current `data` map (skips widgetArgs scoping below) |
@@ -81,6 +81,45 @@ falling back to `conditionMap['default']`.
 A condition map can appear anywhere a value is expected — inside `action` (see below), inside a
 component's config value, wherever `resolve(..., deep: true)` or `MiCubit.resolveAction` walks the
 tree.
+
+## Locked components
+
+Cards (`smallCard`, `largeCard`, `groupCard`) and drawer/sidebar tiles accept two optional keys so a
+feature can be shown as locked instead of hidden ("lock, don't hide"):
+
+- `locked` — `true`/`false`, or a condition map (same grammar as above). When it resolves to true the
+  component is faded, all its taps are blocked, and a lock icon is shown (top-right corner on cards,
+  right end of the row on tiles).
+- `lockedAction` — any action (string, map or list). It runs when the user taps the locked component
+  instead of the normal action or navigation. Drawer/sidebar tiles still close the drawer first. With no
+  `lockedAction`, taps on a locked card do nothing.
+
+When `locked` is absent or false the component renders exactly as before. mEye has no default message;
+the host app supplies it through `lockedAction`:
+
+```json
+{
+  "component": "smallCard",
+  "line1": "Inventory",
+  "locked": {
+    "condition": ["notEqualsTo", "${global.access.ORG.inventory.access}", true],
+    "true": true,
+    "false": false
+  },
+  "lockedAction": {
+    "actionType": "showPopup",
+    "popup": {
+      "title": "Locked",
+      "bodyText": "Upgrade your plan to use inventory.",
+      "required": true,
+      "saveButtonLabel": "OK",
+      "saveButtonAction": { "actionType": "hidePopup" }
+    }
+  }
+}
+```
+
+`required: true` stops MiPopup from adding its automatic Cancel button, so the popup has one OK button.
 
 ## Actions: sequences, named actions, and dispatch priority
 

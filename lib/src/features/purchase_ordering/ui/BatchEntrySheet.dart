@@ -9,6 +9,8 @@ class BatchEntrySheet extends MiStatefulWidget {
   final int? initialQuantity;
   final String? initialExpiryDate;
   final String? oldCartLineKey;
+  /// False when the merchant does not track batches: no batch code or expiry is asked, the stock goes to the item's one running count.
+  final bool showBatchFields;
   final Future<void> Function(String batchCode, int quantity, String? expiryDate)
       onConfirmSelection;
 
@@ -20,6 +22,7 @@ class BatchEntrySheet extends MiStatefulWidget {
     this.initialQuantity,
     this.initialExpiryDate,
     this.oldCartLineKey,
+    this.showBatchFields = true,
     required this.onConfirmSelection,
   });
 
@@ -313,7 +316,9 @@ class _BatchEntrySheetState extends MiWidgetState<BatchEntrySheet> {
 
   Widget _buildSubmitButton() {
     final bool canSubmit =
-        _batchCodeController.text.trim().isNotEmpty && _quantity > 0 && !_isSubmitting;
+        (!widget.showBatchFields || _batchCodeController.text.trim().isNotEmpty) &&
+            _quantity > 0 &&
+            !_isSubmitting;
     final primary = resolveColor('primary') ?? Theme.of(context).primaryColor;
 
     return SizedBox(
@@ -324,9 +329,11 @@ class _BatchEntrySheetState extends MiWidgetState<BatchEntrySheet> {
             ? () async {
                 setState(() => _isSubmitting = true);
                 try {
-                  final String batchCode = _batchCodeController.text.trim();
-                  final String? expiryStr =
-                      _selectedExpiry?.toIso8601String().substring(0, 10);
+                  final String batchCode =
+                      widget.showBatchFields ? _batchCodeController.text.trim() : 'DEFAULT';
+                  final String? expiryStr = widget.showBatchFields
+                      ? _selectedExpiry?.toIso8601String().substring(0, 10)
+                      : null;
                   await widget.onConfirmSelection(batchCode, _quantity, expiryStr);
                   if (mounted) {
                     Navigator.of(context).pop();
@@ -352,7 +359,9 @@ class _BatchEntrySheetState extends MiWidgetState<BatchEntrySheet> {
                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
               )
             : Text(
-                widget.oldCartLineKey != null ? 'Update Batch' : 'Add Batch to Bill',
+                widget.showBatchFields
+                    ? (widget.oldCartLineKey != null ? 'Update Batch' : 'Add Batch to Bill')
+                    : (widget.oldCartLineKey != null ? 'Update' : 'Add to Bill'),
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
       ),
@@ -388,9 +397,11 @@ class _BatchEntrySheetState extends MiWidgetState<BatchEntrySheet> {
             const Divider(height: 28),
             _buildQtyField(),
             const SizedBox(height: 16),
-            _buildBatchCodeField(),
-            const SizedBox(height: 16),
-            _buildExpiryField(),
+            if (widget.showBatchFields) ...[
+              _buildBatchCodeField(),
+              const SizedBox(height: 16),
+              _buildExpiryField(),
+            ],
             const SizedBox(height: 24),
             _buildSubmitButton(),
           ],

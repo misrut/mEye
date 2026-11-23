@@ -7,6 +7,7 @@ import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
 
 class MiSmallCard extends MiStatelessWidget {
   final Param<dynamic, dynamic> line1 = const Param('line1');
@@ -18,6 +19,8 @@ class MiSmallCard extends MiStatelessWidget {
   final Param<Widget, Map> button2 =
       const Param('button2', requiresBuild: true);
   final Param<dynamic, dynamic> action = const Param('actionName');
+  final Param<dynamic, dynamic> locked = const Param('locked');
+  final Param<dynamic, dynamic> lockedAction = const Param('lockedAction');
   final Param<dynamic, dynamic> image = const Param('image');
   final Param<double, num> borderRadius =
       const Param('borderRadius', helper: DoubleHelper.get);
@@ -179,7 +182,7 @@ class MiSmallCard extends MiStatelessWidget {
         // if (resolvedBorderColor != null && resolvedBorderWidth == 0) {
         //   resolvedBorderWidth = 1;
         // }
-        return LayoutBuilder(
+        final card = LayoutBuilder(
           builder: (context, constraints) {
             var resolvedAction = resolveParam(action);
             return GestureDetector(
@@ -312,6 +315,20 @@ class MiSmallCard extends MiStatelessWidget {
               ),
             );
           },
+        );
+        if (resolveParam(locked) != true) return card;
+        final resolvedLockedAction = resolveParam(lockedAction);
+        return MiLockedOverlay.card(
+          child: card,
+          onLockedTap: resolvedLockedAction == null
+              ? null
+              : () {
+                  cubit?.invokeAction(
+                    action: resolvedLockedAction,
+                    widgetArgs: widgetArgs,
+                  );
+                },
+          iconColor: resolveColor('onSurface'),
         );
       },
     );

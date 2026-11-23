@@ -98,6 +98,7 @@ Group of items under a title with optional buttons and searchable list.
 
 **JSON key:** `"component": "groupCard"`
 
+- `locked`, `lockedAction` — lock-don't-hide option; see [Locked components](../../json-authoring-guide.md#locked-components)
 - `listKey` (String) — state key for list items
 - `title`, `titleColor`, `titleSize`, `titleStyle`, `titleWeight`, `titleCasing` — header styling
 - `buttons` (List) — right-aligned action buttons
@@ -134,6 +135,7 @@ Stateful card with multi-section layout, collapsible content, and header row.
 - `highlightLine1`, `highlightLine2` — bold/secondary header lines
 - `sections` (List) — nested section configs (same types as MiCollapsibleCard)
 - `borderRadius` (default 16), `borderWidth`, `borderColor` (default "neutral90") — styling
+- `locked`, `lockedAction` — lock-don't-hide option; a locked card's tap runs `lockedAction` instead of collapsing; see [Locked components](../../json-authoring-guide.md#locked-components)
 - `collapsible` — toggle collapse state on tap; overrides action
 - `reverseCollapsible` — start expanded instead of collapsed
 - `showCollapsibleText` — display "Show/Hide Summary" label and arrow
@@ -156,6 +158,7 @@ Compact card with up to 4 text lines, optional leading image, and up to 2 action
 - `button1`, `button2` — action buttons (bottom-right, stacked)
 - `leadingButton` — alternative to image; shown if image absent
 - `action` (dynamic) — JSON action on card tap
+- `locked`, `lockedAction` — when `locked` is true the card is faded, taps are blocked, a lock icon shows at the top-right, and a tap runs `lockedAction`; see [Locked components](../../json-authoring-guide.md#locked-components)
 - `borderRadius` (default 16), `borderWidth`, `borderColor` — styling
 - Text defaults: line1 16pt bold, line2 15pt normal, line3 14pt light, line4 15pt medium
 - **Gotcha:** Image replaces leadingButton; lines wrap via MiRow with flexible children

@@ -688,6 +688,27 @@ class _OrderSummaryCardBodyState extends MiWidgetState<OrderSummaryCardBody> {
                           ),
                         ],
                       ),
+                if ((cartSummary['LOYALTY_DISCOUNT_AMOUNT'] ?? 0) != 0)
+                  Row(
+                    children: [
+                      MiText.internal(
+                        cubit: widget.cubit!,
+                        widgetArgs: widget.widgetArgs,
+                        text: 'Loyalty Points',
+                        style: 'bodyMedium',
+                        color: showFullDetails ? 't1' : 't4',
+                      ),
+                      const Spacer(),
+                      Text(
+                        '- ₹ ${cartSummary['LOYALTY_DISCOUNT_AMOUNT']}',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w400,
+                          color: resolveColor(showFullDetails ? 't1' : 't4'),
+                        ),
+                      ),
+                    ],
+                  ),
                 showFullDetails
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -19,6 +19,8 @@ import 'package:meye/src/core/utils/DataUtil.dart';
 ///             default snackbar will be shown with error message
 
 class ApiCallAction extends MiAction {
+  static bool _refreshingCart = false;
+
   static const String actionType = 'apiCall';
 
   const ApiCallAction();
@@ -141,6 +143,23 @@ class ApiCallAction extends MiAction {
           widgetArgs: widgetArgs,
         );
         return;
+      }
+    }
+    // Cart items went out of stock after they were added: re-run the cart review so the lines
+    // are re-flagged (SOLD_OUT), then fall through to the generic snackbar. The guard stops a
+    // review that itself fails with this code from looping.
+    if (response[statusCodeKey] == "MIS-ERR-ITEMS-UNAVAILABLE" &&
+        !_refreshingCart) {
+      _refreshingCart = true;
+      try {
+        await cubit.invokeAction(
+          action: {"actionType": "cartAction", "actionName": "review"},
+          widgetArgs: widgetArgs,
+        );
+      } catch (_) {
+        // the snackbar below is still shown
+      } finally {
+        _refreshingCart = false;
       }
     }
     // show snackbar

@@ -4,6 +4,7 @@ import 'package:meye/src/core/helpers/DoubleHelper.dart';
 import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
@@ -13,6 +14,8 @@ class MiLargeCard extends MiStatefulWidget {
   final Param<String, String> highlightLine2 = const Param('highlightLine2');
   final Param<List, List> sections = const Param('sections');
   final Param<dynamic, dynamic> action = const Param('action');
+  final Param<dynamic, dynamic> locked = const Param('locked');
+  final Param<dynamic, dynamic> lockedAction = const Param('lockedAction');
   final Param<double, num> borderRadius = const Param(
     'borderRadius',
     defaultValue: 16,
@@ -94,7 +97,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
     if (resolvedBorderColor == null && resolvedBorderWidth > 0) {
       resolvedBorderColor = resolveColor('primary');
     }
-    return LayoutBuilder(
+    final card = LayoutBuilder(
       builder: (context, constraints) {
         return GestureDetector(
           onTap: isCollapsible
@@ -224,6 +227,20 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
           ),
         );
       },
+    );
+    if (resolveParam(widget.locked) != true) return card;
+    final resolvedLockedAction = resolveParam(widget.lockedAction);
+    return MiLockedOverlay.card(
+      child: card,
+      onLockedTap: resolvedLockedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolvedLockedAction,
+                widgetArgs: widgetArgs,
+              );
+            },
+      iconColor: resolveColor('onSurface'),
     );
   }
 
@@ -515,7 +532,7 @@ class _MiLargeCardState extends MiWidgetState<MiLargeCard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: EdgeInsets.only(bottom: section['titleSpacing'] ?? 8),
+          padding: EdgeInsets.only(bottom: (section['titleSpacing'] as num?)?.toDouble() ?? 8),
           child: MiText.internal(
             cubit: cubit,
             widgetArgs: widgetArgs,

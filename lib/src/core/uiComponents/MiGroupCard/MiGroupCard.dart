@@ -7,6 +7,7 @@ import 'package:meye/src/core/helpers/TextHelper.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiListView/MiListView.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
 import 'package:meye/src/core/uiComponents/MiRow/MiRow.dart';
 import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
@@ -33,6 +34,8 @@ class MiGroupCard extends MiStatelessWidget {
     defaultValue: 800,
   );
   final Param<String, String> titleCasing = const Param('titleCasing');
+  final Param<dynamic, dynamic> locked = const Param('locked');
+  final Param<dynamic, dynamic> lockedAction = const Param('lockedAction');
   // Step 1.3: Add static componentName and its getter.
   static const String componentName = 'groupCard';
 
@@ -103,7 +106,7 @@ class MiGroupCard extends MiStatelessWidget {
     //   return const SizedBox.shrink();
     // }
 
-    return Column(
+    final content = Column(
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 8),
@@ -152,6 +155,20 @@ class MiGroupCard extends MiStatelessWidget {
           componentConfig: componentConfig,
         )
       ],
+    );
+    if (resolveParam(locked) != true) return content;
+    final resolvedLockedAction = resolveParam(lockedAction);
+    return MiLockedOverlay.card(
+      child: content,
+      onLockedTap: resolvedLockedAction == null
+          ? null
+          : () {
+              cubit?.invokeAction(
+                action: resolvedLockedAction,
+                widgetArgs: widgetArgs,
+              );
+            },
+      iconColor: resolveColor('onSurface'),
     );
   }
 }
