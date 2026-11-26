@@ -2,13 +2,15 @@ import 'dart:convert'; // For Base64 decoding
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform, kDebugMode, debugPrint;
+    show defaultTargetPlatform, TargetPlatform, kDebugMode, kIsWeb, debugPrint;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/utils/NetworkImageUtil.dart';
+import 'package:meye/src/core/utils/PdfFileName.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ShareAction extends MiAction {
@@ -42,7 +44,19 @@ class ShareAction extends MiAction {
             ? Rect.fromLTWH(0, 0, size.width, size.height)
             : null;
 
-    if (pdf != null) {
+    if (pdf != null && kIsWeb) {
+      // L3 (DevPlans/shipping-labels/senior-review-before-go-live.md): the mobile path below writes a temp file with
+      // dart:io and getTemporaryDirectory, which do not exist in a browser, so "share PDF" did nothing on web.
+      // On web the browser downloads the PDF instead (printing's sharePdf does that on web).
+      try {
+        await Printing.sharePdf(
+            bytes: base64.decode(pdf), filename: PdfFileName.of(pdfName));
+      } catch (e) {
+        if (kDebugMode) {
+          debugPrint('ShareAction: error downloading PDF on web: $e');
+        }
+      }
+    } else if (pdf != null) {
       try {
         List<int> pdfBytes = base64.decode(pdf);
         final directory = await getTemporaryDirectory();
