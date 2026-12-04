@@ -221,6 +221,8 @@ Upload images/videos with optional editing, compression, tagging, and local prev
 - `label`, `description` — text shown in upload button area
 - `imageTaggingKey`, `imageTaggingLabel`, `imageTaggingTextFieldLabel` — optional tag modal config
 - `localPreview` — boolean (param defined, behavior unclear)
+- `skipEditor` — boolean (default false); when true, picked images go straight to upload without opening ProImageEditor (use for bulk uploads)
+- Previews re-sync when the bound `imagePath` value is changed from outside (e.g. by updateData/listManipulator), except while an upload is in progress
 - ProImageEditor opens for image formats, detected from the file name (browser paths are blob URLs). Edited images are JPEGs, held in memory on web and saved to temporary files on native platforms.
 - Web and Android/iOS/macOS attempt WebP compression at quality 65 with resize settings `minWidth: 500` and `minHeight: 800`. Web compresses bytes in memory and keeps the original if the result is not smaller, WebP encoding is unsupported, or compression fails. Native platforms use file-based compression; Windows/Linux, videos, and non-image documents skip it.
 - Gallery selection explicitly loads bytes on web for `file_picker`'s `xFiles` conversion; native selection uses file paths. Cancelling the picker leaves the current images unchanged.
