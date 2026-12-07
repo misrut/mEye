@@ -65,13 +65,25 @@ class ConditionalsUtil {
       'smallerThan' => ((params[0] ?? 0) < (params[1] ?? 0)),
       'greaterThan' => ((params[0] ?? 0) > (params[1] ?? 0)),
       'in' => (params[1] as List?)?.contains(params[0]) ?? false,
-      'isEmpty' => (params[0] as List?)?.isEmpty ?? true,
-      'isNotEmpty' => (params[0] as List?)?.isNotEmpty ?? false,
+      'isEmpty' => _isEmpty(params[0]),
+      'isNotEmpty' => !_isEmpty(params[0]),
       'isNull' => params[0] == null,
       'isNotNull' => params[0] != null,
       'platform' => _handlePlatformCondition(params[0]),
       _ => throw MiException(errorCode: ''),
     };
+  }
+
+  /// L4 (DevPlans/shipping-labels/senior-review-before-go-live.md): `isEmpty` / `isNotEmpty` used to cast the value to a
+  /// List, so a String or Map threw a TypeError that MiCubit swallowed: the condition silently failed and the button
+  /// "did nothing". Lists and null behave exactly as before (null is empty). A String is empty when it is blank
+  /// (only whitespace); a Map or other Iterable when it has no entries. Any other value (number, bool) is not empty.
+  static bool _isEmpty(dynamic value) {
+    if (value == null) return true;
+    if (value is String) return value.trim().isEmpty;
+    if (value is Iterable) return value.isEmpty;
+    if (value is Map) return value.isEmpty;
+    return false;
   }
 
   static dynamic _handlePlatformCondition(dynamic param) {
