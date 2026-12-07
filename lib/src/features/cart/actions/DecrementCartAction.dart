@@ -1,5 +1,6 @@
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
+import 'package:meye/src/features/cart/actions/IncrementCartAction.dart';
 import 'package:meye/src/features/cart/utils/CartUtil.dart';
 
 class DecrementCartAction extends MiAction {
@@ -75,15 +76,11 @@ class DecrementCartAction extends MiAction {
         widgetArgs: widgetArgs,
       );
     }
-    Map updatedProduct = {};
-    product.forEach((key, value) {
-      if (productKeyMapping[key] != null) {
-        updatedProduct[productKeyMapping[key]] = value;
-      }
-    });
-    if (updatedProduct.isEmpty && product.containsKey(productIdKey)) {
-      updatedProduct = product;
-    }
+    Map updatedProduct = IncrementCartAction.toCartLine(
+      product,
+      productKeyMapping,
+      productIdKey,
+    );
     final existingLine = productCartMap[updatedProduct[productIdKey]];
     if (existingLine == null) {
       return data;

@@ -72,7 +72,7 @@ Add one unit of a product to cart, applying options and batch ID if present.
 
 **actionType key:** `"cartAction_increment"`
 
-- `product` — product map from menu data
+- `product` — product map from menu data, or an existing cart line (has `productIdKey`; copied as is, see `toCartLine`). Without an item id no line is added
 - `cartLineKey` — optional composite key for options (if not set, uses `productIdKey`)
 - `${cart.productKeyMapping}` — menu→cart field mapping (e.g., ITEM_PRICE → CUST_ORDER_DETAIL_ITEM_PRICE)
 - `${cart.productIdKey}`, `${cart.productQuantityKey}` — cart field names

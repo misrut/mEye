@@ -23,6 +23,22 @@ class IncrementCartAction extends MiAction {
     }
   }
 
+  /// Returns [product] in cart-line shape. A product that already has [productIdKey]
+  /// is an existing cart line (e.g. from the manage-items sheet or a restored order)
+  /// and is copied as is; a menu product is translated through [productKeyMapping].
+  static Map toCartLine(Map product, Map productKeyMapping, String productIdKey) {
+    if (product[productIdKey] != null) {
+      return Map.from(product);
+    }
+    Map line = {};
+    product.forEach((key, value) {
+      if (productKeyMapping[key] != null) {
+        line[productKeyMapping[key]] = value;
+      }
+    });
+    return line;
+  }
+
   @override
   Future<Map> execute(
     MiCubit cubit,
@@ -65,15 +81,7 @@ class IncrementCartAction extends MiAction {
       return data;
     }
     if (cartLineKey != null && cartLineKey.isNotEmpty) {
-      Map updatedProduct = {};
-      product.forEach((key, value) {
-        if (productKeyMapping[key] != null) {
-          updatedProduct[productKeyMapping[key]] = value;
-        }
-      });
-      if (updatedProduct.isEmpty && product.containsKey(productIdKey)) {
-        updatedProduct = Map.from(product);
-      }
+      Map updatedProduct = toCartLine(product, productKeyMapping, productIdKey);
       if (updatedProduct['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] == null &&
           product['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] != null) {
         updatedProduct['CUST_ORDER_DETAIL_SELECTED_OPTIONS'] =
@@ -109,12 +117,11 @@ class IncrementCartAction extends MiAction {
         widgetArgs: widgetArgs,
       );
     }
-    Map updatedProduct = {};
-    product.forEach((key, value) {
-      if (productKeyMapping[key] != null) {
-        updatedProduct[productKeyMapping[key]] = value;
-      }
-    });
+    Map updatedProduct = toCartLine(product, productKeyMapping, productIdKey);
+    // Without an item id the line would be saved as a nameless "null" item.
+    if (updatedProduct[productIdKey] == null) {
+      return data;
+    }
     final dynamic batchIdVal = product['BATCH_ID'] ?? product['CUST_ORDER_DETAIL_BATCH_ID'];
     if (batchIdVal != null) {
       updatedProduct['CUST_ORDER_DETAIL_BATCH_ID'] = batchIdVal;
