@@ -6,7 +6,12 @@ import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheet.dart';
 
 class MiDefaultBottomSheet extends IMiBottomSheet {
+  /// When true the sheet content is wrapped in a [Form] (cubit.formKeySheet), so `validateForm` with
+  /// `"target": "sheet"` runs the fields' validation (isRequired, validationRegex) inside the sheet.
+  final bool form;
+
   const MiDefaultBottomSheet({
+    this.form = false,
     super.key,
     required super.cubit,
     required super.widgetArgs,
@@ -20,6 +25,7 @@ class MiDefaultBottomSheet extends IMiBottomSheet {
   });
 
   MiDefaultBottomSheet.internal({
+    this.form = false,
     super.key,
     super.cubit,
     super.widgetArgs,
@@ -42,7 +48,10 @@ class MiDefaultBottomSheet extends IMiBottomSheet {
 
   @override
   Widget buildWidget(BuildContext context) {
-    return cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ??
-        const SizedBox.shrink();
+    final Widget content =
+        cubit?.miFactory.build(childComponent?.value, cubit!, widgetArgs) ??
+            const SizedBox.shrink();
+    if (!form) return content;
+    return Form(key: cubit?.formKeySheet, child: content);
   }
 }

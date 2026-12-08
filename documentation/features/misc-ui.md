@@ -40,6 +40,7 @@ Basic bottom sheet wrapper for simple child content.
 **componentName key:** `"defaultBottomSheet"`, **typeValue:** `"defaultBottomSheet"`
 
 - `childComponent` — nested widget map to render inside sheet
+- `form` — `true` wraps the content in a `Form` (`cubit.formKeySheet`) so the fields' `isRequired` / `validationRegex` run when a button calls `{"actionType": "validateForm", "target": "sheet"}` (a sheet is opened on top of the page, so it is not under the page's form). Default `false`: the sheet is unchanged.
 - Standard layout params: color, width, padding, margin, alignment, height
 
 ### MiListBottomSheetBuilder

@@ -97,6 +97,8 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   GlobalKey<FormState> formKeySecondary = GlobalKey<FormState>();
+  // Form of a bottom sheet that sets "form": true (a sheet is not under the page form, so it needs its own key).
+  GlobalKey<FormState> formKeySheet = GlobalKey<FormState>();
   StreamSubscription<MiNotification>? _notificationSubscription;
   Function(MiState state)? initCallback;
 

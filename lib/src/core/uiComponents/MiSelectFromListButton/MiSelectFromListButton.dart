@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
 import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/uiComponents/MiSelectFromListButton/MiSelectFromListPage.dart';
@@ -59,27 +60,27 @@ class MiSelectFromListButton extends MiStatelessWidgetDeprecated {
       ) as Map?);
     }
     var resolvedPageItemsQuantity = resolveParam(pageItemsQuantity);
-    var updatedList = await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => MiSelectFromListPage(
-          pageArgs: {
-            "selectedItems": resolveParam(selectedItems),
-            "pageTitle": resolveParam(pageTitle),
-            "pageItemName": resolveParam(pageItemName),
-            "pageItemsApi": pageItemsApi?.value,
-            "pageItemsId": pageItemsId?.value,
-            "pageItemsQuantity": resolvedPageItemsQuantity == null
-                ? null
-                : "\${$resolvedPageItemsQuantity}",
-            "pageItemSearchProps": pageItemSearchProps?.value,
-            "pageSearchLabel": pageSearchLabel?.value,
-            "pageItemCardLine1": pageItemCardLine1?.value,
-            "pageItemCardLine2": pageItemCardLine2?.value,
-            "pageSaveApi": resolvedPageSaveApi,
-            "itemList": resolveParam(itemList),
-          },
-        ),
-      ),
+    // Pushed through go_router (not a raw Navigator route) so the page has a
+    // GoRouterState above it; a raw route made GoRouterState.of loop forever in
+    // the permanent sidebar (MiDrawer.buildTile). The route is registered in MiRouter.
+    var updatedList = await GoRouter.of(context).push<Object?>(
+      MiSelectFromListPage.path,
+      extra: {
+        "selectedItems": resolveParam(selectedItems),
+        "pageTitle": resolveParam(pageTitle),
+        "pageItemName": resolveParam(pageItemName),
+        "pageItemsApi": pageItemsApi?.value,
+        "pageItemsId": pageItemsId?.value,
+        "pageItemsQuantity": resolvedPageItemsQuantity == null
+            ? null
+            : "\${$resolvedPageItemsQuantity}",
+        "pageItemSearchProps": pageItemSearchProps?.value,
+        "pageSearchLabel": pageSearchLabel?.value,
+        "pageItemCardLine1": pageItemCardLine1?.value,
+        "pageItemCardLine2": pageItemCardLine2?.value,
+        "pageSaveApi": resolvedPageSaveApi,
+        "itemList": resolveParam(itemList),
+      },
     );
     if (resolvedPageSaveApi != null) {
       cubit?.invokeAction(action: "refresh", widgetArgs: widgetArgs);

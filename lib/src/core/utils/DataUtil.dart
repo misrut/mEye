@@ -325,11 +325,18 @@ class DataUtil {
     }
     List updatedKeys = (newWidgetArgs['keys'] as List).toList();
     for (String key in keys) {
-      if (key.startsWith("\$")) {
-        updatedKeys.add(key);
-      } else {
-        updatedKeys.add('\${$key}');
+      String wrappedKey = key.startsWith("\$") ? key : '\${$key}';
+      // A `${root.X}` key (e.g. a listView whose listKey is `${root.GALLERY}`) starts the path again
+      // from the page data: drop the outer scope and keep `X`, so a row's `${NAME}` reads `X.[i].NAME`
+      // and not `root.X.[i].NAME` (which resolved to null), also inside a sheet opened from another row.
+      final String? innerKey = _placeholderPattern.firstMatch(wrappedKey)?.group(1);
+      if (innerKey != null &&
+          innerKey.startsWith('root.') &&
+          wrappedKey == '\${$innerKey}') {
+        updatedKeys = [];
+        wrappedKey = '\${${innerKey.substring(5)}}';
       }
+      updatedKeys.add(wrappedKey);
     }
     newWidgetArgs['keys'] = updatedKeys;
     return newWidgetArgs;

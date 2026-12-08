@@ -96,6 +96,7 @@ Primary button component; supports multiple visual styles and states.
 - `large: true/false` — affects padding, text size (16 vs 15), icon size
 - `enabled: true/false` — disables onTap, changes colors (outlineVariant on disabled)
 - `actionName` — action to invoke on tap; fires only if enabled
+- `locked`, `lockedAction` — lock-don't-hide option; a locked button is faded, its icon is replaced by the lock icon, and a tap runs `lockedAction` instead of `actionName` (even when `enabled` is false); see [Locked components](../../json-authoring-guide.md#locked-components)
 - `borderRadius`, `borderColor`, `onSurfaceColor` — customization
 - **Gotcha:** type affects styling significantly (color, border, background)
 

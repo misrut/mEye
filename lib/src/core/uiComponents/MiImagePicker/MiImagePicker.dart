@@ -42,6 +42,7 @@ class MiImagePicker extends MiStatefulWidget {
   final Param<double, num> maxUploadSize =
       const Param("maxUploadSize", helper: DoubleHelper.get); // In KBs
   final Param<List, List> allowedExtensions = const Param("allowedExtensions");
+  final Param<bool, bool> skipEditor = const Param("skipEditor");
 
   const MiImagePicker({
     super.key,
@@ -76,6 +77,35 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
           .add(ImageUploadUtil.getImageMapFromPath(resolvedImagePath));
     }
     imageMaps = updatedImageMaps;
+  }
+
+  // Re-sync previews when imagePath is changed from outside the picker.
+  // Skipped while an upload is in progress; processImagePickerResult owns that state.
+  void _syncFromState() {
+    if (imageMaps.any((map) => map['state'] == 'uploading')) return;
+
+    var resolvedImagePath = resolveParam(widget.imagePath);
+    List<String> externalPaths;
+    if (resolvedImagePath is String) {
+      externalPaths = [resolvedImagePath];
+    } else if (resolvedImagePath is List) {
+      externalPaths = resolvedImagePath
+          .where((e) => e != null)
+          .map((e) => e.toString())
+          .toList();
+    } else {
+      externalPaths = [];
+    }
+
+    List<String> localPaths = imageMaps
+        .where((map) => map['state'] == 'uploaded' && map['s3Path'] != null)
+        .map((map) => map['s3Path'] as String)
+        .toList();
+
+    if (listEquals(externalPaths, localPaths)) return;
+    imageMaps = externalPaths
+        .map((path) => ImageUploadUtil.getImageMapFromPath(path))
+        .toList();
   }
 
   Future<void> processImagePickerResult({
@@ -233,9 +263,10 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
 
     if (files.isEmpty) return;
     List<XFile> editedFiles = [];
+    final bool skipEditorResolved = resolveParam(widget.skipEditor) == true;
 
     for (var file in files) {
-      if (!ImageFileUtil.isImage(file)) {
+      if (skipEditorResolved || !ImageFileUtil.isImage(file)) {
         editedFiles.add(file);
         continue;
       }
@@ -289,6 +320,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
+        _syncFromState();
         List imageMaps = this.imageMaps;
         return Container(
           decoration: BoxDecoration(

@@ -234,6 +234,8 @@ Request focus on a TextField by key.
 
 Run form validation (calls `formKey.currentState.validate()`).
 
+- `target` — optional. `"sheet"` validates the open bottom sheet that was shown with `"form": true` (see `defaultBottomSheet`) instead of the page form. If no such sheet is open it does nothing.
+
 **Location:** `lib/src/core/actions/ValidateFormAction.dart`
 
 **actionType key:** `"validateForm"`
