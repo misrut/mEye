@@ -29,14 +29,20 @@ class MiSelectFromListCubit extends MiCubit<MiState> {
     String itemId = getData(key: "\${pageItemsId}", widgetArgs: null);
     if (items.isNotEmpty) {
       if (!items.first.containsKey(itemId)) {
-        if ((items.first['ITEMS'] is List) &&
-            (items.first['ITEMS'] as List).isNotEmpty &&
-            (items.first['ITEMS'] as List).first is Map &&
-            (items.first['ITEMS'] as List).first[itemId] != null) {
+        // Grouped response (categories with a nested ITEMS list): flatten it. Check every
+        // group, not just the first, because an empty category comes back as one placeholder
+        // row whose id is null and must not decide the shape or become a selectable item.
+        final bool isGrouped = items.any((item) =>
+            item['ITEMS'] is List &&
+            (item['ITEMS'] as List)
+                .any((subItem) => subItem is Map && subItem.containsKey(itemId)));
+        if (isGrouped) {
           List<Map> updatedItems = [];
           for (var item in items) {
-            for (var subItem in item['ITEMS']) {
-              updatedItems.add(subItem);
+            for (var subItem in (item['ITEMS'] as List? ?? [])) {
+              if (subItem is Map && subItem[itemId] != null) {
+                updatedItems.add(subItem);
+              }
             }
           }
           items = updatedItems;

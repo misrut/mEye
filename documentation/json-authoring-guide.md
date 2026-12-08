@@ -55,6 +55,9 @@ Implemented in `lib/src/core/utils/DataUtil.dart` (`_placeholderPattern = RegExp
 start with `global.`/`storage.`/`root.` gets that accumulated path prepended automatically — so a
 card template can write `${name}` and have it resolve to `items[2].name` for that row, without knowing
 its own index. This is how the same card JSON is reused across every row/group.
+A list whose `listKey` is `${root.X}` starts that path again from the page data (`X` + `${[i]}`, the
+outer scope is dropped), so its rows' `${name}` still resolve — also in a bottom sheet opened from
+another list's row, which inherits that row's scope.
 
 **Writing values** (`DataUtil.updateValue`, used by actions like `updateData`) follows the same prefix
 rules — `${global.xxx}` writes back through `updateGlobalValue` (special-cased for `global.user`),
@@ -84,12 +87,12 @@ tree.
 
 ## Locked components
 
-Cards (`smallCard`, `largeCard`, `groupCard`) and drawer/sidebar tiles accept two optional keys so a
-feature can be shown as locked instead of hidden ("lock, don't hide"):
+Cards (`smallCard`, `largeCard`, `groupCard`), buttons (`button`) and drawer/sidebar tiles accept two
+optional keys so a feature can be shown as locked instead of hidden ("lock, don't hide"):
 
 - `locked` — `true`/`false`, or a condition map (same grammar as above). When it resolves to true the
   component is faded, all its taps are blocked, and a lock icon is shown (top-right corner on cards,
-  right end of the row on tiles).
+  right end of the row on tiles, in place of the button's own icon on buttons).
 - `lockedAction` — any action (string, map or list). It runs when the user taps the locked component
   instead of the normal action or navigation. Drawer/sidebar tiles still close the drawer first. With no
   `lockedAction`, taps on a locked card do nothing.

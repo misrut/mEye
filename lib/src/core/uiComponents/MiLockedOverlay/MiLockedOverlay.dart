@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// "Lock, don't hide" rendering shared by the cards (MiSmallCard, MiLargeCard,
-/// MiGroupCard) and the drawer/sidebar tiles (MiDrawer, MiSidebar).
+/// MiGroupCard), MiButton and the drawer/sidebar tiles (MiDrawer, MiSidebar).
 ///
 /// Not a JSON component: components call these helpers only when their
 /// `locked` param resolves to true. The lock tap is routed by the caller

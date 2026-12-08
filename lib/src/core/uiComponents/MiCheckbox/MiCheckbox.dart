@@ -86,8 +86,8 @@ class MiCheckbox extends MiStatelessWidget {
       );
     }
 
-    final double resolvedWidth = resolveParam(checkboxWidth) ?? 24.0;
-    final double resolvedHeight = resolveParam(checkboxHeight) ?? 24.0;
+    final double resolvedWidth = resolveParam(checkboxWidth) ?? 28.0;
+    final double resolvedHeight = resolveParam(checkboxHeight) ?? 28.0;
     final double resolvedBorderRadius = resolveParam(borderRadius) ?? 6.0;
     final Color resolvedColor = resolveParam(checkboxColor) ??
         resolveColor('primary') ??

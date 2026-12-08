@@ -22,6 +22,7 @@ class MiDefaultBottomSheetBuilder implements IMiWidgetBuilder {
     Map widgetArgs,
   ) {
     return MiDefaultBottomSheet(
+      form: component['form'] == true,
       cubit: cubit,
       widgetArgs: widgetArgs,
       color: ParamDeprecated.nullable<Color, String>(

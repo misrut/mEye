@@ -5,6 +5,7 @@ import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
 import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
 
@@ -13,66 +14,67 @@ class MiButton extends MiStatelessWidget {
   final Param<dynamic, dynamic> label = const Param('label');
   final Param<dynamic, dynamic> icon = const Param('icon');
   final Param<String, String> type = const Param('type');
-  final Param<double, num> borderRadius =
-      const Param('borderRadius', helper: DoubleHelper.get);
+  final Param<double, num> borderRadius = const Param(
+    'borderRadius',
+    helper: DoubleHelper.get,
+  );
   final Param<bool, bool> large = const Param('large');
   final Param<bool, bool> enabled = const Param('enabled');
   final Param<Color, String> borderColor = const Param('borderColor');
   final Param<Color, String> onSurfaceColor = const Param('onSurfaceColor');
+  final Param<dynamic, dynamic> locked = const Param('locked');
+  final Param<dynamic, dynamic> lockedAction = const Param('lockedAction');
   static const String componentName = 'button';
   @override
   String get getComponentName => componentName;
 
-  const MiButton({
-    super.key,
-    required super.componentConfig,
-  });
+  const MiButton({super.key, required super.componentConfig});
 
   const MiButton.builder(ComponentConfig componentConfig, {super.key})
-      : super(componentConfig: componentConfig);
+    : super(componentConfig: componentConfig);
 
-  MiButton.internal(
-      {super.key,
-      MiCubit? cubit,
-      Map? widgetArgs,
-      String? color,
-      num? width,
-      num? height,
-      List? padding,
-      List? margin,
-      String? alignment,
-      dynamic actionName,
-      dynamic label,
-      dynamic icon,
-      String? type,
-      double? borderRadius,
-      bool? large,
-      bool? enabled,
-      String? borderColor,
-      String? onSurfaceColor})
-      : super(
-          componentConfig: ComponentConfig(
-            cubit: cubit,
-            widgetArgs: widgetArgs,
-            config: {
-              "color": color,
-              "width": width,
-              "height": height,
-              "padding": padding,
-              "margin": margin,
-              "alignment": alignment,
-              "actionName": actionName,
-              "label": label,
-              "icon": icon,
-              "type": type,
-              "borderRadius": borderRadius,
-              "large": large,
-              "enabled": enabled,
-              "borderColor": borderColor,
-              "onSurfaceColor": onSurfaceColor
-            },
-          ),
-        );
+  MiButton.internal({
+    super.key,
+    MiCubit? cubit,
+    Map? widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    dynamic actionName,
+    dynamic label,
+    dynamic icon,
+    String? type,
+    double? borderRadius,
+    bool? large,
+    bool? enabled,
+    String? borderColor,
+    String? onSurfaceColor,
+  }) : super(
+         componentConfig: ComponentConfig(
+           cubit: cubit,
+           widgetArgs: widgetArgs,
+           config: {
+             "color": color,
+             "width": width,
+             "height": height,
+             "padding": padding,
+             "margin": margin,
+             "alignment": alignment,
+             "actionName": actionName,
+             "label": label,
+             "icon": icon,
+             "type": type,
+             "borderRadius": borderRadius,
+             "large": large,
+             "enabled": enabled,
+             "borderColor": borderColor,
+             "onSurfaceColor": onSurfaceColor,
+           },
+         ),
+       );
 
   Widget? getBody({
     dynamic label,
@@ -82,6 +84,7 @@ class MiButton extends MiStatelessWidget {
     required String type,
     String? onSurfaceColor,
     required bool enabled,
+    bool locked = false,
   }) {
     Widget? resolvedLabel;
     Map? textConfig = IMiWidgetBuilder.applyDefault(
@@ -91,7 +94,11 @@ class MiButton extends MiStatelessWidget {
         'size': getTextSize(large: large),
         'weight': 600,
         'color': getOnSurfaceColor(
-            color: color, onSurfaceColor: onSurfaceColor, type: type, enabled: enabled),
+          color: color,
+          onSurfaceColor: onSurfaceColor,
+          type: type,
+          enabled: enabled,
+        ),
       },
     );
     if (textConfig != null) {
@@ -104,10 +111,27 @@ class MiButton extends MiStatelessWidget {
       defaults: {
         'size': getIconSize(label: label, type: type, large: large),
         'color': getOnSurfaceColor(
-            color: color, onSurfaceColor: onSurfaceColor, type: type, enabled: enabled),
+          color: color,
+          onSurfaceColor: onSurfaceColor,
+          type: type,
+          enabled: enabled,
+        ),
       },
     );
-    if (iconConfig != null) {
+    if (locked) {
+      resolvedIcon = Icon(
+        MiLockedOverlay.icon,
+        size: getIconSize(label: label, type: type, large: large),
+        color: resolveColor(
+          getOnSurfaceColor(
+            color: color,
+            onSurfaceColor: onSurfaceColor,
+            type: type,
+            enabled: enabled,
+          ),
+        ),
+      );
+    } else if (iconConfig != null) {
       resolvedIcon = cubit?.miFactory.build(iconConfig, cubit!, widgetArgs);
     }
     if (resolvedIcon != null && resolvedLabel == null) {
@@ -141,44 +165,67 @@ class MiButton extends MiStatelessWidget {
     var resolvedEnabled = resolveParam(enabled) ?? true;
     var resolvedColor = getRawValue(color);
     var resolvedOnSurfaceColor = getRawValue(onSurfaceColor);
+    // "Lock, don't hide": a locked button is faded, shows the lock icon in
+    // place of its own and runs lockedAction instead of actionName.
+    final bool resolvedLocked = resolveParam(locked) == true;
+    final dynamic tapAction = resolvedLocked
+        ? resolveParam(lockedAction)
+        : (resolvedEnabled ? resolvedAction : null);
     return GestureDetector(
-      onTap: resolvedEnabled && resolvedAction != null
+      onTap: tapAction != null
           ? () {
-              cubit?.invokeAction(
-                action: resolvedAction,
-                widgetArgs: widgetArgs,
-              );
+              cubit?.invokeAction(action: tapAction, widgetArgs: widgetArgs);
             }
           : null,
-      child: Container(
-        decoration: BoxDecoration(
-          color: resolveColor(
-              getSurfaceColor(color: resolvedColor, type: resolvedType, enabled: resolvedEnabled)),
-          borderRadius: BorderRadius.circular(resolveParam(borderRadius) ??
-              getBorderRadius(large: resolvedLarge) ??
-              80),
-          border: Border.all(
-            color: resolveParam(borderColor) ??
-                resolveColor(
-                    getBorderColor(color: resolvedColor, type: resolvedType, enabled: resolvedEnabled)) ??
-                Colors.transparent,
+      child: MiLockedOverlay.fadeIfLocked(
+        locked: resolvedLocked,
+        child: Container(
+          decoration: BoxDecoration(
+            color: resolveColor(
+              getSurfaceColor(
+                color: resolvedColor,
+                type: resolvedType,
+                enabled: resolvedEnabled,
+              ),
+            ),
+            borderRadius: BorderRadius.circular(
+              resolveParam(borderRadius) ??
+                  getBorderRadius(large: resolvedLarge) ??
+                  80,
+            ),
+            border: Border.all(
+              color:
+                  resolveParam(borderColor) ??
+                  resolveColor(
+                    getBorderColor(
+                      color: resolvedColor,
+                      type: resolvedType,
+                      enabled: resolvedEnabled,
+                    ),
+                  ) ??
+                  Colors.transparent,
+            ),
           ),
-        ),
-        padding: resolveParam(padding) ??
-            EdgeInsetsHelper.get(getPadding(
-              label: resolvedLabel,
-              icon: resolvedIcon,
-              large: resolvedLarge,
-              type: resolvedType,
-            )),
-        child: getBody(
-          label: resolvedLabel,
-          icon: resolvedIcon,
-          large: resolvedLarge,
-          type: resolvedType,
-          color: resolvedColor,
-          onSurfaceColor: resolvedOnSurfaceColor,
-          enabled: resolvedEnabled,
+          padding:
+              resolveParam(padding) ??
+              EdgeInsetsHelper.get(
+                getPadding(
+                  label: resolvedLabel,
+                  icon: resolvedLocked ? MiLockedOverlay.icon : resolvedIcon,
+                  large: resolvedLarge,
+                  type: resolvedType,
+                ),
+              ),
+          child: getBody(
+            label: resolvedLabel,
+            icon: resolvedIcon,
+            large: resolvedLarge,
+            type: resolvedType,
+            color: resolvedColor,
+            onSurfaceColor: resolvedOnSurfaceColor,
+            enabled: resolvedEnabled,
+            locked: resolvedLocked,
+          ),
         ),
       ),
     );
@@ -295,9 +342,7 @@ class MiButton extends MiStatelessWidget {
     };
   }
 
-  double? getTextSize({
-    required bool large,
-  }) {
+  double? getTextSize({required bool large}) {
     if (large == true) {
       return 16;
     }
@@ -321,9 +366,7 @@ class MiButton extends MiStatelessWidget {
     return 18;
   }
 
-  double? getBorderRadius({
-    required bool large,
-  }) {
+  double? getBorderRadius({required bool large}) {
     if (large == true) {
       return 16;
     }
