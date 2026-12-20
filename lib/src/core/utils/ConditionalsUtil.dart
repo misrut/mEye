@@ -74,7 +74,7 @@ class ConditionalsUtil {
     };
   }
 
-  /// L4 (DevPlans/shipping-labels/senior-review-before-go-live.md): `isEmpty` / `isNotEmpty` used to cast the value to a
+  /// L4: `isEmpty` / `isNotEmpty` used to cast the value to a
   /// List, so a String or Map threw a TypeError that MiCubit swallowed: the condition silently failed and the button
   /// "did nothing". Lists and null behave exactly as before (null is empty). A String is empty when it is blank
   /// (only whitespace); a Map or other Iterable when it has no entries. Any other value (number, bool) is not empty.

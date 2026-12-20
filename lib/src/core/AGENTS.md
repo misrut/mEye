@@ -19,7 +19,7 @@ Derived from the JSON-driven dispatch architecture (see documentation/architectu
 ### UI Components (design system)
 - **File location:** lib/src/core/uiComponents/ComponentName/ (one subfolder per component, contains component.dart + optional builder file)
 - **Base class:** extends `MiStatelessWidget` or `MiStatefulWidget` (which extend Flutter Widget)
-- **Component key:** static const String `componentName = 'kebab-case'` (lowercase, hyphenated; examples: 'text', 'button', 'group-card')
+- **Component key:** static const String `componentName = 'camelCase'` (examples: 'bottomSheet', 'cardWithBgPageLayout', 'orderCard', 'mapPageLayout'); the value must match the JSON `componentName` byte-for-byte (keys are NOT kebab-case)
 - **Registration:** added to `MiFactory._coreBuilders` or `_coreNewBuilders` map (key=componentName, value=builder instance/static method)
 - **Builder signature:** either implement `IMiWidgetBuilder.build()` (old pattern, now deprecated) or provide static `builder(ComponentConfig config)` method returning Widget (new pattern)
 - **Config schema:** components declare params as `final Param<T, E>` fields (type-safe; T=return type, E=JSON input type, includes defaultValue/helper transform function)
@@ -44,6 +44,14 @@ Derived from the JSON-driven dispatch architecture (see documentation/architectu
 - **Core repos:** StorageRepository (encrypted storage), APIRepository (HTTP), AppRepository (app state), IUserRepository (user data), IMiReportingRepository (error reporting)
 - **Gotcha:** feature-specific repos live in lib/src/features/*/repositories/ (e.g., IAuthRepository, ILocationRepository)
 
+## Extension API
+
+Domain code (app-specific components, actions, page layouts, cubits, chat types) lives outside mEye and plugs in through `MiExtension`.
+- Full reference: **documentation/core/extension-api.md** (every field, the consumer of each field, `MiDataKeys`).
+- Public entry point for extension packages: **lib/meye_extend.dart** (barrel of the extension symbols).
+- Wiring: `AppRepository(extensions: [...])` installs them into `MiExtensionRegistry` once; `AppBloc(lifecycleHooks: ...)` takes `IAppLifecycleHook` implementations directly.
+- Do not add domain code to mEye; mEye must never import the extension package.
+
 ## Reference Docs
 
 Full detail and complete inventory:
@@ -66,17 +74,18 @@ Do NOT re-derive from source; open these for detail.
 1. **Create** lib/src/core/actions/FooAction.dart extending MiAction
    - `static const String actionType = 'foo'` (lowercase, camelCase preferred)
    - implement `execute(cubit, widgetArgs, action, data)` returning `Future<Map>`
-2. **Register** in MiCubit.defaultActionProcessors map (lib/src/core/cubit/MiCubit.dart, ~line 171–217)
-   - Add `FooAction.actionType: FooAction(),` (or `const FooAction()` if immutable)
+2. **Register**
+   - Generic mEye actions: add `FooAction.actionType: FooAction(),` to MiCubit.defaultActionProcessors (lib/src/core/cubit/MiCubit.dart, ~line 174–220; `const FooAction()` if immutable)
+   - Domain (app-package) actions: do NOT add them to defaultActionProcessors; put them in `MiExtension.actions` and pass the extension to `AppRepository(extensions: [...])` (see Extension API below)
 3. **Document** in documentation/core/actions.md
    - Add section with name, file path, actionType key, params/fields, gotchas (copy format from existing entries)
 4. **(Optional) Export** in lib/meye.dart if the action is part of the public API
 5. **(Optional, stale)** Docusaurus: consider adding to docs/docs/Actions/ if the component reference site is being maintained (currently stale relative to documentation/)
 
-### New Component: componentName 'foo-bar' with class MiFooBar
+### New Component: componentName 'fooBar' with class MiFooBar
 1. **Create** lib/src/core/uiComponents/MiFooBar/ folder
    - MiFooBar.dart: class MiFooBar extends MiStatelessWidget (or MiStatefulWidget)
-   - `static const String componentName = 'foo-bar'` (lowercase, hyphenated)
+   - `static const String componentName = 'fooBar'` (camelCase; must match the JSON key exactly)
    - Declare params as `final Param<OutputType, InputType> paramName = const Param('key', ...)` fields
    - Provide `const MiFooBar.builder(ComponentConfig componentConfig, {Key? key})` constructor
    - **(Optional)** MiFooBarBuilder.dart if using deprecated IMiWidgetBuilder pattern (being phased out)

@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter_image_compress/flutter_image_compress.dart'
     show CompressFormat, FlutterImageCompress;
 import 'package:image_picker/image_picker.dart';
+import 'package:meye/src/core/utils/ImageCompressionPreset.dart';
 import 'package:path/path.dart' as p;
 
 /// File handling shared by the picker and uploader across web and native apps.
@@ -29,12 +30,16 @@ class ImageFileUtil {
 
   /// Compress images before upload, using bytes on web and files on native.
   /// Compression is optional: unsupported platforms and failures keep the input.
-  static Future<XFile> compressImage(XFile file) async {
+  /// [level] is a compression level name (see ImageCompressionPreset); absent or
+  /// unknown values use 'high'.
+  static Future<XFile> compressImage(XFile file, {Object? level}) async {
+    final preset = ImageCompressionPreset.resolve(level);
+    if (preset.skip) return file;
     if (!isImage(file) || (!kIsWeb && !supportsFileCompression)) return file;
 
-    const quality = 65;
-    const minWidth = 500;
-    const minHeight = 800;
+    final quality = preset.quality;
+    final minWidth = preset.minWidth;
+    final minHeight = preset.minHeight;
     try {
       if (kIsWeb) {
         final original = await file.readAsBytes();
@@ -72,7 +77,7 @@ class ImageFileUtil {
             format: CompressFormat.webp,
             minWidth: minWidth,
             minHeight: minHeight,
-            inSampleSize: 2,
+            inSampleSize: preset.inSampleSize,
           ) ??
           file;
     } catch (error) {

@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/models/MiException.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/utils/ImageCompressionPreset.dart';
 import 'package:meye/src/core/utils/ImageFileUtil.dart';
 import 'package:meye/src/core/utils/MimeUtil.dart';
 
@@ -176,13 +177,16 @@ class ImageUploadUtil {
     required bool public,
     required MiCubit cubit,
     required Map? widgetArgs,
+    Object? compressionLevel,
   }) async {
     try {
       XFile file = image;
       final extension = file.name.split('.').last.toLowerCase();
+      final preset = ImageCompressionPreset.resolve(compressionLevel);
 
       // File compression is available on Android, iOS, and macOS.
-      if (ImageFileUtil.supportsFileCompression &&
+      if (preset.legacyJpegPass &&
+          ImageFileUtil.supportsFileCompression &&
           ['jpg', 'jpeg'].contains(extension)) {
         XFile? compressedFile = await compressAndGetFile(file);
         if (compressedFile != null) {
@@ -249,6 +253,7 @@ class ImageUploadUtil {
     required bool public,
     required MiCubit cubit,
     required Map? widgetArgs,
+    Object? compressionLevel,
   }) async {
     try {
       List uploadedImages = [];
@@ -261,6 +266,7 @@ class ImageUploadUtil {
           signedUrlApi: signedUrlApi,
           cubit: cubit,
           widgetArgs: widgetArgs,
+          compressionLevel: compressionLevel,
         );
         uploadedImages.add(result);
       }

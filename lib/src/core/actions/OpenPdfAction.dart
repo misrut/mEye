@@ -13,7 +13,7 @@ import 'package:printing/printing.dart';
 /// bindings; ".pdf" is added when missing), `errorMessage` (snackbar text when
 /// the PDF is missing or cannot be opened).
 ///
-/// Shipping labels review (DevPlans/shipping-labels/senior-review-before-go-live.md):
+/// Review notes:
 /// - L1: `pdfName` is resolved like every other key, so `Label_${DATA.DISPLAY_NO}`
 ///   works. It used to be read raw, so a binding was used literally.
 /// - L2: a missing, empty or broken PDF shows a snackbar instead of silently

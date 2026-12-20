@@ -20,7 +20,7 @@ import 'package:universal_html/js.dart' as js;
 /// ```json
 /// {
 ///   "actionType": "callJsFunction",
-///   "function": "misrutPhonePeCheckout",
+///   "function": "exampleJsFunction",
 ///   "args": ["${phonePeResponse.redirectUrl}"],
 ///   "resultKey": "${phonePeCheckoutResult}",
 ///   "onCompleteAction": "paymentStatus",

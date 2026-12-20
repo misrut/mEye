@@ -1,11 +1,17 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:meye/src/core/config/MiDataKeys.dart';
 
 class StorageRepository {
   final _storage = const FlutterSecureStorage();
 
   Map _data = {};
 
-  StorageRepository({Map data = const {}}) : _data = data;
+  final MiDataKeys dataKeys;
+
+  StorageRepository({
+    Map data = const {},
+    this.dataKeys = const MiDataKeys(),
+  }) : _data = data;
 
   Future<void> init() async {
     _data = await _storage.readAll();
@@ -35,7 +41,7 @@ class StorageRepository {
   }
 
   Future<void> deleteAll() async {
-    await _storage.delete(key: 'TOKEN');
-    await _storage.delete(key: 'USER_ID');
+    await _storage.delete(key: dataKeys.tokenStorageKey);
+    await _storage.delete(key: dataKeys.userStorageKey);
   }
 }

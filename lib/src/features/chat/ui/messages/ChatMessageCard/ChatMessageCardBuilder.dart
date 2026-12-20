@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:meye/meye_extend.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ImageUploadMessage/ImageUploadMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
 
 class ChatMessageCardBuilder implements IMiWidgetBuilder {
   static const componentName = 'chatMessageCard';
@@ -19,10 +19,12 @@ class ChatMessageCardBuilder implements IMiWidgetBuilder {
     MiCubit cubit,
     Map widgetArgs,
   ) {
+    final mapped = MiExtensionRegistry.current.cardTypes[component[typeKey]];
+    if (mapped != null) {
+      component['component'] = mapped;
+      return factory.resolve(component, cubit, widgetArgs);
+    }
     switch (component[typeKey]) {
-      case ProductMessageCardBuilder.componentTypeName:
-        component['component'] = ProductMessageCardBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
       case LargeCardChatBuilder.componentTypeName:
         component['component'] = LargeCardChatBuilder.componentName;
         return factory.resolve(component, cubit, widgetArgs);

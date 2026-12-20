@@ -10,12 +10,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
-// Misrut Core Imports
+// Core imports
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart'; // Required for MiNetworkImage
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
+import 'package:meye/src/core/utils/ImageCompressionPreset.dart';
 import 'package:meye/src/core/utils/ImageFileUtil.dart';
 import 'package:meye/src/core/utils/ImagePickerUtil.dart';
 import 'package:meye/src/core/utils/ImageUploadUtil.dart';
@@ -43,6 +44,8 @@ class MiImagePicker extends MiStatefulWidget {
       const Param("maxUploadSize", helper: DoubleHelper.get); // In KBs
   final Param<List, List> allowedExtensions = const Param("allowedExtensions");
   final Param<bool, bool> skipEditor = const Param("skipEditor");
+  final Param<String, String> compressionLevel =
+      const Param("compressionLevel");
 
   const MiImagePicker({
     super.key,
@@ -125,16 +128,25 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
       List updatedImageMaps = imageMaps.toList();
       List imagesToUpload = [];
       var resolvedMaxUploadSize = resolveParam(widget.maxUploadSize);
+      final resolvedCompressionLevel = resolveParam(widget.compressionLevel);
+      final compressionPreset =
+          ImageCompressionPreset.resolve(resolvedCompressionLevel);
 
       for (var xFile in imagePickerResult) {
-        if (resolvedMaxUploadSize != null) {
-          double sizeInKb = await (xFile as XFile).length() / 1024;
-          if (sizeInKb > resolvedMaxUploadSize) {
+        // The route limit covers every file. The level's own limit covers images
+        // only (level 'none' uploads the original, so it keeps a ceiling).
+        final num? maxSizeKb = resolvedMaxUploadSize ??
+            (ImageFileUtil.isImage(xFile as XFile)
+                ? compressionPreset.maxImageSizeKb
+                : null);
+        if (maxSizeKb != null) {
+          double sizeInKb = await xFile.length() / 1024;
+          if (sizeInKb > maxSizeKb) {
             if (mounted) {
               MiSnackBar.showErrorSnackBar(
                 cubit: cubit!,
                 message:
-                    'File too large! Max: ${(resolvedMaxUploadSize / 1024).toStringAsFixed(1)}MB',
+                    'File too large! Max: ${(maxSizeKb / 1024).toStringAsFixed(1)}MB',
               );
             }
             continue;
@@ -157,8 +169,10 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
 
         // Videos and documents pass through; web compression stays in memory.
         for (int i = 0; i < imagesToUpload.length; i++) {
-          imagesToUpload[i] =
-              await ImageFileUtil.compressImage(imagesToUpload[i]);
+          imagesToUpload[i] = await ImageFileUtil.compressImage(
+            imagesToUpload[i],
+            level: resolvedCompressionLevel,
+          );
         }
       }
 
@@ -171,6 +185,7 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
         public: resolveParam(widget.public) ?? false,
         cubit: cubit!,
         widgetArgs: widgetArgs,
+        compressionLevel: resolvedCompressionLevel,
       );
 
       // === CRITICAL FIX: Check mounted before updating UI after async upload ===
@@ -228,8 +243,11 @@ class _MiImagePickerState extends MiWidgetState<MiImagePicker> {
 
     if (resolveParam(widget.maxUploadSize) == null) {
       imageQuality = 100;
-      maxHeight = 1000;
-      maxWidth = 1000;
+      final double? cameraMaxDimension = ImageCompressionPreset.resolve(
+        resolveParam(widget.compressionLevel),
+      ).cameraMaxDimension;
+      maxHeight = cameraMaxDimension;
+      maxWidth = cameraMaxDimension;
     }
 
     if (source == ImageSource.camera) {

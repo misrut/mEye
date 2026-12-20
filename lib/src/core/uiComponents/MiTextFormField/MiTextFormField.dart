@@ -230,6 +230,13 @@ class MiTextFormField extends MiStatelessWidget {
       key: getRawValue(value),
       widgetArgs: widgetArgs,
     );
+    if (controller == null) {
+      // The controller outlives a bottom sheet; make it follow the data if that changed outside the field.
+      cubit?.syncTextFieldController(
+        key: getRawValue(value),
+        widgetArgs: widgetArgs,
+      );
+    }
     // cubit?.registerTextFieldFocusNode(
     //   key: getRawValue(value),
     //   widgetArgs: widgetArgs,

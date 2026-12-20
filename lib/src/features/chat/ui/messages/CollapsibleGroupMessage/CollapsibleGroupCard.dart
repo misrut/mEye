@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:meye/src/core/helpers/WidgetHelper.dart';
+import 'package:meye/src/core/extension/MiExtensionRegistry.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/Param.dart';
-import 'package:meye/src/core/models/ParamDeprecated.dart' as old;
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:meye/src/core/uiComponents/MiStatefulWidget.dart';
 import 'package:meye/src/core/uiComponents/MiText/MiText.dart';
@@ -10,7 +10,6 @@ import 'package:meye/src/core/uiComponents/ResponsiveBuilder/ResponsiveBuilder.d
 import 'package:meye/src/core/utils/DataUtil.dart';
 import 'package:meye/src/features/chat/cubit/ChatCubit.dart';
 import 'package:meye/src/features/chat/helpers/ChatMessageCardHelper.dart';
-import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageCard.dart';
 
 class CollapsibleGroupCardBody extends MiStatefulWidget {
   final Param<Map, Map> groupCard = const Param('groupCard');
@@ -420,21 +419,19 @@ class _CollapsibleGroupCardState extends MiWidgetState<CollapsibleGroupCardBody>
                           };
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: ProductMessageCard(
-                              cubit: widget.cubit!,
-                              widgetArgs: newWidgetArgs,
-                              padding: null,
-                              margin: null,
-                              alignment: null,
-                              color: null,
-                              width: null,
-                              height: null,
-                              data: list[i],
-                              active: active,
-                              action: old.ParamDeprecated(action),
-                              showMerchDetails: const old.ParamDeprecated(false),
-                              showCartButton: const old.ParamDeprecated(true),
-                            ),
+                            // Item widget comes from an installed extension
+                            // (`MiExtension.groupItemBuilders['product']`);
+                            // nothing is rendered when none is installed.
+                            child: MiExtensionRegistry
+                                    .current.groupItemBuilders['product']
+                                    ?.call(
+                                  cubit: widget.cubit!,
+                                  widgetArgs: newWidgetArgs,
+                                  data: list[i],
+                                  active: active,
+                                  action: action,
+                                ) ??
+                                const SizedBox.shrink(),
                           );
                         },
                       ),

@@ -26,16 +26,40 @@ class AppRepository {
     required Future<Map?> Function(APIRepository apiRepository) getAppConfig,
     Map<String, IMiWidgetBuilder> customComponents = const {},
     Map<String, Widget Function(ComponentConfig)> newBuilders = const {},
-    this.customActions = const {},
+    Map<String, MiAction> customActions = const {},
     this.loadingWidget,
     this.pageLoadingWidget,
+    List<MiExtension> extensions = const [],
   })  : _appConfig = null,
         _getAppConfig = getAppConfig,
         _apiRepository = apiRepository,
-        miFactory = MiFactory.custom(
-          additionalBuilders: customComponents,
-          additionalNewBuilders: newBuilders,
-        );
+        // Initializers run in order: the factory call installs the extensions,
+        // so the customActions merge below reads the installed registry.
+        miFactory = _installExtensionsAndCreateFactory(
+          extensions: extensions,
+          customComponents: customComponents,
+          newBuilders: newBuilders,
+        ),
+        customActions = {
+          ...MiExtensionRegistry.current.actions,
+          ...customActions,
+        };
+
+  /// Installs [extensions] into [MiExtensionRegistry] (replacing any previous
+  /// install) and builds the [MiFactory] with the extension builders merged in.
+  static MiFactory _installExtensionsAndCreateFactory({
+    required List<MiExtension> extensions,
+    required Map<String, IMiWidgetBuilder> customComponents,
+    required Map<String, Widget Function(ComponentConfig)> newBuilders,
+  }) {
+    MiExtensionRegistry.install(extensions);
+    final installed = MiExtensionRegistry.current;
+    return MiFactory.custom(
+      // The host app's own entries win over those from installed extensions.
+      additionalBuilders: {...installed.builders, ...customComponents},
+      additionalNewBuilders: {...installed.newBuilders, ...newBuilders},
+    );
+  }
 
   Map? get appConfig => _appConfig;
 

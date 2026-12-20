@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:meye/meye_extend.dart';
 import 'package:meye/src/core/MiAction.dart';
 import 'package:meye/src/core/actions/ApiCallAction.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
@@ -22,23 +23,16 @@ import 'package:meye/src/features/chat/actions/SetTextField.dart';
 import 'package:meye/src/features/chat/actions/UpdateInactiveIndex.dart';
 import 'package:meye/src/features/chat/ui/ChatHeader/ChatHeaderBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCardBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/CustomCardMessage/CustomCardChatBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ImageUploadMessage/ImageUploadMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/LargeCardChat/LargeCardChatBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageCardBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/Message/Message.dart';
 import 'package:meye/src/features/chat/ui/messages/Message/MessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
 import 'package:meye/src/features/location/actions/CaptureLocationAction.dart';
 import 'package:meye/src/features/notification/MiNotification.dart';
 import 'package:universal_html/html.dart' as html;
@@ -123,22 +117,14 @@ class ChatCubit<T extends ChatState> extends MiCubit<T> {
       CustomCardChatBuilder.componentName: const CustomCardChatBuilder(),
       SmallCardMessageBuilder.componentName: const SmallCardMessageBuilder(),
       ActionMessageBuilder.componentName: const ActionMessageBuilder(),
-      ProductMessageBuilder.componentName: const ProductMessageBuilder(),
-      ProductMessageCardBuilder.componentName:
-          const ProductMessageCardBuilder(),
-      CategoryMessageBuilder.componentName: const CategoryMessageBuilder(),
-      OrderSummaryMessageBuilder.componentName:
-          const OrderSummaryMessageBuilder(),
-      OrderMessageBuilder.componentName: const OrderMessageBuilder(),
-      MerchantMessageBuilder.componentName: const MerchantMessageBuilder(),
       ImageMessageBuilder.componentName: const ImageMessageBuilder(),
-      AddressMessageBuilder.componentName: const AddressMessageBuilder(),
       CollapsibleGroupMessageBuilder.componentName:
           const CollapsibleGroupMessageBuilder(),
       LargeCardChatBuilder.componentName: const LargeCardChatBuilder(),
       ImageUploadMessageBuilder.componentName:
           const ImageUploadMessageBuilder(),
     };
+    additionalBuilders.addAll(MiExtensionRegistry.current.chatBuilders);
     Map<String, IMiWidgetBuilder>? additionalChatBuilders =
         getAdditionalChatBuilders();
     if (additionalChatBuilders != null) {
