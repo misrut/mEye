@@ -112,6 +112,7 @@ Set text in a managed TextField controller and update state.
 - `value` — source key for new text
 - `key` — text field key to update; special case for `ChatCubit.chatController`
 - Updates both controller text and state
+- Not needed to refresh a `textField` after its data was replaced: the field follows its data by itself (see MiTextFormField, inputs-and-pickers.md)
 
 ## List & Collection Manipulation
 
@@ -426,17 +427,3 @@ Restart the entire app by emitting `AppStarted()` event to `AppBloc`.
 
 - No params; triggers app re-initialization
 - Useful for logout, config reload, or hard refresh
-
-## Printing
-
-### PrintAction
-
-Print order invoices (currently hardcoded to "orderInvoice" type).
-
-**Location:** `lib/src/core/actions/PrintAction.dart`
-
-**actionType key:** `"print"`
-
-- `documentType: "orderInvoice"` — invoice type (extensible)
-- `orderData`, `merchData` — resolved from state, passed to `PrintUtil`
-- **Gotcha:** only supports invoice printing; other types would need addition

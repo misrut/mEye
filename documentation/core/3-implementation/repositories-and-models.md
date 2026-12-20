@@ -244,7 +244,7 @@ class User {
   String? get role => data['MERCH_ROLE'];
   String? get userId => data['USER_ID'];
   String? get merchId => data['MERCH_ID'];
-  String? get userType => data['MERCH_USER_TYPE'];
+  String? get userType => data['USER_TYPE'];
 }
 ```
 

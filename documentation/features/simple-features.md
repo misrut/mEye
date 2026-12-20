@@ -154,13 +154,6 @@ Data model for push notifications.
 - `getDataFromRemoteMessage()` — static helper parsing nested JSON in FCM data
 - Decodes nested `data` and `metaData` fields (commonly JSON-encoded)
 
-### OldNotificationRepository
-
-**Location:** `lib/src/features/notification/OldNotificationRepository.dart`
-
-- **Status:** Deprecated/legacy (entire file commented out)
-- Old implementation referenced for reference only; do not use
-
 ### NotificationRepository
 
 Single-purpose notifications setup and streaming.

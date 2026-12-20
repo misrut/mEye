@@ -10,4 +10,4 @@ Renders collapsible category groups that expand to show child items (e.g., produ
 - `startAsCollapsed` — initial state (default: true)
 - Group card animates width/height on toggle; shows category photo + overlay gradient when present
 - **Split:** CollapsibleGroupMessage (widget) + CollapsibleGroupMessageBuilder (builder) + CollapsibleGroupCard (stateful body)
-- **Gotcha:** scrolls to focus on expand; child cards built as ProductMessageCard with inline action
+- **Gotcha:** scrolls to focus on expand; child cards built as ProductMessageCard with inline action. ProductMessageCard now lives in `misrut_commerce`; the direct construction in CollapsibleGroupCard.dart is unresolved (see deviations-from-plan.md).

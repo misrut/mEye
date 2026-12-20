@@ -129,7 +129,7 @@ Modal-style two-pane filter picker: left pane lists filter categories, right pan
 
 Extends NestedListPageLayout; adds an order summary pane (tablet/desktop) or bottom sheet (mobile) displaying order totals, item count, and a "Complete" action. Used for interactive order management with live summaries.
 
-**Location:** `lib/src/features/ordering/ui/OrderingPageLayout.dart`
+**Location:** `misrut_commerce` package, `lib/src/ordering/ui/OrderingPageLayout.dart` (not part of mEye; installed through the extension API, see `documentation/core/extension-api.md`)
 
 **componentName:** `"orderingPageLayout"` | **typeValue:** `"ordering"`
 
@@ -151,7 +151,7 @@ Inherits all NestedListPageLayout keys plus:
 
 Extends NestedListPageLayout; adds a bill summary pane reading cart items directly from cubit STATE (`cartBaseData.ITEMS`), not from componentConfig. Displays batch entries, totals, and "Proceed to Bill Details" action.
 
-**Location:** `lib/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart`
+**Location:** `misrut_commerce` package, `lib/src/purchase_ordering/ui/PurchaseOrderingPageLayout.dart` (not part of mEye; installed through the extension API, see `documentation/core/extension-api.md`)
 
 **componentName:** `"purchaseOrderingPageLayout"` | **typeValue:** `"purchaseOrdering"`
 

@@ -4,7 +4,7 @@ This section covers implementation patterns and how to extend the feature.
 
 ## Files to read first
 
-- **architecture.md** — How the dual-bloc design works; what ILocationRepository and IDeliveryRepository do
+- **architecture.md** — What ILocationRepository does and its platform differences
 - **extending.md** — How to add a new location-driven feature or delivery state
 
 ## Quick lookup
@@ -19,8 +19,7 @@ This section covers implementation patterns and how to extend the feature.
 ## Key entry points
 
 - `ILocationRepository` — GPS and permission abstraction
-- `IDeliveryRepository` — Order lifecycle and background emission
-- Actions: `CaptureLocationAction`, `AcceptOrderAction`, `MarkAsDeliveredAction`, `CheckLocationStatusAction`, `PickLocationAction`
+- Actions: `CaptureLocationAction`, `CheckLocationStatusAction`, `PickLocationAction` (delivery actions and IDeliveryRepository moved to misrut-commerce docs/delivery/delivery.md)
 
 ## Testing setup
 

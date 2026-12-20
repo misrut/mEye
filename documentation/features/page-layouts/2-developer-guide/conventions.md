@@ -22,7 +22,8 @@ lib/src/features/list/
       └── NestedListPageLayout/
           └── NestedListPageLayout.dart
 
-lib/src/features/ordering/
+# Domain layouts live outside mEye, e.g. in the misrut_commerce package:
+lib/src/ordering/
   ├── ui/
   │   ├── OrderingPageLayout.dart
   │   └── OrderingPage.dart

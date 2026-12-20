@@ -5,8 +5,6 @@ Chat messages render via type-specific UI components. Each message type follows 
 | Message Type | Purpose |
 |---|---|
 | [ActionMessage](./ActionMessage.md) | Action buttons or quick-reply options |
-| [AddressMessage](./AddressMessage.md) | Delivery/address selection UI |
-| [CategoryMessage](./CategoryMessage.md) | Category/menu navigation cards |
 | [ChatMessageCard](./ChatMessageCard.md) | Base card component for message containers |
 | [ChatMessageCardList](./ChatMessageCardList.md) | List container rendering items as message cards |
 | [CollapsibleGroupMessage](./CollapsibleGroupMessage.md) | Collapsible group of items |
@@ -14,9 +12,7 @@ Chat messages render via type-specific UI components. Each message type follows 
 | [ImageMessage](./ImageMessage.md) | Image gallery display |
 | [ImageUploadMessage](./ImageUploadMessage.md) | File picker and S3 upload UI |
 | [LargeCardChat](./LargeCardChat.md) | Large container with nested child components |
-| [MerchantMessage](./MerchantMessage.md) | Merchant info card (logo, name, address) |
 | [Message](./Message.md) | Plain text with optional images and action cards |
-| [OrderMessage](./OrderMessage.md) | Order status and payment options |
-| [OrderSummaryMessage](./OrderSummaryMessage.md) | Cart summary with itemization and totals |
-| [ProductMessage](./ProductMessage.md) | Product card with image, price, and cart buttons |
 | [SmallCardMessage](./SmallCardMessage.md) | Simple 3-line text card with tap action |
+
+Domain types (AddressMessage, CategoryMessage, MerchantMessage, OrderMessage, OrderSummaryMessage, ProductMessage) are not part of mEye. They ship in the `misrut_commerce` package and are registered through `MiExtension.messageTypes`, `cardTypes` and `chatBuilders`. Their docs live in `misrut-commerce/docs/chat_messages/`.

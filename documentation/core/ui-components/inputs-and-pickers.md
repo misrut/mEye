@@ -119,6 +119,7 @@ Multi-line/single-line text input with validation, type coercion, and custom sty
 - `contentPadding`, `isDense` — inner spacing
 - `controllerKey` — (param defined but not used in constructor)
 - **Gotcha:** empty string auto-converts to null; valueType coercion happens on onChange; auto-validates on user interaction if onChangedAction set
+- **Controller follows the data:** the field keeps one controller per `value` key (plus the list-row path) for the life of the page. On every build the controller is set to the bound value if that value changed since the previous build (`MiCubit.syncTextFieldController`, rules in `TextFieldSync`). So a bottom sheet reopened for another record, or a reset by `updateData`, shows the current text with no extra action. While the data is unchanged the controller wins, so typing is never overwritten (a number field keeps `1.` or `1.50` while the data holds `1.0` / `1.5`). A field given its own `controller` is not synced.
 
 ## MiRichTextEditor
 
@@ -222,9 +223,21 @@ Upload images/videos with optional editing, compression, tagging, and local prev
 - `imageTaggingKey`, `imageTaggingLabel`, `imageTaggingTextFieldLabel` — optional tag modal config
 - `localPreview` — boolean (param defined, behavior unclear)
 - `skipEditor` — boolean (default false); when true, picked images go straight to upload without opening ProImageEditor (use for bulk uploads)
+- `compressionLevel` — string; one of `none`, `low`, `medium`, `high` (default `high`). Case-insensitive; null, unknown or unresolved values use `high`. See the level table below.
 - Previews re-sync when the bound `imagePath` value is changed from outside (e.g. by updateData/listManipulator), except while an upload is in progress
 - ProImageEditor opens for image formats, detected from the file name (browser paths are blob URLs). Edited images are JPEGs, held in memory on web and saved to temporary files on native platforms.
-- Web and Android/iOS/macOS attempt WebP compression at quality 65 with resize settings `minWidth: 500` and `minHeight: 800`. Web compresses bytes in memory and keeps the original if the result is not smaller, WebP encoding is unsupported, or compression fails. Native platforms use file-based compression; Windows/Linux, videos, and non-image documents skip it.
+- Compression follows `compressionLevel` (table below; `ImageCompressionPreset` in `lib/src/core/utils/ImageCompressionPreset.dart` is the single source of the numbers). Web and Android/iOS/macOS attempt WebP compression at the level's quality and resize bounds. Web compresses bytes in memory and keeps the original if the result is not smaller, WebP encoding is unsupported, or compression fails. Native platforms use file-based compression; Windows/Linux, videos, and non-image documents skip it.
+
+| Level | Compression | Quality | minWidth × minHeight | Legacy JPEG pass (native) | Camera max edge (px) |
+|---|---|---|---|---|---|
+| `none` | skipped (file uploaded untouched) | — | — | no | no cap |
+| `low` | WebP | 90 | 1600 × 2400 | no | 3000 |
+| `medium` | WebP | 80 | 1080 × 1920 | no | 2000 |
+| `high` (default) | WebP | 65 | 500 × 800 | yes (JPEG quality 40 second pass) | 1000 |
+
+The camera max edge applies only when `maxUploadSize` is not set; the picker keeps `imageQuality` 100 in that case. `high` reproduces the original behaviour exactly.
+
+Level `none` uploads the original, so it also keeps a size ceiling: an image over 15 MB (`maxImageSizeKb` in `ImageCompressionPreset`) is rejected with the same `File too large! Max: 15.0MB` snackbar. The ceiling applies to images only; videos and documents are not affected, and a route's own `maxUploadSize` takes precedence when set. If the image editor is open, its JPEG output is uploaded as-is at `none`.
 - Gallery selection explicitly loads bytes on web for `file_picker`'s `xFiles` conversion; native selection uses file paths. Cancelling the picker leaves the current images unchanged.
 - **Gotcha:** non-image files (e.g., xlsx, xls, pdf, csv) and videos skip image editor and compression; non-image documents display a document icon and uppercase extension badge in preview; local files take priority for preview over S3 paths; "uploading" state removed after upload completes; mounted checks prevent setState after unmount
 

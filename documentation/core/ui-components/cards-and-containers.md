@@ -32,20 +32,6 @@ Draggable bottom sheet card with scrollable content area.
 - Static controller (`_scrollController`) — shared across instances; resets on nav
 - **Gotcha:** Limited to single child; resize behavior not configurable via JSON
 
-## MiBottomSheet
-
-Order-focused draggable bottom sheet (deprecated stateful API; use `MiBottomCard` for new code).
-
-**Location:** `lib/src/core/uiComponents/MiBottomSheet/MiBottomSheet.dart`
-
-**componentName:** `"bottomSheet"`
-
-- `orderData` (Map) — order details; displays order ID, items, charges/discounts
-- State: `showOrderDetails` (boolean) — toggle between summary and full breakdown
-- Hardcoded for order/delivery context; reads `DELIVERY_BOY_FIRST_NAME`, `CUST_ORDER_STATUS`, etc.
-- Renders buttons and links based on user role and order status
-- **Gotcha:** Tightly coupled to order domain; not reusable for other content
-
 ## MiCollapsibleCard
 
 Collapsible card with header, pinned/unpinned sections, and optional print action (older API).
@@ -175,23 +161,6 @@ Minimal discovery/showcase card (mostly a stub; intended for image-focused displ
 - `line1`, `line2`, `line3`, `line4` (dynamic) — text lines (not currently rendered)
 - `borderRadius`, `action` — standard styling and tap handler
 - Text layout defined but unused in build; likely placeholder for future expansion
-
-## MiOrderCard
-
-Order-specific card (older stateful API; use `MiLargeCard` with order data for new code).
-
-**Location:** `lib/src/core/uiComponents/MiOrderCard/MiOrderCard.dart`
-
-**componentName:** `"orderCard"`
-
-- `orderData` (Map) — order details; reads `CUST_ORDER_ID`, `CUST_ORDER_STATUS`, `ORDER_PAYMENT_STATUS`, etc.
-- `isDeliveryCard` (bool) — show delivery-boy actions instead of merchant/customer actions
-- State: `showOrderSummary`, `showOrderDetails` (booleans) — toggle sections
-- Status-driven buttons: pending/in-progress/awaiting/delivered show different actions
-- Renders order summary (items, charges, discounts, total)
-- Phone/location icons trigger calls and map navigation
-- Print icon (stub; no implementation)
-- **Gotcha:** Tightly coupled to order domain; hardcoded status strings from Constants
 
 ## MiLargeCardOld
 

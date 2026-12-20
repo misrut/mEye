@@ -216,7 +216,7 @@ ChatPage
 │   ├── ChatHeader
 │   ├── ListView (scrollable)
 │   │   └── For each message in state.messages
-│   │       └── [Rendered widget] (e.g., Message, ProductMessage, etc.)
+│   │       └── [Rendered widget] (e.g., Message, ActionMessage, etc.)
 │   └── ChatBottomBar
 │       ├── ChatController (text field)
 │       └── Suggestions pills

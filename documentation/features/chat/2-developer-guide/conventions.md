@@ -7,9 +7,9 @@ Patterns and style rules used across Chat message types and builders.
 ## Message type naming
 
 - **Message type** (component name in JSON): lowercase (e.g., `"product"`, `"order"`, `"address"`).
-- **Dart class**: PascalCase (e.g., `ProductMessage`, `OrderMessage`).
-- **Builder class**: [Type]Builder (e.g., `ProductMessageBuilder`).
-- **Card class** (if separate): [Type]Card (e.g., `ProductMessageCard`).
+- **Dart class**: PascalCase (e.g., `ActionMessage`, `ImageMessage`).
+- **Builder class**: [Type]Builder (e.g., `ActionMessageBuilder`).
+- **Card class** (if separate): [Type]Card (e.g., `ActionCard`).
 
 ---
 
@@ -42,17 +42,16 @@ Builders are registered in ChatCubit.getAdditionalBuilders():
 Map<String, IMiWidgetBuilder>? getAdditionalBuilders() {
   return {
     MessageBuilder.componentName: const MessageBuilder(),
-    ProductMessageBuilder.componentName: const ProductMessageBuilder(),
-    OrderMessageBuilder.componentName: const OrderMessageBuilder(),
-    // ... all 16 builders
+    ImageMessageBuilder.componentName: const ImageMessageBuilder(),
+    // ... generic builders
   };
 }
 ```
 
 **componentName** must match the JSON component type:
 ```json
-{ "component": "product", "data": { "name": "Apple" } }
-// → ProductMessageBuilder.build() is called
+{ "component": "message", "text": "Hello" }
+// → MessageBuilder.build() is called
 ```
 
 ---

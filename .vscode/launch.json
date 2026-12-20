@@ -5,18 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "misrut_core",
+            "name": "meye",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "misrut_core (profile mode)",
+            "name": "meye (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "misrut_core (release mode)",
+            "name": "meye (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"

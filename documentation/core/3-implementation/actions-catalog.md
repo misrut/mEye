@@ -400,7 +400,7 @@ Complete listing of all built-in actions (35+) with real parameter names, return
 
 ### PrintAction
 
-- **Location:** `lib/src/core/actions/PrintAction.dart`
+- **Location:** `misrut_commerce` package, `lib/src/print/PrintAction.dart` (moved out of mEye; registered by the Misrut extension)
 - **actionType:** `"print"`
 - **Parameters:**
   - `documentType` — currently hardcoded to "orderInvoice"

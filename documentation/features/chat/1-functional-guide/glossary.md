@@ -31,7 +31,7 @@ An integer threshold (`${_INACTIVE_INDEX}`). Messages with index <= inactiveInde
 A unit of chat displayed as a widget. Has a component type, optional text/images, optional data, and metadata (index, delay, etc.).
 
 ### Message type
-A specific component: `message`, `product`, `order`, `address`, etc. Each type has a widget (e.g., ProductMessage) and a builder (ProductMessageBuilder).
+A specific component: `message`, `product`, `order`, `address`, etc. Each type has a widget (e.g., ActionMessage) and a builder (ActionMessageBuilder).
 
 ### Next action
 A value in `${_TEXT_FIELD_PROPS}.nextAction`. When the user hits send, this action is dispatched (often an API call). If null, the send button is disabled.

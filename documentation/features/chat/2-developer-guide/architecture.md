@@ -106,7 +106,7 @@ Calls cubit.scrollToPosition() (top/middle/bottom) or scrolls to a specific mess
 
 Each message type has three files:
 
-1. **[Type].dart**: The widget (e.g., ProductMessage).
+1. **[Type].dart**: The widget (e.g., ProductMessage). The code below uses ProductMessage as an illustration only; domain types such as ProductMessage now ship in the misrut_commerce package (see misrut-commerce/docs/chat_messages/).
 2. **[Type]Builder.dart**: The builder that instantiates the widget.
 3. **[Type]Card.dart** (optional): A card variant for reuse.
 
