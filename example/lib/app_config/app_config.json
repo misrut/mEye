@@ -1,0 +1,16 @@
+{
+  "service": "meye_example",
+  "feature": "baseApp",
+  "platform": "android",
+  "data": {
+    "routesOrder": ["/home"],
+    "drawer": {
+      "highlightColor": "primaryContainer",
+      "buttonTextColor": "primary",
+      "title": "meye_example",
+      "tiles": [
+        { "label": "Home", "icon": "home", "route": "/home" }
+      ]
+    }
+  }
+}
