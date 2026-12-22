@@ -93,7 +93,7 @@ Factory selecting cubit type by page layout or feature name.
 
 **Location:** `lib/src/core/helpers/CubitHelper.dart`
 
-- `get()` — inspect `uiConfig['feature']`, `['pageLayout']`, `['component']` → return GLCubit, MapCubit, ChatCubit, CartCubit, OrderingCubit, PurchaseOrderingCubit
+- `get()` — inspect `uiConfig['feature']`, `['pageLayout']`, `['component']` → return GLCubit, MapCubit or ChatCubit; any other key is resolved lazily from `MiExtensionRegistry.current.cubits`
 
 ## Data & Conditionals
 
@@ -127,7 +127,8 @@ Platform-aware file handling shared by the image picker and upload utilities.
 - `pickFiles()` — request bytes on web for `XFile` conversion, paths on native platforms
 - `isImage()` — detect image formats from file names, including browser files with blob URLs
 - `createEditedImage()` — keep edited JPEG bytes in memory on web or save a temporary file on native platforms
-- `compressImage()` — attempt WebP compression at quality 65 using bytes on web or files on Android/iOS/macOS; retain the input on failure, and retain it on web when compression does not reduce size or the browser does not return WebP
+- `compressImage(file, {level})` — attempt WebP compression using the `compressionLevel` preset (default `high`: quality 65) using bytes on web or files on Android/iOS/macOS; retain the input on failure, and retain it on web when compression does not reduce size or the browser does not return WebP. Level `none` returns the file untouched.
+- `ImageCompressionPreset` — pure-Dart level table (`none`/`low`/`medium`/`high`) and `resolve(Object?)`; see inputs-and-pickers.md § MiImagePicker
 - `supportsFileCompression` — enable file-based compression on Android/iOS/macOS
 
 ### ImagePickerUtil
@@ -147,8 +148,8 @@ Compress, sign, upload images to S3; multi-file support.
 
 **Location:** `lib/src/core/utils/ImageUploadUtil.dart`
 
-- `uploadImage()` — full pipeline: compress (JPG) → resolve folder → build path → get signed URL → upload
-- `uploadLocalImages()` — batch upload
+- `uploadImage()` — full pipeline: compress (JPG, only when the level has `legacyJpegPass`) → resolve folder → build path → get signed URL → upload
+- `uploadLocalImages()` — batch upload; both take an optional `compressionLevel`
 - `getSignedUrl()` — fetch AWS signed URL from API
 - `uploadFileToS3()` — PUT to S3 URL with 10-minute timeout (20 min for video)
 - `compressAndGetFile()` — compress JPG/JPEG to quality 40
@@ -168,15 +169,3 @@ Resolve relative image URLs to absolute via API base paths.
 **Location:** `lib/src/core/utils/NetworkImageUtil.dart`
 
 - `resolve()` — prepend asset base URL + path if not already absolute
-
-## Printing
-
-### PrintUtil
-
-PDF generation for order invoices (receipt layout with merchant, items, totals, GST).
-
-**Location:** `lib/src/core/utils/PrintUtil.dart`
-
-- `printOrderInvoice()` — display PDF print preview
-- Order data keys: `CUST_ORDER_ID`, `CUST_ORDER_CREATED_DATE`, `CUST_ORDER_SUBTOTAL`, `CUST_ORDER_TOTAL_DISCOUNT`, `ITEMS[]`, `CHARGE[]`
-- Merchant data keys: `MERCH_NAME`, `ADDR_LN_*`, `PIN`, `MERCH_PHONE`, `MERCH_GST_DETAIL`

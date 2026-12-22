@@ -5,7 +5,6 @@ import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:meye/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
 import 'package:meye/src/core/uiComponents/MiAspectRatio/MiAspectRatioBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiBottomCard/MiBottomCard.dart';
-import 'package:meye/src/core/uiComponents/MiBottomSheet/MiBottomSheetBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiButton/MiBackButton/MiBackButtonBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiButton/MiButton.dart';
 import 'package:meye/src/core/uiComponents/MiButton/MiAudioRecorder/MiAudioRecorder.dart';
@@ -39,7 +38,6 @@ import 'package:meye/src/core/uiComponents/MiLargeCard/MiLargeCard.dart';
 import 'package:meye/src/core/uiComponents/MiLineChart/MiLineChart.dart';
 import 'package:meye/src/core/uiComponents/MiListView/MiListView.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImageBuilder.dart';
-import 'package:meye/src/core/uiComponents/MiOrderCard/MiOrderCardBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiProgresBar/MiProgressBarBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiReorderList/MiReorderListBuilder.dart';
 import 'package:meye/src/core/uiComponents/MiRadio/MiRadioBuilder.dart';
@@ -77,8 +75,6 @@ import 'package:meye/src/features/filter/ui/FilterPageLayout/FilterPageLayout.da
 import 'package:meye/src/features/drawer/MiSidebar.dart';
 import 'package:meye/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
-import 'package:meye/src/features/ordering/ui/OrderingPageLayout.dart';
-import 'package:meye/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart';
 import 'package:meye/src/features/progressForm/ui/MiProgressForm/MiProgressFormBuilder.dart';
 import 'package:meye/src/features/slivers/MiSliverAppBar/MiSliverAppBarBuilder.dart';
 
@@ -155,9 +151,7 @@ class MiFactory {
     MiProgressFormBuilder.componentName: MiProgressFormBuilder(),
     MiSelectFromListButtonBuilder.componentName:
         MiSelectFromListButtonBuilder(),
-    MiBottomSheetBuilder.componentName: MiBottomSheetBuilder(),
     MiQuantityButtonBuilder.componentName: MiQuantityButtonBuilder(),
-    MiOrderCardBuilder.componentName: MiOrderCardBuilder(),
     MiDividerBuilder.componentName: MiDividerBuilder(),
     MiCollapsibleCardBuilder.componentName: MiCollapsibleCardBuilder(),
     MiSideSheetBuilder.componentName: MiSideSheetBuilder(),
@@ -194,8 +188,6 @@ class MiFactory {
     MapPageLayout.componentName: MapPageLayout.builder,
     CardWithBgPageLayout.componentName: CardWithBgPageLayout.builder,
     ChatPageLayout.componentName: ChatPageLayout.builder,
-    OrderingPageLayout.componentName: OrderingPageLayout.builder,
-    PurchaseOrderingPageLayout.componentName: PurchaseOrderingPageLayout.builder,
     MiDrawer.componentName: MiDrawer.builder,
     MiSidebar.componentName: MiSidebar.builder,
     MiImagePicker.componentName: MiImagePicker.builder,

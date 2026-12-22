@@ -36,6 +36,7 @@ JSON key: `"component": "imagePicker"`.
 | `imageTaggingTextFieldLabel` | `String` | `String` | **Image Tagging Text Field Label:** Label for the tag text field. | `"Tag"` | Yes | No |
 | `localPreview` | `bool` | `bool` | **Local Preview:** If `true`, show local image previews before upload. | `false` | Yes | No |
 | `maxUploadSize` | `num` | `double` | **Max Upload Size:** Maximum image file size in KB. | `null` | Yes | No |
+| `compressionLevel` | `String` | `String` | **Compression Level:** `none` (upload untouched), `low`, `medium` or `high`. Case-insensitive; unknown or missing values use `high`. | `"high"` | Yes | No |
 | `allowedExtensions` | `List<String>` | `List` | **Allowed Extensions:** List of allowed file extensions (e.g., `['jpg', 'png']`). | `['jpg', 'png', 'jpeg']` | Yes | No |
 | `padding` | `List<num>` | `EdgeInsets` | **Inner Padding:** Padding within the component container. | `null` | Yes | No |
 | `margin` | `List<num>` | `EdgeInsets` | **Outer Margin:** Margin around the component. | `null` | Yes | No |

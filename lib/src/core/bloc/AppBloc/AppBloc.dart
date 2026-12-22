@@ -3,6 +3,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meye/src/core/extension/IAppLifecycleHook.dart';
+import 'package:meye/src/core/extension/MiExtensionRegistry.dart';
 import 'package:meye/src/core/repositories/APIRepository.dart';
 import 'package:meye/src/core/repositories/AppRepository.dart';
 import 'package:meye/src/core/repositories/IMiReportingRepository.dart';
@@ -11,7 +13,6 @@ import 'package:meye/src/core/repositories/StorageRepository.dart';
 import 'package:meye/src/features/auth/model/AuthStatus.dart';
 import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:meye/src/features/drawer/DrawerRepository.dart';
-import 'package:meye/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:meye/src/features/location/repositories/ILocationRepository.dart';
 import 'package:meye/src/features/notification/repositories/NotificationRepository.dart';
 import 'package:meye/src/features/theme/ThemeRepository.dart';
@@ -32,7 +33,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   final NotificationRepository? _notificationRepository;
   final DrawerRepository? _drawerRepository;
   final ILocationRepository? _locationRepository;
-  final IDeliveryRepository? _deliveryRepository;
+  final List<IAppLifecycleHook> _lifecycleHooks;
   final IMiReportingRepository? _reportingRepository;
   final ThemeRepository? _themeRepository;
 
@@ -49,9 +50,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     NotificationRepository? notificationRepository,
     DrawerRepository? drawerRepository,
     ILocationRepository? locationRepository,
-    IDeliveryRepository? deliveryRepository,
     IMiReportingRepository? reportingRepository,
     ThemeRepository? themeRepository,
+    List<IAppLifecycleHook> lifecycleHooks = const [],
   })  : _appRepository = appRepository,
         _apiRepository = apiRepository,
         _userRepository = userRepository,
@@ -60,7 +61,11 @@ class AppBloc extends Bloc<AppEvent, AppState> {
         _notificationRepository = notificationRepository,
         _drawerRepository = drawerRepository,
         _locationRepository = locationRepository,
-        _deliveryRepository = deliveryRepository,
+        // Hooks from installed extensions first, then the ones passed here.
+        _lifecycleHooks = [
+          ...MiExtensionRegistry.current.lifecycleHooks,
+          ...lifecycleHooks,
+        ],
         _reportingRepository = reportingRepository,
         _themeRepository = themeRepository,
         super(const AppState.uninitialized()) {
@@ -130,7 +135,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
           _storageRepository.clear();
           _notificationRepository?.clear();
           _drawerRepository?.clear();
-          _deliveryRepository?.clear();
+          for (final hook in _lifecycleHooks) {
+            hook.onUnauthenticated();
+          }
           emit(state.copyWith(
             authStatus: AuthStatus.unauthenticated,
           ));
@@ -147,18 +154,24 @@ class AppBloc extends Bloc<AppEvent, AppState> {
             await _notificationRepository?.init();
           }
           Map globalData = Map.from(state.globalData);
-          globalData['user'] = _userRepository.user;
+          // Copy first: the repository's own user map must not be mutated.
+          final Map? user = _userRepository.user == null
+              ? null
+              : Map.of(_userRepository.user!);
           // TODO: get from env
-          if (globalData['user'] != null) {
-            globalData['user']['baseUrl'] = _apiRepository.apiBaseUrl;
+          if (user != null) {
+            user['baseUrl'] = _apiRepository.apiBaseUrl;
           }
+          globalData['user'] = user;
           emit(state.copyWith(
             authStatus: AuthStatus.authenticated,
             globalData: globalData,
             appConfig: _appRepository.appConfig,
           ));
           await _locationRepository?.init();
-          await _deliveryRepository?.init();
+          for (final hook in _lifecycleHooks) {
+            await hook.onAuthenticated();
+          }
           _appRepository.working();
           break;
         case AuthStatus.error:

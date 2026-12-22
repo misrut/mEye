@@ -1,4 +1,4 @@
-// L1 (foodla DevPlans/shipping-labels/senior-review-before-go-live.md): openpdf's pdfName is resolved like other keys and
+// L1: openpdf's pdfName is resolved like other keys and
 // normalised by PdfFileName. The rendering paths (print dialog, share, download) need a device and are checked by hand.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meye/src/core/utils/PdfFileName.dart';

@@ -65,7 +65,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
 {
   "component": "dropdown",
   "label": "Role",
-  "value": "${TEAM_MEMBER.MERCH_ROLE}",
+  "value": "${TEAM_MEMBER.ROLE}",
   "items": [
     "Owner",
     "Manager",
@@ -79,7 +79,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
 
 * **`component: "dropdown"`:** This identifies it as a `MiDropDown` component.
 * **`label: "Role"`:** Sets the dropdown label.
-* **`value: "${TEAM_MEMBER.MERCH_ROLE}"`:** Sets the initial value by resolving the state variable `TEAM_MEMBER.MERCH_ROLE`.
+* **`value: "${TEAM_MEMBER.ROLE}"`:** Sets the initial value by resolving the state variable `TEAM_MEMBER.ROLE`.
 * **`items: ["Owner", "Manager", "Delivery Boy"]`:** Provides a static list of string items for roles.
 * **`isRequired: true`:** Makes the dropdown a required field.
 
@@ -89,7 +89,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
 {
   "component": "dropdown",
   "label": "Merchant",
-  "value": "${USER.MERCH_ID}",
+  "value": "${USER.ORG_ID}",
   "apiForItems": {
     "actionType": "apiCall",
     "stateKey": "${DATA.ITEMS}",
@@ -97,7 +97,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
     "apiWorkflow": "adminMerch",
     "apiAction": "getAllMerchants",
     "data": {
-      "USER_ID": "${global.user.USER_ID}"
+      "userId": "${global.user.userId}"
     }
   },
   "itemValueKey": "${ID}",
@@ -110,7 +110,7 @@ The `MiDropDown` component is highly customizable with these JSON parameters, in
 
 * **`component: "dropdown"`:** This identifies it as a `MiDropDown` component.
 * **`label: "Merchant"`:** Sets the dropdown label.
-* **`value: "${USER.MERCH_ID}"`:** Sets the initial value from state variable `USER.MERCH_ID`.
+* **`value: "${USER.ORG_ID}"`:** Sets the initial value from state variable `USER.ORG_ID`.
 * **`apiForItems: ...`:** Configures an API call to fetch merchants.
     * **`actionType: "apiCall"`**: Specifies an API call action.
     * **`stateKey: "${DATA.ITEMS}"`**:  Indicates that the list of items is nested under the key `ITEMS` in the API response data.

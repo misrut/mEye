@@ -108,9 +108,10 @@
 ## OrderingPageLayout
 
 **Files:**
-- `lib/src/features/ordering/ui/OrderingPageLayout.dart`
-- `lib/src/features/ordering/cubit/OrderingCubit.dart`
-- `lib/src/features/ordering/ui/OrderingPage.dart` (page wrapper)
+Lives in the `misrut_commerce` package (not part of mEye), registered through the extension API:
+- `lib/src/ordering/ui/OrderingPageLayout.dart`
+- `lib/src/ordering/cubit/OrderingCubit.dart`
+- `lib/src/ordering/ui/OrderingPage.dart` (page wrapper)
 
 **componentName:** `"orderingPageLayout"` | **typeValue:** `"ordering"`
 
@@ -137,11 +138,12 @@
 ## PurchaseOrderingPageLayout
 
 **Files:**
-- `lib/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart`
-- `lib/src/features/purchase_ordering/cubit/PurchaseOrderingCubit.dart`
-- `lib/src/features/purchase_ordering/ui/BatchEntrySheet.dart`
-- `lib/src/features/purchase_ordering/actions/ShowBatchEntrySheetAction.dart`
-- `lib/src/features/purchase_ordering/ui/PurchaseCartAddButton.dart`
+Lives in the `misrut_commerce` package (not part of mEye), registered through the extension API:
+- `lib/src/purchase_ordering/ui/PurchaseOrderingPageLayout.dart`
+- `lib/src/purchase_ordering/cubit/PurchaseOrderingCubit.dart`
+- `lib/src/purchase_ordering/ui/BatchEntrySheet.dart`
+- `lib/src/purchase_ordering/actions/ShowBatchEntrySheetAction.dart`
+- `lib/src/purchase_ordering/ui/PurchaseCartAddButton.dart`
 
 **componentName:** `"purchaseOrderingPageLayout"` | **typeValue:** `"purchaseOrdering"`
 

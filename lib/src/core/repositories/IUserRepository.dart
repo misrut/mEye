@@ -1,16 +1,19 @@
 import 'dart:async';
+import 'package:meye/src/core/config/MiDataKeys.dart';
 import 'package:meye/src/core/repositories/APIRepository.dart';
 import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 abstract class IUserRepository {
   final APIRepository apiRepository;
   final StorageRepository storageRepository;
+  final MiDataKeys dataKeys;
 
   Map? user;
 
   IUserRepository({
     required this.apiRepository,
     required this.storageRepository,
+    this.dataKeys = const MiDataKeys(),
   }) : user = null;
 
   Map? get userDetails => user;
@@ -20,12 +23,13 @@ abstract class IUserRepository {
   }
 
   Future<void> setUser(Map user) async {
-    user = user;
-    await storageRepository.write(key: 'USER_ID', value: user['USER_ID']);
+    this.user = user;
+    await storageRepository.write(
+        key: dataKeys.userStorageKey, value: user[dataKeys.userId]);
   }
 
   void clear() {
-    storageRepository.delete(key: 'USER_ID');
+    storageRepository.delete(key: dataKeys.userStorageKey);
     user = null;
   }
 }

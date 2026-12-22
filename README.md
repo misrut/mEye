@@ -21,6 +21,8 @@ A companion **`create_app` CLI** scaffolds a fully-wired host app in a single co
 
 **Full component and guide documentation is available at [docs.misrut.com](https://docs.misrut.com).**
 
+A runnable host app lives in [`example/`](example/).
+
 ---
 
 ## Requirements
@@ -454,7 +456,7 @@ Use **Flutter `>=3.41`** and **Dart `>=3.11`** (see [Requirements](#requirements
    flutter analyze
    ```
 6. **Commit** with a clear, imperative-mood message (e.g. `Add MiVideoPlayer component`).
-7. **Push** your branch and **open a Pull Request** against `main`. Fill in the PR template with a summary of the change, the motivation, and any relevant screenshots.
+7. **Push** your branch and **open a Pull Request** against `main`. Describe the change, the motivation, and add screenshots where relevant. See also [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Please ensure:
 - New components include at least one unit or widget test.

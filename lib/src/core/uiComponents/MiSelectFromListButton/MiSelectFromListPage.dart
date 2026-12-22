@@ -65,7 +65,6 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
               ? {
                   "component": "smallCard",
                   "actionName": "selectItem",
-                  "actionArgs": "\${USER_ID}",
                   "line1": widget.pageArgs?["pageItemCardLine1"],
                   "line2": widget.pageArgs?["pageItemCardLine2"],
                   "button1": {
@@ -80,7 +79,6 @@ class _MiSelectFromListPageState extends State<MiSelectFromListPage> {
                 }
               : {
                   "component": "smallCard",
-                  "actionArgs": "\${USER_ID}",
                   "line1": widget.pageArgs?["pageItemCardLine1"],
                   "line2": widget.pageArgs?["pageItemCardLine2"],
                   "button1": {

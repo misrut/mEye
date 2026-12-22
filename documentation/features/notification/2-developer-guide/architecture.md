@@ -43,12 +43,6 @@ Data model for notifications:
 
 - `userInteractionBackgroundCallback(NotificationResponse)` — static pragma-marked callback for background notification taps (Dart Isolate context); calls `handleNotificationAction()` by default
 
-## OldNotificationRepository (Deprecated)
-
-**Location:** `lib/src/features/notification/OldNotificationRepository.dart`
-
-**Status:** LEGACY — entire file commented out. Contains old implementation with timezone scheduling, ringtone player, and device-info detection. Do not use; reference only for migration.
-
 ---
 
 ## Gotchas

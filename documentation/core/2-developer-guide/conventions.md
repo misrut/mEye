@@ -57,7 +57,6 @@ lib/src/core/
 └── utils/                   # Stateless helper functions
     ├── DataUtil.dart        # Template ${} resolution
     ├── ConditionalsUtil.dart # Condition evaluation
-    ├── PrintUtil.dart       # Invoice PDF generation
     ├── ImagePickerUtil.dart
     └── ... (7 total)
 ```

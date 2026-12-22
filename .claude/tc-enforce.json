@@ -14,9 +14,6 @@
     "lib/src/features/default",
     "lib/src/features/list",
     "lib/src/features/filter",
-    "lib/src/features/ordering",
-    "lib/src/features/purchase_ordering",
-    "lib/src/features/cart",
     "lib/src/features/bottomSheet",
     "lib/src/features/drawer",
     "lib/src/features/navigation",
@@ -98,14 +95,6 @@
       "also_update": [
         "lib/src/features/chat/cubit/ChatCubit.dart",
         "documentation/features/chat/message-types/index.md"
-      ]
-    },
-    {
-      "label": "adding a cart action",
-      "when": "lib/src/features/cart/**/*.dart",
-      "also_update": [
-        "lib/src/features/cart/CartCubit.dart",
-        "documentation/features/cart.md"
       ]
     },
     {

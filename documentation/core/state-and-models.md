@@ -76,6 +76,14 @@ Immutable data model for authenticated user. Wraps user data map with typed acce
 
 **Location:** `lib/src/core/models/User.dart`
 
-- Constructor: `User({Map data})`, factory `User.fromJson()`, constant `User.empty`.
-- Getters: `isEmpty`, `role` (MERCH_ROLE), `userId`, `merchId`, `userType`.
-- **Gotcha:** `isEmpty` checks `data['USER_ID'] == null` to determine authentication status.
+- Constructor: `User({Map data, MiDataKeys keys = MiDataKeys.defaults})`, factory `User.fromJson()`, constant `User.empty`.
+- Getters: `isEmpty`, `role` (MERCH_ROLE), `userId`, `merchId`, `userType`, `merchantType`. All read `data` through `keys` (see MiDataKeys below).
+- **Gotcha:** `isEmpty` checks `data[keys.userId] == null` (default `USER_ID`) to determine authentication status.
+
+## MiDataKeys
+
+Immutable key schema for identity/session data, in `lib/src/core/config/MiDataKeys.dart`. Full field list and injection points are in [repositories.md](./repositories.md#midatakeys).
+
+- Defaults equal the existing literals, so behaviour is unchanged unless you inject custom keys.
+- Injected via the optional named constructor param `dataKeys` (repositories) or `keys` (`User`). There is no `context.maybeRead` lookup for this class.
+- **Gotcha:** `userStorageKey` (`USER_ID`) and `tokenStorageKey` (`TOKEN`) are secure-storage keys. Changing them logs every installed user out.

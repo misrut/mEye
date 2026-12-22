@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meye/src/core/cubit/MiCubit.dart';
 import 'package:meye/src/core/models/ComponentConfig.dart';
 import 'package:meye/src/core/models/MiException.dart';
+import 'package:meye/src/core/extension/MiExtension.dart';
+import 'package:meye/src/core/extension/MiExtensionRegistry.dart';
 import 'package:meye/src/core/models/Param.dart';
 import 'package:meye/src/core/uiComponents/CardWithBgPageLayout/CardWithBgPageLayout.dart';
 import 'package:meye/src/core/uiComponents/MapPageLayout/MapPageLayout.dart';
@@ -14,8 +16,6 @@ import 'package:meye/src/features/default/ui/DefaultPageLayout/DefaultPageLayout
 import 'package:meye/src/features/list/ui/ListPageLayout/ListPageLayout.dart';
 import 'package:meye/src/features/list/ui/NestedListPageLayout/NestedListPageLayout.dart';
 import 'package:meye/src/features/filter/ui/FilterPageLayout/FilterPageLayout.dart';
-import 'package:meye/src/features/ordering/ui/OrderingPageLayout.dart';
-import 'package:meye/src/features/purchase_ordering/ui/PurchaseOrderingPageLayout.dart';
 import 'package:meye/src/features/popup/ui/MiPopup.dart';
 import 'package:meye/src/features/snackbar/ui/MiSnackBar.dart';
 
@@ -44,17 +44,13 @@ abstract class PageLayout extends MiStatelessWidget {
         MapPageLayout.builder(componentConfig, key: key),
       ChatPageLayout.typeValue =>
         ChatPageLayout.builder(componentConfig, key: key),
-      OrderingPageLayout.typeValue =>
-        OrderingPageLayout.builder(componentConfig, key: key),
-      PurchaseOrderingPageLayout.typeValue =>
-        PurchaseOrderingPageLayout.builder(componentConfig, key: key),
       ListPageLayout.typeValue =>
         ListPageLayout.builder(componentConfig, key: key),
       NestedListPageLayout.typeValue =>
         NestedListPageLayout.builder(componentConfig, key: key),
       FilterPageLayout.typeValue =>
         FilterPageLayout.builder(componentConfig, key: key),
-      _ => throw MiException(errorCode: 'Invalid Type'),
+      _ => _fromExtension(componentConfig),
       // case ChatPageLayoutBuilder.typeValue:
       //   component['component'] = ChatPageLayoutBuilder.componentName;
       //   return factory.resolve(component, cubit, widgetArgs);
@@ -67,6 +63,16 @@ abstract class PageLayout extends MiStatelessWidget {
       // default:
       //   return const SizedBox.shrink();
     };
+  }
+
+  /// Looks up the `pageLayout` typeValue in the installed `MiExtension`s.
+  /// Throws the same `Invalid Type` exception when no extension layout
+  /// matches, or when the extension factory does not return a `PageLayout`.
+  static PageLayout _fromExtension(ComponentConfig componentConfig) {
+    final MiPageLayoutFactory? factory =
+        MiExtensionRegistry.current.pageLayouts[componentConfig.config?[typeKey]];
+    if (factory == null) throw MiException(errorCode: 'Invalid Type');
+    return factory(componentConfig);
   }
 
   @override

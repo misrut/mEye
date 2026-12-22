@@ -61,8 +61,17 @@ Concrete user repository; fetches from `/gl` API endpoint with workflow pattern.
 **Location:** `lib/src/core/repositories/MiUserRepository.dart`
 
 - `getUserFromAPI()` — GET user from storage ID via `/gl` endpoint (workflow: `user`, action: `getUserDetails`)
-- Caches result in `_user`
+- Caches result in the base `user` field (read it through `IUserRepository.user`)
 - **Gotcha:** only fetches if USER_ID already in storage
+
+## MiDataKeys
+
+Injectable, immutable key schema for identity/session data (`lib/src/core/config/MiDataKeys.dart`). Defaults equal the literals mEye always used.
+
+- Fields and defaults: `userId` = `USER_ID`, `merchId` = `MERCH_ID`, `merchRole` = `MERCH_ROLE`, `userType` = `USER_TYPE`, `merchantType` = `MERCHANT_TYPE`, `userStorageKey` = `USER_ID`, `tokenStorageKey` = `TOKEN`, `responseDataKey` = `DATA`, `userWorkflow` = `user`, `getUserDetailsAction` = `getUserDetails`
+- Shared default: `MiDataKeys.defaults`
+- Injection: optional named constructor param `dataKeys` on `StorageRepository`, `APIRepository`, `IUserRepository` (and `MiUserRepository`), `IAuthRepository` (and `GAuthRepository`), and `User` (field `keys`)
+- **Gotcha:** `userStorageKey` and `tokenStorageKey` are secure-storage keys. Changing them logs every installed user out.
 
 ## IMiReportingRepository
 

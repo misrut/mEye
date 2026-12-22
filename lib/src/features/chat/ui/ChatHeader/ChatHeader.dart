@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:meye/meye_extend.dart';
 import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
 import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
@@ -115,9 +116,9 @@ class ChatHeader extends MiStatelessWidgetDeprecated {
                             child: FittedBox(
                               alignment: Alignment.centerLeft,
                               fit: BoxFit.scaleDown,
-                              child: resolvedName == 'misrut'
+                              child: resolvedName == MiExtensionRegistry.setting('chat.brandSenderName')
                                   ? Text(
-                                      'misrut',
+                                      resolvedName,
                                       style: GoogleFonts.josefinSans(
                                         color: resolveColor('accent'),
                                         fontSize: 24,

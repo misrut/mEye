@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:meye/src/core/config/MiDataKeys.dart';
 import 'package:meye/src/core/exception/IMiExceptionHandler.dart';
 import 'package:meye/src/core/exception/MiExceptionHandler.dart';
 import 'package:meye/src/core/models/MiException.dart';
@@ -13,6 +14,7 @@ class APIRepository {
   final IAuthRepository? _authRepository;
   final IMiReportingRepository? _crashRepository;
   final IMiExceptionHandler _exceptionHandler;
+  final MiDataKeys _dataKeys;
 
   final Map _apiBaseUrls;
   final String _apiBaseUrlName;
@@ -36,6 +38,7 @@ class APIRepository {
     IAuthRepository? authRepository,
     IMiReportingRepository? crashRepository,
     IMiExceptionHandler exceptionHandler = const MiExceptionHandler(),
+    MiDataKeys dataKeys = const MiDataKeys(),
     Map extraApiDataKeyMap = const {},
     required Map apiBaseUrls,
     required String apiBaseUrlPath,
@@ -52,6 +55,7 @@ class APIRepository {
   })  : _storageRepository = storageRepository,
         _authRepository = authRepository,
         _exceptionHandler = exceptionHandler,
+        _dataKeys = dataKeys,
         _extraApiDataKeyMap = extraApiDataKeyMap,
         _apiBaseUrls = apiBaseUrls,
         _apiBaseUrlName = apiBaseUrlName,
@@ -92,7 +96,7 @@ class APIRepository {
 
   Future<void> updateToken(String token) async {
     _token = token;
-    await _storageRepository.write(key: 'TOKEN', value: _token);
+    await _storageRepository.write(key: _dataKeys.tokenStorageKey, value: _token);
     dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
@@ -102,7 +106,7 @@ class APIRepository {
   }
 
   Future<void> setTokenFromStorage() async {
-    _token = (await _storageRepository.get(key: 'TOKEN'))!;
+    _token = (await _storageRepository.get(key: _dataKeys.tokenStorageKey))!;
     dio = Dio(
       BaseOptions(
         headers: _tokenKey != null ? {_tokenKey!: _token} : null,
@@ -112,7 +116,7 @@ class APIRepository {
   }
 
   void clear() {
-    _storageRepository.delete(key: 'TOKEN');
+    _storageRepository.delete(key: _dataKeys.tokenStorageKey);
     _token = '';
     dio = Dio(
       BaseOptions(

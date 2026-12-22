@@ -47,10 +47,9 @@ Tests for DataUtil nested map operations.
 
 ### meye_test.dart
 
-Placeholder test.
+Smoke test for the public entry points.
 
 **Location:** `test/meye_test.dart`
 
-- Single test: `expect(true, isTrue)`
-- Reserved for future mEye core package tests
-- Currently a no-op sanity check
+- Both barrels (`meye.dart`, `meye_extend.dart`) load together and `MiDataKeys.defaults` is populated
+- A fresh `MiExtensionRegistry` has no actions, builders, page layouts, cubits or hooks installed

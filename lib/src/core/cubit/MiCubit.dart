@@ -23,7 +23,6 @@ import 'package:meye/src/core/actions/OpenUrlInWebAction.dart';
 import 'package:meye/src/core/actions/CallJsFunctionAction.dart';
 import 'package:meye/src/core/actions/OpenWebViewAction.dart';
 import 'package:meye/src/core/actions/OpenPdfAction.dart';
-import 'package:meye/src/core/actions/PrintAction.dart';
 import 'package:meye/src/core/actions/ReadDeviceInfoAction.dart';
 import 'package:meye/src/core/actions/ReorderListAction.dart';
 import 'package:meye/src/core/actions/RestartAppAction.dart';
@@ -47,16 +46,14 @@ import 'package:meye/src/core/repositories/StorageRepository.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:meye/src/core/utils/ConditionalsUtil.dart';
 import 'package:meye/src/core/utils/DataUtil.dart';
+import 'package:meye/src/core/utils/TextFieldSync.dart';
 import 'package:meye/src/features/auth/actions/SignInAction.dart';
 import 'package:meye/src/features/auth/actions/SignoutAction.dart';
 import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
 import 'package:meye/src/features/drawer/DrawerRepository.dart';
 import 'package:meye/src/core/repositories/APIRepository.dart';
-import 'package:meye/src/features/location/actions/AcceptOrderAction.dart';
 import 'package:meye/src/features/location/actions/CaptureLocationAction.dart';
 import 'package:meye/src/features/location/actions/CheckLocationStatusAction.dart';
-import 'package:meye/src/features/location/actions/MarkAsDeliveredAction.dart';
-import 'package:meye/src/features/location/repositories/IDeliveryRepository.dart';
 import 'package:meye/src/features/location/repositories/ILocationRepository.dart';
 import 'package:meye/src/features/notification/MiNotification.dart';
 import 'package:meye/src/features/notification/repositories/NotificationRepository.dart';
@@ -89,7 +86,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
   SnackbarRepository? snackbarRepository;
   NotificationRepository? notificationRepository;
   ILocationRepository? locationRepository;
-  IDeliveryRepository? deliveryRepository;
   StorageRepository? storageRepository;
   IMiReportingRepository? reportingRepository;
 
@@ -118,7 +114,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
         popupRepository = context.read<PopupRepository?>(),
         notificationRepository = context.read<NotificationRepository?>(),
         locationRepository = context.read<ILocationRepository?>(),
-        deliveryRepository = context.read<IDeliveryRepository?>(),
         storageRepository = context.read<StorageRepository?>(),
         reportingRepository = context.read<IMiReportingRepository?>(),
         super(initialState);
@@ -156,6 +151,39 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
             text: getData(key: key, widgetArgs: widgetArgs)?.toString());
   }
 
+  /// Data text each text field showed at its last build, so [syncTextFieldController] can tell an outside change
+  /// (a sheet reopened for another record, a reset action) from the user typing.
+  final Map<String, String> _textFieldSeen = {};
+
+  /// Makes the controller of a `textField` follow its data when the data changed outside the field.
+  /// Call after [registerTextFieldController]; see [TextFieldSync].
+  void syncTextFieldController({
+    required String? key,
+    required Map? widgetArgs,
+  }) {
+    if (key == null) {
+      return;
+    }
+    String textFieldKey = getTextFieldKey(key: key, widgetArgs: widgetArgs);
+    final controller = textFieldControllers[textFieldKey];
+    if (controller == null) {
+      return;
+    }
+    final data = getData(key: key, widgetArgs: widgetArgs);
+    final next = TextFieldSync.nextText(
+      controllerText: controller.text,
+      data: data,
+      lastSeen: _textFieldSeen[textFieldKey],
+    );
+    _textFieldSeen[textFieldKey] = TextFieldSync.textFor(data);
+    if (next != null) {
+      controller.value = TextEditingValue(
+        text: next,
+        selection: TextSelection.collapsed(offset: next.length),
+      );
+    }
+  }
+
   void registerTextFieldFocusNode({
     required String? key,
     required Map? widgetArgs,
@@ -187,8 +215,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     ShareAction.actionType: ShareAction(),
     CopyAction.actionType: CopyAction(),
     TimerAction.actionType: TimerAction(),
-    AcceptOrderAction.actionType: AcceptOrderAction(),
-    MarkAsDeliveredAction.actionType: MarkAsDeliveredAction(),
     UpdateDataInStorageAction.actionType: UpdateDataInStorageAction(),
     OpenWebViewAction.actionType: OpenWebViewAction(),
     CallJsFunctionAction.actionType: CallJsFunctionAction(),
@@ -196,7 +222,6 @@ abstract class MiCubit<T extends MiState> extends Cubit<T> {
     SignInAction.actionType: SignInAction(),
     ListManipulatorAction.actionType: ListManipulatorAction(),
     ScannerAction.actionType: ScannerAction(),
-    PrintAction.actionType: PrintAction(),
     CheckLocationStatusAction.actionType: CheckLocationStatusAction(),
     EnvReadAction.actionType: EnvReadAction(),
     ShowBottomSheet.actionType: ShowBottomSheet(),

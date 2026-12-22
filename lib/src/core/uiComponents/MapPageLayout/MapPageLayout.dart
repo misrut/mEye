@@ -123,7 +123,9 @@ class MapPageLayout extends PageLayout {
               child: Stack(
                 children: [
                   _buildMap(state),
-                  _buildNoLocationOverlay(data: state.data['orderData'])
+                  MiExtensionRegistry.current.mapNoLocationOverlay
+                          ?.call(context, state.data['orderData']) ??
+                      const SizedBox.shrink()
                 ],
               ),
             ),
@@ -160,108 +162,6 @@ class MapPageLayout extends PageLayout {
           endCap: Cap.roundCap,
         ),
       },
-    );
-  }
-
-  Widget _buildNoLocationOverlay({required Map? data}) {
-    if ((data?["DELIVERY_BOY_STATUS"] != "Permanent") &&
-        (data?["CUST_ORDER_STATUS"] == "Out For Delivery") &&
-        (data?["CUST_ADDR_LAT"] == null ||
-            (data?["MERCH_ADDR_LAT"] == null ||
-                data?["DELIVERY_BOY_LAT"] == null))) {
-      return _buildOverlayWidget(
-        heading: Text(
-          'Uh Oh!!',
-          style: TextStyle(
-            fontSize: 20,
-            color: CustomTheme.accent,
-            fontWeight: FontWeight.w600,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        subText: (data?["MERCH_ADDR_LAT"] == null)
-            ? Text(
-                "Looks like ${data?["MERCH_NAME"]} is not sharing location therefore directions are unavailable.",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: CustomTheme.t1,
-                  fontWeight: FontWeight.w500,
-                ),
-                textAlign: TextAlign.center,
-              )
-            : (data?["DELIVERY_BOY_LAT"] == null)
-                ? Text(
-                    "Looks like ${data?["DELIVERY_BOY_FIRST_NAME"]} ${data?["DELIVERY_BOY_LAST_NAME"]} is not sharing location therefore directions are unavailable.",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: CustomTheme.t1,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    textAlign: TextAlign.center,
-                  )
-                : Text(
-                    "Looks like ${data?["USER_FIRST_NAME"]} ${data?["USER_LAST_NAME"]} is not sharing location therefore directions are unavailable.",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: CustomTheme.t1,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-      );
-    } else if (data?["DELIVERY_BOY_STATUS"] == "Permanent") {
-      return _buildOverlayWidget(
-        heading: Text(
-          'This order cannot be tracked by misrut.',
-          style: TextStyle(
-            fontSize: 18,
-            color: CustomTheme.accent,
-            fontWeight: FontWeight.w600,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        subText: Text(
-          data?["DELIVERY_MSG"],
-          style: TextStyle(
-            fontSize: 16,
-            color: CustomTheme.t1,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      );
-    }
-    return const SizedBox.shrink();
-  }
-
-  Widget _buildOverlayWidget({
-    required Widget? heading,
-    required Widget? subText,
-  }) {
-    return IgnorePointer(
-      child: Container(
-        decoration: BoxDecoration(
-          color: CustomTheme.bgColor.withOpacity(0.8),
-          borderRadius: BorderRadius.circular(15),
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 24,
-          vertical: 20,
-        ),
-        margin: const EdgeInsets.only(
-          left: 24,
-          right: 24,
-          top: 125,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            heading ?? const SizedBox.shrink(),
-            const SizedBox(height: 8),
-            subText ?? const SizedBox.shrink(),
-          ],
-        ),
-      ),
     );
   }
 

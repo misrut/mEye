@@ -45,7 +45,7 @@ class ShareAction extends MiAction {
             : null;
 
     if (pdf != null && kIsWeb) {
-      // L3 (DevPlans/shipping-labels/senior-review-before-go-live.md): the mobile path below writes a temp file with
+      // L3: the mobile path below writes a temp file with
       // dart:io and getTemporaryDirectory, which do not exist in a browser, so "share PDF" did nothing on web.
       // On web the browser downloads the PDF instead (printing's sharePdf does that on web).
       try {

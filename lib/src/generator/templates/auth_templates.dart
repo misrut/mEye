@@ -522,7 +522,7 @@ class MyAuthRepository extends IAuthRepository {
 
   @override
   Future<bool> isSignedIn() async {
-    final token = await storageRepository.get(key: 'TOKEN');
+    final token = await storageRepository.get(key: MiDataKeys.defaults.tokenStorageKey);
     return token != null && token.isNotEmpty;
   }
 
@@ -540,8 +540,8 @@ class MyAuthRepository extends IAuthRepository {
         await _logoutApiCall!(refreshToken.trim()).catchError((_) {});
       }
     }
-    await storageRepository.delete(key: 'TOKEN');
-    await storageRepository.delete(key: 'USER_ID');
+    await storageRepository.delete(key: MiDataKeys.defaults.tokenStorageKey);
+    await storageRepository.delete(key: MiDataKeys.defaults.userStorageKey);
     await storageRepository.delete(key: 'REFRESH_TOKEN');
     completeSignOut();
   }
@@ -572,12 +572,12 @@ class MyUserRepository extends IUserRepository {
   Future<void> setUser(Map user) async {
     _user = user;
     await storageRepository.write(
-        key: 'USER_ID', value: user['USER_ID'].toString());
+        key: MiDataKeys.defaults.userStorageKey, value: user[MiDataKeys.defaults.userId].toString());
   }
 
   @override
   void clear() {
-    storageRepository.delete(key: 'USER_ID');
+    storageRepository.delete(key: MiDataKeys.defaults.userStorageKey);
     _user = null;
   }
 }

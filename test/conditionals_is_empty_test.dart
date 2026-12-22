@@ -1,4 +1,4 @@
-// L4 (foodla DevPlans/shipping-labels/senior-review-before-go-live.md): isEmpty / isNotEmpty must answer for every value
+// L4: isEmpty / isNotEmpty must answer for every value
 // type. Before the fix only Lists worked; a String or Map threw a TypeError that MiCubit swallowed.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meye/src/core/utils/ConditionalsUtil.dart';

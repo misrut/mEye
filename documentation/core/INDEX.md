@@ -22,5 +22,6 @@ Reference docs for deep dives on specific systems:
 | [helpers-and-utils.md](./helpers-and-utils.md) | 24 static utility/converter files: AlignmentHelper, ColorHelper, EdgeInsetsHelper, DataUtil, NetworkImageUtil, etc. Transform JSON-like values to Flutter types. |
 | [actions.md](./actions.md) | Action dispatch reference: ~35 MiAction subclasses covering navigation, data updates, forms, list/string/math operations, API calls, device access, clipboard, timers, and app lifecycle. |
 | [ui-components/INDEX.md](./ui-components/INDEX.md) | UI component system: 100+ JSON-driven widgets organized by category (base, buttons, cards, layout, input, media, data). |
+| [extension-api.md](./extension-api.md) | Extension API for app-domain packages: MiExtension fields and their consumers, MiExtensionRegistry, IAppLifecycleHook with AppBloc(lifecycleHooks:), AppRepository(extensions:), meye_extend.dart barrel, MiDataKeys. |
 
 ← Back to [mEye documentation hub](../INDEX.md)

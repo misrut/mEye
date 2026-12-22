@@ -1,13 +1,16 @@
 import 'dart:async';
+import 'package:meye/src/core/config/MiDataKeys.dart';
 import 'package:meye/src/features/auth/model/AuthStatus.dart';
 import 'package:meye/src/core/repositories/StorageRepository.dart';
 
 abstract class IAuthRepository {
   final StorageRepository storageRepository;
+  final MiDataKeys dataKeys;
   final controller = StreamController<AuthStatus?>.broadcast();
 
   IAuthRepository({
     required this.storageRepository,
+    this.dataKeys = const MiDataKeys(),
   });
 
   Stream<AuthStatus?> get status => controller.stream;
@@ -31,10 +34,10 @@ abstract class IAuthRepository {
 
   Future<void> completeSignIn({String? userId, String? token}) async {
     if (userId != null) {
-      await storageRepository.write(key: 'USER_ID', value: userId);
+      await storageRepository.write(key: dataKeys.userStorageKey, value: userId);
     }
     if (token != null) {
-      await storageRepository.write(key: 'TOKEN', value: token);
+      await storageRepository.write(key: dataKeys.tokenStorageKey, value: token);
     }
     controller.sink.add(AuthStatus.authenticated);
   }

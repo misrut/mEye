@@ -760,7 +760,11 @@ class CreateAppCommand {
     required IOSink stderr,
   }) {
     try {
-      final res = Process.runSync('flutter', const ['--version', '--machine']);
+      final res = Process.runSync(
+        'flutter',
+        const ['--version', '--machine'],
+        runInShell: Platform.isWindows,
+      );
       if (res.exitCode != 0) return null;
       final decoded = jsonDecode((res.stdout ?? '').toString());
       if (decoded is! Map) return null;
@@ -917,7 +921,11 @@ class CreateAppCommand {
     if (platforms != null && platforms.trim().isNotEmpty) {
       args.addAll(['--platforms', platforms]);
     }
-    final res = await Process.run('flutter', args);
+    final res = await Process.run(
+      'flutter',
+      args,
+      runInShell: Platform.isWindows,
+    );
     stdout.write(res.stdout);
     stderr.write(res.stderr);
     return res.exitCode;
@@ -932,6 +940,7 @@ class CreateAppCommand {
       'flutter',
       const ['pub', 'get'],
       workingDirectory: workingDirectory,
+      runInShell: Platform.isWindows,
     );
     stdout.write(res.stdout);
     stderr.write(res.stderr);
@@ -947,6 +956,7 @@ class CreateAppCommand {
       'flutter',
       const ['pub', 'upgrade'],
       workingDirectory: workingDirectory,
+      runInShell: Platform.isWindows,
     );
     stdout.write(res.stdout);
     stderr.write(res.stderr);

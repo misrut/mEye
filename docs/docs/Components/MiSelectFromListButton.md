@@ -67,7 +67,7 @@ JSON key: `"component": "selectFromList"`.
     "actionType": "apiCall",
     "path": "/getComboItems",
     "data": {
-      "MERCH_ID": "1"
+      "ORG_ID": "1"
     }
   },
   "pageItemsId": "COMBO_ITEM_ID",

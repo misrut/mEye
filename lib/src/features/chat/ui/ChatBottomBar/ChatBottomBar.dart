@@ -77,7 +77,8 @@ class ChatBottomBar extends MiStatelessWidget {
                   width: 50,
                   child: micButtonWidget,
                 ),
-              if (hasText)
+              if (hasText &&
+                  MiExtensionRegistry.setting('chat.botPageUrl') != null)
                 InkWell(
                   borderRadius: BorderRadius.circular(30),
                   onTap: () {
@@ -86,7 +87,7 @@ class ChatBottomBar extends MiStatelessWidget {
                         {
                           'actionType': 'navigate',
                           'navigationType': 'push',
-                          'pageUrl': '/chatbot',
+                          'pageUrl': MiExtensionRegistry.setting('chat.botPageUrl'),
                           'refresh': true,
                           'pageArgs': {
                             'FQ': resolveParam(textFieldValue),

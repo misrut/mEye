@@ -1,5 +1,7 @@
 # Extending the Feature
 
+> **Note (mEye 4.0.0):** `DeliveryBloc`, `LocationBloc` and the delivery-specific parts described below were removed from mEye. Delivery logic (`IDeliveryRepository`, accept/mark-delivered actions, the no-location overlay) now lives in the private `misrut_commerce` package and is wired in through the extension API (`documentation/core/extension-api.md`). This page is kept as design history.
+
 ## Adding a new location action
 
 JSON-driven actions let UI trigger location operations without Dart.

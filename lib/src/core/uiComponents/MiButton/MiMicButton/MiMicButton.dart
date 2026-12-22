@@ -268,7 +268,7 @@ class _MiMicButtonState extends MiWidgetState<MiMicButton> {
           if (await Permission.microphone.request().isGranted) {
             final dir = await getTemporaryDirectory();
             final filePath =
-                "${dir.path}/misrut_recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
+                "${dir.path}/recording_${DateTime.now().millisecondsSinceEpoch}.m4a";
 
             showOverlayUI(buildListeningWidget());
 

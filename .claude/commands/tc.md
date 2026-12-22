@@ -58,8 +58,8 @@ Read the task from the argument (`$1`/`$ARGUMENTS`). If empty or unrecognized, p
 4. Iterative: smallest sub-task, verify, commit, repeat.
 
 ## page-layout
-1. Identify the folder: `lib/src/features/{default,list,filter,ordering,purchase_ordering}` for a
-   page-layout type itself, `lib/src/features/cart` for cart actions/UI, `lib/src/features/bottomSheet`
+1. Identify the folder: `lib/src/features/{default,list,filter}` for a
+   page-layout type itself (ordering/cart code now lives in the misrut_commerce package), `lib/src/features/bottomSheet`
    for sheet types, or `lib/src/features/navigation` for `MiRouter`. Open that folder's `AGENTS.md`
    first.
 2. Open `documentation/features/page-layouts.md` (layout shapes), `cart.md`, or `misc-ui.md` as

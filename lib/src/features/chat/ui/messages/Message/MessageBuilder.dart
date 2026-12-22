@@ -1,21 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'package:meye/meye_extend.dart';
 import 'package:meye/src/core/helpers/AlignmentHelper.dart';
 import 'package:meye/src/core/helpers/DoubleHelper.dart';
 import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
 import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ActionMessage/ActionMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/AddressMessage/AddressMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ChatMessageCardList/ChatMessageCardListBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/SmallCardMessage/SmallCardMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/CategoryMessage/CategoryMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupMessageBuilder.dart';
 import 'package:meye/src/features/chat/ui/messages/ImageMessage/ImageMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/MerchantMessage/MerchantMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/OrderMessage/OrderMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/OrderSummaryMessage/OrderSummaryMessageBuilder.dart';
-import 'package:meye/src/features/chat/ui/messages/ProductMessage/ProductMessageBuilder.dart';
 
 import 'Message.dart';
 
@@ -32,6 +27,11 @@ class MessageBuilder implements IMiWidgetBuilder {
     Map widgetArgs,
   ) {
     widgetArgs['index'] = component['index'];
+    final mapped = MiExtensionRegistry.current.messageTypes[component['messageType']];
+    if (mapped != null) {
+      component['component'] = mapped;
+      return factory.resolve(component, cubit, widgetArgs);
+    }
     switch (component['messageType']) {
       case ChatMessageCardListBuilder.componentTypeName ||
             ChatMessageCardListBuilder.componentTypeNameSecondary:
@@ -43,26 +43,8 @@ class MessageBuilder implements IMiWidgetBuilder {
       case ActionMessageBuilder.componentTypeName:
         component['component'] = ActionMessageBuilder.componentName;
         return factory.resolve(component, cubit, widgetArgs);
-      case ProductMessageBuilder.componentTypeName:
-        component['component'] = ProductMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
-      case CategoryMessageBuilder.componentTypeName:
-        component['component'] = CategoryMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
-      case OrderSummaryMessageBuilder.componentTypeName:
-        component['component'] = OrderSummaryMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
-      case OrderMessageBuilder.componentTypeName:
-        component['component'] = OrderMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
-      case MerchantMessageBuilder.componentTypeName:
-        component['component'] = MerchantMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
       case ImageMessageBuilder.componentTypeName:
         component['component'] = ImageMessageBuilder.componentName;
-        return factory.resolve(component, cubit, widgetArgs);
-      case AddressMessageBuilder.componentTypeName:
-        component['component'] = AddressMessageBuilder.componentName;
         return factory.resolve(component, cubit, widgetArgs);
       case CollapsibleGroupMessageBuilder.componentTypeName:
         component['component'] = CollapsibleGroupMessageBuilder.componentName;

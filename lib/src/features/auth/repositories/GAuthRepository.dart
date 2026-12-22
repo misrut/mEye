@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:meye/src/core/config/MiDataKeys.dart';
 import 'package:meye/src/core/models/MiException.dart';
 import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
 
@@ -14,6 +15,7 @@ class GAuthRepository extends IAuthRepository {
   // 3. The constructor is now simpler for mobile platforms
   GAuthRepository({
     required super.storageRepository,
+    super.dataKeys = MiDataKeys.defaults,
     List<String> scopes = const [],
     this.serverClientId,
   }) : _scopes = scopes;
@@ -32,7 +34,7 @@ class GAuthRepository extends IAuthRepository {
   Future<bool> isSignedIn() async {
     // bool googleSignedIn = await googleSignIn.isSignedIn();
   bool userIdInStorage =
-        await super.storageRepository.get(key: 'USER_ID') != null;
+        await super.storageRepository.get(key: dataKeys.userStorageKey) != null;
     return userIdInStorage;
   }
 

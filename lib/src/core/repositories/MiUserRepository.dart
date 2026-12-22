@@ -1,32 +1,30 @@
+import 'package:meye/src/core/config/MiDataKeys.dart';
 import 'package:meye/src/core/constants/Constants.dart';
 import 'package:meye/src/core/repositories/IUserRepository.dart';
 
 class MiUserRepository extends IUserRepository {
-  Map? _user;
-
   MiUserRepository({
     required super.apiRepository,
     required super.storageRepository,
-  })  : _user = null;
+    super.dataKeys = MiDataKeys.defaults,
+  });
 
   @override
   Future<Map?> getUserFromAPI() async {
-    String? userId = await storageRepository.get(key: 'USER_ID');
+    String? userId =
+        await storageRepository.get(key: dataKeys.userStorageKey);
     if (userId != null) {
       Map data = await apiRepository.post(
-        path: '/gl',
+        path: dataKeys.userApiPath,
         data: {
-          Constants.workflow: "user",
-          Constants.action: "getUserDetails",
-          'USER_ID': userId,
+          Constants.workflow: dataKeys.userWorkflow,
+          Constants.action: dataKeys.getUserDetailsAction,
+          dataKeys.userId: userId,
         },
       );
-      _user = data['DATA'];
-      return _user;
+      user = data[dataKeys.responseDataKey];
+      return user;
     }
     return null;
   }
-
-  @override
-  Map? get user => _user;
 }

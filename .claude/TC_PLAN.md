@@ -37,9 +37,6 @@ critical folders + leaves for those 12 so the map actually covers the full repo.
 | lib/src/features/default | editing the `defaultPageLayout` page component | no | Defines one of page.json's top-level shapes; rarely gains new units |
 | lib/src/features/list | editing `listPageLayout`/`nestedListPageLayout` | no | Two distinct list-layout components; rarely gains new units |
 | lib/src/features/filter | editing `filterPageLayout` | no | Single-purpose filter UI |
-| lib/src/features/ordering | editing `orderingPageLayout` | no | Extends nestedList; order-specific pageConfig/completeAction |
-| lib/src/features/purchase_ordering | editing `purchaseOrderingPageLayout` | no | Extends nestedList; reads cart state directly |
-| lib/src/features/cart | editing cart actions/UI (add/edit/review/save cart, batch/options sheets) | yes | 23 files, 12 actions — a recurring extension point for ordering/purchase-ordering flows |
 | lib/src/features/bottomSheet | editing bottom-sheet types | yes | Pluggable sheet-type dispatch (IMiBottomSheetBuilder); new sheet types are a real extension point |
 | lib/src/features/drawer | editing the nav drawer/sidebar | no | Small (3 files) |
 | lib/src/features/navigation | editing `MiRouter` (the base class host-app routers extend) | no | Single file, but high-impact — every host app subclasses this |
@@ -63,8 +60,7 @@ that same subsystem.
 | json-authoring | writing/editing any page.json (in this repo or a host app) | documentation/json-authoring-guide.md |
 | core | working anywhere in lib/src/core | documentation/core/INDEX.md |
 | chat | working in the chat feature | documentation/features/chat/overview.md |
-| page-layouts | working on default/list/filter/ordering/purchase_ordering | documentation/features/page-layouts.md |
-| cart | working on the cart feature | documentation/features/cart.md |
+| page-layouts | working on default/list/filter | documentation/features/page-layouts.md |
 | misc-ui | working on bottomSheet/drawer/navigation/progressForm/slivers/snackbar | documentation/features/misc-ui.md |
 | other features | working in auth/gl/location/notification/popup/theme | documentation/features/INDEX.md |
 | generator | working on the create_app scaffolding tool | documentation/generator.md |

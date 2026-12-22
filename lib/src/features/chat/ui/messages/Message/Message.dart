@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:meye/meye_extend.dart';
 import 'package:meye/src/core/models/ParamDeprecated.dart';
 import 'package:meye/src/core/repositories/APIRepository.dart';
 import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
@@ -146,7 +147,7 @@ class Message extends MiStatelessWidgetDeprecated {
                   cubit: cubit,
                   widgetArgs: widgetArgs,
                   // imageUrl: resolveParam(profilePhoto),
-                  imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",
+                  imageUrl: MiExtensionRegistry.setting('chat.defaultSenderAvatarUrl'),
                 ),
               ),
             Flexible(
@@ -888,7 +889,10 @@ class Message extends MiStatelessWidgetDeprecated {
 
         // Last resort: construct public S3 URL (should rarely be needed)
         // Note: This still uses alpha, but only as absolute last resort
-        return 'https://misrut-menu-images-uat.s3.amazonaws.com/$s3Path';
+        final imageBaseUrl = MiExtensionRegistry.setting('chat.imageBaseUrl');
+        if (imageBaseUrl != null && imageBaseUrl.isNotEmpty) {
+          return '$imageBaseUrl/$s3Path';
+        }
       }
 
       // Fallback to signed URL if no s3Path

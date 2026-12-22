@@ -29,9 +29,13 @@ These listeners don't do much currently (most are empty handlers). The intent se
 
 ## TODO and incomplete features
 
-### Hardcoded logo in Message widget
+### CollapsibleGroupCard child items come from an extension hook (resolved)
 
-In Message.dart, profilePhoto is hardcoded to misrut's logo:
+`CollapsibleGroupCard` no longer builds product cards itself. For each child item it looks up `MiExtensionRegistry.current.groupItemBuilders['product']` and calls it with the cubit, widget args, row data, active state and action. When no extension registers that builder, the item renders as an empty box. Register one through `MiExtension.groupItemBuilders`.
+
+### Sender avatar comes from the `chat.defaultSenderAvatarUrl` setting
+
+In Message.dart the sender avatar is read from the extension setting, not from the `profilePhoto` param:
 
 ```dart
 if (resolveParam(profilePhoto) != null)
@@ -39,14 +43,14 @@ if (resolveParam(profilePhoto) != null)
     // ...
     child: MiNetworkImage.internal(
       // imageUrl: resolveParam(profilePhoto),  // SHOULD use this
-      imageUrl: "https://www.misrut.com//mrimg/misrut_logo.png",  // Hardcoded!
+      imageUrl: MiExtensionRegistry.setting('chat.defaultSenderAvatarUrl'),
     ),
   )
 ```
 
-**Issue**: The profilePhoto parameter is accepted but ignored. Always uses misrut logo.
+**Issue**: The profilePhoto parameter is accepted but ignored. The avatar is the installed extension's `chat.defaultSenderAvatarUrl` setting. An application package would register its own logo URL. When no extension sets it, the avatar image gets a null URL and renders nothing.
 
-**Workaround**: If you need custom profile photos, subclass Message and override this line.
+**Workaround**: Register your own value in `MiExtension.settings` under `chat.defaultSenderAvatarUrl`, or subclass Message and override this line.
 
 ### Comment in ChatCubit.init()
 
@@ -163,17 +167,20 @@ The code tries to parse signed URLs by stripping query parameters. If this fails
 
 ## Widget building and asset paths
 
-### Hardcoded misrut S3 bucket
+### S3 base URL comes from the `chat.imageBaseUrl` setting
 
 In Message._getImageUrl() as a last resort:
 
 ```dart
-return 'https://misrut-menu-images-uat.s3.amazonaws.com/$s3Path';
+final imageBaseUrl = MiExtensionRegistry.setting('chat.imageBaseUrl');
+if (imageBaseUrl != null && imageBaseUrl.isNotEmpty) {
+  return '$imageBaseUrl/$s3Path';
+}
 ```
 
-This is hardcoded to misrut's UAT bucket. If your host app uses a different S3 bucket, this will fail.
+An application package registers its image host here (no trailing slash). When the setting is unset, the code falls through to the signed-URL fallback.
 
-**Fix**: Subclass Message and override _getImageUrl() to use your bucket.
+**Fix**: Register your bucket base URL under `chat.imageBaseUrl`, or subclass Message and override _getImageUrl().
 
 ---
 
