@@ -74,7 +74,8 @@ dependencies:
   permission_handler: ^12.0.1
   waveform_flutter: ^1.2.0
   wolt_modal_sheet: ^0.11.0
-  pro_image_editor: ^12.3.0
+  # 12.4.8+ fails to compile on Flutter 3.41 (needs a newer SDK); raise this cap with the SDK floor.
+  pro_image_editor: '>=12.3.0 <12.4.8'
   lottie: ^3.3.1
   video_thumbnail: ^0.5.3
   video_player: ^2.8.1

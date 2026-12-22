@@ -29,9 +29,9 @@ These listeners don't do much currently (most are empty handlers). The intent se
 
 ## TODO and incomplete features
 
-### CollapsibleGroupCard constructs ProductMessageCard directly (unresolved after the move)
+### CollapsibleGroupCard child items come from an extension hook (resolved)
 
-`lib/src/features/chat/ui/messages/CollapsibleGroupMessage/CollapsibleGroupCard.dart` builds each child product as `ProductMessageCard(...)` with raw `data` and `ParamDeprecated` action/flags. `ProductMessageCard` now lives in misrut_commerce, so the import is broken until this is resolved. Routing it through `factory.resolve({'component': 'productMessageCard', ...})` is not equivalent: `ProductMessageCardBuilder` wraps `data` in a `ParamDeprecated`, while the card reads `data` raw. The builder path also needs the misrut extension to register `productMessageCard`. Fix needs a decision: a new extension hook, or a card-level builder that takes raw data.
+`CollapsibleGroupCard` no longer builds product cards itself. For each child item it looks up `MiExtensionRegistry.current.groupItemBuilders['product']` and calls it with the cubit, widget args, row data, active state and action. When no extension registers that builder, the item renders as an empty box. Register one through `MiExtension.groupItemBuilders`.
 
 ### Sender avatar comes from the `chat.defaultSenderAvatarUrl` setting
 
@@ -48,7 +48,7 @@ if (resolveParam(profilePhoto) != null)
   )
 ```
 
-**Issue**: The profilePhoto parameter is accepted but ignored. The avatar is the installed extension's `chat.defaultSenderAvatarUrl` setting. The misrut package registers `https://www.misrut.com//mrimg/misrut_logo.png`. When no extension sets it, the avatar image gets a null URL and renders nothing.
+**Issue**: The profilePhoto parameter is accepted but ignored. The avatar is the installed extension's `chat.defaultSenderAvatarUrl` setting. An application package would register its own logo URL. When no extension sets it, the avatar image gets a null URL and renders nothing.
 
 **Workaround**: Register your own value in `MiExtension.settings` under `chat.defaultSenderAvatarUrl`, or subclass Message and override this line.
 
@@ -178,7 +178,7 @@ if (imageBaseUrl != null && imageBaseUrl.isNotEmpty) {
 }
 ```
 
-The misrut package registers `https://misrut-menu-images-uat.s3.amazonaws.com` (no trailing slash). When the setting is unset, the code falls through to the signed-URL fallback.
+An application package registers its image host here (no trailing slash). When the setting is unset, the code falls through to the signed-URL fallback.
 
 **Fix**: Register your bucket base URL under `chat.imageBaseUrl`, or subclass Message and override _getImageUrl().
 

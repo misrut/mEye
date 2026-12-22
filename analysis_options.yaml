@@ -1,5 +1,10 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    # The example is its own package; analyze it from example/.
+    - example/**
+
 linter:
   rules:
     file_names: false

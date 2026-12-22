@@ -39,7 +39,7 @@ Covers `DataUtil.updateWidgetArgs` with a `${root.X}` list key: rows read and wr
 
 ### meye_test.dart
 
-Placeholder test file; currently holds a single trivial `expect(true, isTrue)` test reserved for future mEye core package tests.
+Smoke test for the public entry points: `meye.dart` and `meye_extend.dart` load together, `MiDataKeys.defaults` is populated, and a fresh `MiExtensionRegistry` has nothing installed.
 
 **Location:** `test/meye_test.dart`
 

@@ -25,7 +25,7 @@ by `MiFactory`/`MiProcessor`/`MiAction` to real widgets and behavior, orchestrat
 | Chat feature | editing lib/src/features/chat | lib/src/features/chat/AGENTS.md |
 | Location/delivery feature | editing lib/src/features/location | lib/src/features/location/AGENTS.md |
 | Simple features (auth/gl/notification/popup/theme) | editing one of these small features | lib/src/features/<name>/AGENTS.md |
-| Page-layout components (default/list/filter/ordering/purchase_ordering) | editing a page.json layout type | lib/src/features/<name>/AGENTS.md |
+| Page-layout components (default/list/filter) | editing a page.json layout type | lib/src/features/<name>/AGENTS.md |
 | Extension API (MiExtension, registries, MiDataKeys) | plugging domain code (actions, components, layouts, chat message types) into mEye from another package | documentation/core/extension-api.md |
 | Misc UI (bottomSheet/drawer/navigation/progressForm/slivers/snackbar) | editing one of these small features | lib/src/features/<name>/AGENTS.md |
 | create_app scaffolding tool | editing lib/src/generator or bin/create_app.dart | lib/src/generator/AGENTS.md |

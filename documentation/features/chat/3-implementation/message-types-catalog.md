@@ -34,7 +34,7 @@ Complete reference of all 16 message types, their fields, and rendering behavior
   "text": "Here's your order",
   "images": [{ "s3Url": "https://..." }],
   "sentByClient": false,
-  "profilePhoto": "https://misrut.com/logo.png"
+  "profilePhoto": "https://example.com/logo.png"
 }
 ```
 

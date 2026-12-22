@@ -31,7 +31,10 @@ class PickContactAction extends MiAction {
       if (!kIsWeb &&
           (defaultTargetPlatform == TargetPlatform.android ||
               defaultTargetPlatform == TargetPlatform.iOS)) {
-        contactId = await FlutterContacts.native.showPicker();
+        // flutter_contacts 2.0.x returns the contact id (String?), 2.1.x returns
+        // a Contact?. Read it dynamically so mEye builds against either.
+        final dynamic picked = await FlutterContacts.native.showPicker();
+        contactId = picked is String ? picked : picked?.id as String?;
       }
       final Contact? contact = contactId == null
           ? null

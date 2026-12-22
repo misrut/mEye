@@ -5,6 +5,7 @@
 /build
 /public
 .firebase
+.firebaserc
 # Generated files
 .docusaurus
 .cache-loader
