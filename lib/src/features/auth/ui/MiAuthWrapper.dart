@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/uiShared/MiDefaultError.dart';
+import 'package:meye/src/core/uiShared/MiDefaultLoading.dart';
+
+class MiAuthWrapper extends StatefulWidget {
+  final GoRouterState routerState;
+  final Widget child;
+  final Widget? loadingWidget;
+  final Widget? errorWidget;
+
+  final String? Function(
+    BuildContext context,
+    AppState appState,
+    GoRouterState routerState,
+    Map? pageConfig,
+  )? authRedirect;
+
+  const MiAuthWrapper({
+    super.key,
+    required this.child,
+    this.loadingWidget,
+    this.errorWidget,
+    this.authRedirect,
+    required this.routerState,
+  });
+
+  @override
+  State<MiAuthWrapper> createState() => _MiAuthWrapperState();
+}
+
+class _MiAuthWrapperState extends State<MiAuthWrapper> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.authRedirect != null) {
+        String? redirectRoute = widget.authRedirect!(
+            context, context.read<AppBloc>().state, widget.routerState, null);
+        if (redirectRoute != null) {
+          GoRouter.of(context).replace(redirectRoute);
+        }
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<AppBloc, AppState>(
+      listener: (context, state) {
+        if (widget.authRedirect != null) {
+          String? redirectRoute =
+              widget.authRedirect!(context, state, widget.routerState, null);
+          if (redirectRoute != null) {
+            GoRouter.of(context).replace(redirectRoute);
+          }
+        }
+      },
+      builder: (context, state) {
+        String? redirectRoute;
+        if (widget.authRedirect != null) {
+          redirectRoute =
+              widget.authRedirect!(context, state, widget.routerState, null);
+        }
+        if (state.authStatus == AuthStatus.uninitialized) {
+          return widget.loadingWidget ??
+              MiDefaultLoading.defaultLoadingWidget();
+        } else if (state.authStatus == AuthStatus.error) {
+          return widget.errorWidget ??
+              MiDefaultError.defaultErrorWidget(context);
+        } else if (state.authStatus == AuthStatus.unauthenticated ||
+            state.authStatus == AuthStatus.authenticated) {
+          if (redirectRoute != null &&
+              redirectRoute != widget.routerState.matchedLocation) {
+            return widget.loadingWidget ??
+                MiDefaultLoading.defaultLoadingWidget();
+          }
+          return widget.child;
+        }
+        return widget.loadingWidget ?? MiDefaultLoading.defaultLoadingWidget();
+      },
+    );
+  }
+}

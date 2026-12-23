@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/features/chat/ui/messages/ChatMessageCard/ChatMessageCard.dart';
+
+class SmallCardChat extends ChatMessageCard {
+  final ParamDeprecated<String, String>? line1;
+  final ParamDeprecated<String, String>? line2;
+  final ParamDeprecated<String, String>? line3;
+
+  const SmallCardChat({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required super.data,
+    required super.active,
+    required this.line1,
+    required this.line2,
+    required this.line3,
+    required super.action,
+  });
+
+  @override
+  Widget? buildCardBody(BuildContext context) {
+    return GestureDetector(
+      onTap: !active
+          ? null
+          : () {
+              if (data == null) {
+                cubit?.invokeAction(
+                  action: resolveParam(action),
+                  widgetArgs: {},
+                );
+              } else {
+                cubit?.invokeAction(
+                  action: resolveParam(action),
+                  widgetArgs: widgetArgs,
+                );
+              }
+            },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          resolveParamToString(line1) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line1) ?? '',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: resolveColor('t1'),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+          resolveParamToString(line2) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line2) ?? '',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: resolveColor('t1'),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+          resolveParamToString(line3) != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    resolveParamToString(line3) ?? '',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: resolveColor('t3'),
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ],
+      ),
+    );
+  }
+}

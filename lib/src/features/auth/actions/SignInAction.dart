@@ -1,0 +1,26 @@
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+
+class SignInAction extends MiAction {
+  static const String actionType = 'signIn';
+
+  const SignInAction();
+
+  @override
+  Future<Map> execute(
+    MiCubit cubit,
+    Map? widgetArgs,
+    Map action,
+    Map data,
+  ) async {
+    if (action["token"] != null) {
+      String resolvedToken =
+          await resolve(action["token"], cubit, data, widgetArgs);
+      await cubit.authRepository?.completeSignIn(
+        userId: action["userId"],
+        token: resolvedToken,
+      );
+    }
+    return data;
+  }
+}

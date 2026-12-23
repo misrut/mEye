@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:meye/src/core/bloc/AppBloc/AppBloc.dart';
+import 'package:meye/src/core/uiShared/MiErrorPage.dart';
+import 'package:meye/src/features/auth/repositories/IAuthRepository.dart';
+import 'package:meye/src/features/theme/ThemeRepository.dart';
+
+class MiDefaultError {
+  static Widget defaultErrorWidget(BuildContext context) {
+    ThemeRepository theme = context.read<ThemeRepository>();
+    return MiErrorPage(
+      refresh: () {
+        context.read<AppBloc>().add(const AppStarted());
+      },
+      refreshLabel: 'Try Again',
+      bottomWidget: () {
+        if (context.read<IAuthRepository?>() == null) {
+          return const SizedBox.shrink();
+        }
+        return GestureDetector(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.exit_to_app,
+                size: 20,
+                color: theme.get('primary'),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Sign Out',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: theme.get('primary'),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          onTap: () {
+            context.read<AppBloc>().add(const SignOut());
+          },
+        );
+      },
+    );
+  }
+}

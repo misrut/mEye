@@ -1,0 +1,316 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:meye/src/core/models/ComponentConfig.dart';
+import 'package:meye/src/core/models/Param.dart';
+import 'package:meye/src/core/uiComponents/MiIcon/MiIcon.dart';
+import 'package:meye/src/core/uiComponents/MiLockedOverlay/MiLockedOverlay.dart';
+import 'package:meye/src/core/uiComponents/MiNetworkImage/MiNetworkImage.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidget.dart';
+
+class MiSidebar extends MiStatelessWidget {
+  final Param<String, String> imageUrl = const Param('imageUrl');
+  final Param<String, String> title = const Param('title');
+  final Param<List, List> tiles = const Param('tiles');
+  final Param<List, List> buttons = const Param('buttons');
+  final Param<Map, Map> bottomTile = const Param('bottomTile');
+  final Param<Map, Map> footer = const Param('footer');
+  final Param<Color, String> highlightColor = const Param('highlightColor');
+
+  static const String componentName = 'sidebar';
+
+  @override
+  String get getComponentName => componentName;
+
+  const MiSidebar({
+    super.key,
+    required super.componentConfig,
+  });
+
+  const MiSidebar.builder(ComponentConfig componentConfig, {super.key})
+      : super(componentConfig: componentConfig);
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    var resolvedImageUrl = resolveParam(imageUrl);
+    var resolvedTitle = resolveParam(title);
+    var resolvedTiles = resolveParam(tiles);
+    var resolvedButtons = resolveParam(buttons);
+    var resolvedBottomTile = resolveParam(bottomTile);
+    var resolvedFooter = resolveParam(footer);
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Container(
+            color: resolveParam(color) ?? resolveColor('white'),
+            width: 260,
+            height: constraints.maxHeight,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16, right: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 20),
+                        resolvedImageUrl == null
+                            ? const SizedBox.shrink()
+                            : SizedBox(
+                                height: 52,
+                                width: 52,
+                                child: MiNetworkImage.internal(
+                                  imageUrl: resolvedImageUrl,
+                                ),
+                              ),
+                        const Spacer(),
+                        GestureDetector(
+                          onTap: () {
+                            Scaffold.of(context).closeDrawer();
+                          },
+                          child: const Icon(Icons.close, size: 30),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 12),
+                        if (resolvedTitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Text(
+                              resolvedTitle,
+                              style: TextStyle(
+                                color: resolveColor('t1'),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        if (resolvedButtons != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: buildButtons(resolvedButtons),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Divider(),
+                  const SizedBox(height: 8),
+                  if (resolvedTiles != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: buildTiles(context: context, tiles: resolvedTiles),
+                    ),
+                  const SizedBox(height: 8),
+                  const Divider(),
+                  const SizedBox(height: 4),
+                  if (resolvedBottomTile != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: buildBottomTile(
+                          context: context, tile: resolvedBottomTile),
+                    ),
+                  if (resolvedFooter != null)
+                    buildFooter(footer: resolvedFooter),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget buildButtons(List buttons) {
+    List resolvedButtons = [];
+    for (var button in buttons) {
+      if (button is Map) {
+        Widget? resolvedButton =
+            cubit?.miFactory.build(button, cubit!, widgetArgs);
+        if (resolvedButton != null) {
+          resolvedButtons.add(resolvedButton);
+        }
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [...resolvedButtons],
+    );
+  }
+
+  Widget buildTile({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    Map resolvedTile = resolve(tile) ?? {};
+    bool highlight = resolvedTile['highlight'] ?? false;
+    if (GoRouterState.of(context).matchedLocation == resolvedTile['routeUrl']) {
+      highlight = true;
+    }
+    final bool isLocked = resolve(resolvedTile['locked']) == true;
+    final lockedAction = resolve(resolvedTile['lockedAction']);
+    return resolvedTile.isNotEmpty
+        ? InkWell(
+            onTap: () {
+              Scaffold.of(context).closeDrawer();
+              if (isLocked) {
+                if (lockedAction != null) {
+                  cubit?.invokeAction(
+                    action: lockedAction,
+                    widgetArgs: widgetArgs,
+                  );
+                }
+                return;
+              }
+              GoRouter.of(context).go(resolvedTile['routeUrl']);
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Center(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: (highlight)
+                        ? resolveParam(highlightColor) ?? resolveColor('secondaryContainer')
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  height: 52,
+                  child: MiLockedOverlay.fadeIfLocked(
+                    locked: isLocked,
+                    child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(width: 16),
+                      if (resolvedTile['icon'] != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 16),
+                          child: MiIcon.builder(ComponentConfig(
+                            cubit: cubit,
+                            config: {
+                              "icon": resolvedTile['icon'],
+                              "color": 'primary',
+                              "size": 24,
+                            },
+                          )),
+                        ),
+                      Flexible(
+                        child: Text(
+                          resolvedTile['label'],
+                          style: TextStyle(
+                            color: resolveColor('primary'),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      if (isLocked) ...[
+                        const Spacer(),
+                        MiLockedOverlay.rowIcon(
+                          color: resolveColor('onSurface'),
+                        ),
+                      ],
+                    ],
+                  ),
+                  ),
+                ),
+              ),
+            ),
+          )
+        : const SizedBox.shrink();
+  }
+
+  Widget buildTiles({
+    required BuildContext context,
+    required List tiles,
+  }) {
+    List<Widget> resolvedTiles = [];
+    for (var tile in tiles) {
+      if (tile is Map) {
+        if (tile['component'] != null) {
+          Widget? resolvedTile =
+              cubit?.miFactory.build(tile, cubit!, widgetArgs);
+          if (resolvedTile != null) {
+            resolvedTiles.add(resolvedTile);
+          }
+        } else {
+          resolvedTiles.add(buildTile(context: context, tile: tile));
+        }
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: resolvedTiles,
+    );
+  }
+
+  Widget buildBottomTile({
+    required BuildContext context,
+    required Map tile,
+  }) {
+    return TextButton(
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.fromLTRB(5, 12, 10, 12),
+      ),
+      onPressed: () {
+        Scaffold.of(context).closeDrawer();
+        String navigationType = tile['navigationType'] ?? 'go';
+        cubit?.invokeAction(
+          action: {
+            "actionType": "navigate",
+            "navigationType": navigationType,
+            "pageUrl": tile['routeUrl'],
+          },
+          widgetArgs: widgetArgs,
+        );
+      },
+      child: Row(
+        children: [
+          const SizedBox(width: 20),
+          const SizedBox(width: 10),
+          if (tile['icon'] != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: MiIcon.builder(
+                ComponentConfig(
+                  cubit: cubit,
+                  config: {
+                    "icon": tile['icon'],
+                    "color": 'primary',
+                    "size": 28,
+                  },
+                ),
+              ),
+            ),
+          Text(
+            tile['label'],
+            style: TextStyle(
+              color: resolveColor('primary'),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildFooter({
+    required Map footer,
+  }) {
+    Widget? resolvedFooter = cubit?.miFactory.build(footer, cubit!, widgetArgs);
+    if (resolvedFooter != null) {
+      return resolvedFooter;
+    }
+    return const SizedBox.shrink();
+  }
+}

@@ -1,0 +1,19 @@
+import 'package:meye/src/core/MiAction.dart';
+import 'package:meye/src/core/cubit/MiCubit.dart';
+
+class HidePopup extends MiAction {
+  static const String actionType = 'hidePopup';
+
+  const HidePopup();
+
+  @override
+  Future<Map> execute(
+    MiCubit cubit,
+    Map? widgetArgs,
+    Map action,
+    Map data,
+  ) async {
+    cubit.popupRepository?.removePopup();
+    return data;
+  }
+}

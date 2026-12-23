@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+import 'package:meye/src/core/helpers/DoubleHelper.dart';
+import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+import 'package:meye/src/core/models/ParamDeprecated.dart';
+import 'package:meye/src/core/uiComponents/MiStatelessWidgetDeprecated.dart';
+
+class MiFlexible extends MiStatelessWidgetDeprecated {
+  final ParamDeprecated<Widget, Map>? child;
+  final ParamDeprecated<int, int>? flex;
+
+  const MiFlexible({
+    super.key,
+    required super.cubit,
+    required super.widgetArgs,
+    required super.padding,
+    required super.margin,
+    required super.alignment,
+    required super.color,
+    required super.width,
+    required super.height,
+    required this.child,
+    required this.flex,
+  });
+
+  MiFlexible.internal({
+    super.key,
+    super.cubit,
+    super.widgetArgs,
+    String? color,
+    num? width,
+    num? height,
+    List? padding,
+    List? margin,
+    String? alignment,
+    String? child,
+    num? flex,
+  })  : child = ParamDeprecated(child),
+        flex = ParamDeprecated(flex),
+        super(
+          color: ParamDeprecated(color, cubit?.themeRepository.helper.get),
+          width: ParamDeprecated(width, DoubleHelper.get),
+          height: ParamDeprecated(height, DoubleHelper.get),
+          padding: ParamDeprecated(padding, EdgeInsetsHelper.get),
+          margin: ParamDeprecated(margin, EdgeInsetsHelper.get),
+          alignment: ParamDeprecated(alignment, AlignmentHelper.get),
+        );
+
+  @override
+  Widget buildWidget(BuildContext context) {
+    return build(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Flexible(
+      flex: resolveParam(flex) ?? 1,
+      child: resolveParam(child)!,
+    );
+  }
+}

@@ -1,0 +1,48 @@
+// import 'package:flutter/material.dart';
+// 
+// import 'package:meye/src/core/helpers/AlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/CrossAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/helpers/DoubleHelper.dart';
+// import 'package:meye/src/core/helpers/EdgeInsetsHelper.dart';
+// import 'package:meye/src/core/helpers/MainAxisAlignmentHelper.dart';
+// import 'package:meye/src/core/models/Param.dart';
+// import 'package:meye/src/core/uiComponents/IMiWidgetBuilder.dart';
+
+// import 'MiRow.dart';
+
+// class MiColumnBuilder implements IMiWidgetBuilder {
+//   static const componentName = 'row';
+
+//   const MiColumnBuilder();
+
+//   @override
+//   Widget build(
+//     Map component,
+//     MiFactory factory,
+//     Map widgetArgs,
+//   ) {
+//     return MiRowWithoutWrap(
+//       cubit: cubit,
+//       widgetArgs: widgetArgs,
+//       color: Param.nullable<Color, String>(
+//           component['color'], cubit.themeRepository.helper.get),
+//       width: Param.nullable<double, num>(component['width'], DoubleHelper.get),
+//       padding: Param.nullable<EdgeInsets, List>(
+//           component['padding'], EdgeInsetsHelper.get),
+//       margin: Param.nullable<EdgeInsets, List>(
+//           component['margin'], EdgeInsetsHelper.get),
+//       alignment: Param.nullable<Alignment, String>(
+//           component['alignment'], AlignmentHelper.get),
+//       height:
+//           Param.nullable<double, num>(component['height'], DoubleHelper.get),
+//       children:
+//           Param.nullable(factory.resolve(component['children'], widgetArgs)),
+//       spacing:
+//           Param.nullable<double, num>(component['spacing'], DoubleHelper.get),
+//       mainAxisAlignment: Param.nullable(
+//           component['mainAxisAlignment'], MainAxisAlignmentHelper.get),
+//       crossAxisAlignment: Param.nullable(
+//           component['crossAxisAlignment'], CrossAxisAlignmentHelper.get),
+//     );
+//   }
+// }

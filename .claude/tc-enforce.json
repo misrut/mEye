@@ -1,0 +1,109 @@
+{
+  "enabled": true,
+  "mode": "enforce",
+  "leaf_filename": "AGENTS.md",
+  "critical_folders": [
+    "lib/src/core",
+    "lib/src/features/auth",
+    "lib/src/features/chat",
+    "lib/src/features/gl",
+    "lib/src/features/location",
+    "lib/src/features/notification",
+    "lib/src/features/popup",
+    "lib/src/features/theme",
+    "lib/src/features/default",
+    "lib/src/features/list",
+    "lib/src/features/filter",
+    "lib/src/features/bottomSheet",
+    "lib/src/features/drawer",
+    "lib/src/features/navigation",
+    "lib/src/features/progressForm",
+    "lib/src/features/slivers",
+    "lib/src/features/snackbar",
+    "lib/src/generator",
+    "docs",
+    "test"
+  ],
+  "verbs": [
+    {
+      "verb": "component",
+      "keywords": ["component", "widget", "ui component", "design system"],
+      "leaf": "lib/src/core/AGENTS.md",
+      "guide": "documentation/core/ui-components/INDEX.md"
+    },
+    {
+      "verb": "action",
+      "keywords": ["action", "actionType", "invokeAction"],
+      "leaf": "lib/src/core/AGENTS.md",
+      "guide": "documentation/core/actions.md"
+    },
+    {
+      "verb": "feature",
+      "keywords": ["auth", "gl", "location", "delivery", "notification", "popup", "theme"],
+      "leaf": "lib/src/features/AGENTS.md",
+      "guide": "documentation/features/INDEX.md"
+    },
+    {
+      "verb": "message-type",
+      "keywords": ["message type", "chat message", "MessageBuilder", "ChatMessageCard"],
+      "leaf": "lib/src/features/chat/AGENTS.md",
+      "guide": "documentation/features/chat/message-types/index.md"
+    },
+    {
+      "verb": "page-layout",
+      "keywords": ["pageLayout", "defaultPageLayout", "nestedListPageLayout", "listPageLayout", "filterPageLayout", "orderingPageLayout", "purchaseOrderingPageLayout", "cart", "bottomSheet", "MiRouter", "snackbar"],
+      "leaf": "lib/src/features/AGENTS.md",
+      "guide": "documentation/features/page-layouts.md"
+    },
+    {
+      "verb": "generate",
+      "keywords": ["create_app", "scaffold", "generator", "template"],
+      "leaf": "lib/src/generator/AGENTS.md",
+      "guide": "documentation/generator.md"
+    },
+    {
+      "verb": "docs",
+      "keywords": ["documentation", "docs", "readme"],
+      "leaf": "documentation/INDEX.md",
+      "guide": "documentation/OPERATING_GUIDE.md"
+    }
+  ],
+  "sync_rules": [
+    {
+      "label": "adding a core action",
+      "when": "lib/src/core/actions/*.dart",
+      "also_update": [
+        "lib/src/core/cubit/MiCubit.dart",
+        "documentation/core/actions.md"
+      ]
+    },
+    {
+      "label": "adding a core UI component",
+      "when": "lib/src/core/uiComponents/**/*.dart",
+      "also_update": [
+        "lib/src/core/MiFactory.dart",
+        "documentation/core/ui-components/base-and-buttons.md",
+        "documentation/core/ui-components/cards-and-containers.md",
+        "documentation/core/ui-components/layout-and-navigation.md",
+        "documentation/core/ui-components/inputs-and-pickers.md",
+        "documentation/core/ui-components/media-data-misc.md"
+      ]
+    },
+    {
+      "label": "adding a chat message type",
+      "when": "lib/src/features/chat/ui/**/*.dart",
+      "also_update": [
+        "lib/src/features/chat/cubit/ChatCubit.dart",
+        "documentation/features/chat/message-types/index.md"
+      ]
+    },
+    {
+      "label": "adding a bottom-sheet type",
+      "when": "lib/src/features/bottomSheet/**/*.dart",
+      "also_update": [
+        "lib/src/core/MiFactory.dart",
+        "documentation/features/misc-ui.md"
+      ]
+    }
+  ]
+}
