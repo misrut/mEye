@@ -66,7 +66,6 @@ import 'package:meye/src/features/bottomSheet/ui/DefaultBottomSheet.dart/MiDefau
 import 'package:meye/src/features/bottomSheet/ui/IMiBottomSheet/IMiBottomSheetBuilder.dart';
 import 'package:meye/src/features/bottomSheet/ui/MiListBottomSheet/MiListBottomSheetBuilder.dart';
 import 'package:meye/src/features/bottomSheet/ui/MiSelectFromListBottomSheet/MiSelectFromListBottomSheetBuilder.dart';
-import 'package:meye/src/features/chat/ui/ChatBottomBar/ChatBottomBar.dart';
 import 'package:meye/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart';
 import 'package:meye/src/features/default/ui/DefaultPageLayout/DefaultPageLayout.dart';
 import 'package:meye/src/features/default/ui/MiHeader/MiHeader.dart';
@@ -206,7 +205,6 @@ class MiFactory {
     MiSection.componentName: MiSection.builder,
     MiContainer.componentName: MiContainer.builder,
     MiChip.componentName: MiChip.builder,
-    ChatBottomBar.componentName: ChatBottomBar.builder,
     MiTextFormField.componentName: MiTextFormField.builder,
     MiSearchField.componentName: MiSearchField.builder,
     MiBottomCard.componentName: MiBottomCard.builder,

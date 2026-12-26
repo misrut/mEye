@@ -60,11 +60,13 @@ class _DefaultPageState extends State<DefaultPage> {
     // TODO: implement initState
     Map pageArgs = widget.pageArgs ?? {};
     if (cubit == null) {
-      Map appConfig = jsonDecode(jsonEncode(context.read<AppBloc>().state.appConfig ?? {}));
       String? route = pageArgs['route'];
       if (route != null) {
+        Map appConfig = context.read<AppBloc>().state.appConfig ?? {};
         Map resolvedRoute = resolveRoute(appConfig["routes"], route);
-        Map uiConfig = resolvedRoute['uiConfig'];
+        // Pages change their config, so each gets a copy. Only of its own part: the whole config is megabytes, and
+        // copying it held up the first frames of every page.
+        Map uiConfig = jsonDecode(jsonEncode(resolvedRoute['uiConfig']));
         pageArgs.addAll(resolvedRoute['pathParams']);
         cubit = CubitHelper.get(uiConfig: uiConfig, context: context);
         pageArgs["uiConfig"] = uiConfig;

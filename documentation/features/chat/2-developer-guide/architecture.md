@@ -195,7 +195,7 @@ The root chat page. Delegates to ChatPageLayout.
 ### ChatPageLayout
 **File**: `lib/src/features/chat/ui/ChatPageLayout/ChatPageLayout.dart`
 
-Main layout: ChatHeader (top), message list (center), ChatBottomBar (text field + suggestions).
+Main layout: ChatHeader (top), message list (center), text field and suggestions (bottom; tied to cubit.chatController and cubit.focusNode).
 
 - Manages image upload via cameraConfig.
 - Handles text field submit (calls cubit.handleTextInput()).
@@ -206,7 +206,3 @@ Main layout: ChatHeader (top), message list (center), ChatBottomBar (text field 
 
 Optional header (title, back button, etc.). Customizable via headerConfig.
 
-### ChatBottomBar
-**File**: `lib/src/features/chat/ui/ChatBottomBar/ChatBottomBar.dart`
-
-Text input field + suggestions pills. Tied to cubit.chatController and cubit.focusNode.

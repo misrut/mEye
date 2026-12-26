@@ -74,8 +74,7 @@ class MiExtension {
   /// Free-form string settings read through `MiExtensionRegistry.setting()`.
   /// mEye ships no defaults: a missing setting means "feature off".
   /// Known keys: `chat.defaultSenderAvatarUrl`, `chat.imageBaseUrl`,
-  /// `chat.brandSenderName`, `chat.botPageUrl` (page opened by the chat
-  /// send-to-bot button; the button is hidden when unset).
+  /// `chat.brandSenderName`.
   final Map<String, String> settings;
 
   const MiExtension({

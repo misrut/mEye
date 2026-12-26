@@ -19,6 +19,6 @@ void main() {
     expect(current.pageLayouts, isEmpty);
     expect(current.cubits, isEmpty);
     expect(current.lifecycleHooks, isEmpty);
-    expect(MiExtensionRegistry.setting('chat.botPageUrl'), isNull);
+    expect(MiExtensionRegistry.setting('chat.brandSenderName'), isNull);
   });
 }

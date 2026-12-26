@@ -53,7 +53,6 @@ Known `settings` keys:
 | `chat.defaultSenderAvatarUrl` | Avatar used for chat senders without their own image. |
 | `chat.imageBaseUrl` | Base URL prepended to relative chat image paths. |
 | `chat.brandSenderName` | Display name of the brand sender in chat. |
-| `chat.botPageUrl` | Page URL opened by the chat bottom bar's send-to-bot button. Unset hides the button. |
 
 `MiExtension.merge(other)` unions the maps (entries of `other` win), concatenates `lifecycleHooks`, and takes `other.mapNoLocationOverlay ?? mapNoLocationOverlay`.
 
